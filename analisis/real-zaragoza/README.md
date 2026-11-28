@@ -22,6 +22,8 @@ real-zaragoza/
 │   ├── previa_carrusel.py diapositivas de la previa: rival, jugador, expectativa y cierre
 │   ├── tarjeta_dato.py    imagen de «El dato de la jornada» (ya no se usa en redes)
 │   ├── resultado_redes.py imágenes del resultado y análisis del último partido (redes y web)
+│   ├── plantilla_resultado.py  plantilla oficial de la imagen de resultado y sus controles
+│   ├── plantilla_arte.py  césped y balón de la plantilla, dibujados por código
 │   ├── comprobar.R        repite los cálculos en R y los compara (ejecuta las piezas de R/)
 │   └── R/
 │       ├── utilidades.R   leer CSV en UTF-8 y comparar una tabla de R con la de Python
@@ -33,7 +35,9 @@ real-zaragoza/
 ├── textos/
 │   ├── conclusiones.html  conclusiones del informe, escritas a mano
 │   ├── dato_jornada.json  texto de la tarjeta de la semana
-│   └── resultado_jornada.json  titular y destacados de las imágenes del resultado
+│   └── resultado_jornada.json  titular, destacados y verificación del resultado
+├── plantilla-resultado/   especificación, configuración, registro de recursos y referencia gráfica
+├── pruebas/               pruebas de la plantilla (no publican nada)
 └── TABLEAU.md             cómo montar el panel en Tableau Public
 ```
 
@@ -102,7 +106,7 @@ Para sincronizar páginas ya publicadas: `python herramientas/previas.py`. La ac
 4. Revisar `textos/conclusiones.html` y los textos de la página del proyecto.
 5. Previa del siguiente partido: añadir los resultados del rival a `partidos_rivales.csv` y ejecutar `python analisis/real-zaragoza/codigo/previa.py <jornada>`. Para redes, `python analisis/real-zaragoza/codigo/previa_redes.py <jornada> --estadio "<estadio>"` crea `datos/salida/previa_redes.png` y `previa_redes.json` con las mismas cifras; después, `python analisis/real-zaragoza/codigo/previa_portada.py` crea la portada `previa_portada.png` (primera imagen del carrusel de Instagram).
 
-6. Resultado y análisis del partido: actualizar `textos/resultado_jornada.json` y ejecutar `python analisis/real-zaragoza/codigo/resultado_redes.py`. Crea en `datos/salida/resultado/` cinco imágenes de 1080 × 1350 (portada, cronología, números, contexto y siguiente partido) y una de 1672 × 941 para la web, dibujadas con HTML y CSS (tipografías Archivo y Big Shoulders Display en `codigo/recursos/fuentes/`, licencia OFL) y exportadas con Chromium. Sin escudos, logotipos, fotos ni imágenes generadas con IA.
+6. Resultado y análisis del partido: actualizar `textos/resultado_jornada.json` (textos y `verificacion` con dos fuentes del marcador final) y ejecutar `python analisis/real-zaragoza/codigo/resultado_redes.py`. Crea en `datos/salida/resultado/` cuatro imágenes de datos de 1080 × 1350 (cronología, números, contexto y siguiente partido), dibujadas con HTML y CSS y sin escudos, fotos ni imágenes generadas con IA, y dos con la **plantilla oficial de resultados**: `resultado_web.png/.webp` (1920 × 1080) y `resultado_1_portada.png` (1080 × 1350). La plantilla lleva escudos oficiales, estadio y monumentos reales y se bloquea (código 2) si falta algo verificado: ver [`plantilla-resultado/ESPECIFICACION.md`](plantilla-resultado/ESPECIFICACION.md). Vale también para Copa, amistosos y otras competiciones.
 
 Los partidos de copa van en los mismos archivos con su competición; no cuentan para los puntos ni para la clasificación.
 

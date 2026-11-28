@@ -1,6 +1,13 @@
 {
   "partido_id": 14,
   "estadio": "Estadio Santo Domingo",
+  "verificacion": {
+    "estado": "finalizado",
+    "fuentes": [
+      {"url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038", "marcador": "1-1", "consultado": "2026-11-28"},
+      {"url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/empate-alcorcon-real-zaragoza/20261128205829163805.html", "marcador": "1-1", "consultado": "2026-11-28"}
+    ]
+  },
   "titular": "Un punto desde los once metros",
   "subtitulo": "Aparicio y Pau Sans marcaron de penalti antes del descanso y Westerveld detuvo otro al inicio de la segunda parte",
   "destacados": [
@@ -22,7 +29,5 @@
     }
   ],
   "nota_estadisticas": "Tiros y posesión de la ficha del club, que no desglosa todos los tiros. Sin xG publicado para este partido.",
-  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Sport Aragón",
-  "ilustracion": "analisis/real-zaragoza/codigo/recursos/ilustraciones/j14-vertical.jpg",
-  "ilustracion_web": "analisis/real-zaragoza/codigo/recursos/ilustraciones/j14-panoramica.jpg"
+  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Sport Aragón"
 }

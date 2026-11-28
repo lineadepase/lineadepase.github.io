@@ -1,0 +1,64 @@
+{
+  "_doc": "Registro único de equipos y estadios. Un recurso solo se usa si tiene archivo, sha256, fuente, licencia o permiso de uso, fecha de consulta y «verificado»: true tras mirarlo. Si falta algo, la imagen no se genera para publicar. Los escudos nunca se generan ni se retocan con IA.",
+  "equipos": {
+    "real-zaragoza": {
+      "nombre": "Real Zaragoza",
+      "alias": ["Zaragoza"],
+      "ciudad": "Zaragoza",
+      "estadio": "ibercaja-estadio",
+      "colores": { "principal": "#ffffff", "secundario": "#1d4f9e", "verificado": true, "fuente": "textos/temas_ilustracion.json (camiseta blanca y pantalón azul)" },
+      "escudo": {
+        "archivo": "../../../assets/real-zaragoza-escudo.png",
+        "sha256": "ca3b620d3de34e25dd40cb79ced769e96a8b38868404677de548e94f4445ebf0",
+        "fuente": "https://statics-maker.llt-services.com/zar/images/2023/03/07/xsmall/30654b76-084f-4feb-81f0-c7b9c8149f75.png",
+        "licencia": "Marca de su titular; uso identificativo del equipo (assets/real-zaragoza-escudo-origen.txt)",
+        "consultado": "2026-10-14",
+        "verificado": true
+      },
+      "monumentos": [
+        { "id": "basilica-del-pilar", "nombre": "Basílica del Pilar", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" },
+        { "id": "puente-de-piedra", "nombre": "Puente de Piedra", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" }
+      ]
+    },
+    "ad-alcorcon": {
+      "nombre": "AD Alcorcón",
+      "alias": ["Alcorcón", "A.D. Alcorcón", "Agrupación Deportiva Alcorcón"],
+      "ciudad": "Alcorcón",
+      "estadio": "santo-domingo",
+      "colores": { "principal": "#ffd200", "secundario": "#0d1b3f", "verificado": true, "fuente": "textos/temas_ilustracion.json (amarillo)" },
+      "escudo": { "archivo": null, "fuente": "https://www.adalcorcon.com/escudo-alcorcon.png", "verificado": false, "nota": "Localizado en la web oficial el 28/11/2026; descarga pendiente" },
+      "monumentos": [
+        { "id": "castillos-san-jose-de-valderas", "nombre": "Castillos de San José de Valderas", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" },
+        { "id": "santa-maria-la-blanca", "nombre": "Iglesia de Santa María la Blanca", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" }
+      ]
+    },
+    "burgos-cf": {
+      "nombre": "Burgos CF",
+      "alias": ["Burgos"],
+      "ciudad": "Burgos",
+      "estadio": null,
+      "colores": { "principal": null, "secundario": null, "verificado": false, "nota": "Pendiente: confirmar equipación con fuente oficial" },
+      "escudo": { "archivo": null, "verificado": false, "nota": "Pendiente: recurso oficial" },
+      "monumentos": [
+        { "id": "catedral-de-burgos", "nombre": "Catedral de Burgos", "archivo": null, "verificado": false },
+        { "id": "arco-de-santa-maria", "nombre": "Arco de Santa María", "archivo": null, "verificado": false }
+      ]
+    },
+    "cda-aguilas": {
+      "nombre": "CDA Águilas FC",
+      "alias": ["CDA Águilas", "Águilas FC", "Águilas"],
+      "ciudad": "Águilas",
+      "estadio": null,
+      "colores": { "principal": null, "secundario": null, "verificado": false, "nota": "Pendiente: confirmar equipación con fuente oficial" },
+      "escudo": { "archivo": null, "verificado": false, "nota": "Pendiente: recurso oficial" },
+      "monumentos": [
+        { "id": "castillo-san-juan-de-las-aguilas", "nombre": "Castillo de San Juan de las Águilas", "archivo": null, "verificado": false },
+        { "id": "embarcadero-del-hornillo", "nombre": "Embarcadero del Hornillo", "archivo": null, "verificado": false }
+      ]
+    }
+  },
+  "estadios": {
+    "ibercaja-estadio": { "nombre": "Ibercaja Estadio", "alias": [], "ilustracion": { "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" } },
+    "santo-domingo": { "nombre": "Estadio Santo Domingo", "alias": ["Estadio Municipal de Santo Domingo", "Municipal de Santo Domingo", "Santo Domingo"], "ilustracion": { "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" } }
+  }
+}
