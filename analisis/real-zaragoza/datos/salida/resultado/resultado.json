@@ -99,6 +99,8 @@
    }
   ],
   "nota_estadisticas": "Tiros y posesión de la ficha del club, que no desglosa todos los tiros. Sin xG publicado para este partido.",
-  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Sport Aragón"
+  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Sport Aragón",
+  "ilustracion": "analisis/real-zaragoza/codigo/recursos/ilustraciones/j14-vertical.jpg",
+  "ilustracion_web": "analisis/real-zaragoza/codigo/recursos/ilustraciones/j14-panoramica.jpg"
  }
 }
