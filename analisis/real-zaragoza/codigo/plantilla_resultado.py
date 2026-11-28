@@ -14,7 +14,9 @@ Uso, desde la raíz del repositorio:
     python analisis/real-zaragoza/codigo/plantilla_resultado.py partido.json --salida CARPETA
     ... --prueba                    muestra aunque falten recursos, con marca «PRUEBA · NO PUBLICAR»
     ... --texto pie.txt             comprueba además el texto de la publicación contra el partido
+    ... --texto pie.txt --solo-texto    comprueba solo el texto, sin generar imágenes
     ... --registrar programada      anota la publicación para que no se repita
+    plantilla_resultado.py --recursos "Real Zaragoza" "Rival" "Estadio"   qué falta para el próximo partido
 """
 
 import argparse
@@ -834,21 +836,42 @@ def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertic
     return resultado
 
 
+def recursos_pendientes(local, visitante, estadio, registro=None):
+    """Lo que falta verificar para poder generar la imagen de un partido."""
+    control = Control()
+    resolver({"local": local, "visitante": visitante, "estadio": estadio}, cargar_config(),
+             registro or cargar_equipos(), control, False)
+    return control.motivos
+
+
 def main(argumentos=None):
     a = argparse.ArgumentParser(description="Imagen oficial de resultado del Real Zaragoza")
-    a.add_argument("partido", help="JSON del partido (ver ESPECIFICACION.md)")
+    a.add_argument("partido", nargs="?", help="JSON del partido (ver ESPECIFICACION.md)")
     a.add_argument("--salida", default=str(SALIDA_POR_DEFECTO))
     a.add_argument("--prueba", action="store_true")
     a.add_argument("--texto", help="archivo con el texto de la publicación")
+    a.add_argument("--solo-texto", action="store_true", help="comprueba el texto sin generar imágenes")
+    a.add_argument("--recursos", nargs=3, metavar=("LOCAL", "VISITANTE", "ESTADIO"), help="recursos que faltan")
     a.add_argument("--sustituir", action="store_true", help="rehacer la imagen de un partido ya anotado como publicado")
     a.add_argument("--registrar", choices=["borrador", "programada", "publicada"], help="solo anota la publicación")
     o = a.parse_args(argumentos)
+    if o.recursos:
+        faltan = recursos_pendientes(*o.recursos)
+        print(*(["Faltan recursos:"] + faltan if faltan else ["Recursos completos"]), sep="\n  ")
+        return 2 if faltan else 0
+    if not o.partido or (o.solo_texto and not o.texto):
+        a.error("indica el JSON del partido (y --texto con --solo-texto)")
     p = leer_json(o.partido)
     if o.registrar:
         registrar_publicacion(id_partido(p, cargar_equipos()), o.registrar)
         print("Anotado")
         return 0
     texto = Path(o.texto).read_text(encoding="utf-8") if o.texto else None
+    if o.solo_texto:
+        control = Control()
+        comprobar_texto(texto, p, cargar_equipos(), control)
+        print(*(["TEXTO NO VÁLIDO:"] + control.motivos if control.motivos else ["Texto coherente con la imagen"]), sep="\n  ")
+        return 2 if control.motivos else 0
     r = generar(p, o.salida, o.prueba, texto=texto, sustituir=o.sustituir)
     if r["publicable"]:
         print("Imagen lista:", ", ".join(r["archivos"].values()))

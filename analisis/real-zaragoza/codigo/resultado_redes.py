@@ -18,6 +18,7 @@ Escribe en datos/salida/resultado/:
     resultado_5_siguiente.png    1080 × 1350
     resultado_web.png            1920 × 1080 (plantilla oficial: web, LinkedIn y Facebook; copia .webp)
     resultado.json               cifras y textos usados en las imágenes
+    partido.json                 datos que recibe la plantilla (sirve para --texto y --registrar)
     control_<partido>.json       comprobaciones de la plantilla y motivo si queda bloqueada
 
 Termina con código 2 si la plantilla queda bloqueada: ese partido no se publica.
@@ -328,7 +329,9 @@ def main(argumentos=None):
             pagina_nav.close()
             ruta_html.unlink()
         publicaciones = plantilla_resultado.REGISTRO if salida == SALIDA.resolve() else salida / "publicaciones.json"
-        portada = plantilla_resultado.generar(partido_plantilla(d, t), salida, sustituir=o.sustituir,
+        partido = partido_plantilla(d, t)
+        (salida / "partido.json").write_text(json.dumps(partido, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        portada = plantilla_resultado.generar(partido, salida, sustituir=o.sustituir,
                                               publicaciones=publicaciones, navegador=navegador)
         navegador.close()
     resumen = {"partido_id": t["partido_id"], "local": d["local"], "visitante": d["visitante"],

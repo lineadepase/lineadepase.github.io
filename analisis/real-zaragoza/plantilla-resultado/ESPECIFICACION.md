@@ -114,8 +114,11 @@ python analisis/real-zaragoza/codigo/resultado_redes.py
 # Cualquier competición
 python analisis/real-zaragoza/codigo/plantilla_resultado.py analisis/real-zaragoza/textos/partido_<fecha>.json
 
-# Comprobar el texto de una publicación
-… plantilla_resultado.py partido.json --texto pie.txt --salida CARPETA_TEMPORAL
+# Comprobar el texto de una publicación (en liga, partido.json queda en datos/salida/resultado/)
+… plantilla_resultado.py partido.json --texto pie.txt --solo-texto
+
+# Qué falta para el próximo partido
+… plantilla_resultado.py --recursos "Real Zaragoza" "CDA Águilas FC" "Ibercaja Estadio"
 
 # Anotar que ya hay borrador, programación o publicación
 … plantilla_resultado.py partido.json --registrar programada
