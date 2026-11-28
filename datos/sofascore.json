@@ -1,22 +1,8 @@
 {
  "_nota": "Calendario facilitado para el seguimiento del Real Zaragoza. Las horas de inicio están en UTC y pueden cambiar. La web muestra el último resultado revisado hasta el martes por la mañana si hay partido entre semana o hasta el miércoles en caso contrario; después, el próximo partido. El estado en directo se consulta en Sofascore y nunca se deduce de la hora. El campo tv contiene únicamente los canales indicados para cada encuentro; si está vacío, la emisión está pendiente de confirmar.",
  "equipo_sofascore": 2815,
- "actualizado": "2026-11-27",
+ "actualizado": "2026-11-28",
  "partidos": [
-  {
-   "id": 16599774,
-   "inicio": "2026-11-21T15:30:00Z",
-   "local": "Real Zaragoza",
-   "visitante": "Rayo Majadahonda",
-   "competicion": "Primera Federación",
-   "jornada": 13,
-   "tv": [
-    {
-     "canal": "Primera Federación (Movistar Plus+)",
-     "abierto": false
-    }
-   ]
-  },
   {
    "id": 16599801,
    "inicio": "2026-11-28T17:45:00Z",

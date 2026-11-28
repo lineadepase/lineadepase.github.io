@@ -1,26 +1,26 @@
 {
-  "partido_id": 13,
-  "estadio": "Ibercaja Estadio",
-  "titular": "Un gol por banda y otro desde el banquillo",
-  "subtitulo": "Sangalli marcó en el 37' y Espiau, que había entrado en el 62', cerró el 2-0 en el 68'",
+  "partido_id": 14,
+  "estadio": "Estadio Santo Domingo",
+  "titular": "Un punto desde los once metros",
+  "subtitulo": "Aparicio y Pau Sans marcaron de penalti antes del descanso y Westerveld detuvo otro al inicio de la segunda parte",
   "destacados": [
     {
-      "cifra": "30",
-      "texto": "puntos en trece jornadas: nueve victorias, tres empates y una derrota"
+      "cifra": "31",
+      "texto": "puntos en catorce jornadas: nueve victorias, cuatro empates y una derrota"
     },
     {
-      "cifra": "16 de 18",
-      "texto": "puntos en casa, con cuatro porterías a cero en el Ibercaja Estadio"
+      "cifra": "15 de 24",
+      "texto": "puntos fuera de casa, con 16 goles a favor y 10 en contra"
     },
     {
-      "cifra": "16-5",
-      "texto": "tiros según la ficha del club, con 5 a puerta por 1 del Rayo"
+      "cifra": "4-10",
+      "texto": "tiros según la ficha del club, con 4 a puerta por 3 del Alcorcón"
     },
     {
-      "cifra": "6",
-      "texto": "puntos sobre el Villarreal B, segundo, a falta de los partidos del 22 de noviembre"
+      "cifra": "3",
+      "texto": "goles de Pau Sans en liga; dos de ellos, de penalti"
     }
   ],
   "nota_estadisticas": "Tiros y posesión de la ficha del club, que no desglosa todos los tiros. Sin xG publicado para este partido.",
-  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Aragón Play"
+  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Sport Aragón"
 }

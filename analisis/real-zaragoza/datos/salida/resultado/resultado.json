@@ -1,96 +1,104 @@
 {
- "partido_id": 13,
- "local": "Real Zaragoza",
- "visitante": "Rayo Majadahonda",
- "marcador": "2-0",
- "fecha": "2026-11-21",
+ "partido_id": 14,
+ "local": "Alcorcón",
+ "visitante": "Real Zaragoza",
+ "marcador": "1-1",
+ "fecha": "2026-11-28",
  "eventos": [
   {
    "tipo": "gol",
-   "minuto": "37",
-   "jugador": "Marco Sangalli",
+   "minuto": "41",
+   "jugador": "Esteban Aparicio",
+   "equipo": "Alcorcón",
+   "propio": false,
+   "marcador": "1-0",
+   "detalle": "de penalti"
+  },
+  {
+   "tipo": "gol",
+   "minuto": "45+5",
+   "jugador": "Pau Sans",
    "equipo": "Real Zaragoza",
    "propio": true,
-   "marcador": "1-0",
-   "detalle": "pase de Rubén Díez"
+   "marcador": "1-1",
+   "detalle": "de penalti"
   },
   {
    "tipo": "cambios",
-   "minuto": "62",
-   "jugador": "Marcos Cuenca, Edu Espiau",
+   "minuto": "56",
+   "jugador": "Jaume Jardí, J. Tobajas",
    "equipo": "Real Zaragoza",
    "propio": true,
    "detalle": "2 cambios a la vez"
   },
   {
-   "tipo": "gol",
-   "minuto": "68",
-   "jugador": "Edu Espiau",
+   "tipo": "cambios",
+   "minuto": "66",
+   "jugador": "Óscar Ureña, Yussif Saidu",
    "equipo": "Real Zaragoza",
    "propio": true,
-   "marcador": "2-0",
-   "detalle": "pase de Marcos Cuenca"
+   "detalle": "2 cambios a la vez"
   }
  ],
  "numeros": [
   {
    "metrica": "Posesión",
-   "zaragoza": "64 %",
-   "rival": "36 %"
+   "zaragoza": "52 %",
+   "rival": "48 %"
   },
   {
    "metrica": "Tiros",
-   "zaragoza": "16",
-   "rival": "5"
+   "zaragoza": "4",
+   "rival": "10"
   },
   {
    "metrica": "Tiros a puerta",
-   "zaragoza": "5",
-   "rival": "1"
+   "zaragoza": "4",
+   "rival": "3"
   },
   {
    "metrica": "Pases",
-   "zaragoza": "613",
-   "rival": "334"
+   "zaragoza": "426",
+   "rival": "386"
   },
   {
    "metrica": "Precisión en el pase",
-   "zaragoza": "85 %",
-   "rival": "75 %"
+   "zaragoza": "84 %",
+   "rival": "81 %"
   }
  ],
  "siguiente": {
-  "local": "AD Alcorcón",
-  "visitante": "Real Zaragoza",
-  "competicion": "Primera Federación",
-  "jornada": 14,
-  "tv": "",
-  "inicio": "2026-11-29T17:00:00+01:00"
+  "local": "Real Zaragoza",
+  "visitante": "Burgos CF",
+  "competicion": "Copa del Rey",
+  "jornada": null,
+  "tv": "M+ LaLiga 4 (Movistar Plus+)",
+  "inicio": "2026-12-03T21:00:00+01:00"
  },
  "textos": {
-  "partido_id": 13,
-  "estadio": "Ibercaja Estadio",
-  "titular": "Un gol por banda y otro desde el banquillo",
-  "subtitulo": "Sangalli marcó en el 37' y Espiau, que había entrado en el 62', cerró el 2-0 en el 68'",
+  "partido_id": 14,
+  "estadio": "Estadio Santo Domingo",
+  "titular": "Un punto desde los once metros",
+  "subtitulo": "Aparicio y Pau Sans marcaron de penalti antes del descanso y Westerveld detuvo otro al inicio de la segunda parte",
   "destacados": [
    {
-    "cifra": "30",
-    "texto": "puntos en trece jornadas: nueve victorias, tres empates y una derrota"
+    "cifra": "31",
+    "texto": "puntos en catorce jornadas: nueve victorias, cuatro empates y una derrota"
    },
    {
-    "cifra": "16 de 18",
-    "texto": "puntos en casa, con cuatro porterías a cero en el Ibercaja Estadio"
+    "cifra": "15 de 24",
+    "texto": "puntos fuera de casa, con 16 goles a favor y 10 en contra"
    },
    {
-    "cifra": "16-5",
-    "texto": "tiros según la ficha del club, con 5 a puerta por 1 del Rayo"
+    "cifra": "4-10",
+    "texto": "tiros según la ficha del club, con 4 a puerta por 3 del Alcorcón"
    },
    {
-    "cifra": "6",
-    "texto": "puntos sobre el Villarreal B, segundo, a falta de los partidos del 22 de noviembre"
+    "cifra": "3",
+    "texto": "goles de Pau Sans en liga; dos de ellos, de penalti"
    }
   ],
   "nota_estadisticas": "Tiros y posesión de la ficha del club, que no desglosa todos los tiros. Sin xG publicado para este partido.",
-  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Aragón Play"
+  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Sport Aragón"
  }
 }

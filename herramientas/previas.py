@@ -433,7 +433,7 @@ def portada(root=ROOT, hoy=None):
                      f'width="{entry["ancho"]}" height="{entry["alto"]}" loading="lazy"></a>'
                      f'<p class="estado-previa">{state}</p><p class="etiqueta">{escape(entry["etiqueta"])}</p><p class="datos-partido">{escape(fact)}</p>{score_block}{date_line}<h3><a href="{escape(entry["pagina"])}">'
                      f'{escape(entry["titulo"])}</a></h3><p>{escape(entry["resumen"])}</p>'
-                     f'<a class="enlace-editorial" href="{escape(entry["pagina"])}">{'Leer el análisis' if result else 'Leer la previa'}</a>{event_link}{postmatch_link}{center_link}</article>')
+                     f'<a class="enlace-editorial" href="{escape(entry["pagina"])}">{"Leer el análisis" if result else "Leer la previa"}</a>{event_link}{postmatch_link}{center_link}</article>')
     block = START+'<section class="previas-portada" aria-labelledby="titulo-previas"><p class="etiqueta">Partidos</p><h2 id="titulo-previas">Partidos y análisis</h2><div class="previas-rejilla">'+''.join(cards)+'</div></section>'+END
     path = root / 'index.html'
     html = path.read_text(encoding='utf-8')
