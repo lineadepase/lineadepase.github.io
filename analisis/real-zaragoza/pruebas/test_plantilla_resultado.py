@@ -165,7 +165,7 @@ class Bloqueos(Base):
         zgz[1].update({k: zgz[0][k] for k in ("archivo", "sha256")})
         r = self.generar()
         usados = [c for c in r["comprobaciones"] if c["id"] == "monumentos-visitante"][0]
-        self.assertIn("1 verificados", usados["detalle"])
+        self.assertIn(f"{len(zgz) - 1} verificados", usados["detalle"])
 
     def test_texto_que_contradice_la_imagen(self):
         self.assertBloqueado(self.generar(texto="AD Alcorcón 2-1 Real Zaragoza. Jornada 14."), "texto-sin-marcador-contrario")

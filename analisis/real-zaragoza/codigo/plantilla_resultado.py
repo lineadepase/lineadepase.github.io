@@ -243,9 +243,9 @@ def resolver(p, config, registro, control, prueba):
 
     # El mismo número a cada lado
     maximo = config["control"]["monumentos_maximos_por_equipo"]
-    n = min(maximo, *(len(e["monumentos"]) for e in equipos))
-    for e in equipos:
-        if prueba and n < maximo:
+    for e in equipos:                       # cada ciudad, con todos sus monumentos (hasta el máximo)
+        n = min(maximo, len(e["monumentos"]))
+        if prueba and n < 1:
             nombres = [m["nombre"] for m in e["monumentos"]] + e["pendientes"]
             e["monumentos"] = (e["monumentos"] + [{"id": f"pendiente-{x}", "nombre": x, "ruta": None, "tintar": True}
                                                   for x in nombres[len(e["monumentos"]):]])[:maximo]
@@ -362,26 +362,25 @@ def _ocupar(libre, im, caja):
 AROS_CENTRO_Y, ARO_EXTERIOR = 112, 409   # centro y radio exterior del aro de los nombres
 
 
-def _franja(imagenes, ancho_total, alto, hueco_min=0.06):
-    """Franja de skyline de una ciudad con el ancho pedido: todos los monumentos a la misma altura
-    y repartidos con huecos iguales. Si no caben, baja la altura. Devuelve la franja y su altura."""
-    def escalar(h):
-        return [im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS) for im in imagenes]
-    natural = sum(im.width * alto / im.height for im in imagenes)
-    hueco = ancho_total * hueco_min * (len(imagenes) - 1)
-    if natural + hueco > ancho_total:
-        alto = max(8, int(alto * (ancho_total - hueco) / natural))
-    piezas = escalar(alto)
-    ancho_total = max(int(round(ancho_total)), sum(x.width for x in piezas))
+def _franja(imagenes, ancho_total, alto, solape=0.12):
+    """Franja de skyline de una ciudad con el ancho pedido. Cada monumento tiene su tramo
+    (proporcional a su anchura natural) y se escala para caber en él sin pasar de la altura máxima:
+    las torres quedan altas y los edificios bajos y anchos, como en un skyline real. Todos
+    alineados por la base, con un ligero solape. Devuelve la franja y la altura del más bajo."""
+    ancho_total = max(1, int(round(ancho_total)))
+    pesos = [max(0.6, im.width / im.height) ** 0.5 for im in imagenes]
+    tramos = [ancho_total * p / sum(pesos) * (1 + solape) for p in pesos]
+    piezas = []
+    for im, tramo in zip(imagenes, tramos):
+        k = min(alto / im.height, tramo / im.width)
+        piezas.append(im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS))
     franja = Image.new("RGBA", (ancho_total, alto), (0, 0, 0, 0))
-    libre = ancho_total - sum(x.width for x in piezas)
-    if len(piezas) == 1:
-        franja.paste(piezas[0], ((ancho_total - piezas[0].width) // 2, 0), piezas[0])
-    else:
-        sep = libre / (len(piezas) - 1); x = 0.0
-        for pz in piezas:
-            franja.paste(pz, (int(round(x)), 0), pz); x += pz.width + sep
-    return franja, alto
+    x = 0.0
+    for pz, p in zip(piezas, pesos):
+        hueco = ancho_total * p / sum(pesos)
+        franja.alpha_composite(pz, (int(round(min(max(0, x + (hueco - pz.width) / 2), ancho_total - pz.width))), alto - pz.height))
+        x += hueco
+    return franja, min(pz.height for pz in piezas)
 
 
 def _curvar(franja, t_fin, t_ini, r0, alto):
@@ -406,7 +405,8 @@ def _curvar(franja, t_fin, t_ini, r0, alto):
     return im.crop(caja), (caja[0] - R, caja[1] - R, caja[2] - caja[0], caja[3] - caja[1])
 
 
-CENTRO_NOMBRE = {"local": 129.5, "visitante": 50.5}     # mitad de los arcos de los nombres (grados)
+CENTRO_NOMBRE = {"local": 129.5, "visitante": 129.5}    # mitad del arco del nombre, medida en el lado local (grados)
+T_CARTEL = 124                                            # ángulo donde termina el cartel del estadio (lado local)
 
 
 def arcos_de_nombres(informe):
@@ -439,30 +439,36 @@ def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, c
         return libre
     r0 = ARO_EXTERIOR + 2
     elegido = None
-    for alto_max in range(220, 40, -4):                 # la mayor altura común que quepa
-        intento, copia = [], libre.copy()
-        for lado, ms, ims in lados:
-            arco = max(arcos.get(lado, 0), 20)
-            centro = CENTRO_NOMBRE[lado]
-            ini, fin = centro + arco / 2, centro - arco / 2
-            puesto = None
-            for n in range(len(ims), 0, -1):            # si no cabe con todos, sin el último
-                largo = np.radians(arco) * (r0 + alto_max / 3)
-                franja, alto = _franja(ims[:n], largo, alto_max)
-                im, caja = _curvar(franja, fin, ini, r0, alto)
+    minimo_alto = config["control"]["lado_minimo_monumento"] * 0.6
+    for quitar in range(0, 4):                          # primero bajar la altura; solo si no, quitar monumentos
+        for alto_max in range(220, 40, -4):             # la mayor altura común que quepa
+            intento, copia = [], libre.copy()
+            for lado, ms, ims in lados:
+                n = max(1, len(ims) - quitar)
+                arco = max(arcos.get(lado, 0), 20)
+                centro = CENTRO_NOMBRE[lado]
+                ini, fin = centro + arco / 2, max(centro - arco / 2, T_CARTEL)   # del final del nombre al cartel
+                if lado == "visitante":
+                    ini, fin = 180 - ini, 180 - fin
+                    ini, fin = fin, ini
+                largo = np.radians(abs(ini - fin)) * (r0 + alto_max / 3)
+                franja, menor = _franja(ims[:n], largo, alto_max)
+                if menor < 18:
+                    break
+                im, caja = _curvar(franja, fin, ini, r0, franja.height)
                 if im is None:
-                    continue
+                    break
                 fx, fy = (caja[0] + R) // CELDA, (caja[1] + R) // CELDA
                 msk = _mascara(im, caja[2], caja[3])
                 trozo = copia[fy:fy + msk.shape[0], fx:fx + msk.shape[1]] if fx >= 0 and fy >= 0 else None
-                if trozo is not None and trozo.shape == msk.shape and trozo[msk].all():
-                    puesto = (ms[:n], im, caja); break
-            if puesto is None:
-                break
-            _ocupar(copia, puesto[1], puesto[2])
-            intento.append(puesto)
-        if len(intento) == len(lados):
-            elegido = (intento, copia); break
+                if trozo is None or trozo.shape != msk.shape or not trozo[msk].all():
+                    break
+                _ocupar(copia, im, caja)
+                intento.append((ms[:n], im, caja))
+            if len(intento) == len(lados):
+                elegido = (intento, copia); break
+        if elegido:
+            break
     minimo = config["control"]["lado_minimo_monumento"]
     ok = elegido is not None and all(max(c[2], c[3]) >= minimo for _, _, c in elegido[0])
     control.anotar("encaje-monumentos-arriba", ok, "" if ok else "el skyline no cabe sobre el aro con tamaño suficiente")

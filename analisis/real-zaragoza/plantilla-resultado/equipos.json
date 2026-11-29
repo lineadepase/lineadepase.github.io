@@ -46,6 +46,18 @@
           "verificado": true,
           "tintar": true,
           "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/puente.py): cinco vanos, tablero y farolas."
+        },
+        {
+          "id": "aljaferia",
+          "nombre": "Palacio de la Aljafería",
+          "archivo": "recursos/monumentos/aljaferia.png",
+          "sha256": "f9dd8b2ab664cb9e6753bb3d56f4bf78bcdd80c405a840a294540039f8950081",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Zaragoza-Aljaferia-exterior-1.JPG",
+          "licencia": "CC BY-SA 3.0, Misburg3014 (silueta derivada; se comparte con la misma licencia)",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Silueta extraída del cielo de la foto con codigo/ilustraciones_plantilla/silueta.py: fachada con torreones almenados."
         }
       ]
     },
@@ -191,6 +203,18 @@
           "verificado": true,
           "tintar": true,
           "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/ayto.py): remate con veleta, tejado y soportales."
+        },
+        {
+          "id": "santa-catalina-martir",
+          "nombre": "Iglesia de Santa Catalina Mártir",
+          "archivo": "recursos/monumentos/santa-catalina-martir.png",
+          "sha256": "2f11437b20f200ce2deb3099c6546de22a2108aa299e5156641950bdbd5eecb4",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Majadahonda_-_Iglesia_de_Santa_Catalina_M%C3%A1rtir_01.jpg",
+          "licencia": "CC0, Zarateman",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Silueta extraída del cielo de la foto: cuerpo octogonal con linterna y campanario."
         }
       ]
     }
