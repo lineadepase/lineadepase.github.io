@@ -639,6 +639,37 @@ def _goleadores_svg(p, navy):
     return f'<g id="goleadores">{"".join(filas)}</g>' if filas else ""
 
 
+def _cifras_svg(cifras, navy):
+    """Posesión y tiros bajo el marcador, si están publicados."""
+    if not cifras:
+        return ""
+    t = f"{cifras['posesion_local']}% · POSESIÓN · {cifras['posesion_visitante']}%"
+    lineas = [t]
+    if "tiros_local" in cifras:
+        lineas.append(f"{cifras['tiros_local']} · TIROS · {cifras['tiros_visitante']}")
+    return "".join(f'<text x="0" y="{176 + i * 28}" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff" '
+                   f'stroke="{navy}" stroke-width="5" paint-order="stroke" letter-spacing="1">{escape(l)}</text>'
+                   for i, l in enumerate(lineas))
+
+
+def _mvp_svg(mvp, formato, ancho, alto, navy, oro):
+    """Jugador del partido según los datos, fuera del medallón: arriba en 4:5 y a la derecha en 16:9."""
+    if not mvp:
+        return ""
+    if formato == "vertical":
+        x, y, w = ancho / 2, 30, 900
+    else:
+        x, y, w = ancho - 250, alto / 2 - 90, 420
+    ancla = "middle"
+    return (f'<g id="mvp"><rect x="{x - w / 2}" y="{y}" width="{w}" height="{128 if formato != "vertical" else 96}" rx="16" fill="{navy}" opacity=".92" stroke="{oro}" stroke-width="3"/>'
+            f'<text x="{x}" y="{y + 34}" text-anchor="{ancla}" font-size="24" font-weight="800" fill="{oro}" letter-spacing="2">★ JUGADOR DEL PARTIDO · DATOS</text>'
+            + (f'<text x="{x}" y="{y + 74}" text-anchor="{ancla}" font-size="38" font-weight="900" fill="#ffffff">{escape(mvp["jugador"].upper())}</text>'
+               f'<text x="{x}" y="{y + 108}" text-anchor="{ancla}" font-size="24" font-weight="700" fill="#d7dde8">{escape(mvp["justificacion"])}</text>'
+               if formato != "vertical" else
+               f'<text x="{x}" y="{y + 76}" text-anchor="{ancla}" font-size="34" font-weight="900" fill="#ffffff">{escape(mvp["jugador"].upper())} <tspan font-size="26" font-weight="700" fill="#d7dde8">· {escape(mvp["justificacion"])}</tspan></text>')
+            + '</g>')
+
+
 def _ribetes(local, visitante, grosor=40):
     """Ribete del color secundario en el borde exterior de cada mitad (como el remate de una camiseta),
     para que se vean los dos colores del equipo. Solo si el secundario se distingue del principal."""
@@ -773,7 +804,7 @@ svg{{display:block}} text{{font-family:'{config['fuentes']['titulos']['familia']
  </g>
  {''.join(escudos)}
  {goleadores}
- {pildora}
+ {pildora or _cifras_svg(p.get("cifras"), navy)}
  <g clip-path="url(#disco)">
   <rect x="-{R}" y="228" width="{2 * R}" height="{R}" fill="{navy}"/>
   <rect x="-{R}" y="225" width="{2 * R}" height="5" fill="{oro}"/>
@@ -786,6 +817,7 @@ svg{{display:block}} text{{font-family:'{config['fuentes']['titulos']['familia']
  <circle r="{R - 8}" fill="none" stroke="{c['borde']}" stroke-width="15"/>
 </g>
 {marca}
+{_mvp_svg(p.get("mvp"), formato, ancho, alto, navy, oro)}
 </svg>
 <script>
 const T = {json.dumps(t)};
@@ -980,6 +1012,10 @@ def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertic
             sustituir=False, registro=None, publicaciones=REGISTRO, navegador=None, nombres=None):
     """Genera las imágenes de un partido. Devuelve el informe de control; solo hay imágenes si «ok» (o en prueba)."""
     config = aplicar_tema(cargar_config(), p.get("competicion", ""))
+    import datos_plantilla as dp
+    p = {**p}
+    p.setdefault("mvp", dp.jugador_del_partido(p.get("fecha", "")) if p.get("fecha") else None)
+    p.setdefault("cifras", dp.cifras_partido(p.get("fecha", "")) if p.get("fecha") else None)
     registro = registro or cargar_equipos()
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
@@ -997,6 +1033,9 @@ def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertic
     datos_ok = comprobar_datos(p, config, registro, control, hoy)
     if not prueba:
         control.anotar("sin-duplicado", not previa, f"ya consta como {previa['estado']} ({previa['anotado']})" if previa else "")
+    if datos_ok:
+        ok_web, detalle_web = dp.verificar_con_web(p)
+        control.anotar("coincide-con-la-web", ok_web, detalle_web)
     if texto is not None and datos_ok:
         comprobar_texto(texto, p, registro, control)
 
@@ -1042,6 +1081,12 @@ def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertic
                         webp = destinos[formato].with_suffix(".webp")
                         Image.open(io.BytesIO(png)).convert("RGB").save(webp, quality=88, method=6)
                         archivos["web_webp"] = str(webp)
+                textos = salida / f"{'PRUEBA_' if prueba else ''}textos_{ident}.json"
+                textos.write_text(json.dumps({"alt": dp.texto_alternativo_resultado(p, p.get("mvp")),
+                                              "pie": dp.pie_resultado(p, p.get("mvp"), p.get("cifras")),
+                                              "jugador_del_partido": p.get("mvp"), "cifras": p.get("cifras")},
+                                             ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                archivos["textos"] = str(textos)
 
     resultado = {"partido": ident, "version_plantilla": config["version"], "prueba": prueba,
                  "publicable": control.ok and not prueba and bool(archivos),
