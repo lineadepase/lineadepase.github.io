@@ -205,7 +205,7 @@ def _cuadros(res):
     return "".join(f'<span class="r r{x}">{x}</span>' for x in res) or '<span class="sin">—</span>'
 
 
-def componer(p, rec, datos, formato, prueba, estilo="cal"):
+def componer(p, rec, datos, formato, prueba, estilo="noche"):
     ancho, alto = FORMATOS[formato]
     config = pr.cargar_config()
     dia, hora = _fecha_larga(p)
@@ -392,7 +392,7 @@ def _css_web():
 
 # ---------------------------------------------------------------- generación
 
-def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="cal"):
+def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noche"):
     registro = registro or pr.cargar_equipos()
     control = pr.Control()
     for k in ("fecha", "competicion", "local", "visitante", "estadio"):
@@ -438,7 +438,7 @@ def main(argumentos=None):
     a.add_argument("partido")
     a.add_argument("--salida", default=str(DATOS / "salida" / "previa"))
     a.add_argument("--prueba", action="store_true")
-    a.add_argument("--estilo", choices=ESTILOS, default="cal")
+    a.add_argument("--estilo", choices=ESTILOS, default="noche")
     o = a.parse_args(argumentos)
     r = generar(pr.leer_json(o.partido), o.salida, o.prueba, estilo=o.estilo)
     if r["archivos"]:

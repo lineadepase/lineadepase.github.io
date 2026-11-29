@@ -15,10 +15,14 @@ Cartel de partido con el estilo de lineadepase.com. Es distinta a propósito de 
 | `previa_portada.png` | 1080 × 1350 (4:5) | Instagram y portada del carrusel |
 | `previa_web.png` | 1920 × 1080 (16:9) | Web, LinkedIn y Facebook |
 
+## Estilo oficial: «Noche»
+
+Elegido por Ángel el 29/11/2026. Fondo azul marino con degradado y rayado suave, franja naranja arriba, textos en blanco, skylines y estadio en blanco, panel translúcido y «El dato» en un recuadro naranja. Se distingue de un vistazo de la imagen de resultado (medallión sobre césped). Los estilos «cal» (fondo claro de la web) y «duelo» (colores de los dos equipos) quedan disponibles con `--estilo`, pero no se usan sin pedirlo.
+
 ## Composición
 
-1. **Fondo cal** `#f4f7f1` con un rayado diagonal muy suave y una franja azul marino arriba. Sin césped.
-2. **Cabecera:** píldora naranja `PREVIA` (acento `#ff6a2b`), competición y jornada; fecha grande en azul marino y hora en naranja. Sin hora confirmada, «HORA POR CONFIRMAR» en pequeño debajo. Estadio (y TV si se indica).
+1. **Fondo** azul marino (estilo «Noche»). Sin césped.
+2. **Cabecera:** píldora naranja `PREVIA` (acento `#ff6a2b`), competición y jornada; fecha grande en azul marino y hora en naranja. Sin hora confirmada, «HORA POR CONFIRMAR» en pequeño debajo. Estadio; debajo, **TV** con icono (si se indica) y **tiempo previsto** a la hora del partido (icono, temperatura y probabilidad de lluvia), desde el JSON (`tiempo`) o la previsión de Open-Meteo con las coordenadas del estadio en `equipos.json`. Sin previsión disponible, la previa sale sin el tiempo.
 3. **Duelo:** escudos oficiales a los lados con sus nombres, «VS» naranja en el centro, el estadio del **local** de fondo muy suave y, abajo, los **skylines de las dos ciudades unidos en uno** sobre una línea azul marino. Cada skyline va en el color de su equipo que contraste con el fondo (principal o secundario; azul marino si ninguno).
 4. **Panel de datos:** clasificación (puesto y puntos), **últimos 5** resultados en cuadros de color (V verde, E gris, D rojo, del más antiguo al más reciente) y goles a favor y en contra. Indica tras qué jornada están los datos.
 5. **El dato:** recuadro azul marino con filete naranja y una frase corta y comprobada.
@@ -29,7 +33,8 @@ Cartel de partido con el estilo de lineadepase.com. Es distinta a propósito de 
 ```json
 {"fecha": "2026-12-06", "hora": "18:30", "competicion": "Primera Federación", "fase": "Jornada 15",
  "local": "Real Zaragoza", "visitante": "Águilas FC", "estadio": "Ibercaja Estadio",
- "tv": "opcional", "dato_clave": "frase corta con un dato comprobado"}
+ "tv": "opcional", "dato_clave": "frase corta con un dato comprobado",
+ "tiempo": {"temperatura": 6, "lluvia": 10, "codigo": 2}}   // opcional; si falta, se consulta la previsión
 ```
 
 ## Controles
