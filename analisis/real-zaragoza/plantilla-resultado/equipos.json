@@ -260,13 +260,13 @@
       "alias": [],
       "ilustracion": {
         "archivo": "recursos/estadios/ibercaja-estadio.png",
-        "sha256": "987978e231a079a8c4f51d88882dd4e101ff9b4ca41b3d1dfc835fe16804be1f",
-        "fuente": "https://commons.wikimedia.org/wiki/File:Ibercaja_estadio_8.08.2025.jpg",
-        "licencia": "CC0, Campeones 2008",
+        "sha256": "2482d1b1b52ff883594b2ba4df4b77aa2f6019a25f7d3d4fb9fa154eb85ff4a0",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
         "consultado": "2026-11-29",
         "verificado": true,
         "tintar": true,
-        "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/estadio.py): gradas modulares y cuatro torres de focos."
+        "nota": "Se usa tal cual. Sustituye al dibujo hecho a partir de la foto de Commons."
       }
     },
     "santo-domingo": {
