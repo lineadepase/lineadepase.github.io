@@ -8,10 +8,33 @@
   "goles_visitante": 0,
   "estadio": "Ibercaja Estadio",
   "estado": "finalizado",
-  "goles": [{"equipo": "local", "jugador": "Marco Sangalli", "minuto": 37}, {"equipo": "local", "jugador": "Edu Espiau", "minuto": 68}],
+  "goles": [
+    {
+      "equipo": "local",
+      "jugador": "Marco Sangalli",
+      "minuto": "37"
+    },
+    {
+      "equipo": "local",
+      "jugador": "Edu Espiau",
+      "minuto": "68"
+    }
+  ],
   "fuentes": [
-    {"url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-13-real-zaragoza-vs-cf-rayo-4022", "marcador": "2-0", "consultado": "2026-11-29"},
-    {"url": "https://www.marca.com/futbol/primera-rfef/2026/11/21/zaragoza-sigue-piloto-automatico-refuerza-liderato.html", "marcador": "2-0", "consultado": "2026-11-29"},
-    {"url": "https://www.elperiodicodearagon.com/real-zaragoza/2026/11/21/cronica-real-zaragoza-rayo-majadahonda-136703852.html", "marcador": "2-0", "consultado": "2026-11-29"}
+    {
+      "url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-13-real-zaragoza-vs-cf-rayo-4022",
+      "marcador": "2-0",
+      "consultado": "2026-11-29"
+    },
+    {
+      "url": "https://www.marca.com/futbol/primera-rfef/2026/11/21/zaragoza-sigue-piloto-automatico-refuerza-liderato.html",
+      "marcador": "2-0",
+      "consultado": "2026-11-29"
+    },
+    {
+      "url": "https://www.elperiodicodearagon.com/real-zaragoza/2026/11/21/cronica-real-zaragoza-rayo-majadahonda-136703852.html",
+      "marcador": "2-0",
+      "consultado": "2026-11-29"
+    }
   ]
 }

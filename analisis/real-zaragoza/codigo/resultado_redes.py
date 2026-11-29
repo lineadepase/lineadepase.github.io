@@ -284,8 +284,12 @@ def partido_plantilla(d, t):
             "local": d["local"], "visitante": d["visitante"], "goles_local": d["gl"], "goles_visitante": d["gv"],
             "estadio": t["estadio"], "estado": comprobado.get("estado", "sin comprobar"),
             "fuentes": comprobado.get("fuentes", []),
-            "goles": [{"equipo": "local" if e["equipo"] == d["local"] else "visitante", "jugador": e["jugador"]}
+            "goles": [{"equipo": "local" if e["equipo"] == d["local"] else "visitante", "jugador": e["jugador"],
+                       "minuto": e["minuto"], "penalti": "de penalti" in e.get("detalle", ""),
+                       "propia": "propia puerta" in e.get("detalle", "")}
                       for e in d["eventos"] if e["tipo"] == "gol"],
+            "rojas": [{"equipo": "local" if e["equipo"] == d["local"] else "visitante", "jugador": e["jugador"],
+                       "minuto": e["minuto"]} for e in d["eventos"] if e["tipo"] == "roja"],
             **{k: comprobado[k] for k in ("penaltis", "prorroga", "sede_neutral", "estadio_confirmado", "eliminatoria_global")
                if k in comprobado}}
 
