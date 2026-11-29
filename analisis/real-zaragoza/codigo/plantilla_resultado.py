@@ -322,7 +322,7 @@ def _rejilla():
     return x, y
 
 
-def zonas_libres():
+def zonas_libres(cartel_medio=184):
     """Zonas del medallón donde puede ir una ilustración sin pisar nada ni cortarse."""
     x, y = _rejilla()
     disco = x ** 2 + y ** 2 <= (R - 22) ** 2
@@ -330,7 +330,7 @@ def zonas_libres():
     r_aro = np.sqrt(x ** 2 + (y - 112) ** 2)
     angulo = np.degrees(np.arctan2(112 - y, x))
     aro = (r_aro >= 310) & (r_aro <= 409) & (angulo >= 12) & (angulo <= 168)
-    cartel = (np.abs(x) <= 184) & (y >= -334) & (y <= -272)
+    cartel = (np.abs(x) <= cartel_medio + 6) & (y >= -334) & (y <= -272)
     libre = disco & ~ventana & ~aro & ~cartel & (y < 214)
     return libre, x, y
 
@@ -416,7 +416,7 @@ def _curvar(franja, t_fin, t_ini, r0, alto):
 
 
 CENTRO_NOMBRE = {"local": 129.5, "visitante": 129.5}    # mitad del arco del nombre, medida en el lado local (grados)
-T_CARTEL = 118                                            # ángulo donde termina el cartel del estadio (lado local)
+T_CARTEL = 104                                            # ángulo donde termina el cartel del estadio (lado local)
 
 
 def arcos_de_nombres(informe):
@@ -495,7 +495,7 @@ def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, c
 
 def colocar_ilustraciones(local, visitante, estadio, config, control, arcos=None):
     """Coloca estadio y monumentos; los dos lados usan la misma escala en cada altura."""
-    libre, _, _ = zonas_libres()
+    libre, _, _ = zonas_libres(arcos.get("cartel", 184) if arcos else 184)
     puestas = []
     tinta_oscura = config["colores"]["azul_aro"]
 
