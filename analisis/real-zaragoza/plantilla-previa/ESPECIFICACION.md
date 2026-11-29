@@ -25,8 +25,10 @@ Elegido por Ángel el 29/11/2026. Fondo azul marino con degradado y rayado suave
 2. **Cabecera:** píldora naranja `PREVIA` (acento `#ff6a2b`), competición y jornada; fecha grande en azul marino y hora en naranja. Sin hora confirmada, «HORA POR CONFIRMAR» en pequeño debajo. Estadio; debajo, **TV** con icono (si se indica) y **tiempo previsto** a la hora del partido (icono, temperatura y probabilidad de lluvia), desde el JSON (`tiempo`) o la previsión de Open-Meteo con las coordenadas del estadio en `equipos.json`. Sin previsión disponible, la previa sale sin el tiempo.
 3. **Duelo:** escudos oficiales a los lados con sus nombres, «VS» naranja en el centro, el estadio del **local** de fondo muy suave y, abajo, los **skylines de las dos ciudades unidos en uno** sobre una línea azul marino. Cada skyline va en el color de su equipo que contraste con el fondo (principal o secundario; azul marino si ninguno).
 4. **Panel de datos:** clasificación (puesto y puntos), **últimos 5** resultados en cuadros de color (V verde, E gris, D rojo, del más antiguo al más reciente) y goles a favor y en contra. Indica tras qué jornada están los datos.
-5. **El dato:** recuadro azul marino con filete naranja y una frase corta y comprobada.
-6. **Firma** «Línea de Pase» con subrayado naranja y `lineadepase.com`.
+5. **Según el modelo de Línea de Pase:** barra 1X2 (gana el local, empate, gana el visitante) con las probabilidades de la simulación del grupo 2 (`analisis/grupo2-simulacion/datos/salida/partidos_zaragoza.csv`), en los colores de cada equipo, indicando tras qué jornada está ajustado el modelo. Si el modelo no tiene el partido (p. ej., Copa), no se muestra.
+6. **La pregunta de la previa** (`pregunta`), en grande: la misma pregunta abierta del artículo de la web, para invitar a comentar.
+7. **El dato:** recuadro azul marino con filete naranja y una frase corta y comprobada.
+8. **Firma** «Línea de Pase» con subrayado naranja y `lineadepase.com`.
 
 ## Datos del partido
 
@@ -34,12 +36,13 @@ Elegido por Ángel el 29/11/2026. Fondo azul marino con degradado y rayado suave
 {"fecha": "2026-12-06", "hora": "18:30", "competicion": "Primera Federación", "fase": "Jornada 15",
  "local": "Real Zaragoza", "visitante": "Águilas FC", "estadio": "Ibercaja Estadio",
  "tv": "opcional", "dato_clave": "frase corta con un dato comprobado",
- "tiempo": {"temperatura": 6, "lluvia": 10, "codigo": 2}}   // opcional; si falta, se consulta la previsión
+ "tiempo": {"temperatura": 6, "lluvia": 10, "codigo": 2},
+ "pregunta": "¿Ampliará el líder su racha en casa ante el Águilas?"}   // opcional; si falta, se consulta la previsión
 ```
 
 ## Controles
 
-No se escribe la imagen (salvo `--prueba`, que marca «PRUEBA · NO PUBLICAR») si falta algún dato, la hora, el dato clave, un escudo o skyline verificado, o si el equipo no está en la clasificación (en Copa no se exige), o si algún texto se sale del lienzo.
+No se escribe la imagen (salvo `--prueba`, que marca «PRUEBA · NO PUBLICAR») si falta algún dato, la hora, el dato clave, la pregunta, un escudo o skyline verificado, o si el equipo no está en la clasificación (en Copa no se exige), o si algún texto se sale del lienzo.
 
 ## Uso
 

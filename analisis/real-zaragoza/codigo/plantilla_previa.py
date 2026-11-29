@@ -78,6 +78,27 @@ def forma(registro, equipo, n=5):
     return ["V" if a > b else "E" if a == b else "D" for _, a, b in partidos[-n:]]
 
 
+SIMULACION = PROYECTO.parent / "grupo2-simulacion"
+
+
+def modelo(registro, local, visitante):
+    """Probabilidades 1X2 del modelo de Línea de Pase (simulación del grupo 2) para este partido."""
+    ruta = SIMULACION / "datos" / "salida" / "partidos_zaragoza.csv"
+    if not ruta.exists():
+        return None
+    for f in _csv(ruta):
+        if _mismo(registro, f["local"], local) and _mismo(registro, f["visitante"], visitante):
+            tras = None
+            try:
+                import json
+                tras = json.load(open(SIMULACION / "documentacion" / "validacion.json", encoding="utf-8")).get("tras_jornada")
+            except Exception:
+                pass
+            return {"local": float(f["victoria_local"]), "empate": float(f["empate"]),
+                    "visitante": float(f["victoria_visitante"]), "tras": tras}
+    return None
+
+
 def fila_clasificacion(registro, tabla, equipo):
     for f in tabla:
         if _mismo(registro, equipo, f["equipo"]):
@@ -201,6 +222,18 @@ def _fecha_larga(p):
     return f"{DIAS[d.weekday()]} {d.day} {MESES[d.month - 1]}", p.get("hora")
 
 
+def _modelo_html(m, L, V):
+    if not m:
+        return ""
+    pl, pe, pv = (round(m[k] * 100) for k in ("local", "empate", "visitante"))
+    tras = f" · TRAS LA J{m['tras']}" if m.get("tras") else ""
+    return (f'<div class="modelo"><div class="mtit">SEGÚN EL MODELO DE LÍNEA DE PASE{tras}</div>'
+            f'<div class="barra"><span style="flex:{pl};background:{L["color"]}">{pl} %</span>'
+            f'<span style="flex:{pe};background:#9aa3b2">{pe} %</span>'
+            f'<span style="flex:{pv};background:{V["color"]}">{pv} %</span></div>'
+            f'<div class="mley"><span>GANA {escape(L["nombre"].upper())}</span><span>EMPATE</span><span>GANA {escape(V["nombre"].upper())}</span></div></div>')
+
+
 def _cuadros(res):
     return "".join(f'<span class="r r{x}">{x}</span>' for x in res) or '<span class="sin">—</span>'
 
@@ -237,7 +270,9 @@ def componer(p, rec, datos, formato, prueba, estilo="noche"):
       <div class="fila"><b>{pos(dl["tabla"])}</b><span class="mid">CLASIFICACIÓN</span><b>{pos(dv["tabla"])}</b></div>
       <div class="fila"><span class="forma">{_cuadros(dl["forma"])}</span><span class="mid">ÚLTIMOS 5</span><span class="forma">{_cuadros(dv["forma"])}</span></div>
       <div class="fila"><b>{goles(dl["tabla"])}</b><span class="mid">GOLES</span><b>{goles(dv["tabla"])}</b></div>
+      {_modelo_html(datos.get("modelo"), L, V)}
     </div>
+    {f'<div class="pregunta">{escape(p["pregunta"])}</div>' if p.get("pregunta") else ''}
     {f'<div class="dato"><span class="etq">EL DATO</span><p>{dato}</p></div>' if dato else ''}"""
 
     duelo = f"""
@@ -304,6 +339,13 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .forma{{display:flex;justify-content:center;gap:8px}}
 .r{{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;color:#fff;font-weight:900}}
 .rV{{background:{COL["V"]}}} .rE{{background:{COL["E"]}}} .rD{{background:{COL["D"]}}}
+.modelo{{padding:14px 0 10px;border-top:3px solid {COL["marino"]}}}
+.mtit{{text-align:center;font-weight:800;letter-spacing:2px;color:{COL["suave"]}}}
+.barra{{display:flex;gap:4px;margin:10px 0 6px;border-radius:10px;overflow:hidden}}
+.barra span{{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;min-width:60px;text-shadow:0 1px 2px rgba(0,0,0,.35)}}
+.mley{{display:grid;grid-template-columns:1fr auto 1fr;font-weight:800;letter-spacing:1px;color:{COL["suave"]}}}
+.mley span:last-child{{text-align:right}}
+.pregunta{{position:relative;z-index:2;font-weight:900;text-align:center;line-height:1.05}}
 .dato{{position:relative;z-index:2;background:{COL["marino"]};color:#fff;border-radius:18px;border-left:12px solid {COL["senal"]}}}
 .dato .etq{{font-weight:900;letter-spacing:2px;color:{COL["senal"]}}}
 .dato p{{font-weight:700;line-height:1.1}}
@@ -313,7 +355,7 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 {_css_vertical() if formato == "vertical" else _css_web()}
 {_css_estilo(estilo, L, V)}
 </style></head><body>{marca_prueba}{cuerpo}
-<script>window.componer=()=>{{const fuera=[...document.querySelectorAll('.nom,.dato p,.cuando,.panel')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
+<script>window.componer=()=>{{const fuera=[...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
 return {{fuentes:[700,800,900].every(p=>document.fonts.check(`${{p}} 40px 'Big Shoulders Display'`)),fuera}}}}</script></body></html>"""
 
 
@@ -335,7 +377,8 @@ body::after{{background:{COL["senal"]}}}
 .panel{{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid rgba(255,255,255,.14)}}
 .cab{{color:#fff;border-bottom-color:{COL["senal"]}}} .fila{{border-bottom-color:rgba(255,255,255,.12)}} .fila b{{color:#fff}} .mid{{color:#aab4c8}}
 .dato{{background:{COL["senal"]};border-left-color:#fff}} .dato .etq{{color:{COL["marino"]}}}
-.firma{{color:#fff}}"""
+.firma{{color:#fff}} .pregunta{{color:#fff}}
+.modelo{{border-top-color:{COL["senal"]}}} .mtit,.mley{{color:#aab4c8}}"""
     if estilo == "duelo":
         cl, cv = L["color"], V["color"]
         return f"""
@@ -351,19 +394,21 @@ def _css_vertical():
 .cabecera{position:absolute;left:64px;right:64px;top:62px}
 .pill{font-size:34px} .fase{font-size:32px}
 .cuando{font-size:118px;margin-top:22px} .sinhora{font-size:34px;margin-top:4px} .donde{font-size:30px;margin-top:6px} .extras{font-size:30px;margin-top:8px}
-.duelo{position:absolute;left:0;right:0;top:400px;height:400px}
+.duelo{position:absolute;left:0;right:0;top:390px;height:370px}
 .estadio{top:0;width:760px}
-.skylines{bottom:0;height:200px} .sky{width:540px;height:200px}
+.skylines{bottom:0;height:180px} .sky{width:540px;height:180px}
 .eq{top:46px;width:420px} .eq.izq{left:30px} .eq.der{right:30px}
 .escudo{width:230px;height:250px} .escudo.hueco{width:230px;height:230px;font-size:26px;margin:0 auto}
 .nom{font-size:46px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
 .vs{left:50%;top:120px;transform:translateX(-50%);font-size:110px}
-.panel{position:absolute;left:64px;right:64px;top:836px;padding:6px 26px}
-.cab{font-size:30px;padding:14px 0 12px} .fila{padding:14px 0} .fila b{font-size:38px} .mid{font-size:22px;padding:0 14px}
-.r{width:38px;height:38px;font-size:24px}
-.dato{position:absolute;left:64px;right:64px;top:1128px;padding:16px 26px}
-.dato .etq{font-size:24px} .dato p{font-size:32px;margin-top:4px}
-.pie{position:absolute;left:64px;right:64px;bottom:28px} .firma{font-size:44px} .web{font-size:26px}
+.panel{position:absolute;left:64px;right:64px;top:782px;padding:4px 26px}
+.cab{font-size:28px;padding:10px 0 8px} .fila{padding:8px 0} .fila b{font-size:34px} .mid{font-size:20px;padding:0 14px}
+.mtit{font-size:20px} .barra span{font-size:24px;height:38px} .mley{font-size:18px}
+.pregunta{position:absolute;left:64px;right:64px;top:1150px;font-size:36px}
+.r{width:34px;height:34px;font-size:22px}
+.dato{position:absolute;left:64px;right:64px;top:1206px;padding:10px 24px}
+.dato .etq{font-size:20px} .dato p{font-size:26px;margin-top:2px}
+.pie{position:absolute;left:64px;right:64px;bottom:14px} .firma{font-size:36px} .web{font-size:24px}
 """
 
 
@@ -381,11 +426,13 @@ def _css_web():
 .escudo{width:250px;height:270px} .escudo.hueco{width:250px;height:250px;font-size:28px;margin:0 auto}
 .nom{font-size:48px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
 .vs{left:50%;top:160px;transform:translateX(-50%);font-size:120px}
-.panel{position:absolute;left:20px;right:72px;top:120px;padding:8px 28px}
-.cab{font-size:30px;padding:16px 0 14px} .fila{padding:22px 0} .fila b{font-size:42px} .mid{font-size:22px;padding:0 14px}
+.panel{position:absolute;left:20px;right:72px;top:90px;padding:6px 28px}
+.cab{font-size:30px;padding:14px 0 12px} .fila{padding:14px 0} .fila b{font-size:40px} .mid{font-size:22px;padding:0 14px}
+.mtit{font-size:22px} .barra span{font-size:28px;height:46px} .mley{font-size:20px}
+.pregunta{position:absolute;left:20px;right:72px;top:600px;font-size:44px}
 .r{width:42px;height:42px;font-size:26px}
-.dato{position:absolute;left:20px;right:72px;top:640px;padding:22px 30px}
-.dato .etq{font-size:26px} .dato p{font-size:36px;margin-top:6px}
+.dato{position:absolute;left:20px;right:72px;top:800px;padding:16px 28px}
+.dato .etq{font-size:22px} .dato p{font-size:30px;margin-top:4px}
 .pie{position:absolute;left:20px;right:72px;bottom:56px} .firma{font-size:48px} .web{font-size:28px}
 """
 
@@ -402,7 +449,9 @@ def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noch
     control.anotar("dato-clave", bool(p.get("dato_clave")) or prueba, "" if p.get("dato_clave") else "falta el dato clave")
     rec = recursos(p, registro, control, prueba)
     tras, tabla = clasificacion()
-    datos = {"tras_jornada": tras, "tiempo": prevision(p, registro)}
+    datos = {"tras_jornada": tras, "tiempo": prevision(p, registro), "modelo": modelo(registro, p["local"], p["visitante"])}
+    control.anotar("modelo", True, "probabilidades incluidas" if datos["modelo"] else "el modelo no tiene este partido: la previa sale sin probabilidades")
+    control.anotar("pregunta", bool(p.get("pregunta")) or prueba, "" if p.get("pregunta") else "falta la pregunta de la previa")
     control.anotar("tiempo", True, "previsión incluida" if datos["tiempo"] else "sin previsión (aún lejos, sin hora o servicio no disponible): la previa sale sin el tiempo")
     for lado in ("local", "visitante"):
         datos[lado] = {"tabla": fila_clasificacion(registro, tabla, p[lado]), "forma": forma(registro, p[lado])}
