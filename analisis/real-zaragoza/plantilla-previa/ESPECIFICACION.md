@@ -50,3 +50,9 @@ No se escribe la imagen (salvo `--prueba`, que marca «PRUEBA · NO PUBLICAR») 
 python analisis/real-zaragoza/codigo/plantilla_previa.py analisis/real-zaragoza/textos/previa_<fecha>.json
 python analisis/real-zaragoza/codigo/plantilla_previa.py ... --prueba
 ```
+
+## Reglas añadidas (29/11/2026, prueba con el Castilla)
+
+- Cada skyline ocupa siempre **su mitad** (local a la izquierda, visitante a la derecha), aunque falte el del rival.
+- En la barra del modelo, el color de un equipo que no se distingue del fondo o del otro equipo se sustituye por gris claro, con el texto en azul marino.
+- Los nombres van en una sola línea; si son largos, se reduce el cuerpo hasta que caben.

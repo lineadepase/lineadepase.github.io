@@ -282,6 +282,42 @@
         "tintar": true,
         "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
       }
+    },
+    "real-madrid-castilla": {
+      "nombre": "Real Madrid Castilla",
+      "alias": [
+        "Castilla",
+        "Real Madrid B",
+        "RM Castilla"
+      ],
+      "ciudad": "Madrid",
+      "estadio": "alfredo-di-stefano",
+      "colores": {
+        "principal": "#ffffff",
+        "secundario": "#2b3a67",
+        "verificado": true,
+        "fuente": "Equipación blanca del Real Madrid Castilla; azul del escudo (#2b3a67) como secundario"
+      },
+      "escudo": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 29/11/2026",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "archivo": "recursos/escudos/real-madrid-castilla.png",
+        "sha256": "34297c6cf1776bfb16fdb416a06eee870e8bfd273c9e2c61c7f379c3b3420862",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "nota": "Escudo del Real Madrid, que también usa el Castilla; fondo blanco quitado."
+      },
+      "monumentos": [],
+      "skyline": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 29/11/2026",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "nombre": "Skyline de Madrid",
+        "archivo": "recursos/skylines/madrid.png",
+        "sha256": "82be1f674496803af5fef7aa0f9c9af964de316f7a05bd4844cfa6d885a27c01",
+        "licencia": "Uso propio de Línea de pase",
+        "tintar": true
+      }
     }
   },
   "estadios": {
@@ -373,6 +409,28 @@
         "lat": 42.344,
         "lon": -3.6969,
         "nota": "coordenadas aproximadas de Burgos; solo para la previsión del tiempo"
+      }
+    },
+    "alfredo-di-stefano": {
+      "nombre": "Estadio Alfredo Di Stéfano",
+      "alias": [
+        "Alfredo Di Stéfano",
+        "Di Stéfano"
+      ],
+      "ilustracion": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 29/11/2026",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "archivo": "recursos/estadios/alfredo-di-stefano.png",
+        "sha256": "7d397c9de460ad39f3d15d64f3732378066734c3010f82f3bd652f565151e533",
+        "licencia": "Uso propio de Línea de pase",
+        "tintar": true,
+        "nota": "Vista aérea; la que Ángel indicó como más parecida."
+      },
+      "coordenadas": {
+        "lat": 40.481,
+        "lon": -3.617,
+        "nota": "coordenadas aproximadas de Valdebebas (Madrid); solo para la previsión del tiempo"
       }
     }
   }

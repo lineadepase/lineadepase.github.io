@@ -222,15 +222,23 @@ def _fecha_larga(p):
     return f"{DIAS[d.weekday()]} {d.day} {MESES[d.month - 1]}", p.get("hora")
 
 
+def _color_barra(c, otro):
+    """Color de un tramo de la barra: el del equipo si se distingue del fondo oscuro y del otro equipo."""
+    if pr.contraste(c, COL["marino"]) < 1.6 or pr.distancia_color(c, otro) < 60:
+        return "#e8ecf2" if pr.distancia_color("#e8ecf2", otro) >= 60 else "#c9d0d8"
+    return c
+
+
 def _modelo_html(m, L, V):
     if not m:
         return ""
+    cl = _color_barra(L["color"], V["color"]); cv = _color_barra(V["color"], cl)
     pl, pe, pv = (round(m[k] * 100) for k in ("local", "empate", "visitante"))
     tras = f" · TRAS LA J{m['tras']}" if m.get("tras") else ""
     return (f'<div class="modelo"><div class="mtit">SEGÚN EL MODELO DE LÍNEA DE PASE{tras}</div>'
-            f'<div class="barra"><span style="flex:{pl};background:{L["color"]}">{pl} %</span>'
+            f'<div class="barra"><span style="flex:{pl};background:{cl};color:{'#0d1b3f' if pr.luminancia(cl) > .5 else '#fff'}">{pl} %</span>'
             f'<span style="flex:{pe};background:#9aa3b2">{pe} %</span>'
-            f'<span style="flex:{pv};background:{V["color"]}">{pv} %</span></div>'
+            f'<span style="flex:{pv};background:{cv};color:{'#0d1b3f' if pr.luminancia(cv) > .5 else '#fff'}">{pv} %</span></div>'
             f'<div class="mley"><span>GANA {escape(L["nombre"].upper())}</span><span>EMPATE</span><span>GANA {escape(V["nombre"].upper())}</span></div></div>')
 
 
@@ -255,8 +263,8 @@ def componer(p, rec, datos, formato, prueba, estilo="noche"):
     def goles(d):
         return f'{d["gf"]} – {d["gc"]}' if d else "—"
 
-    sky_l = f'<img class="sky izq" src="{L["skyline"]}" alt="">' if L["skyline"] else ""
-    sky_v = f'<img class="sky der" src="{V["skyline"]}" alt="">' if V["skyline"] else ""
+    sky_l = f'<img class="sky izq" src="{L["skyline"]}" alt="">' if L["skyline"] else '<span class="sky izq"></span>'
+    sky_v = f'<img class="sky der" src="{V["skyline"]}" alt="">' if V["skyline"] else '<span class="sky der"></span>'
     estadio_img = f'<img class="estadio" src="{rec["estadio"]["imagen"]}" alt="">' if rec["estadio"]["imagen"] else ""
     tv = (f'<span class="tv"><svg viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/>'
           f'<path d="M14 36h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>{escape(p["tv"].upper())}</span>') if p.get("tv") else ""
@@ -328,7 +336,7 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .eq{{position:absolute;text-align:center;z-index:3}}
 .escudo{{object-fit:contain;filter:drop-shadow(0 10px 14px rgba(13,27,63,.28))}}
 .escudo.hueco{{display:flex;align-items:center;justify-content:center;border:4px dashed {COL["suave"]};border-radius:50%;font-weight:800;color:{COL["suave"]}}}
-.nom{{font-weight:900;letter-spacing:1px;line-height:1}}
+.nom{{font-weight:900;letter-spacing:1px;line-height:1;white-space:nowrap}}
 .vs{{position:absolute;font-weight:900;color:{COL["senal"]};z-index:3}}
 .panel{{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(13,27,63,.10);position:relative;z-index:2}}
 .cab,.fila{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}}
@@ -355,7 +363,7 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 {_css_vertical() if formato == "vertical" else _css_web()}
 {_css_estilo(estilo, L, V)}
 </style></head><body>{marca_prueba}{cuerpo}
-<script>window.componer=()=>{{const fuera=[...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
+<script>window.componer=()=>{{document.querySelectorAll('.nom').forEach(n=>{{const max=n.parentElement.clientWidth;let px=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&px>24){{px--;n.style.fontSize=px+'px'}}}});const fuera=[...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
 return {{fuentes:[700,800,900].every(p=>document.fonts.check(`${{p}} 40px 'Big Shoulders Display'`)),fuera}}}}</script></body></html>"""
 
 
