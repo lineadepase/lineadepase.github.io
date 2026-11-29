@@ -405,10 +405,10 @@ def _css_vertical():
 .duelo{position:absolute;left:0;right:0;top:390px;height:370px}
 .estadio{top:0;width:760px}
 .skylines{bottom:0;height:180px} .sky{width:540px;height:180px}
-.eq{top:6px;width:420px} .eq.izq{left:30px} .eq.der{right:30px}
-.escudo{width:280px;height:300px} .escudo.hueco{width:230px;height:230px;font-size:26px;margin:0 auto}
+.eq{top:-48px;width:420px} .eq.izq{left:30px} .eq.der{right:30px}
+.escudo{width:230px;height:250px} .escudo.hueco{width:230px;height:230px;font-size:26px;margin:0 auto}
 .nom{font-size:46px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
-.vs{left:50%;top:120px;transform:translateX(-50%);font-size:110px}
+.vs{left:50%;top:40px;transform:translateX(-50%);font-size:110px}
 .panel{position:absolute;left:64px;right:64px;top:782px;padding:4px 26px}
 .cab{font-size:28px;padding:10px 0 8px} .fila{padding:8px 0} .fila b{font-size:34px} .mid{font-size:20px;padding:0 14px}
 .mtit{font-size:20px} .barra span{font-size:24px;height:38px} .mley{font-size:18px}
@@ -430,10 +430,10 @@ def _css_web():
 .duelo{position:absolute;left:0;right:0;top:400px;height:620px}
 .estadio{top:10px;width:820px}
 .skylines{bottom:20px;height:230px} .sky{width:520px;height:230px}
-.eq{top:30px;width:440px} .eq.izq{left:40px} .eq.der{right:40px}
-.escudo{width:300px;height:320px} .escudo.hueco{width:250px;height:250px;font-size:28px;margin:0 auto}
+.eq{top:14px;width:440px} .eq.izq{left:40px} .eq.der{right:40px}
+.escudo{width:250px;height:270px} .escudo.hueco{width:250px;height:250px;font-size:28px;margin:0 auto}
 .nom{font-size:48px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
-.vs{left:50%;top:160px;transform:translateX(-50%);font-size:120px}
+.vs{left:50%;top:100px;transform:translateX(-50%);font-size:120px}
 .panel{position:absolute;left:20px;right:72px;top:90px;padding:6px 28px}
 .cab{font-size:30px;padding:14px 0 12px} .fila{padding:14px 0} .fila b{font-size:40px} .mid{font-size:22px;padding:0 14px}
 .mtit{font-size:22px} .barra span{font-size:28px;height:46px} .mley{font-size:20px}
