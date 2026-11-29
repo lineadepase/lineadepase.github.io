@@ -609,6 +609,18 @@ def fecha_corta(fecha):
     return f"{d.day:02d}/{d.month:02d}/{d.year}"
 
 
+def _ribetes(local, visitante, grosor=26):
+    """Ribete del color secundario en el borde exterior de cada mitad (como el remate de una camiseta),
+    para que se vean los dos colores del equipo. Solo si el secundario se distingue del principal."""
+    r = R - 12 - grosor / 2
+    trazos = []
+    for e, barrido in ((local, 0), (visitante, 1)):
+        sec = e.get("secundario")
+        if sec and distancia_color(sec, e["principal"]) >= 90:
+            trazos.append(f'<path d="M0,{-r} A{r},{r} 0 0 {barrido} 0,{r}" fill="none" stroke="{sec}" stroke-width="{grosor}"/>')
+    return "".join(trazos)
+
+
 def componer_svg(p, local, visitante, estadio, puestas, config, formato, prueba):
     c, t = config["colores"], config["tamanos"]
     f = config["formatos"][formato]
@@ -705,6 +717,7 @@ svg{{display:block}} text{{font-family:'{config['fuentes']['titulos']['familia']
  <g clip-path="url(#disco)">
   <rect id="mitad-local" x="-{R}" y="-{R}" width="{R}" height="{2 * R}" fill="{local['principal']}"/>
   <rect id="mitad-visitante" x="0" y="-{R}" width="{R}" height="{2 * R}" fill="{visitante['principal']}"/>
+  {_ribetes(local, visitante)}
   <circle r="{R}" fill="url(#luz-mitad)"/>
   {''.join(imagenes)}
   <circle cy="112" r="318" fill="url(#fondo-ventana)"/>
