@@ -3,8 +3,26 @@
   "version": "1.0",
   "referencia": "referencia/referencia-resultado-j14.png",
   "formatos": {
-    "web": { "ancho": 1920, "alto": 1080, "escala": 1.0, "centro": [960, 540], "uso": "Web, LinkedIn y Facebook (primera imagen)" },
-    "vertical": { "ancho": 1080, "alto": 1350, "escala": 1.0, "centro": [540, 668], "uso": "Primera imagen del carrusel de Instagram" }
+    "web": {
+      "ancho": 1920,
+      "alto": 1080,
+      "escala": 1.0,
+      "centro": [
+        960,
+        540
+      ],
+      "uso": "Web, LinkedIn y Facebook (primera imagen)"
+    },
+    "vertical": {
+      "ancho": 1080,
+      "alto": 1350,
+      "escala": 1.0,
+      "centro": [
+        540,
+        668
+      ],
+      "uso": "Primera imagen del carrusel de Instagram"
+    }
   },
   "semilla_fondo": 2026,
   "colores": {
@@ -13,19 +31,53 @@
     "dorado": "#ffd23f",
     "borde": "#ffffff",
     "cal": "#f4f7f1",
-    "senal": "#ff6a2b"
+    "senal": "#ff6a2b",
+    "tintas_estadio": [
+      "#0d1b3f",
+      "#ffffff",
+      "#8a94a6"
+    ]
   },
   "fuentes": {
-    "titulos": { "familia": "Big Shoulders Display", "archivos": { "700": "big-shoulders-display-latin-700-normal.woff2", "800": "big-shoulders-display-latin-800-normal.woff2", "900": "big-shoulders-display-latin-900-normal.woff2" } },
+    "titulos": {
+      "familia": "Big Shoulders Display",
+      "archivos": {
+        "700": "big-shoulders-display-latin-700-normal.woff2",
+        "800": "big-shoulders-display-latin-800-normal.woff2",
+        "900": "big-shoulders-display-latin-900-normal.woff2"
+      }
+    },
     "carpeta": "../codigo/recursos/fuentes"
   },
-  "firma": { "texto": "Línea de Pase", "peso": 800, "tamano": 100, "color": "cal", "trazo": "senal" },
+  "firma": {
+    "texto": "Línea de Pase",
+    "peso": 800,
+    "tamano": 100,
+    "color": "cal",
+    "trazo": "senal"
+  },
   "tamanos": {
-    "nombre": { "max": 64, "min": 36 },
-    "nombre_dos_lineas": { "max": 40, "min": 30 },
-    "marcador": { "max": 232, "min": 150, "min_dos_cifras": 105 },
-    "estadio": { "max": 32, "min": 22 },
-    "franja": { "max": 50, "min": 30 }
+    "nombre": {
+      "max": 64,
+      "min": 36
+    },
+    "nombre_dos_lineas": {
+      "max": 40,
+      "min": 30
+    },
+    "marcador": {
+      "max": 232,
+      "min": 150,
+      "min_dos_cifras": 105
+    },
+    "estadio": {
+      "max": 32,
+      "min": 22
+    },
+    "franja": {
+      "max": 50,
+      "min": 30
+    }
   },
   "control": {
     "fuentes_minimas": 2,
@@ -35,5 +87,24 @@
     "monumentos_maximos_por_equipo": 4,
     "lado_minimo_monumento": 96,
     "alto_minimo_estadio": 70
+  },
+  "temas": {
+    "copa": {
+      "competiciones": [
+        "copa del rey",
+        "copa de s.m. el rey"
+      ],
+      "colores": {
+        "azul_aro": "#5c0b1c",
+        "azul_fondo": "#3a0612",
+        "dorado": "#e2b34a",
+        "tintas_estadio": [
+          "#5c0b1c",
+          "#ffffff",
+          "#8a94a6"
+        ]
+      },
+      "_doc": "Granate y oro de la Copa. Se aplica solo cuando la competición es la Copa del Rey."
+    }
   }
 }

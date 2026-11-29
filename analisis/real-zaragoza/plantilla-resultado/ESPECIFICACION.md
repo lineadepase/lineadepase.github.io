@@ -29,16 +29,20 @@ Coordenadas del medallón con el centro en (0, 0) y radio 505.
 1. **Fondo.** Césped dibujado por código con semilla fija: desenfoque progresivo hacia el fondo, foco central, viñeta y una línea de cal abajo.
 2. **Medallón.** Círculo con borde blanco, sombra suave y un filete dorado en la parte baja.
 3. **Mitades.** Izquierda, color del **local**; derecha, color del **visitante**. El Zaragoza va en el lado que le toque. Si los dos colores son casi iguales, el visitante usa su secundario.
-4. **Estadio.** Silueta del estadio del **equipo local** (donde se juega), arriba y centrada, y su nombre en una placa azul. Si una sola tinta no contrasta con las dos mitades, **cada mitad del estadio se tiñe con la tinta que mejor contrasta con su lado** (azul oscuro sobre claro, blanco sobre oscuro), cortando en el mismo eje que las mitades; nunca se pone una placa clara detrás.
+4. **Estadio.** Silueta del estadio del **equipo local** (donde se juega), arriba y centrada, y su nombre en una placa. Se tiñe **entera** con una de las tintas alternativas de `plantilla.json` (`tintas_estadio`: azul marino, blanco y gris medio): la que mejor contrasta con las **dos** mitades a la vez. Sin placas claras detrás ni estadios partidos.
 5. **Skyline de cada ciudad.** Silueta completa de la ciudad (`recursos/skylines/`, campo `skyline` en `equipos.json`), **tal cual**, curvada sobre el borde exterior del aro, encima del nombre: la base sigue la circunferencia y ocupa **toda la cinta del nombre**, desde el cartel del estadio hasta el final del recuadro, sea cual sea el largo del nombre. Cada lado toma su propio tamaño máximo (el del Zaragoza es siempre el mismo); si la silueta es alta, la altura disponible en el extremo del aro la limita y puede no llenar todo el largo. En blanco sobre color se engrosa ligeramente. Si un equipo aún no tiene skyline, se compone con sus monumentos verificados.
 6. **Aro azul** (`#0d1b3f`) con los **nombres completos** siguiendo la curva, separados por un filete dorado. Un nombre muy largo pasa a dos líneas curvas; no se abrevia.
-7. **Balón** de 32 paneles sombreado por código, en el centro.
+7. **Balón** con el estilo del oficial de las competiciones de la RFEF 2026-27 («Horizonte», el mismo en Primera Federación y en Copa del Rey): blanco, termosellado, con detalles circulares rojos, granates y dorados, dibujado por código y **sin marca ni textos**. Si la RFEF cambia de balón, se cambia el dibujo en `plantilla_arte.balon()`.
 8. **Marcador** grande en azul sobre un halo blanco, con el guion en el centro exacto. Debajo, si procede, «Penaltis 4-3» o «Tras la prórroga».
 9. **Escudos oficiales** a ambos lados, con la misma superficie visible y centros reflejados. Nunca se deforman.
 10. **Franja** con calendario y fecha (DD/MM/AAAA), trofeo y competición, balón y jornada o fase. Los amistosos pueden no tener fase.
 11. **Firma** «Línea de Pase» en Big Shoulders Display 800, color cal `#f4f7f1`, con un trazo naranja `#ff6a2b` (el acento de la web). Solo texto: no se inventa ni se rediseña un logotipo.
 
 Tipografía: Big Shoulders Display (licencia OFL, `../codigo/recursos/fuentes/`), la de los titulares de lineadepase.com. Dorado de la franja `#ffd23f`. Sin efectos metálicos, brillos ni adornos añadidos.
+
+## 2 bis. Copa del Rey
+
+Misma composición con identidad propia: cuando la competición es la Copa del Rey se aplica el tema `copa` de `plantilla.json` (granate `#5c0b1c` en aro, franja, firma y siluetas; oro `#e2b34a` en filetes e iconos). La franja muestra la eliminatoria y, si procede, «Penaltis 4-3» o «Tras la prórroga». No se usa el logotipo oficial de la competición.
 
 ## 3. Datos del partido
 

@@ -97,7 +97,7 @@ def _normalizar(v):
 
 @lru_cache(maxsize=2)
 def balon(lado=520, semilla=7):
-    """Balón de 32 paneles (icosaedro truncado) sombreado como una esfera; fondo transparente."""
+    """Balón con el estilo del oficial de la RFEF 2026-27 (blanco con detalles circulares rojos, granates y dorados), sin marca; sombreado como una esfera y fondo transparente."""
     f = (1 + 5 ** 0.5) / 2
     pent, hexa = [], []
     for a in (-1, 1):
@@ -142,18 +142,30 @@ def balon(lado=520, semilla=7):
     p2 = np.take_along_axis(puntuacion, segundo[..., None], -1)[..., 0]
     margen = p1 - p2                                                 # distancia a la costura
 
+    # Estilo del balón oficial de las competiciones de la RFEF 2026-27 («Horizonte»): blanco, termosellado
+    # (costuras apenas marcadas) y detalles circulares en rojo, granate y dorado. Sin marca ni textos.
     es_pent = primero < 12
-    color = np.where(es_pent[..., None], np.array([20, 31, 62.0]), np.array([241, 243, 246.0]))
-    costura = np.clip((0.0030 - margen) / 0.0016, 0, 1)[..., None]
-    color = color * (1 - costura) + np.array([96, 104, 120.0]) * costura
+    color = np.broadcast_to(np.array([244, 245, 247.0]), p.shape).copy()
+    costura = np.clip((0.0022 - margen) / 0.0016, 0, 1)[..., None] * 0.35
+    color = color * (1 - costura) + np.array([170, 176, 188.0]) * costura
+    rojo, granate, oro = np.array([200, 16, 46.0]), np.array([122, 20, 40.0]), np.array([212, 161, 42.0])
+    for k, ci in enumerate(centros[:12]):                       # un motivo circular en cada antiguo pentágono
+        ang = np.arccos(np.clip(p @ ci, -1, 1))
+        az = np.arctan2(p @ np.cross(ci, centros[(k + 1) % 12]), p @ centros[(k + 1) % 12])
+        abierto = (np.sin(az * 1.0 + k) > -0.35)                # arcos abiertos, no anillos completos
+        for r0, r1, c in ((0.205, 0.235, rojo), (0.255, 0.272, granate), (0.288, 0.298, oro)):
+            banda = ((ang > r0) & (ang < r1) & abierto)[..., None]
+            color = np.where(banda, c, color)
+        punto = (ang < 0.045)[..., None]
+        color = np.where(punto, oro, color)
 
     # Relieve: cada panel se abomba y se hunde junto a la costura
     hundido = np.clip(margen / 0.020, 0, 1)
     hundido = hundido * hundido * (3 - 2 * hundido)
     luz = _normalizar([-0.42, 0.62, 0.66])
-    normal = _normalizar(p + (p - centros[primero]) * ((1 - hundido) * 0.55)[..., None])
+    normal = _normalizar(p + (p - centros[primero]) * ((1 - hundido) * 0.22)[..., None])   # termosellado: relieve suave
     difusa = np.clip(normal @ luz, 0, 1)
-    sombra = (0.50 + 0.60 * difusa) * (0.86 + 0.14 * hundido) * (0.62 + 0.38 * p[..., 2] ** 0.45)
+    sombra = (0.50 + 0.60 * difusa) * (0.94 + 0.06 * hundido) * (0.62 + 0.38 * p[..., 2] ** 0.45)
     medio = _normalizar(luz + z)
     brillo = np.clip(normal @ medio, 0, 1) ** 42 * np.where(es_pent, 46, 24)
     rng = np.random.default_rng(semilla)

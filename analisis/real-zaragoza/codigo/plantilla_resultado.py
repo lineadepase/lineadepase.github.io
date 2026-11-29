@@ -510,12 +510,13 @@ def colocar_ilustraciones(local, visitante, estadio, config, control, arcos=None
     tinta_oscura = config["colores"]["azul_aro"]
 
     estadio = {**estadio, "estadio": True}
-    # El estadio queda sobre las dos mitades: tinta que contraste con ambas o, si no la hay, una placa clara detrás
+    # El estadio queda sobre las dos mitades
     def peor(tinta):
         return min(contraste(tinta, e["principal"]) for e in (local, visitante))
-    tinta_estadio = max((tinta_oscura, "#ffffff"), key=peor)
-    placa = estadio["tintar"] and peor(tinta_estadio) < config["control"]["contraste_siluetas"]
-    im = _ilustracion(estadio, tinta_oscura if placa or not estadio["tintar"] else tinta_estadio)
+    # Tres tintas alternativas para el estadio entero: se usa la que mejor contrasta con las DOS mitades.
+    tinta_estadio = max(config["colores"].get("tintas_estadio", [tinta_oscura, "#ffffff", "#8a94a6"]), key=peor)
+    placa = False
+    im = _ilustracion(estadio, tinta_estadio if estadio["tintar"] else tinta_oscura)
     caja = None
     for ancho in range(300, 120, -8):                   # estadio más estrecho: deja sitio a los skylines
         caja = _colocar(libre, im, ancho, (-160, -486, 160, -332), (0, -405))
@@ -524,16 +525,6 @@ def colocar_ilustraciones(local, visitante, estadio, config, control, arcos=None
         caja = None
     ok = caja is not None and caja[3] >= config["control"]["alto_minimo_estadio"]
     control.anotar("encaje-estadio", ok, "" if ok else "la ilustración del estadio no cabe con tamaño suficiente")
-    if caja and placa and estadio["ruta"] is not None:
-        # Ninguna tinta contrasta con las dos mitades: cada mitad del estadio se tiñe con la que mejor
-        # contrasta con su lado (sin placa detrás). El corte coincide con el de las mitades (x = 0).
-        def mejor(e):
-            return max((tinta_oscura, "#ffffff"), key=lambda t: contraste(t, e["principal"]))
-        izq, der = _ilustracion(estadio, mejor(local)), _ilustracion(estadio, mejor(visitante))
-        corte = max(0, min(im.width, round((0 - caja[0]) / caja[2] * im.width)))
-        im = der.copy()
-        im.paste(izq.crop((0, 0, corte, im.height)), (0, 0))
-        placa = False
     if caja:
         puestas.append({"im": im, "caja": caja, "clase": "estadio", "placa": placa, "pendiente": estadio["ruta"] is None, "nombre": estadio["nombre"]})
         _ocupar(libre, im, caja)
@@ -926,10 +917,23 @@ def comprobar_texto(texto, p, registro, control):
 
 # ---------------------------------------------------------------- generación
 
+def aplicar_tema(config, competicion):
+    """Copa del Rey: misma composición con su propia identidad (granate y oro en lugar de azul marino y amarillo)."""
+    import copy
+    temas = config.get("temas", {})
+    clave = next((k for k, t in temas.items() if any(n in competicion.lower() for n in t.get("competiciones", []))), None)
+    if not clave:
+        return config
+    config = copy.deepcopy(config)
+    config["colores"].update(temas[clave]["colores"])
+    config["tema"] = clave
+    return config
+
+
 def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertical"), hoy=None, texto=None,
             sustituir=False, registro=None, publicaciones=REGISTRO, navegador=None, nombres=None):
     """Genera las imágenes de un partido. Devuelve el informe de control; solo hay imágenes si «ok» (o en prueba)."""
-    config = cargar_config()
+    config = aplicar_tema(cargar_config(), p.get("competicion", ""))
     registro = registro or cargar_equipos()
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
