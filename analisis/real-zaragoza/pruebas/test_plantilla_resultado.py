@@ -73,6 +73,8 @@ class Base(unittest.TestCase):
         self.dir = Path(self.tmp.name)
         reg = pr.cargar_equipos()
         zgz, alc = reg["equipos"]["real-zaragoza"], reg["equipos"]["ad-alcorcon"]
+        for ficha in (zgz, alc):                 # las pruebas de monumentos usan equipos sin skyline completo
+            ficha.pop("skyline", None)
         alc["escudo"] = _forma(self.dir / "escudo.png", "escudo", 300, 360)
         for ficha, formas in ((zgz, ("cupula", "puente")), (alc, ("castillo", "torre"))):
             for m, forma in zip(ficha["monumentos"], formas):
@@ -126,8 +128,11 @@ class Publicable(Base):
 
 class Bloqueos(Base):
     def test_registro_real_incompleto_no_genera_imagen(self):
-        r = self.generar(registro=pr.cargar_equipos())
-        self.assertBloqueado(r, "escudo-local")
+        # Un rival que aún no está en el registro real no puede generar imagen
+        p = {**self.partido, "local": "Club Deportivo Inventado", "visitante": "Real Zaragoza", "estadio": "Ibercaja Estadio",
+             "estadio_confirmado": True}
+        r = self.generar(p, registro=pr.cargar_equipos())
+        self.assertBloqueado(r, "equipo-local")
 
     def test_partido_sin_terminar(self):
         self.assertBloqueado(self.generar({**self.partido, "estado": "en juego"}), "partido-finalizado")
@@ -165,7 +170,7 @@ class Bloqueos(Base):
         zgz[1].update({k: zgz[0][k] for k in ("archivo", "sha256")})
         r = self.generar()
         usados = [c for c in r["comprobaciones"] if c["id"] == "monumentos-visitante"][0]
-        self.assertIn("1 verificados", usados["detalle"])
+        self.assertIn(f"{len(zgz) - 1} verificados", usados["detalle"])
 
     def test_texto_que_contradice_la_imagen(self):
         self.assertBloqueado(self.generar(texto="AD Alcorcón 2-1 Real Zaragoza. Jornada 14."), "texto-sin-marcador-contrario")

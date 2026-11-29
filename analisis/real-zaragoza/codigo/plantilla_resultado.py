@@ -216,6 +216,7 @@ def resolver(p, config, registro, control, prueba):
              "secundario": (colores.get("secundario") if ok else None) or config["colores"]["azul_aro"],
              "escudo": _recurso(ficha.get("escudo"), f"escudo-{lado}", control, prueba)}
         e["candidatos"] = ficha.get("monumentos", [])
+        e["skyline_ficha"] = ficha.get("skyline")
         equipos.append(e)
     local, visitante = equipos
     if distancia_color(local["principal"], visitante["principal"]) < 90:   # mitades casi iguales
@@ -224,6 +225,15 @@ def resolver(p, config, registro, control, prueba):
     usados = set()
     for lado, e in zip(("local", "visitante"), equipos):
         e["monumentos"], pendientes = [], []
+        sk = e.get("skyline_ficha")             # skyline completo de la ciudad: se usa tal cual, en lugar de los monumentos
+        if sk and sk.get("verificado") and sk.get("archivo"):
+            ruta = _recurso(sk, f"skyline-{lado}", control, prueba)
+            if ruta is not None:
+                e["monumentos"] = [{"id": f"skyline-{e['clave']}", "nombre": sk.get("nombre", "Skyline"), "ruta": ruta,
+                                    "tintar": sk.get("tintar", True)}]
+                e["pendientes"] = []
+                control.anotar(f"monumentos-{lado}", True, "skyline de la ciudad")
+                continue
         for m in e["candidatos"]:
             ruta = None
             if m.get("verificado") and m.get("archivo"):
@@ -243,9 +253,9 @@ def resolver(p, config, registro, control, prueba):
 
     # El mismo número a cada lado
     maximo = config["control"]["monumentos_maximos_por_equipo"]
-    n = min(maximo, *(len(e["monumentos"]) for e in equipos))
-    for e in equipos:
-        if prueba and n < maximo:
+    for e in equipos:                       # cada ciudad, con todos sus monumentos (hasta el máximo)
+        n = min(maximo, len(e["monumentos"]))
+        if prueba and n < 1:
             nombres = [m["nombre"] for m in e["monumentos"]] + e["pendientes"]
             e["monumentos"] = (e["monumentos"] + [{"id": f"pendiente-{x}", "nombre": x, "ruta": None, "tintar": True}
                                                   for x in nombres[len(e["monumentos"]):]])[:maximo]
@@ -300,8 +310,13 @@ def _ilustracion(item, tinta):
     else:
         im = _recortar(Image.open(item["ruta"]))
     if item["tintar"] or item["ruta"] is None:
+        alfa = im.getchannel("A")
+        if luminancia(tinta) > 0.5 and item["ruta"] is not None:
+            # En blanco sobre color, los trazos finos se pierden: se engrosan ligeramente
+            lado = max(3, round(max(im.size) / 450) | 1)
+            alfa = alfa.filter(ImageFilter.MaxFilter(lado))
         liso = Image.new("RGBA", im.size, _hex(tinta) + (255,))
-        liso.putalpha(im.getchannel("A"))
+        liso.putalpha(alfa)
         im = liso
     return im
 
@@ -312,7 +327,7 @@ def _rejilla():
     return x, y
 
 
-def zonas_libres():
+def zonas_libres(cartel_medio=184):
     """Zonas del medallón donde puede ir una ilustración sin pisar nada ni cortarse."""
     x, y = _rejilla()
     disco = x ** 2 + y ** 2 <= (R - 22) ** 2
@@ -320,7 +335,7 @@ def zonas_libres():
     r_aro = np.sqrt(x ** 2 + (y - 112) ** 2)
     angulo = np.degrees(np.arctan2(112 - y, x))
     aro = (r_aro >= 310) & (r_aro <= 409) & (angulo >= 12) & (angulo <= 168)
-    cartel = (np.abs(x) <= 218) & (y >= -334) & (y <= -272)
+    cartel = (np.abs(x) <= cartel_medio + 6) & (y >= -334) & (y <= -272)
     libre = disco & ~ventana & ~aro & ~cartel & (y < 214)
     return libre, x, y
 
@@ -359,9 +374,133 @@ def _ocupar(libre, im, caja):
     libre[crecida] = False
 
 
-def colocar_ilustraciones(local, visitante, estadio, config, control):
+AROS_CENTRO_Y, ARO_EXTERIOR = 112, 409   # centro y radio exterior del aro de los nombres
+
+
+def _franja(imagenes, ancho_total, alto, solape=0.12):
+    """Franja de skyline de una ciudad con el ancho pedido. Cada monumento tiene su tramo
+    (proporcional a su anchura natural) y se escala para caber en él sin pasar de la altura máxima:
+    las torres quedan altas y los edificios bajos y anchos, como en un skyline real. Todos
+    alineados por la base, con un ligero solape. Devuelve la franja y la altura del más bajo."""
+    ancho_total = max(1, int(round(ancho_total)))
+    pesos = [max(0.6, im.width / im.height) ** 0.5 for im in imagenes]
+    tramos = [ancho_total * p / sum(pesos) * (1 + solape) for p in pesos]
+    piezas = []
+    for im, tramo in zip(imagenes, tramos):
+        k = min(alto / im.height, tramo / im.width)
+        piezas.append(im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS))
+    franja = Image.new("RGBA", (ancho_total, alto), (0, 0, 0, 0))
+    x = 0.0
+    for pz, p in zip(piezas, pesos):
+        hueco = ancho_total * p / sum(pesos)
+        franja.alpha_composite(pz, (int(round(min(max(0, x + (hueco - pz.width) / 2), ancho_total - pz.width))), alto - pz.height))
+        x += hueco
+    return franja, min(pz.height for pz in piezas)
+
+
+def _curvar(franja, t_fin, t_ini, r0, alto):
+    """Dobla la franja sobre el aro: la base sigue la circunferencia de radio r0 (centro del aro)
+    entre los ángulos t_ini y t_fin (grados), y la altura crece hacia fuera."""
+    src = np.asarray(franja)
+    h_src, w_src = src.shape[:2]
+    lado = 2 * R
+    x, y = np.meshgrid(np.arange(lado) - R + 0.5, np.arange(lado) - R + 0.5)
+    r = np.hypot(x, AROS_CENTRO_Y - y)
+    t = np.degrees(np.arctan2(AROS_CENTRO_Y - y, x))
+    u = (t - t_ini) / (t_fin - t_ini) * (w_src - 1)
+    v = (r0 + alto - r) / alto * (h_src - 1)
+    dentro = (u >= 0) & (u <= w_src - 1) & (v >= 0) & (v <= h_src - 1)
+    ui = np.clip(np.rint(u).astype(int), 0, w_src - 1); vi = np.clip(np.rint(v).astype(int), 0, h_src - 1)
+    out = np.zeros((lado, lado, 4), np.uint8)
+    out[dentro] = src[vi[dentro], ui[dentro]]
+    im = Image.fromarray(out)
+    caja = im.getbbox()
+    if not caja:
+        return None, None
+    return im.crop(caja), (caja[0] - R, caja[1] - R, caja[2] - caja[0], caja[3] - caja[1])
+
+
+CENTRO_NOMBRE = {"local": 129.5, "visitante": 129.5}    # mitad del arco del nombre, medida en el lado local (grados)
+T_CARTEL = 104                                            # ángulo donde termina el cartel del estadio (lado local)
+
+
+def arcos_de_nombres(informe):
+    """Arco (grados) que ocupa cada nombre en el aro, medido en el primer render."""
+    arcos = {}
+    for lado in ("local", "visitante"):
+        t = informe["textos"]
+        if f"nombre-{lado}" in t:
+            arcos[lado] = np.degrees(t[f"nombre-{lado}"]["ancho"] / 339)
+        else:
+            arcos[lado] = max(np.degrees(t.get(f"nombre-{lado}", {}).get("ancho", 0) / 364),
+                              np.degrees(t.get(f"nombre-{lado}-2", {}).get("ancho", 0) / 328))
+    est = informe["textos"].get("estadio")
+    arcos["cartel"] = (min(420, est["ancho"] + 32) / 2) if est else 184     # medio ancho del cartel del estadio
+    return arcos
+
+
+def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, control, arcos):
+    """Skyline de cada ciudad (sus monumentos repartidos en una franja) curvado sobre el borde exterior
+    del aro, encima de su nombre y con el mismo arco que el nombre. Misma altura a los dos lados."""
+    lados = []
+    for lado, e in (("local", local), ("visitante", visitante)):
+        if not e["monumentos"]:
+            continue
+        tinta = tinta_oscura if contraste(tinta_oscura, e["principal"]) >= contraste("#ffffff", e["principal"]) else "#ffffff"
+        c = contraste(tinta, e["principal"])
+        for m in e["monumentos"]:
+            if m["tintar"]:
+                control.anotar(f"contraste-{m['id']}", c >= config["control"]["contraste_siluetas"], f"{c:.1f}:1")
+        lados.append((lado, e["monumentos"], [_ilustracion(m, tinta) for m in e["monumentos"]]))
+    if not lados:
+        return libre
+    r0 = ARO_EXTERIOR + 2
+    elegido = None
+    minimo_alto = config["control"]["lado_minimo_monumento"] * 0.6
+    t_cartel = max(T_CARTEL, np.degrees(np.arccos(-(arcos.get("cartel", 184) + 12) / (r0 + 40))))   # el skyline empieza tras el cartel
+    for quitar in range(0, 4):                          # primero bajar la altura; solo si no, quitar monumentos
+        for alto_max in range(220, 40, -4):             # la mayor altura común que quepa
+            intento, copia = [], libre.copy()
+            for lado, ms, ims in lados:
+                n = max(1, len(ims) - quitar)
+                arco = max(arcos.get(lado, 0), 20)
+                centro = CENTRO_NOMBRE[lado]
+                ini, fin = centro + arco / 2, max(centro - arco / 2, t_cartel)   # del final del nombre al cartel
+                if lado == "visitante":
+                    ini, fin = 180 - ini, 180 - fin
+                    ini, fin = fin, ini
+                largo = np.radians(abs(ini - fin)) * (r0 + alto_max / 3)
+                franja, menor = _franja(ims[:n], largo, alto_max)
+                if menor < 18:
+                    break
+                im, caja = _curvar(franja, fin, ini, r0, franja.height)
+                if im is None:
+                    break
+                fx, fy = (caja[0] + R) // CELDA, (caja[1] + R) // CELDA
+                msk = _mascara(im, caja[2], caja[3])
+                trozo = copia[fy:fy + msk.shape[0], fx:fx + msk.shape[1]] if fx >= 0 and fy >= 0 else None
+                if trozo is None or trozo.shape != msk.shape or not trozo[msk].all():
+                    break
+                _ocupar(copia, im, caja)
+                intento.append((ms[:n], im, caja))
+            if len(intento) == len(lados):
+                elegido = (intento, copia); break
+        if elegido:
+            break
+    minimo = config["control"]["lado_minimo_monumento"]
+    ok = elegido is not None and all(max(c[2], c[3]) >= minimo for _, _, c in elegido[0])
+    control.anotar("encaje-monumentos-arriba", ok, "" if ok else "el skyline no cabe sobre el aro con tamaño suficiente")
+    if not elegido:
+        return libre
+    for ms, im, caja in elegido[0]:
+        puestas.append({"im": im, "caja": caja, "clase": "monumento", "pendiente": any(m["ruta"] is None for m in ms),
+                        "nombre": " · ".join(m["nombre"] for m in ms)})
+    return elegido[1]
+
+
+def colocar_ilustraciones(local, visitante, estadio, config, control, arcos=None):
     """Coloca estadio y monumentos; los dos lados usan la misma escala en cada altura."""
-    libre, _, _ = zonas_libres()
+    libre, _, _ = zonas_libres(arcos.get("cartel", 184) if arcos else 184)
     puestas = []
     tinta_oscura = config["colores"]["azul_aro"]
 
@@ -373,8 +512,8 @@ def colocar_ilustraciones(local, visitante, estadio, config, control):
     placa = estadio["tintar"] and peor(tinta_estadio) < config["control"]["contraste_siluetas"]
     im = _ilustracion(estadio, tinta_oscura if placa or not estadio["tintar"] else tinta_estadio)
     caja = None
-    for ancho in range(400, 120, -8):
-        caja = _colocar(libre, im, ancho, (-225, -486, 225, -332), (0, -405))
+    for ancho in range(300, 120, -8):                   # estadio más estrecho: deja sitio a los skylines
+        caja = _colocar(libre, im, ancho, (-160, -486, 160, -332), (0, -405))
         if caja and caja[3] <= 150:
             break
         caja = None
@@ -384,8 +523,10 @@ def colocar_ilustraciones(local, visitante, estadio, config, control):
         puestas.append({"im": im, "caja": caja, "clase": "estadio", "placa": placa, "pendiente": estadio["ruta"] is None, "nombre": estadio["nombre"]})
         _ocupar(libre, im, caja)
 
-    alturas = [("arriba", (-496, -420, -150, -30), (-296, -222), 260), ("abajo", (-496, -6, -318, 214), (-412, 112), 190)]
-    for i, (altura, zona, ancla, ancho_max) in enumerate(alturas):
+    if arcos is not None:
+        libre = _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, control, arcos)
+    alturas = []
+    for i, (altura, zona, ancla, ancho_max) in enumerate(alturas, start=1):
         pareja = []
         for signo, e in ((-1, local), (1, visitante)):
             if i >= len(e["monumentos"]):
@@ -640,7 +781,7 @@ window.componer = async () => {{
     for (const id of sueltos) {{ el(id).setAttribute('font-size', menor); informe.textos[id].tamano = menor; informe.textos[id].ancho = corto(el(id)); }}
   }}
   ajustar('estadio', T.estadio, 392, corto);
-  const we = Math.min(420, corto(el('estadio')) + 36);
+  const we = Math.min(420, corto(el('estadio')) + 32);
   const placa = el('cartel-estadio').querySelector('rect'); placa.setAttribute('x', -we / 2); placa.setAttribute('width', we);
   // Marcador: guion en el centro exacto y la misma separación a cada lado
   const g1 = el('goles-local'), g2 = el('goles-visitante'), sep = 31;
@@ -655,7 +796,7 @@ window.componer = async () => {{
   g1.setAttribute('y', base); g2.setAttribute('y', base);
   // Franja de datos: iconos y textos centrados, con separadores
   const items = [...document.querySelectorAll('#franja .item')];
-  let tam = T.franja.max; const maximo = 742;
+  let tam = T.franja.max; const maximo = 800;
   const medir = () => items.reduce((s, g) => s + 34 + 12 + corto(g.querySelector('text')), 0) + (items.length - 1) * 42;
   items.forEach(g => g.querySelector('text').setAttribute('font-size', tam));
   while (medir() > maximo && tam > 12) {{ tam--; items.forEach(g => g.querySelector('text').setAttribute('font-size', tam)); }}
@@ -796,13 +937,24 @@ def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertic
 
     if all(p.get(k) not in (None, "") for k in ("local", "visitante", "estadio", "fecha", "competicion", "goles_local", "goles_visitante")):
         local, visitante, estadio = resolver(p, config, registro, control, prueba)
-        puestas = colocar_ilustraciones(local, visitante, estadio, config, control)
+        from playwright.sync_api import sync_playwright
+        propio = None
+        if navegador is None:
+            propio = sync_playwright().start()
+            navegador = propio.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
+        try:
+            # Primer render sin monumentos: mide el arco de cada nombre para ajustar el skyline a él
+            f0 = config["formatos"]["web"]
+            boceto = colocar_ilustraciones(local, visitante, estadio, config, Control())
+            _, medida = renderizar(navegador, componer_svg(p, local, visitante, estadio, boceto, config, "web", prueba), f0["ancho"], f0["alto"])
+            puestas = colocar_ilustraciones(local, visitante, estadio, config, control, arcos=arcos_de_nombres(medida))
+        except Exception:
+            if propio is not None:
+                navegador.close(); propio.stop()
+            raise
+        if not (control.ok or prueba) and propio is not None:
+            navegador.close(); propio.stop(); propio = None
         if control.ok or prueba:
-            from playwright.sync_api import sync_playwright
-            propio = None
-            if navegador is None:
-                propio = sync_playwright().start()
-                navegador = propio.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
             try:
                 imagenes = {}
                 for formato in formatos:
@@ -852,9 +1004,14 @@ def main(argumentos=None):
     a.add_argument("--texto", help="archivo con el texto de la publicación")
     a.add_argument("--solo-texto", action="store_true", help="comprueba el texto sin generar imágenes")
     a.add_argument("--recursos", nargs=3, metavar=("LOCAL", "VISITANTE", "ESTADIO"), help="recursos que faltan")
+    a.add_argument("--proximos", nargs="*", metavar="RIVAL:SEDE",
+                   help="recursos que faltan para los próximos partidos (datos/entrada/proximos.csv y, si se indican, "
+                        "otros como «Burgos CF:Casa»)")
     a.add_argument("--sustituir", action="store_true", help="rehacer la imagen de un partido ya anotado como publicado")
     a.add_argument("--registrar", choices=["borrador", "programada", "publicada"], help="solo anota la publicación")
     o = a.parse_args(argumentos)
+    if o.proximos is not None:
+        return avisar_proximos(o.proximos)
     if o.recursos:
         faltan = recursos_pendientes(*o.recursos)
         print(*(["Faltan recursos:"] + faltan if faltan else ["Recursos completos"]), sep="\n  ")
@@ -882,6 +1039,36 @@ def main(argumentos=None):
         return 0
     print("BLOQUEADO: no se genera la imagen.", *r["motivos"], sep="\n  ")
     return 2
+
+
+def avisar_proximos(extra=()):
+    """Para cada próximo partido, qué recursos faltan para poder generar su imagen de resultado."""
+    import csv
+    registro = cargar_equipos()
+    partidos = []
+    ruta = Path(__file__).resolve().parents[1] / "datos" / "entrada" / "proximos.csv"
+    if ruta.exists():
+        with open(ruta, encoding="utf-8") as f:
+            partidos += [(r["fecha"], r["rival"], r["sede"], r["competicion"]) for r in csv.DictReader(f)]
+    for x in extra:
+        rival, _, sede = x.partition(":")
+        partidos.append(("", rival.strip(), (sede or "Casa").strip(), ""))
+    falta_algo = False
+    for fecha, rival, sede, comp in partidos:
+        clave = buscar(registro["equipos"], rival)
+        ficha = registro["equipos"].get(clave, {})
+        if sede == "Casa":
+            local, visitante, estadio = "Real Zaragoza", rival, "Ibercaja Estadio"
+        else:
+            e = registro["estadios"].get(ficha.get("estadio") or "", {})
+            local, visitante, estadio = rival, "Real Zaragoza", e.get("nombre") or f"estadio del {rival}"
+        faltan = recursos_pendientes(local, visitante, estadio)
+        if not (ficha.get("skyline") or {}).get("verificado"):
+            faltan.append(f"skyline-{rival}: sin skyline de la ciudad (pásaselo a Claude)")
+        falta_algo |= bool(faltan)
+        print(f"{fecha} {comp} · {local} – {visitante}".strip(" ·"))
+        print("  " + "\n  ".join(faltan or ["completo"]) + "\n")
+    return 2 if falta_algo else 0
 
 
 if __name__ == "__main__":

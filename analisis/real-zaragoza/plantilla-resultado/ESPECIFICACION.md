@@ -30,7 +30,7 @@ Coordenadas del medallón con el centro en (0, 0) y radio 505.
 2. **Medallón.** Círculo con borde blanco, sombra suave y un filete dorado en la parte baja.
 3. **Mitades.** Izquierda, color del **local**; derecha, color del **visitante**. El Zaragoza va en el lado que le toque. Si los dos colores son casi iguales, el visitante usa su secundario.
 4. **Estadio.** Ilustración del estadio donde se juega, arriba y centrada, y su nombre en una placa azul. Si la tinta no contrasta con las dos mitades, lleva una placa clara detrás.
-5. **Monumentos.** Uno o dos por equipo, **los mismos a cada lado**, de su ciudad, a media altura y abajo. Nunca se repite uno. Se colocan solos donde caben enteros.
+5. **Skyline de cada ciudad.** Silueta completa de la ciudad (`recursos/skylines/`, campo `skyline` en `equipos.json`), **tal cual**, curvada sobre el borde exterior del aro, encima del nombre del equipo: la base sigue la circunferencia y ocupa el mismo largo que el nombre (medido en un primer render), desde el cartel del estadio hasta el final del nombre. Si un equipo aún no tiene skyline, se compone con sus monumentos verificados. El estadio y su cartel se mantienen estrechos para dejar sitio.
 6. **Aro azul** (`#0d1b3f`) con los **nombres completos** siguiendo la curva, separados por un filete dorado. Un nombre muy largo pasa a dos líneas curvas; no se abrevia.
 7. **Balón** de 32 paneles sombreado por código, en el centro.
 8. **Marcador** grande en azul sobre un halo blanco, con el guion en el centro exacto. Debajo, si procede, «Penaltis 4-3» o «Tras la prórroga».
@@ -117,7 +117,10 @@ python analisis/real-zaragoza/codigo/plantilla_resultado.py analisis/real-zarago
 # Comprobar el texto de una publicación (en liga, partido.json queda en datos/salida/resultado/)
 … plantilla_resultado.py partido.json --texto pie.txt --solo-texto
 
-# Qué falta para el próximo partido
+# Qué falta para los próximos partidos (proximos.csv y los que se añadan)
+… plantilla_resultado.py --proximos "Burgos CF:Casa"
+
+# Qué falta para un partido concreto
 … plantilla_resultado.py --recursos "Real Zaragoza" "CDA Águilas FC" "Ibercaja Estadio"
 
 # Anotar que ya hay borrador, programación o publicación
@@ -148,5 +151,6 @@ Requisitos: Python con `pillow`, `numpy`, `pandas` y `playwright` (Chromium; `CH
 - Coste por imagen: **0 €**. Césped, balón y composición se hacen en local; no se llama a ningún servicio de IA. Los dos formatos tardan unos segundos.
 - Cada rival nuevo necesita antes escudo, colores, uno o dos monumentos y su estadio. Conviene prepararlos en la semana previa.
 - El césped y el balón son sintéticos: más sobrios que los de la referencia.
-- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (unos 8 px); la 4:5 se lee mejor.
+- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (cuerpo 40, unos 8 px); la 4:5 se lee mejor. Más tamaño ya no cabe en la banda.
+- Cuando una silueta va en blanco sobre el color del equipo, se engrosa ligeramente para que no se pierdan los trazos finos.
 - La verificación de fuentes depende de que quien las anota las haya abierto: el programa comprueba coherencia, no visita las páginas.

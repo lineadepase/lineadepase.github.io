@@ -25,15 +25,15 @@
     "nombre_dos_lineas": { "max": 40, "min": 30 },
     "marcador": { "max": 232, "min": 150, "min_dos_cifras": 105 },
     "estadio": { "max": 32, "min": 22 },
-    "franja": { "max": 42, "min": 30 }
+    "franja": { "max": 50, "min": 30 }
   },
   "control": {
     "fuentes_minimas": 2,
     "contraste_nombres": 4.5,
     "contraste_siluetas": 3.0,
     "monumentos_minimos_por_equipo": 1,
-    "monumentos_maximos_por_equipo": 2,
+    "monumentos_maximos_por_equipo": 4,
     "lado_minimo_monumento": 96,
-    "alto_minimo_estadio": 90
+    "alto_minimo_estadio": 70
   }
 }
