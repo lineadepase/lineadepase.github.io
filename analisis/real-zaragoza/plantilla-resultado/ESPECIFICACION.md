@@ -161,7 +161,7 @@ Requisitos: Python con `pillow`, `numpy`, `pandas` y `playwright` (Chromium; `CH
 - La verificación de fuentes depende de que quien las anota las haya abierto: el programa comprueba coherencia, no visita las páginas.
 
 ## Datos primero (datos_plantilla.py)
-- **Jugador del partido por datos**: 3 por gol, 2 por asistencia, 0,5 por 90 minutos, +1 al portero con portería a cero, −0,3 por amarilla, −2 por roja; desempate por minutos. Se muestra con su justificación («1 gol, 90 minutos»). En 4:5 va arriba, en 16:9 a la derecha, fuera del medallón.
+- **Jugador del partido por datos**: 3 por gol, 2 por asistencia, 0,5 por 90 minutos, +1 al portero con portería a cero, −0,3 por amarilla, −2 por roja; desempate por minutos. Se muestra con su justificación («1 gol, 90 minutos»). En 4:5 va bajo el círculo, en 16:9 a la derecha, fuera del medallón.
 - **El partido en cifras**: posesión y tiros bajo el marcador, orientados local/visitante, solo si la ficha del club los publica.
 - **Coincide con la web**: el marcador y los goleadores se comparan con `jornada-N.html`; si no coinciden, la imagen se bloquea.
 - **Textos**: junto a la imagen web se escribe `textos_<partido>.json` con texto alternativo y pie de publicación generados con los mismos datos.

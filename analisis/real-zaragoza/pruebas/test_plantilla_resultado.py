@@ -113,8 +113,21 @@ class Publicable(Base):
         p = {**self.partido, "local": "Real Zaragoza", "visitante": "AD Alcorcón", "goles_local": 2,
              "goles_visitante": 0, "estadio": "Ibercaja Estadio"}
         p["fuentes"] = [{**f, "marcador": "2-0"} for f in p["fuentes"]]
-        r = self.generar(p)
+        import datos_plantilla as dp
+        original = dp.verificar_con_web
+        dp.verificar_con_web = lambda p: (True, "ficticio")  # partido inventado: no se compara con la web real
+        try:
+            r = self.generar(p)
+        finally:
+            dp.verificar_con_web = original
         self.assertTrue(r["publicable"], r["motivos"])
+
+    def test_bloquea_si_no_coincide_con_la_web(self):
+        import datos_plantilla as dp
+        ok, detalle = dp.verificar_con_web({"fecha": "2026-11-21", "goles_local": 1, "goles_visitante": 0, "goles": []})
+        self.assertFalse(ok, detalle)
+        ok, _ = dp.verificar_con_web({"fecha": "2026-11-21", "goles_local": 2, "goles_visitante": 0, "goles": []})
+        self.assertTrue(ok)
 
     def test_el_zaragoza_cambia_de_lado(self):
         config, control = pr.cargar_config(), pr.Control()
@@ -206,7 +219,7 @@ class Escenarios(Base):
                 self.assertFalse(r["publicable"])
                 diseno = [c for c in r["comprobaciones"] if c["id"].startswith(("web-", "vertical-", "encaje-"))]
                 self.assertEqual([c for c in diseno if not c["ok"]], [])
-                self.assertEqual(len(r["archivos"]), 3)
+                self.assertEqual(len(r["archivos"]), 4)  # web png, webp, portada y textos
                 self.assertTrue(all("PRUEBA_" in a for a in r["archivos"].values()))
 
 
