@@ -3,10 +3,17 @@
   "equipos": {
     "real-zaragoza": {
       "nombre": "Real Zaragoza",
-      "alias": ["Zaragoza"],
+      "alias": [
+        "Zaragoza"
+      ],
       "ciudad": "Zaragoza",
       "estadio": "ibercaja-estadio",
-      "colores": { "principal": "#ffffff", "secundario": "#1d4f9e", "verificado": true, "fuente": "textos/temas_ilustracion.json (camiseta blanca y pantalón azul)" },
+      "colores": {
+        "principal": "#ffffff",
+        "secundario": "#1d4f9e",
+        "verificado": true,
+        "fuente": "textos/temas_ilustracion.json (camiseta blanca y pantalón azul)"
+      },
       "escudo": {
         "archivo": "../../../assets/real-zaragoza-escudo.png",
         "sha256": "ca3b620d3de34e25dd40cb79ced769e96a8b38868404677de548e94f4445ebf0",
@@ -16,49 +23,216 @@
         "verificado": true
       },
       "monumentos": [
-        { "id": "basilica-del-pilar", "nombre": "Basílica del Pilar", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" },
-        { "id": "puente-de-piedra", "nombre": "Puente de Piedra", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" }
+        {
+          "id": "basilica-del-pilar",
+          "nombre": "Basílica del Pilar",
+          "archivo": "recursos/monumentos/basilica-del-pilar.png",
+          "sha256": "39aec9eb24d6920b021ee770ae39f56fd5285aa3a7a567f5715ede8461c57545",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Basilica_del_Pilar_(Zaragoza,_Aragon).jpg",
+          "licencia": "CC BY-SA 3.0, Willtron (silueta derivada; se comparte con la misma licencia)",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Silueta extraída del cielo de la foto con codigo/ilustraciones_plantilla/silueta.py y comparada con ella."
+        },
+        {
+          "id": "puente-de-piedra",
+          "nombre": "Puente de Piedra",
+          "archivo": "recursos/monumentos/puente-de-piedra.png",
+          "sha256": "c10fd2c6302173c147a73e7de4c2461c13dd4ed6c11b0ecc681329082c357303",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Puente_de_Piedra_Zaragoza_05.jpg",
+          "licencia": "CC BY-SA 4.0, Ajzh2074 (dibujo derivado; se comparte con la misma licencia)",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/puente.py): cinco vanos, tablero y farolas."
+        }
       ]
     },
     "ad-alcorcon": {
       "nombre": "AD Alcorcón",
-      "alias": ["Alcorcón", "A.D. Alcorcón", "Agrupación Deportiva Alcorcón"],
+      "alias": [
+        "Alcorcón",
+        "A.D. Alcorcón",
+        "Agrupación Deportiva Alcorcón"
+      ],
       "ciudad": "Alcorcón",
       "estadio": "santo-domingo",
-      "colores": { "principal": "#ffd200", "secundario": "#0d1b3f", "verificado": true, "fuente": "textos/temas_ilustracion.json (amarillo)" },
-      "escudo": { "archivo": null, "fuente": "https://www.adalcorcon.com/escudo-alcorcon.png", "verificado": false, "nota": "Localizado en la web oficial el 28/11/2026; descarga pendiente" },
+      "colores": {
+        "principal": "#ffd200",
+        "secundario": "#0d1b3f",
+        "verificado": true,
+        "fuente": "textos/temas_ilustracion.json (amarillo)"
+      },
+      "escudo": {
+        "archivo": null,
+        "fuente": "https://www.adalcorcon.com/escudo-alcorcon.png",
+        "verificado": false,
+        "nota": "Localizado en la web oficial el 28/11/2026; descarga pendiente"
+      },
       "monumentos": [
-        { "id": "castillos-san-jose-de-valderas", "nombre": "Castillos de San José de Valderas", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" },
-        { "id": "santa-maria-la-blanca", "nombre": "Iglesia de Santa María la Blanca", "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" }
+        {
+          "id": "castillos-san-jose-de-valderas",
+          "nombre": "Castillos de San José de Valderas",
+          "archivo": null,
+          "verificado": false,
+          "nota": "Pendiente: referencia fotográfica con autor y licencia"
+        },
+        {
+          "id": "santa-maria-la-blanca",
+          "nombre": "Iglesia de Santa María la Blanca",
+          "archivo": null,
+          "verificado": false,
+          "nota": "Pendiente: referencia fotográfica con autor y licencia"
+        }
       ]
     },
     "burgos-cf": {
       "nombre": "Burgos CF",
-      "alias": ["Burgos"],
+      "alias": [
+        "Burgos"
+      ],
       "ciudad": "Burgos",
       "estadio": null,
-      "colores": { "principal": null, "secundario": null, "verificado": false, "nota": "Pendiente: confirmar equipación con fuente oficial" },
-      "escudo": { "archivo": null, "verificado": false, "nota": "Pendiente: recurso oficial" },
+      "colores": {
+        "principal": null,
+        "secundario": null,
+        "verificado": false,
+        "nota": "Pendiente: confirmar equipación con fuente oficial"
+      },
+      "escudo": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: recurso oficial"
+      },
       "monumentos": [
-        { "id": "catedral-de-burgos", "nombre": "Catedral de Burgos", "archivo": null, "verificado": false },
-        { "id": "arco-de-santa-maria", "nombre": "Arco de Santa María", "archivo": null, "verificado": false }
+        {
+          "id": "catedral-de-burgos",
+          "nombre": "Catedral de Burgos",
+          "archivo": null,
+          "verificado": false
+        },
+        {
+          "id": "arco-de-santa-maria",
+          "nombre": "Arco de Santa María",
+          "archivo": null,
+          "verificado": false
+        }
       ]
     },
     "cda-aguilas": {
       "nombre": "CDA Águilas FC",
-      "alias": ["CDA Águilas", "Águilas FC", "Águilas"],
+      "alias": [
+        "CDA Águilas",
+        "Águilas FC",
+        "Águilas"
+      ],
       "ciudad": "Águilas",
       "estadio": null,
-      "colores": { "principal": null, "secundario": null, "verificado": false, "nota": "Pendiente: confirmar equipación con fuente oficial" },
-      "escudo": { "archivo": null, "verificado": false, "nota": "Pendiente: recurso oficial" },
+      "colores": {
+        "principal": null,
+        "secundario": null,
+        "verificado": false,
+        "nota": "Pendiente: confirmar equipación con fuente oficial"
+      },
+      "escudo": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: recurso oficial"
+      },
       "monumentos": [
-        { "id": "castillo-san-juan-de-las-aguilas", "nombre": "Castillo de San Juan de las Águilas", "archivo": null, "verificado": false },
-        { "id": "embarcadero-del-hornillo", "nombre": "Embarcadero del Hornillo", "archivo": null, "verificado": false }
+        {
+          "id": "castillo-san-juan-de-las-aguilas",
+          "nombre": "Castillo de San Juan de las Águilas",
+          "archivo": null,
+          "verificado": false
+        },
+        {
+          "id": "embarcadero-del-hornillo",
+          "nombre": "Embarcadero del Hornillo",
+          "archivo": null,
+          "verificado": false
+        }
+      ]
+    },
+    "rayo-majadahonda": {
+      "nombre": "Rayo Majadahonda",
+      "alias": [
+        "CF Rayo Majadahonda",
+        "C.F. Rayo Majadahonda",
+        "Majadahonda",
+        "CF Rayo"
+      ],
+      "ciudad": "Majadahonda",
+      "estadio": "cerro-del-espino",
+      "colores": {
+        "principal": "#cc2a30",
+        "secundario": "#094780",
+        "verificado": true,
+        "fuente": "Escudo oficial (rojo #cc2a30 y azul #094780) y equipación titular blanca con franja roja y pantalón azul (es.wikipedia.org/wiki/Club_de_Fútbol_Rayo_Majadahonda, sección Uniforme)"
+      },
+      "escudo": {
+        "archivo": "recursos/escudos/rayo-majadahonda.png",
+        "sha256": "9c120cd67034b4d007c0b53325874e1c634cbb69d3abe9e861216a049d58794f",
+        "fuente": "https://static.wixstatic.com/media/6f7cc2_05da2d738c3540778388d6f46ad8c64c~mv2.png (web oficial rayomajadahonda.com, «LOGO_OFICIAL_RAYO_MAJADAHONDA_COLOR_PANTONE», 15/12/2025)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
+      },
+      "monumentos": [
+        {
+          "id": "ayuntamiento-majadahonda",
+          "nombre": "Ayuntamiento de Majadahonda",
+          "archivo": "recursos/monumentos/ayuntamiento-majadahonda.png",
+          "sha256": "c389b1b945d1f5ee88a92d4efe43496da49c76c632a8512d3d6e2c1e113245ec",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Majadahonda.jpg",
+          "licencia": "CC BY 3.0 es, Dirección General de Turismo, Comunidad de Madrid",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/ayto.py): remate con veleta, tejado y soportales."
+        }
       ]
     }
   },
   "estadios": {
-    "ibercaja-estadio": { "nombre": "Ibercaja Estadio", "alias": [], "ilustracion": { "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" } },
-    "santo-domingo": { "nombre": "Estadio Santo Domingo", "alias": ["Estadio Municipal de Santo Domingo", "Municipal de Santo Domingo", "Santo Domingo"], "ilustracion": { "archivo": null, "verificado": false, "nota": "Pendiente: referencia fotográfica con autor y licencia" } }
+    "ibercaja-estadio": {
+      "nombre": "Ibercaja Estadio",
+      "alias": [],
+      "ilustracion": {
+        "archivo": "recursos/estadios/ibercaja-estadio.png",
+        "sha256": "987978e231a079a8c4f51d88882dd4e101ff9b4ca41b3d1dfc835fe16804be1f",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Ibercaja_estadio_8.08.2025.jpg",
+        "licencia": "CC0, Campeones 2008",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/estadio.py): gradas modulares y cuatro torres de focos."
+      }
+    },
+    "santo-domingo": {
+      "nombre": "Estadio Santo Domingo",
+      "alias": [
+        "Estadio Municipal de Santo Domingo",
+        "Municipal de Santo Domingo",
+        "Santo Domingo"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: referencia fotográfica con autor y licencia"
+      }
+    },
+    "cerro-del-espino": {
+      "nombre": "Estadio Cerro del Espino",
+      "alias": [
+        "Cerro del Espino"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente"
+      }
+    }
   }
 }
