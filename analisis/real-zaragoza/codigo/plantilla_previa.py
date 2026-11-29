@@ -465,6 +465,11 @@ def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noch
         datos[lado] = {"tabla": fila_clasificacion(registro, tabla, p[lado]), "forma": forma(registro, p[lado])}
         control.anotar(f"clasificacion-{lado}", datos[lado]["tabla"] is not None or p["competicion"].lower().startswith("copa"),
                        "" if datos[lado]["tabla"] else "equipo fuera de la clasificación del grupo")
+    import datos_plantilla as dp
+    ok_cal, det_cal = dp.verificar_calendario(p)
+    control.anotar("coincide-con-calendario", ok_cal or prueba, det_cal)
+    datos["a_seguir"] = dp.jugador_a_seguir()
+    datos["en_juego"] = dp.en_juego(tabla) if not p["competicion"].lower().startswith("copa") else None
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
     archivos = {}
@@ -487,6 +492,13 @@ def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noch
             if propio is not None:
                 navegador.close()
                 propio.stop()
+    if archivos:
+        import json
+        textos = {"alt": dp.texto_alternativo_previa(p, datos), "pie": dp.pie_previa(p, datos),
+                  "jugador_a_seguir": datos["a_seguir"], "en_juego": datos["en_juego"]}
+        destino = salida / f"textos_previa_{p['fecha'][:10]}.json"
+        destino.write_text(json.dumps(textos, ensure_ascii=False, indent=2), encoding="utf-8")
+        archivos["textos"] = str(destino)
     return {"publicable": control.ok and not prueba, "motivos": control.motivos, "archivos": archivos}
 
 
