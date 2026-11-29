@@ -76,3 +76,8 @@ La imagen principal resume; el detalle completo va en la web y en las imágenes 
 - **Coincide con el calendario**: fecha y rival deben figurar en `proximos.csv`; si no, bloquea.
 - **Textos**: `textos_previa_<fecha>.json` con texto alternativo y pie (modelo, jugador a seguir, en juego, pregunta).
 - Pendiente: historias 9:16 con cuenta atrás.
+
+## Historia 9:16 y bloques de datos (diciembre 2026)
+- **Historia 9:16** (`previa_historia.png`, 1080×1920): cuenta atrás arriba («FALTAN N DÍAS», «MAÑANA», «HOY ES EL DÍA»), la portada 4:5 completa en el centro y, debajo, «A SEGUIR» y «EN JUEGO». Si el partido ya se jugó, se bloquea.
+- **Web 16:9**: «A SEGUIR» y «EN JUEGO» van bajo el dato clave. La 4:5 no los lleva (no hay sitio); están en el pie de la publicación.
+- **En juego al día**: en liga, la clasificación tiene que ser la de la jornada anterior al partido; si no, se bloquea. Por eso la previa se genera la semana del partido.

@@ -33,8 +33,8 @@ import plantilla_resultado as pr
 
 PROYECTO = Path(__file__).resolve().parents[1]
 DATOS = PROYECTO / "datos"
-FORMATOS = {"vertical": (1080, 1350), "web": (1920, 1080)}
-NOMBRES = {"vertical": "previa_portada.png", "web": "previa_web.png"}
+FORMATOS = {"vertical": (1080, 1350), "web": (1920, 1080), "historia": (1080, 1920)}
+NOMBRES = {"vertical": "previa_portada.png", "web": "previa_web.png", "historia": "previa_historia.png"}
 DIAS = ["LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM"]
 MESES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 COL = {"cal": "#f4f7f1", "marino": "#0d1b3f", "senal": "#ff6a2b", "tinta": "#1c2433", "suave": "#5b6577",
@@ -303,10 +303,22 @@ def componer(p, rec, datos, formato, prueba, estilo="noche"):
 
     pie = '<div class="pie"><span class="firma">Línea de Pase</span><span class="web">lineadepase.com</span></div>'
 
-    if formato == "vertical":
+    filas_extra = []
+    if datos.get("a_seguir"):
+        filas_extra.append(f'<div><span class="etq">A SEGUIR</span><p>{escape(datos["a_seguir"]["texto"])}</p></div>')
+    if datos.get("en_juego"):
+        filas_extra.append(f'<div><span class="etq">EN JUEGO</span><p>{escape(datos["en_juego"])}</p></div>')
+    extra = f'<div class="extra">{"".join(filas_extra)}</div>' if filas_extra else ""
+
+    if formato == "historia":
+        n = cuenta_atras(p)
+        cuenta = {0: "HOY ES EL DÍA", 1: "MAÑANA"}.get(n, f"FALTAN {n} DÍAS")
+        cuerpo = (f'<div class="cuenta"><span class="etq">PREVIA</span><b>{cuenta}</b></div>'
+                  f'<div class="lienzo">{cabecera}{duelo}{datos_html}{pie}</div>{extra}')
+    elif formato == "vertical":
         cuerpo = f'{cabecera}{duelo}{datos_html}{pie}'
     else:
-        cuerpo = f'<div class="colA">{cabecera}{duelo}</div><div class="colB">{datos_html}{pie}</div>'
+        cuerpo = f'<div class="colA">{cabecera}{duelo}</div><div class="colB">{datos_html}{extra}{pie}</div>'
 
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 {pr._fuentes_css(config)}
@@ -360,10 +372,10 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .pie{{display:flex;justify-content:space-between;align-items:baseline}}
 .firma{{font-weight:800;color:{COL["marino"]};border-bottom:5px solid {COL["senal"]};line-height:1}}
 .web{{font-weight:700;color:{COL["suave"]};letter-spacing:1px}}
-{_css_vertical() if formato == "vertical" else _css_web()}
+{_css_vertical() if formato == "vertical" else _css_web() if formato == "web" else _css_vertical() + _css_historia()}
 {_css_estilo(estilo, L, V)}
 </style></head><body>{marca_prueba}{cuerpo}
-<script>window.componer=()=>{{document.querySelectorAll('.nom').forEach(n=>{{const max=n.parentElement.clientWidth;let px=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&px>24){{px--;n.style.fontSize=px+'px'}}}});const fuera=[...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
+<script>window.componer=()=>{{document.querySelectorAll('.nom').forEach(n=>{{const max=n.parentElement.clientWidth;let px=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&px>24){{px--;n.style.fontSize=px+'px'}}}});const fuera=[...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie,.extra,.cuenta')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
 return {{fuentes:[700,800,900].every(p=>document.fonts.check(`${{p}} 40px 'Big Shoulders Display'`)),fuera}}}}</script></body></html>"""
 
 
@@ -420,6 +432,27 @@ def _css_vertical():
 """
 
 
+def cuenta_atras(p):
+    """Días que faltan para el partido, contados desde hoy."""
+    return (date.fromisoformat(p["fecha"][:10]) - date.today()).days
+
+
+def _css_historia():
+    """Historia 9:16: la portada 4:5 entera, con la cuenta atrás encima y el jugador a seguir y lo que hay en juego debajo."""
+    return """
+body::after{height:18px}
+.lienzo{position:absolute;left:0;right:0;top:300px;height:1350px}
+.cuenta{position:absolute;left:64px;right:64px;top:70px;height:200px;background:#0d1b3f;border-radius:26px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;border:5px solid #f2652d}
+.cuenta .etq{font-size:30px;font-weight:800;letter-spacing:6px;color:#f2c14e}
+.cuenta b{font-size:104px;font-weight:900;line-height:1;letter-spacing:1px}
+.extra{position:absolute;left:64px;right:64px;top:1666px;height:220px;display:flex;flex-direction:column;gap:12px;z-index:3}
+.extra div{background:#fff;border-radius:18px;padding:12px 24px;box-shadow:0 8px 22px rgba(13,27,63,.10)}
+.extra .etq{font-size:22px;font-weight:900;letter-spacing:3px;color:#c2410c}
+.extra p{font-size:30px;font-weight:800;margin-top:2px;color:#0d1b3f}
+"""
+
+
 def _css_web():
     return """
 .colA{position:absolute;left:0;top:0;width:1060px;height:1080px}
@@ -437,11 +470,14 @@ def _css_web():
 .panel{position:absolute;left:20px;right:72px;top:90px;padding:6px 28px}
 .cab{font-size:30px;padding:14px 0 12px} .fila{padding:14px 0} .fila b{font-size:40px} .mid{font-size:22px;padding:0 14px}
 .mtit{font-size:22px} .barra span{font-size:28px;height:46px} .mley{font-size:20px}
-.pregunta{position:absolute;left:20px;right:72px;top:600px;font-size:44px}
+.pregunta{position:absolute;left:20px;right:72px;top:588px;font-size:40px}
 .r{width:42px;height:42px;font-size:26px}
-.dato{position:absolute;left:20px;right:72px;top:800px;padding:16px 28px}
-.dato .etq{font-size:22px} .dato p{font-size:30px;margin-top:4px}
-.pie{position:absolute;left:20px;right:72px;bottom:56px} .firma{font-size:48px} .web{font-size:28px}
+.dato{position:absolute;left:20px;right:72px;top:708px;padding:12px 28px}
+.dato .etq{font-size:20px} .dato p{font-size:27px;margin-top:2px}
+.extra{position:absolute;left:20px;right:72px;top:852px;display:flex;flex-direction:column;gap:6px}
+.extra div{display:flex;align-items:baseline;gap:14px;border-left:6px solid #c2410c;padding:4px 14px;background:#fff;border-radius:8px}
+.extra .etq{font-size:20px;font-weight:900;letter-spacing:2px;color:#c2410c;white-space:nowrap} .extra p{font-size:24px;font-weight:800;color:#0d1b3f}
+.pie{position:absolute;left:20px;right:72px;bottom:28px} .firma{font-size:44px} .web{font-size:26px}
 """
 
 
@@ -469,7 +505,18 @@ def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noch
     ok_cal, det_cal = dp.verificar_calendario(p)
     control.anotar("coincide-con-calendario", ok_cal or prueba, det_cal)
     datos["a_seguir"] = dp.jugador_a_seguir()
-    datos["en_juego"] = dp.en_juego(tabla) if not p["competicion"].lower().startswith("copa") else None
+    datos["en_juego"] = None
+    if not p["competicion"].lower().startswith("copa"):
+        import re as _re
+        m = _re.search(r"(\d+)", p.get("fase") or "")
+        jornada = int(m.group(1)) if m else None
+        al_dia = jornada is None or int(tras) >= jornada - 1
+        control.anotar("en-juego-al-dia", al_dia or prueba,
+                       "" if al_dia else f"la clasificación es tras la J{tras}; «en juego» necesita la de la J{jornada - 1}: genera la previa la semana del partido")
+        if al_dia:
+            datos["en_juego"] = dp.en_juego(tabla)
+    dias = cuenta_atras(p)
+    control.anotar("historia-a-tiempo", dias >= 0, "" if dias >= 0 else "el partido ya se jugó: no hay cuenta atrás")
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
     archivos = {}

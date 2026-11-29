@@ -145,6 +145,8 @@ def comprobar_datos(p, config, registro, control, hoy=None):
     if p.get("goles"):
         cuenta = [sum(1 for g in p["goles"] if g.get("equipo") == lado) for lado in ("local", "visitante")]
         control.anotar("goleadores-cuadran", cuenta == list(goles) and enteros, f"goles anotados {cuenta[0]}-{cuenta[1]}")
+    elif enteros and sum(goles) > 0:
+        control.anotar("goleadores-cuadran", False, f"marcador {goles[0]}-{goles[1]} sin goleadores anotados")
     if p.get("penaltis"):
         pen = p["penaltis"]
         control.anotar("tanda", len(pen) == 2 and pen[0] != pen[1] and (goles[0] == goles[1] or bool(p.get("eliminatoria_global"))),

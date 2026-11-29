@@ -48,6 +48,51 @@ def partido_liga(fecha):
 PESOS = {"gol": 3.0, "asistencia": 2.0, "minuto": 0.5 / 90, "porteria_cero": 1.0, "amarilla": -0.3, "roja": -2.0}
 
 
+def _impacto(p):
+    """Puntuación de cada jugador del Zaragoza en un partido (fila de partidos_liga.csv).
+    Devuelve {jugador: {"goles", "asistencias", "minutos", "amarillas", "rojas", "cero", "puntos"}}."""
+    pid = p["partido_id"]
+    filas = [f for f in _csv(DATOS / "salida" / "minutos_partido.csv") if f["partido_id"] == pid]
+    if not filas:
+        return {}
+    goles, asist, amarillas, rojas = {}, {}, {}, {}
+    for g in _csv(DATOS / "entrada" / "goles.csv"):
+        if g["partido_id"] != pid or g["sentido"] != "Favor" or g.get("propia_puerta") == "si":
+            continue
+        goles[g["jugador"]] = goles.get(g["jugador"], 0) + 1
+        if g.get("asistencia"):
+            asist[g["asistencia"]] = asist.get(g["asistencia"], 0) + 1
+    for t in _csv(DATOS / "entrada" / "tarjetas.csv"):
+        if t["partido_id"] == pid:
+            destino = rojas if t["tarjeta"] in ("Roja", "Segunda amarilla") else amarillas
+            destino[t["jugador"]] = destino.get(t["jugador"], 0) + 1
+    cero = int(p["goles_contra"]) == 0
+    portero = _portero({f["jugador"] for f in filas if f["rol"] == "Titular"})
+    res = {}
+    for f in filas:
+        j, m = f["jugador"], _num(f["minutos"])
+        c = cero and j == portero
+        puntos = (PESOS["gol"] * goles.get(j, 0) + PESOS["asistencia"] * asist.get(j, 0) + PESOS["minuto"] * m
+                  + (PESOS["porteria_cero"] if c else 0) + PESOS["amarilla"] * amarillas.get(j, 0) + PESOS["roja"] * rojas.get(j, 0))
+        res[j] = {"goles": goles.get(j, 0), "asistencias": asist.get(j, 0), "minutos": m, "amarillas": amarillas.get(j, 0),
+                  "rojas": rojas.get(j, 0), "cero": int(c), "puntos": puntos}
+    return res
+
+
+def _justificar(d, partidos=None):
+    partes = []
+    if d["goles"]:
+        partes.append(f"{d['goles']} gol" + ("es" if d["goles"] > 1 else ""))
+    if d["asistencias"]:
+        partes.append(f"{d['asistencias']} asistencia" + ("s" if d["asistencias"] > 1 else ""))
+    if d["cero"]:
+        partes.append("portería a cero" if d["cero"] == 1 and partidos is None else f"{d['cero']} porterías a cero")
+    if partidos is not None:
+        partes.append(f"{partidos} partido" + ("s" if partidos != 1 else ""))
+    partes.append(f"{int(d['minutos'])} minutos")
+    return ", ".join(partes)
+
+
 def jugador_del_partido(fecha):
     """Jugador del Zaragoza con mayor puntuación de impacto en el partido.
 
@@ -55,46 +100,43 @@ def jugador_del_partido(fecha):
     1 al portero si el equipo no encaja, −0,3 por amarilla y −2 por roja. Empate: más minutos.
     Devuelve {"jugador", "puntos", "justificacion"} o None si no hay datos del partido."""
     p = partido_liga(fecha)
-    if not p:
+    impacto = _impacto(p) if p else {}
+    if not impacto:
         return None
-    pid = p["partido_id"]
-    minutos = {f["jugador"]: _num(f["minutos"]) for f in _csv(DATOS / "salida" / "minutos_partido.csv") if f["partido_id"] == pid}
-    if not minutos:
+    j = max(impacto, key=lambda k: (round(impacto[k]["puntos"], 3), impacto[k]["minutos"]))
+    d = impacto[j]
+    return {"jugador": j, "puntos": round(d["puntos"], 2), "justificacion": _justificar(d)}
+
+
+MINIMO_MINUTOS_MES = 0.5   # parte de los minutos posibles del mes que hay que haber jugado para optar
+
+
+def jugador_del_mes(anio, mes, cuantos=3):
+    """Ranking del mes en liga: misma puntuación que el jugador del partido, sumada en los partidos del mes
+    y expresada por 90 minutos. Solo optan quienes jugaron al menos la mitad de los minutos posibles.
+    Devuelve {"mes", "partidos", "ranking": [{"jugador", "por90", "puntos", "justificacion", ...}]} o None."""
+    prefijo = f"{anio:04d}-{mes:02d}"
+    partidos = [f for f in _csv(DATOS / "salida" / "partidos_liga.csv") if f["fecha"].startswith(prefijo)]
+    total, jugados = {}, {}
+    for p in partidos:
+        for j, d in _impacto(p).items():
+            t = total.setdefault(j, {"goles": 0, "asistencias": 0, "minutos": 0.0, "amarillas": 0, "rojas": 0, "cero": 0, "puntos": 0.0})
+            for k in t:
+                t[k] += d[k]
+            jugados[j] = jugados.get(j, 0) + 1
+    if not total:
         return None
-    goles, asist = {}, {}
-    for g in _csv(DATOS / "entrada" / "goles.csv"):
-        if g["partido_id"] != pid or g["sentido"] != "Favor" or g.get("propia_puerta") == "si":
-            continue
-        goles[g["jugador"]] = goles.get(g["jugador"], 0) + 1
-        if g.get("asistencia"):
-            asist[g["asistencia"]] = asist.get(g["asistencia"], 0) + 1
-    amarillas, rojas = {}, {}
-    for t in _csv(DATOS / "entrada" / "tarjetas.csv"):
-        if t["partido_id"] != pid:
-            continue
-        destino = rojas if t["tarjeta"] in ("Roja", "Segunda amarilla") else amarillas
-        destino[t["jugador"]] = destino.get(t["jugador"], 0) + 1
-    porteria_cero = int(p["goles_contra"]) == 0
-    titulares = {f["jugador"] for f in _csv(DATOS / "salida" / "minutos_partido.csv") if f["partido_id"] == pid and f["rol"] == "Titular"}
-    portero = _portero(titulares)
-    mejor = None
-    for j, m in minutos.items():
-        puntos = (PESOS["gol"] * goles.get(j, 0) + PESOS["asistencia"] * asist.get(j, 0) + PESOS["minuto"] * m
-                  + (PESOS["porteria_cero"] if porteria_cero and j == portero else 0)
-                  + PESOS["amarilla"] * amarillas.get(j, 0) + PESOS["roja"] * rojas.get(j, 0))
-        clave = (round(puntos, 3), m)
-        if mejor is None or clave > mejor[0]:
-            mejor = (clave, j, puntos)
-    _, j, puntos = mejor
-    partes = []
-    if goles.get(j):
-        partes.append(f"{goles[j]} gol" + ("es" if goles[j] > 1 else ""))
-    if asist.get(j):
-        partes.append(f"{asist[j]} asistencia" + ("s" if asist[j] > 1 else ""))
-    if porteria_cero and j == portero:
-        partes.append("portería a cero")
-    partes.append(f"{int(minutos[j])} minutos")
-    return {"jugador": j, "puntos": round(puntos, 2), "justificacion": ", ".join(partes)}
+    posibles = 90 * len(partidos)
+    candidatos = [j for j, t in total.items() if t["minutos"] >= MINIMO_MINUTOS_MES * posibles]
+    for j in candidatos:
+        total[j]["por90"] = total[j]["puntos"] * 90 / total[j]["minutos"]
+    orden = sorted(candidatos, key=lambda j: (round(total[j]["por90"], 3), total[j]["minutos"]), reverse=True)[:cuantos]
+    return {"mes": prefijo, "partidos": [{"jornada": int(_num(p["jornada"])), "rival": p["rival"], "sede": p["sede"],
+                                          "marcador": f"{p['goles_favor']}-{p['goles_contra']}"} for p in partidos],
+            "minimo_minutos": int(MINIMO_MINUTOS_MES * posibles),
+            "ranking": [{"jugador": j, "por90": round(total[j]["por90"], 2), "puntos": round(total[j]["puntos"], 2),
+                         "partidos": jugados[j], **{k: total[j][k] for k in ("goles", "asistencias", "minutos")},
+                         "justificacion": _justificar(total[j], jugados[j])} for j in orden]}
 
 
 def _portero(titulares):
