@@ -609,7 +609,7 @@ def fecha_corta(fecha):
     return f"{d.day:02d}/{d.month:02d}/{d.year}"
 
 
-def _ribetes(local, visitante, grosor=26):
+def _ribetes(local, visitante, grosor=40):
     """Ribete del color secundario en el borde exterior de cada mitad (como el remate de una camiseta),
     para que se vean los dos colores del equipo. Solo si el secundario se distingue del principal."""
     r = R - 12 - grosor / 2

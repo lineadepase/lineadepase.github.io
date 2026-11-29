@@ -144,7 +144,7 @@ def _cuadros(res):
     return "".join(f'<span class="r r{x}">{x}</span>' for x in res) or '<span class="sin">—</span>'
 
 
-def componer(p, rec, datos, formato, prueba):
+def componer(p, rec, datos, formato, prueba, estilo="cal"):
     ancho, alto = FORMATOS[formato]
     config = pr.cargar_config()
     dia, hora = _fecha_larga(p)
@@ -246,9 +246,39 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .firma{{font-weight:800;color:{COL["marino"]};border-bottom:5px solid {COL["senal"]};line-height:1}}
 .web{{font-weight:700;color:{COL["suave"]};letter-spacing:1px}}
 {_css_vertical() if formato == "vertical" else _css_web()}
+{_css_estilo(estilo, L, V)}
 </style></head><body>{marca_prueba}{cuerpo}
 <script>window.componer=()=>{{const fuera=[...document.querySelectorAll('.nom,.dato p,.cuando,.panel')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
 return {{fuentes:[700,800,900].every(p=>document.fonts.check(`${{p}} 40px 'Big Shoulders Display'`)),fuera}}}}</script></body></html>"""
+
+
+ESTILOS = ("cal", "noche", "duelo")
+
+
+def _css_estilo(estilo, L, V):
+    """Variantes visuales de la previa sobre la misma composición."""
+    if estilo == "noche":
+        return f"""
+body{{background:radial-gradient(120% 80% at 50% 35%,#16295c 0%,{COL["marino"]} 55%,#060d22 100%);color:#fff}}
+body::before{{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px)}}
+body::after{{background:{COL["senal"]}}}
+.fase,.donde,.web{{color:#aab4c8}} .cuando{{color:#fff}}
+.estadio{{filter:invert(1);opacity:.10}}
+.sky{{filter:brightness(0) invert(1);opacity:.92}}
+.skylines::after{{background:{COL["senal"]}}}
+.nom{{background:rgba(13,27,63,.7);color:#fff}}
+.panel{{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid rgba(255,255,255,.14)}}
+.cab{{color:#fff;border-bottom-color:{COL["senal"]}}} .fila{{border-bottom-color:rgba(255,255,255,.12)}} .fila b{{color:#fff}} .mid{{color:#aab4c8}}
+.dato{{background:{COL["senal"]};border-left-color:#fff}} .dato .etq{{color:{COL["marino"]}}}
+.firma{{color:#fff}}"""
+    if estilo == "duelo":
+        cl, cv = L["color"], V["color"]
+        return f"""
+body{{background:linear-gradient(105deg,{cl}22 0 49.8%,{cv}22 50.2% 100%),{COL["cal"]}}}
+body::after{{background:linear-gradient(90deg,{cl} 0 50%,{cv} 50% 100%);height:18px}}
+.vs{{color:#fff;background:{COL["senal"]};border-radius:50%;line-height:1;padding:.18em .22em;box-shadow:0 8px 24px rgba(255,106,43,.45)}}
+.skylines::after{{background:linear-gradient(90deg,{cl} 0 50%,{cv} 50% 100%)}}"""
+    return ""
 
 
 def _css_vertical():
@@ -297,7 +327,7 @@ def _css_web():
 
 # ---------------------------------------------------------------- generación
 
-def generar(p, salida, prueba=False, registro=None, navegador=None):
+def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="cal"):
     registro = registro or pr.cargar_equipos()
     control = pr.Control()
     for k in ("fecha", "competicion", "local", "visitante", "estadio"):
@@ -323,7 +353,7 @@ def generar(p, salida, prueba=False, registro=None, navegador=None):
             navegador = propio.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
         try:
             for formato, (w, h) in FORMATOS.items():
-                png, informe = pr.renderizar(navegador, componer(p, rec, datos, formato, prueba), w, h)
+                png, informe = pr.renderizar(navegador, componer(p, rec, datos, formato, prueba, estilo), w, h)
                 control.anotar(f"{formato}-tipografia", informe["fuentes"], "Big Shoulders Display cargada")
                 control.anotar(f"{formato}-nada-cortado", not informe["fuera"], ", ".join(informe["fuera"]))
                 if control.ok or prueba:
@@ -342,8 +372,9 @@ def main(argumentos=None):
     a.add_argument("partido")
     a.add_argument("--salida", default=str(DATOS / "salida" / "previa"))
     a.add_argument("--prueba", action="store_true")
+    a.add_argument("--estilo", choices=ESTILOS, default="cal")
     o = a.parse_args(argumentos)
-    r = generar(pr.leer_json(o.partido), o.salida, o.prueba)
+    r = generar(pr.leer_json(o.partido), o.salida, o.prueba, estilo=o.estilo)
     if r["archivos"]:
         print(("Prueba generada: " if o.prueba else "Imagen lista: ") + ", ".join(r["archivos"].values()))
     if r["motivos"]:
