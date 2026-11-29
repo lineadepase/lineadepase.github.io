@@ -359,6 +359,103 @@ def _ocupar(libre, im, caja):
     libre[crecida] = False
 
 
+AROS_CENTRO_Y, ARO_EXTERIOR = 112, 409   # centro y radio exterior del aro de los nombres
+
+
+def _franja(imagenes, alto, hueco=0.12):
+    """Une los monumentos de un equipo en una sola franja (misma altura, separados)."""
+    piezas = [im.resize((max(1, round(im.width * alto / im.height)), alto), Image.LANCZOS) for im in imagenes]
+    sep = round(alto * hueco)
+    ancho = sum(x.width for x in piezas) + sep * (len(piezas) - 1)
+    franja = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
+    x = 0
+    for pz in piezas:
+        franja.paste(pz, (x, 0), pz); x += pz.width + sep
+    return franja
+
+
+def _curvar(franja, t_fin, t_ini, r0, alto):
+    """Dobla la franja sobre el aro: la base sigue la circunferencia de radio r0 (centro del aro)
+    entre los ángulos t_ini y t_fin (grados), y la altura crece hacia fuera."""
+    src = np.asarray(franja)
+    h_src, w_src = src.shape[:2]
+    lado = 2 * R
+    x, y = np.meshgrid(np.arange(lado) - R + 0.5, np.arange(lado) - R + 0.5)
+    r = np.hypot(x, AROS_CENTRO_Y - y)
+    t = np.degrees(np.arctan2(AROS_CENTRO_Y - y, x))
+    u = (t - t_ini) / (t_fin - t_ini) * (w_src - 1)
+    v = (r0 + alto - r) / alto * (h_src - 1)
+    dentro = (u >= 0) & (u <= w_src - 1) & (v >= 0) & (v <= h_src - 1)
+    ui = np.clip(np.rint(u).astype(int), 0, w_src - 1); vi = np.clip(np.rint(v).astype(int), 0, h_src - 1)
+    out = np.zeros((lado, lado, 4), np.uint8)
+    out[dentro] = src[vi[dentro], ui[dentro]]
+    im = Image.fromarray(out)
+    caja = im.getbbox()
+    if not caja:
+        return None, None
+    return im.crop(caja), (caja[0] - R, caja[1] - R, caja[2] - caja[0], caja[3] - caja[1])
+
+
+def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, control):
+    """Skyline de cada ciudad (todos sus monumentos en una franja) curvado sobre el borde exterior
+    del aro, encima de su nombre. Misma altura y mismo arco, reflejados, a cada lado."""
+    lados = []
+    for signo, e in ((-1, local), (1, visitante)):
+        if not e["monumentos"]:
+            continue
+        tinta = tinta_oscura if contraste(tinta_oscura, e["principal"]) >= contraste("#ffffff", e["principal"]) else "#ffffff"
+        c = contraste(tinta, e["principal"])
+        for m in e["monumentos"]:
+            if m["tintar"]:
+                control.anotar(f"contraste-{m['id']}", c >= config["control"]["contraste_siluetas"], f"{c:.1f}:1")
+        lados.append((signo, e["monumentos"], [_ilustracion(m, tinta) for m in e["monumentos"]]))
+    if not lados:
+        return libre
+    r0 = ARO_EXTERIOR + 2
+    def arco_de(f, alto):
+        return np.degrees(f.width / f.height * alto / (r0 + alto / 3))
+    elegido = None
+    for alto in range(200, 56, -4):                     # misma altura a los dos lados, la mayor que quepa
+        for t_alto in (100, 104, 108, 112, 116, 120):   # arranque junto al cartel del estadio (lado local)
+            intento, copia = [], libre.copy()
+            for signo, ms, ims in lados:
+                puesto = None
+                for n in range(len(ims), 0, -1):        # si no cabe la franja entera, sin el último monumento
+                    franja = _franja(ims[:n], 400)
+                    arco = arco_de(franja, alto)
+                    if t_alto + arco > 168:
+                        continue
+                    if signo < 0:                       # local: de fuera (izquierda) hacia arriba
+                        ini, fin = t_alto + arco, t_alto
+                    else:                               # visitante: de arriba hacia fuera (derecha)
+                        ini, fin = 180 - t_alto, 180 - t_alto - arco
+                    im, caja = _curvar(franja, fin, ini, r0, alto)
+                    if im is None:
+                        continue
+                    fx, fy = (caja[0] + R) // CELDA, (caja[1] + R) // CELDA
+                    msk = _mascara(im, caja[2], caja[3])
+                    trozo = copia[fy:fy + msk.shape[0], fx:fx + msk.shape[1]] if fx >= 0 and fy >= 0 else None
+                    if trozo is not None and trozo.shape == msk.shape and trozo[msk].all():
+                        puesto = (ms[:n], im, caja); break
+                if puesto is None:
+                    break
+                _ocupar(copia, puesto[1], puesto[2])
+                intento.append(puesto)
+            if len(intento) == len(lados):
+                elegido = (intento, copia); break
+        if elegido:
+            break
+    minimo = config["control"]["lado_minimo_monumento"]
+    ok = elegido is not None and all(max(c[2], c[3]) >= minimo for _, _, c in elegido[0])
+    control.anotar("encaje-monumentos-arriba", ok, "" if ok else "el skyline no cabe sobre el aro con tamaño suficiente")
+    if not elegido:
+        return libre
+    for ms, im, caja in elegido[0]:
+        puestas.append({"im": im, "caja": caja, "clase": "monumento", "pendiente": any(m["ruta"] is None for m in ms),
+                        "nombre": " · ".join(m["nombre"] for m in ms)})
+    return elegido[1]
+
+
 def colocar_ilustraciones(local, visitante, estadio, config, control):
     """Coloca estadio y monumentos; los dos lados usan la misma escala en cada altura."""
     libre, _, _ = zonas_libres()
@@ -384,8 +481,9 @@ def colocar_ilustraciones(local, visitante, estadio, config, control):
         puestas.append({"im": im, "caja": caja, "clase": "estadio", "placa": placa, "pendiente": estadio["ruta"] is None, "nombre": estadio["nombre"]})
         _ocupar(libre, im, caja)
 
-    alturas = [("arriba", (-496, -420, -150, -30), (-296, -222), 260), ("abajo", (-496, -6, -318, 214), (-412, 112), 190)]
-    for i, (altura, zona, ancla, ancho_max) in enumerate(alturas):
+    libre = _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, control)
+    alturas = []
+    for i, (altura, zona, ancla, ancho_max) in enumerate(alturas, start=1):
         pareja = []
         for signo, e in ((-1, local), (1, visitante)):
             if i >= len(e["monumentos"]):

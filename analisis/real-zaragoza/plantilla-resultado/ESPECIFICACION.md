@@ -30,7 +30,7 @@ Coordenadas del medallón con el centro en (0, 0) y radio 505.
 2. **Medallón.** Círculo con borde blanco, sombra suave y un filete dorado en la parte baja.
 3. **Mitades.** Izquierda, color del **local**; derecha, color del **visitante**. El Zaragoza va en el lado que le toque. Si los dos colores son casi iguales, el visitante usa su secundario.
 4. **Estadio.** Ilustración del estadio donde se juega, arriba y centrada, y su nombre en una placa azul. Si la tinta no contrasta con las dos mitades, lleva una placa clara detrás.
-5. **Monumentos.** Uno o dos por equipo, **los mismos a cada lado**, de su ciudad, a media altura y abajo. Nunca se repite uno. Se colocan solos donde caben enteros.
+5. **Skyline de cada ciudad.** Uno o dos monumentos por equipo, unidos en una franja que se **curva sobre el borde exterior del aro, encima del nombre** del equipo: la base sigue la circunferencia y la altura crece hacia fuera. Arranca junto al cartel del estadio y baja por el aro; misma altura a los dos lados. Si la franja no cabe entera, se queda sin el último monumento (nunca menos de uno). Nunca se repite uno.
 6. **Aro azul** (`#0d1b3f`) con los **nombres completos** siguiendo la curva, separados por un filete dorado. Un nombre muy largo pasa a dos líneas curvas; no se abrevia.
 7. **Balón** de 32 paneles sombreado por código, en el centro.
 8. **Marcador** grande en azul sobre un halo blanco, con el guion en el centro exacto. Debajo, si procede, «Penaltis 4-3» o «Tras la prórroga».
