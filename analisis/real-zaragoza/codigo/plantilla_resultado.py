@@ -458,35 +458,41 @@ def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, c
     elegido = None
     minimo_alto = config["control"]["lado_minimo_monumento"] * 0.6
     t_cartel = max(T_CARTEL, np.degrees(np.arccos(-(arcos.get("cartel", 184) + 12) / (r0 + 40))))   # el skyline empieza tras el cartel
-    for quitar in range(0, 4):                          # primero bajar la altura; solo si no, quitar monumentos
-        for alto_max in range(220, 40, -4):             # la mayor altura común que quepa
-            intento, copia = [], libre.copy()
-            for lado, ms, ims in lados:
-                n = max(1, len(ims) - quitar)
+    def colocar_lado(lado, ms, ims, copia):
+        """El skyline de un lado, lo más grande que quepa (independiente del otro lado)."""
+        for quitar in range(0, 4):                      # primero bajar la altura; solo si no, quitar monumentos
+            n = max(1, len(ims) - quitar)
+            for alto_max in range(220, 40, -4):
                 arco = max(arcos.get(lado, 0), 20)
                 centro = CENTRO_NOMBRE[lado]
                 ini, fin = centro + arco / 2, max(centro - arco / 2, t_cartel)   # del final del nombre al cartel
                 if lado == "visitante":
-                    ini, fin = 180 - ini, 180 - fin
-                    ini, fin = fin, ini
+                    ini, fin = 180 - fin, 180 - ini
                 largo = np.radians(abs(ini - fin)) * (r0 + alto_max / 3)
                 franja, menor = _franja(ims[:n], largo, alto_max)
                 if menor < 18:
                     break
                 im, caja = _curvar(franja, fin, ini, r0, franja.height)
                 if im is None:
-                    break
+                    continue
                 fx, fy = (caja[0] + R) // CELDA, (caja[1] + R) // CELDA
                 msk = _mascara(im, caja[2], caja[3])
                 trozo = copia[fy:fy + msk.shape[0], fx:fx + msk.shape[1]] if fx >= 0 and fy >= 0 else None
-                if trozo is None or trozo.shape != msk.shape or not trozo[msk].all():
-                    break
-                _ocupar(copia, im, caja)
-                intento.append((ms[:n], im, caja))
-            if len(intento) == len(lados):
-                elegido = (intento, copia); break
-        if elegido:
+                if trozo is not None and trozo.shape == msk.shape and trozo[msk].all():
+                    return ms[:n], im, caja
+            if n == 1:
+                break
+        return None
+
+    copia, intento = libre.copy(), []
+    for lado, ms, ims in lados:
+        puesto = colocar_lado(lado, ms, ims, copia)
+        if puesto is None:
             break
+        _ocupar(copia, puesto[1], puesto[2])
+        intento.append(puesto)
+    if len(intento) == len(lados):
+        elegido = (intento, copia)
     minimo = config["control"]["lado_minimo_monumento"]
     ok = elegido is not None and all(max(c[2], c[3]) >= minimo for _, _, c in elegido[0])
     control.anotar("encaje-monumentos-arriba", ok, "" if ok else "el skyline no cabe sobre el aro con tamaño suficiente")
