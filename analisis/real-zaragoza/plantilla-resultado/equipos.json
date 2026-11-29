@@ -1,5 +1,5 @@
 {
-  "_doc": "Registro único de equipos y estadios. Un recurso solo se usa si tiene archivo, sha256, fuente, licencia o permiso de uso, fecha de consulta y «verificado»: true tras mirarlo. Si falta algo, la imagen no se genera para publicar. Los escudos nunca se generan ni se retocan con IA.",
+  "_doc": "Registro único de equipos y estadios. Un recurso solo se usa si tiene archivo, sha256, fuente, licencia o permiso de uso, fecha de consulta y «verificado»: true tras mirarlo. Si falta algo, la imagen no se genera para publicar. Los escudos nunca se generan ni se retocan con IA. Si un equipo tiene «skyline» verificado, la plantilla usa esa silueta completa sobre su nombre, tal cual, en lugar de los monumentos.",
   "equipos": {
     "real-zaragoza": {
       "nombre": "Real Zaragoza",
@@ -59,7 +59,18 @@
           "tintar": true,
           "nota": "Silueta extraída del cielo de la foto con codigo/ilustraciones_plantilla/silueta.py: fachada con torreones almenados."
         }
-      ]
+      ],
+      "skyline": {
+        "nombre": "Skyline de Zaragoza",
+        "archivo": "recursos/skylines/zaragoza.png",
+        "sha256": "b4c0e900a797da37339d8497f429ac098699932e3fb48ed819817a19ef2fe970",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
     },
     "ad-alcorcon": {
       "nombre": "AD Alcorcón",
@@ -216,7 +227,18 @@
           "tintar": true,
           "nota": "Silueta extraída del cielo de la foto: cuerpo octogonal con linterna y campanario."
         }
-      ]
+      ],
+      "skyline": {
+        "nombre": "Skyline de Majadahonda",
+        "archivo": "recursos/skylines/majadahonda.png",
+        "sha256": "1a73de128b89e126eabdf77fb00496399f17a27f45612c471a49a50da117982b",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
     }
   },
   "estadios": {

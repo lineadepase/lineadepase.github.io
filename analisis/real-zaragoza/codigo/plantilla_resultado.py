@@ -216,6 +216,7 @@ def resolver(p, config, registro, control, prueba):
              "secundario": (colores.get("secundario") if ok else None) or config["colores"]["azul_aro"],
              "escudo": _recurso(ficha.get("escudo"), f"escudo-{lado}", control, prueba)}
         e["candidatos"] = ficha.get("monumentos", [])
+        e["skyline_ficha"] = ficha.get("skyline")
         equipos.append(e)
     local, visitante = equipos
     if distancia_color(local["principal"], visitante["principal"]) < 90:   # mitades casi iguales
@@ -224,6 +225,15 @@ def resolver(p, config, registro, control, prueba):
     usados = set()
     for lado, e in zip(("local", "visitante"), equipos):
         e["monumentos"], pendientes = [], []
+        sk = e.get("skyline_ficha")             # skyline completo de la ciudad: se usa tal cual, en lugar de los monumentos
+        if sk and sk.get("verificado") and sk.get("archivo"):
+            ruta = _recurso(sk, f"skyline-{lado}", control, prueba)
+            if ruta is not None:
+                e["monumentos"] = [{"id": f"skyline-{e['clave']}", "nombre": sk.get("nombre", "Skyline"), "ruta": ruta,
+                                    "tintar": sk.get("tintar", True)}]
+                e["pendientes"] = []
+                control.anotar(f"monumentos-{lado}", True, "skyline de la ciudad")
+                continue
         for m in e["candidatos"]:
             ruta = None
             if m.get("verificado") and m.get("archivo"):
