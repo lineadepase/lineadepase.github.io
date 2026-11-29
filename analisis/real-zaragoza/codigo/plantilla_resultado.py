@@ -421,6 +421,7 @@ def _curvar(franja, t_fin, t_ini, r0, alto):
 
 
 CENTRO_NOMBRE = {"local": 129.5, "visitante": 129.5}    # mitad del arco del nombre, medida en el lado local (grados)
+T_FIN_CINTA = 166                                         # extremo exterior de la cinta del nombre (lado local)
 T_CARTEL = 104                                            # ángulo donde termina el cartel del estadio (lado local)
 
 
@@ -463,9 +464,7 @@ def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, c
         for quitar in range(0, 4):                      # primero bajar la altura; solo si no, quitar monumentos
             n = max(1, len(ims) - quitar)
             for alto_max in range(220, 40, -4):
-                arco = max(arcos.get(lado, 0), 20)
-                centro = CENTRO_NOMBRE[lado]
-                ini, fin = centro + arco / 2, max(centro - arco / 2, t_cartel)   # del final del nombre al cartel
+                ini, fin = T_FIN_CINTA, t_cartel        # toda la cinta del nombre: del cartel al final del recuadro
                 if lado == "visitante":
                     ini, fin = 180 - fin, 180 - ini
                 largo = np.radians(abs(ini - fin)) * (r0 + alto_max / 3)
@@ -525,6 +524,16 @@ def colocar_ilustraciones(local, visitante, estadio, config, control, arcos=None
         caja = None
     ok = caja is not None and caja[3] >= config["control"]["alto_minimo_estadio"]
     control.anotar("encaje-estadio", ok, "" if ok else "la ilustración del estadio no cabe con tamaño suficiente")
+    if caja and placa and estadio["ruta"] is not None:
+        # Ninguna tinta contrasta con las dos mitades: cada mitad del estadio se tiñe con la que mejor
+        # contrasta con su lado (sin placa detrás). El corte coincide con el de las mitades (x = 0).
+        def mejor(e):
+            return max((tinta_oscura, "#ffffff"), key=lambda t: contraste(t, e["principal"]))
+        izq, der = _ilustracion(estadio, mejor(local)), _ilustracion(estadio, mejor(visitante))
+        corte = max(0, min(im.width, round((0 - caja[0]) / caja[2] * im.width)))
+        im = der.copy()
+        im.paste(izq.crop((0, 0, corte, im.height)), (0, 0))
+        placa = False
     if caja:
         puestas.append({"im": im, "caja": caja, "clase": "estadio", "placa": placa, "pendiente": estadio["ruta"] is None, "nombre": estadio["nombre"]})
         _ocupar(libre, im, caja)
