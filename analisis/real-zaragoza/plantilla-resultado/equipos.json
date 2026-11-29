@@ -157,7 +157,18 @@
           "archivo": null,
           "verificado": false
         }
-      ]
+      ],
+      "skyline": {
+        "nombre": "Skyline de Burgos",
+        "archivo": "recursos/skylines/burgos.png",
+        "sha256": "7de3412f6fb345d7cb3260c95f7d3367411c68fcf4fcd2629bab1b5973ed53d8",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
     },
     "cda-aguilas": {
       "nombre": "Águilas FC",
@@ -197,7 +208,18 @@
           "archivo": null,
           "verificado": false
         }
-      ]
+      ],
+      "skyline": {
+        "nombre": "Skyline de Águilas",
+        "archivo": "recursos/skylines/aguilas.png",
+        "sha256": "d8c6cc660b3ba37165a5aa07c7ce2076dd69a907abcc6673277dbfa55d03fa75",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
     },
     "rayo-majadahonda": {
       "nombre": "Rayo Majadahonda",
