@@ -83,6 +83,8 @@ class Base(unittest.TestCase):
             reg["estadios"][clave]["ilustracion"] = _forma(self.dir / f"{clave}.png", "estadio", 420, 170)
         self.registro = reg
         self.partido = copy.deepcopy(ESCENARIOS["referencia-visitante-empate"])
+        self.partido.setdefault("goles", [{"equipo": "local", "jugador": "Esteban Aparicio", "minuto": "41"},
+                                          {"equipo": "visitante", "jugador": "Pau Sans", "minuto": "45+5"}])
         self.publicaciones = self.dir / "publicaciones.json"
 
     def tearDown(self):
@@ -111,7 +113,9 @@ class Publicable(Base):
 
     def test_zaragoza_de_local(self):
         p = {**self.partido, "local": "Real Zaragoza", "visitante": "AD Alcorcón", "goles_local": 2,
-             "goles_visitante": 0, "estadio": "Ibercaja Estadio"}
+             "goles_visitante": 0, "estadio": "Ibercaja Estadio",
+             "goles": [{"equipo": "local", "jugador": "Marco Sangalli", "minuto": "37"},
+                       {"equipo": "local", "jugador": "Edu Espiau", "minuto": "68"}]}
         p["fuentes"] = [{**f, "marcador": "2-0"} for f in p["fuentes"]]
         import datos_plantilla as dp
         original = dp.verificar_con_web
@@ -121,6 +125,10 @@ class Publicable(Base):
         finally:
             dp.verificar_con_web = original
         self.assertTrue(r["publicable"], r["motivos"])
+
+    def test_bloquea_marcador_sin_goleadores(self):
+        p = {**self.partido, "goles": []}
+        self.assertBloqueado(self.generar(p), "goleadores-cuadran")
 
     def test_bloquea_si_no_coincide_con_la_web(self):
         import datos_plantilla as dp

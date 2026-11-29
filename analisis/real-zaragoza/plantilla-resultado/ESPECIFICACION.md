@@ -165,3 +165,9 @@ Requisitos: Python con `pillow`, `numpy`, `pandas` y `playwright` (Chromium; `CH
 - **El partido en cifras**: posesión y tiros bajo el marcador, orientados local/visitante, solo si la ficha del club los publica.
 - **Coincide con la web**: el marcador y los goleadores se comparan con `jornada-N.html`; si no coinciden, la imagen se bloquea.
 - **Textos**: junto a la imagen web se escribe `textos_<partido>.json` con texto alternativo y pie de publicación generados con los mismos datos.
+- **Goleadores obligatorios**: si el marcador tiene goles y no hay goleadores anotados, la imagen se bloquea.
+
+## Jugador del mes (jugador_del_mes.py)
+- Misma puntuación que el jugador del partido, sumada en los partidos de liga del mes y expresada **por 90 minutos**. Solo optan quienes jugaron al menos la mitad de los minutos posibles (180' en un mes de 4 partidos).
+- Salidas: 4:5 (Instagram), 16:9 (web, LinkedIn y Facebook) y `textos_jugador_mes_<mes>.json` con texto alternativo, pie y top 3.
+- Uso: `python3 jugador_del_mes.py 2026-11`. Se genera el día 1 de cada mes con el mes anterior.
