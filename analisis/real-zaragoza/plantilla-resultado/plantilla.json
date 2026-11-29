@@ -34,6 +34,6 @@
     "monumentos_minimos_por_equipo": 1,
     "monumentos_maximos_por_equipo": 4,
     "lado_minimo_monumento": 96,
-    "alto_minimo_estadio": 90
+    "alto_minimo_estadio": 70
   }
 }

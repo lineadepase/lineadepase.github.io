@@ -73,6 +73,8 @@ class Base(unittest.TestCase):
         self.dir = Path(self.tmp.name)
         reg = pr.cargar_equipos()
         zgz, alc = reg["equipos"]["real-zaragoza"], reg["equipos"]["ad-alcorcon"]
+        for ficha in (zgz, alc):                 # las pruebas de monumentos usan equipos sin skyline completo
+            ficha.pop("skyline", None)
         alc["escudo"] = _forma(self.dir / "escudo.png", "escudo", 300, 360)
         for ficha, formas in ((zgz, ("cupula", "puente")), (alc, ("castillo", "torre"))):
             for m, forma in zip(ficha["monumentos"], formas):

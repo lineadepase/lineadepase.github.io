@@ -330,7 +330,7 @@ def zonas_libres():
     r_aro = np.sqrt(x ** 2 + (y - 112) ** 2)
     angulo = np.degrees(np.arctan2(112 - y, x))
     aro = (r_aro >= 310) & (r_aro <= 409) & (angulo >= 12) & (angulo <= 168)
-    cartel = (np.abs(x) <= 218) & (y >= -334) & (y <= -272)
+    cartel = (np.abs(x) <= 184) & (y >= -334) & (y <= -272)
     libre = disco & ~ventana & ~aro & ~cartel & (y < 214)
     return libre, x, y
 
@@ -416,7 +416,7 @@ def _curvar(franja, t_fin, t_ini, r0, alto):
 
 
 CENTRO_NOMBRE = {"local": 129.5, "visitante": 129.5}    # mitad del arco del nombre, medida en el lado local (grados)
-T_CARTEL = 124                                            # ángulo donde termina el cartel del estadio (lado local)
+T_CARTEL = 118                                            # ángulo donde termina el cartel del estadio (lado local)
 
 
 def arcos_de_nombres(informe):
@@ -429,6 +429,8 @@ def arcos_de_nombres(informe):
         else:
             arcos[lado] = max(np.degrees(t.get(f"nombre-{lado}", {}).get("ancho", 0) / 364),
                               np.degrees(t.get(f"nombre-{lado}-2", {}).get("ancho", 0) / 328))
+    est = informe["textos"].get("estadio")
+    arcos["cartel"] = (min(420, est["ancho"] + 32) / 2) if est else 184     # medio ancho del cartel del estadio
     return arcos
 
 
@@ -450,6 +452,7 @@ def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, c
     r0 = ARO_EXTERIOR + 2
     elegido = None
     minimo_alto = config["control"]["lado_minimo_monumento"] * 0.6
+    t_cartel = max(T_CARTEL, np.degrees(np.arccos(-(arcos.get("cartel", 184) + 12) / (r0 + 40))))   # el skyline empieza tras el cartel
     for quitar in range(0, 4):                          # primero bajar la altura; solo si no, quitar monumentos
         for alto_max in range(220, 40, -4):             # la mayor altura común que quepa
             intento, copia = [], libre.copy()
@@ -457,7 +460,7 @@ def _skyline_sobre_aro(libre, local, visitante, puestas, tinta_oscura, config, c
                 n = max(1, len(ims) - quitar)
                 arco = max(arcos.get(lado, 0), 20)
                 centro = CENTRO_NOMBRE[lado]
-                ini, fin = centro + arco / 2, max(centro - arco / 2, T_CARTEL)   # del final del nombre al cartel
+                ini, fin = centro + arco / 2, max(centro - arco / 2, t_cartel)   # del final del nombre al cartel
                 if lado == "visitante":
                     ini, fin = 180 - ini, 180 - fin
                     ini, fin = fin, ini
@@ -504,8 +507,8 @@ def colocar_ilustraciones(local, visitante, estadio, config, control, arcos=None
     placa = estadio["tintar"] and peor(tinta_estadio) < config["control"]["contraste_siluetas"]
     im = _ilustracion(estadio, tinta_oscura if placa or not estadio["tintar"] else tinta_estadio)
     caja = None
-    for ancho in range(400, 120, -8):
-        caja = _colocar(libre, im, ancho, (-225, -486, 225, -332), (0, -405))
+    for ancho in range(300, 120, -8):                   # estadio más estrecho: deja sitio a los skylines
+        caja = _colocar(libre, im, ancho, (-160, -486, 160, -332), (0, -405))
         if caja and caja[3] <= 150:
             break
         caja = None
@@ -773,7 +776,7 @@ window.componer = async () => {{
     for (const id of sueltos) {{ el(id).setAttribute('font-size', menor); informe.textos[id].tamano = menor; informe.textos[id].ancho = corto(el(id)); }}
   }}
   ajustar('estadio', T.estadio, 392, corto);
-  const we = Math.min(420, corto(el('estadio')) + 36);
+  const we = Math.min(420, corto(el('estadio')) + 32);
   const placa = el('cartel-estadio').querySelector('rect'); placa.setAttribute('x', -we / 2); placa.setAttribute('width', we);
   // Marcador: guion en el centro exacto y la misma separación a cada lado
   const g1 = el('goles-local'), g2 = el('goles-visitante'), sep = 31;

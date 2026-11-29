@@ -108,7 +108,18 @@
           "verificado": false,
           "nota": "Pendiente: referencia fotográfica con autor y licencia"
         }
-      ]
+      ],
+      "skyline": {
+        "nombre": "Skyline de Alcorcón",
+        "archivo": "recursos/skylines/alcorcon.png",
+        "sha256": "77740ef230d03a9f292c09c59aec2903bbec0ac50b877dcda8f46ca371137d56",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
     },
     "burgos-cf": {
       "nombre": "Burgos CF",
