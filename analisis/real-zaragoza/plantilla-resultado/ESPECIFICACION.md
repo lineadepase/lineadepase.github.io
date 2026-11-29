@@ -34,7 +34,8 @@ Coordenadas del medallón con el centro en (0, 0) y radio 505.
 6. **Aro azul** (`#0d1b3f`) con los **nombres completos** siguiendo la curva, separados por un filete dorado. Un nombre muy largo pasa a dos líneas curvas; no se abrevia.
 7. **Balón** con el estilo del oficial de las competiciones de la RFEF 2026-27 («Horizonte», el mismo en Primera Federación y en Copa del Rey): blanco, termosellado, con detalles circulares rojos, granates y dorados, dibujado por código y **sin marca ni textos**. Si la RFEF cambia de balón, se cambia el dibujo en `plantilla_arte.balon()`.
 8. **Marcador** grande en azul sobre un halo blanco, con el guion en el centro exacto. Debajo, si procede, «Penaltis 4-3» o «Tras la prórroga».
-9. **Escudos oficiales** a ambos lados, con la misma superficie visible y centros reflejados. Nunca se deforman.
+9. **Goleadores y expulsados** bajo el escudo de su equipo: nombre corto y minuto («Sangalli 37'», «Pau Sans (p) 45+5'»; varios goles del mismo jugador en una línea), y las rojas con un rectángulo rojo delante. Máximo tres líneas por lado («+N más»). Las amarillas no se muestran: no caben sin recargar la imagen.
+10. **Escudos oficiales** a ambos lados, con la misma superficie visible y centros reflejados. Nunca se deforman.
 10. **Franja** con calendario y fecha (DD/MM/AAAA), trofeo y competición, balón y jornada o fase. Los amistosos pueden no tener fase.
 11. **Firma** «Línea de Pase» en Big Shoulders Display 800, color cal `#f4f7f1`, con un trazo naranja `#ff6a2b` (el acento de la web). Solo texto: no se inventa ni se rediseña un logotipo.
 

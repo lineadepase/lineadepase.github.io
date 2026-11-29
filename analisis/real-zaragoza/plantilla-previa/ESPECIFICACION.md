@@ -56,3 +56,16 @@ python analisis/real-zaragoza/codigo/plantilla_previa.py ... --prueba
 - Cada skyline ocupa siempre **su mitad** (local a la izquierda, visitante a la derecha), aunque falte el del rival.
 - En la barra del modelo, el color de un equipo que no se distingue del fondo o del otro equipo se sustituye por gris claro, con el texto en azul marino.
 - Los nombres van en una sola línea; si son largos, se reduce el cuerpo hasta que caben.
+
+## Mapa de publicaciones (resultado y previa)
+
+Cada imagen se adapta a su destino; las plantillas son la pieza principal, no la única:
+
+| Destino | Previa | Resultado |
+|---|---|---|
+| Web (ficha y portada) | 16:9 + artículo con todo el detalle | 16:9 + ficha con alineaciones, tarjetas y estadísticas |
+| Instagram (feed) | 4:5 de portada + carrusel con más datos | 4:5 de portada + carrusel (goles, cifras, clasificación) |
+| Historias | 9:16 (pendiente) | 9:16 (pendiente) |
+| LinkedIn y Facebook | 16:9 | 16:9 |
+
+La imagen principal resume; el detalle completo va en la web y en las imágenes de carrusel.

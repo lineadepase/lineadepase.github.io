@@ -609,6 +609,36 @@ def fecha_corta(fecha):
     return f"{d.day:02d}/{d.month:02d}/{d.year}"
 
 
+def _apellido(nombre):
+    """Nombre corto: completo si es breve («Pau Sans»), si no el apellido («Sangalli»)."""
+    nombre = str(nombre).strip()
+    return nombre if len(nombre) <= 10 else nombre.split()[-1]
+
+
+def _goleadores_svg(p, navy):
+    """Goleadores con su minuto (y expulsados con una tarjeta roja) bajo el escudo de cada equipo.
+    Varios goles del mismo jugador se agrupan: «Espiau 12', 68'». Máximo tres líneas por lado."""
+    filas = []
+    for lado, cx in (("local", -216), ("visitante", 216)):
+        orden, por_jugador = [], {}
+        for g in p.get("goles", []):
+            if g.get("equipo") != lado or not g.get("minuto"):
+                continue
+            nombre = _apellido(g["jugador"]) + (" (p.p.)" if g.get("propia") else "") + (" (p)" if g.get("penalti") else "")
+            if nombre not in por_jugador:
+                orden.append(nombre); por_jugador[nombre] = []
+            por_jugador[nombre].append(f"{g['minuto']}'")
+        lineas = [(f"{n} {', '.join(por_jugador[n])}", False) for n in orden]
+        lineas += [(f"{_apellido(r['jugador'])} {r['minuto']}'", True) for r in p.get("rojas", []) if r.get("equipo") == lado]
+        if len(lineas) > 3:
+            lineas = lineas[:2] + [(f"+{len(lineas) - 2} más", False)]
+        for i, (texto, roja) in enumerate(lineas):
+            marca = '<tspan fill="#e02424" stroke="none">▮ </tspan>' if roja else ""
+            filas.append(f'<text x="{cx}" y="{182 + i * 32}" text-anchor="middle" font-size="29" font-weight="800" fill="#ffffff" '
+                         f'stroke="{navy}" stroke-width="6" paint-order="stroke">{marca}{escape(texto)}</text>')
+    return f'<g id="goleadores">{"".join(filas)}</g>' if filas else ""
+
+
 def _ribetes(local, visitante, grosor=40):
     """Ribete del color secundario en el borde exterior de cada mitad (como el remate de una camiseta),
     para que se vean los dos colores del equipo. Solo si el secundario se distingue del principal."""
@@ -667,6 +697,8 @@ def componer_svg(p, local, visitante, estadio, puestas, config, formato, prueba)
             escudos.append(f'<g id="escudo-{lado}"><circle cx="{cx}" cy="46" r="82" fill="#ffffff" stroke="{navy}" stroke-width="6" stroke-dasharray="14 10"/>'
                            f'<text class="aviso" x="{cx}" y="38" font-size="30" fill="{navy}">Pendiente</text>'
                            f'<text class="aviso" x="{cx}" y="72" font-size="30" fill="{navy}">escudo</text></g>')
+
+    goleadores = _goleadores_svg(p, navy)
 
     nota = ""
     if p.get("penaltis"):
@@ -740,6 +772,7 @@ svg{{display:block}} text{{font-family:'{config['fuentes']['titulos']['familia']
   <text id="goles-visitante" y="128" text-anchor="start">{p['goles_visitante']}</text>
  </g>
  {''.join(escudos)}
+ {goleadores}
  {pildora}
  <g clip-path="url(#disco)">
   <rect x="-{R}" y="228" width="{2 * R}" height="{R}" fill="{navy}"/>
