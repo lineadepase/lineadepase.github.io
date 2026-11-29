@@ -88,10 +88,12 @@
         "fuente": "textos/temas_ilustracion.json (amarillo)"
       },
       "escudo": {
-        "archivo": null,
-        "fuente": "https://www.adalcorcon.com/escudo-alcorcon.png",
-        "verificado": false,
-        "nota": "Localizado en la web oficial el 28/11/2026; descarga pendiente"
+        "archivo": "recursos/escudos/ad-alcorcon.png",
+        "sha256": "82a428363e63586add16038359b69e2314153ea976cbed89b8561206fc7c05c6",
+        "fuente": "https://www.adalcorcon.com/escudo-alcorcon.png (web oficial del club)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
       },
       "monumentos": [
         {
@@ -275,9 +277,14 @@
         "Santo Domingo"
       ],
       "ilustracion": {
-        "archivo": null,
-        "verificado": false,
-        "nota": "Pendiente: referencia fotográfica con autor y licencia"
+        "archivo": "recursos/estadios/santo-domingo.png",
+        "sha256": "57bad990813f749bc2149e9f2d0b528a1a7eacb00a63c18aef7c3e7d24f9d98f",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual."
       }
     },
     "cerro-del-espino": {
