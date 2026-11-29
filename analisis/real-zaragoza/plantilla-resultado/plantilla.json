@@ -25,7 +25,7 @@
     "nombre_dos_lineas": { "max": 40, "min": 30 },
     "marcador": { "max": 232, "min": 150, "min_dos_cifras": 105 },
     "estadio": { "max": 32, "min": 22 },
-    "franja": { "max": 42, "min": 30 }
+    "franja": { "max": 50, "min": 30 }
   },
   "control": {
     "fuentes_minimas": 2,

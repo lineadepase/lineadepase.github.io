@@ -128,11 +128,11 @@ class Publicable(Base):
 
 class Bloqueos(Base):
     def test_registro_real_incompleto_no_genera_imagen(self):
-        # Burgos CF sigue sin escudo verificado en el registro real
-        p = {**self.partido, "local": "Burgos CF", "visitante": "Real Zaragoza", "estadio": "Ibercaja Estadio",
+        # Un rival que aún no está en el registro real no puede generar imagen
+        p = {**self.partido, "local": "Club Deportivo Inventado", "visitante": "Real Zaragoza", "estadio": "Ibercaja Estadio",
              "estadio_confirmado": True}
         r = self.generar(p, registro=pr.cargar_equipos())
-        self.assertBloqueado(r, "escudo-local")
+        self.assertBloqueado(r, "equipo-local")
 
     def test_partido_sin_terminar(self):
         self.assertBloqueado(self.generar({**self.partido, "estado": "en juego"}), "partido-finalizado")

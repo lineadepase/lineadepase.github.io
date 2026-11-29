@@ -310,8 +310,13 @@ def _ilustracion(item, tinta):
     else:
         im = _recortar(Image.open(item["ruta"]))
     if item["tintar"] or item["ruta"] is None:
+        alfa = im.getchannel("A")
+        if luminancia(tinta) > 0.5 and item["ruta"] is not None:
+            # En blanco sobre color, los trazos finos se pierden: se engrosan ligeramente
+            lado = max(3, round(max(im.size) / 450) | 1)
+            alfa = alfa.filter(ImageFilter.MaxFilter(lado))
         liso = Image.new("RGBA", im.size, _hex(tinta) + (255,))
-        liso.putalpha(im.getchannel("A"))
+        liso.putalpha(alfa)
         im = liso
     return im
 
@@ -791,7 +796,7 @@ window.componer = async () => {{
   g1.setAttribute('y', base); g2.setAttribute('y', base);
   // Franja de datos: iconos y textos centrados, con separadores
   const items = [...document.querySelectorAll('#franja .item')];
-  let tam = T.franja.max; const maximo = 742;
+  let tam = T.franja.max; const maximo = 800;
   const medir = () => items.reduce((s, g) => s + 34 + 12 + corto(g.querySelector('text')), 0) + (items.length - 1) * 42;
   items.forEach(g => g.querySelector('text').setAttribute('font-size', tam));
   while (medir() > maximo && tam > 12) {{ tam--; items.forEach(g => g.querySelector('text').setAttribute('font-size', tam)); }}
@@ -999,9 +1004,14 @@ def main(argumentos=None):
     a.add_argument("--texto", help="archivo con el texto de la publicación")
     a.add_argument("--solo-texto", action="store_true", help="comprueba el texto sin generar imágenes")
     a.add_argument("--recursos", nargs=3, metavar=("LOCAL", "VISITANTE", "ESTADIO"), help="recursos que faltan")
+    a.add_argument("--proximos", nargs="*", metavar="RIVAL:SEDE",
+                   help="recursos que faltan para los próximos partidos (datos/entrada/proximos.csv y, si se indican, "
+                        "otros como «Burgos CF:Casa»)")
     a.add_argument("--sustituir", action="store_true", help="rehacer la imagen de un partido ya anotado como publicado")
     a.add_argument("--registrar", choices=["borrador", "programada", "publicada"], help="solo anota la publicación")
     o = a.parse_args(argumentos)
+    if o.proximos is not None:
+        return avisar_proximos(o.proximos)
     if o.recursos:
         faltan = recursos_pendientes(*o.recursos)
         print(*(["Faltan recursos:"] + faltan if faltan else ["Recursos completos"]), sep="\n  ")
@@ -1029,6 +1039,36 @@ def main(argumentos=None):
         return 0
     print("BLOQUEADO: no se genera la imagen.", *r["motivos"], sep="\n  ")
     return 2
+
+
+def avisar_proximos(extra=()):
+    """Para cada próximo partido, qué recursos faltan para poder generar su imagen de resultado."""
+    import csv
+    registro = cargar_equipos()
+    partidos = []
+    ruta = Path(__file__).resolve().parents[1] / "datos" / "entrada" / "proximos.csv"
+    if ruta.exists():
+        with open(ruta, encoding="utf-8") as f:
+            partidos += [(r["fecha"], r["rival"], r["sede"], r["competicion"]) for r in csv.DictReader(f)]
+    for x in extra:
+        rival, _, sede = x.partition(":")
+        partidos.append(("", rival.strip(), (sede or "Casa").strip(), ""))
+    falta_algo = False
+    for fecha, rival, sede, comp in partidos:
+        clave = buscar(registro["equipos"], rival)
+        ficha = registro["equipos"].get(clave, {})
+        if sede == "Casa":
+            local, visitante, estadio = "Real Zaragoza", rival, "Ibercaja Estadio"
+        else:
+            e = registro["estadios"].get(ficha.get("estadio") or "", {})
+            local, visitante, estadio = rival, "Real Zaragoza", e.get("nombre") or f"estadio del {rival}"
+        faltan = recursos_pendientes(local, visitante, estadio)
+        if not (ficha.get("skyline") or {}).get("verificado"):
+            faltan.append(f"skyline-{rival}: sin skyline de la ciudad (pásaselo a Claude)")
+        falta_algo |= bool(faltan)
+        print(f"{fecha} {comp} · {local} – {visitante}".strip(" ·"))
+        print("  " + "\n  ".join(faltan or ["completo"]) + "\n")
+    return 2 if falta_algo else 0
 
 
 if __name__ == "__main__":

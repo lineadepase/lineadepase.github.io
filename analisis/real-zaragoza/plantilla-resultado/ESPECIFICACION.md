@@ -117,7 +117,10 @@ python analisis/real-zaragoza/codigo/plantilla_resultado.py analisis/real-zarago
 # Comprobar el texto de una publicación (en liga, partido.json queda en datos/salida/resultado/)
 … plantilla_resultado.py partido.json --texto pie.txt --solo-texto
 
-# Qué falta para el próximo partido
+# Qué falta para los próximos partidos (proximos.csv y los que se añadan)
+… plantilla_resultado.py --proximos "Burgos CF:Casa"
+
+# Qué falta para un partido concreto
 … plantilla_resultado.py --recursos "Real Zaragoza" "CDA Águilas FC" "Ibercaja Estadio"
 
 # Anotar que ya hay borrador, programación o publicación
@@ -148,5 +151,6 @@ Requisitos: Python con `pillow`, `numpy`, `pandas` y `playwright` (Chromium; `CH
 - Coste por imagen: **0 €**. Césped, balón y composición se hacen en local; no se llama a ningún servicio de IA. Los dos formatos tardan unos segundos.
 - Cada rival nuevo necesita antes escudo, colores, uno o dos monumentos y su estadio. Conviene prepararlos en la semana previa.
 - El césped y el balón son sintéticos: más sobrios que los de la referencia.
-- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (unos 8 px); la 4:5 se lee mejor.
+- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (cuerpo 40, unos 8 px); la 4:5 se lee mejor. Más tamaño ya no cabe en la banda.
+- Cuando una silueta va en blanco sobre el color del equipo, se engrosa ligeramente para que no se pierdan los trazos finos.
 - La verificación de fuentes depende de que quien las anota las haya abierto: el programa comprueba coherencia, no visita las páginas.

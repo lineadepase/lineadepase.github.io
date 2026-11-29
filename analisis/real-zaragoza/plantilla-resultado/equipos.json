@@ -129,17 +129,20 @@
         "Burgos"
       ],
       "ciudad": "Burgos",
-      "estadio": null,
+      "estadio": "el-plantio",
       "colores": {
-        "principal": null,
-        "secundario": null,
-        "verificado": false,
-        "nota": "Pendiente: confirmar equipación con fuente oficial"
+        "principal": "#ffffff",
+        "secundario": "#111111",
+        "verificado": true,
+        "fuente": "Primera equipación 2026/27 blanca con detalles negros (burgoscf.es, 24/06/2026); pantalón negro (futbolme)"
       },
       "escudo": {
-        "archivo": null,
-        "verificado": false,
-        "nota": "Pendiente: recurso oficial"
+        "archivo": "recursos/escudos/burgos-cf.png",
+        "sha256": "dcc6ca5f9331dc0d424965ef7ed08466ed58d219068ccb815c08a392eebda20e",
+        "fuente": "https://statics-maker.llt-services.com/bur/images/2022/11/17/xlarge/52aae538ab986887ff70311a2e762ca0.png (imagen de burgoscf.es)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
       },
       "monumentos": [
         {
@@ -157,24 +160,29 @@
       ]
     },
     "cda-aguilas": {
-      "nombre": "CDA Águilas FC",
+      "nombre": "Águilas FC",
       "alias": [
         "CDA Águilas",
+        "CDA Águilas FC",
+        "Águilas",
         "Águilas FC",
-        "Águilas"
+        "Águilas Fútbol Club"
       ],
       "ciudad": "Águilas",
-      "estadio": null,
+      "estadio": "el-rubial",
       "colores": {
-        "principal": null,
-        "secundario": null,
-        "verificado": false,
-        "nota": "Pendiente: confirmar equipación con fuente oficial"
+        "principal": "#005095",
+        "secundario": "#ffffff",
+        "verificado": true,
+        "fuente": "Escudo oficial (azul #005095) y equipación titular blanquiazul con pantalón azul (es.wikipedia.org/wiki/Águilas_FC)"
       },
       "escudo": {
-        "archivo": null,
-        "verificado": false,
-        "nota": "Pendiente: recurso oficial"
+        "archivo": "recursos/escudos/aguilas-fc.png",
+        "sha256": "437f9dd790cfa5f0583105fb6ed735a93941de148dfe4634a110e06d97dff6d1",
+        "fuente": "https://www.aguilasfc.es/aguilasfc/assets/images/logo.svg (web oficial; se usa solo el escudo, sin el rótulo)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
       },
       "monumentos": [
         {
@@ -296,6 +304,28 @@
         "archivo": null,
         "verificado": false,
         "nota": "Pendiente"
+      }
+    },
+    "el-rubial": {
+      "nombre": "Estadio Centenario El Rubial",
+      "alias": [
+        "El Rubial"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: silueta"
+      }
+    },
+    "el-plantio": {
+      "nombre": "Estadio Municipal de El Plantío",
+      "alias": [
+        "El Plantío"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: silueta"
       }
     }
   }
