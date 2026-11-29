@@ -282,6 +282,28 @@
         "tintar": true,
         "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
       }
+    },
+    "real-madrid-castilla": {
+      "nombre": "Real Madrid Castilla",
+      "alias": [
+        "Castilla",
+        "Real Madrid B",
+        "RM Castilla"
+      ],
+      "ciudad": "Madrid",
+      "estadio": "alfredo-di-stefano",
+      "colores": {
+        "principal": null,
+        "secundario": null,
+        "verificado": false,
+        "nota": "Pendiente: confirmar equipación con fuente oficial"
+      },
+      "escudo": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: escudo oficial del Real Madrid a color (la web oficial solo ofrece un fondo decorativo recortado)"
+      },
+      "monumentos": []
     }
   },
   "estadios": {
@@ -373,6 +395,23 @@
         "lat": 42.344,
         "lon": -3.6969,
         "nota": "coordenadas aproximadas de Burgos; solo para la previsión del tiempo"
+      }
+    },
+    "alfredo-di-stefano": {
+      "nombre": "Estadio Alfredo Di Stéfano",
+      "alias": [
+        "Alfredo Di Stéfano",
+        "Di Stéfano"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: silueta"
+      },
+      "coordenadas": {
+        "lat": 40.481,
+        "lon": -3.617,
+        "nota": "coordenadas aproximadas de Valdebebas (Madrid); solo para la previsión del tiempo"
       }
     }
   }
