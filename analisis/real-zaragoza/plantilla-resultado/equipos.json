@@ -297,6 +297,11 @@
         "verificado": true,
         "tintar": true,
         "nota": "Se usa tal cual. Sustituye al dibujo hecho a partir de la foto de Commons."
+      },
+      "coordenadas": {
+        "lat": 41.6488,
+        "lon": -0.8891,
+        "nota": "coordenadas aproximadas de Zaragoza; solo para la previsión del tiempo"
       }
     },
     "santo-domingo": {
@@ -315,6 +320,11 @@
         "verificado": true,
         "tintar": true,
         "nota": "Se usa tal cual."
+      },
+      "coordenadas": {
+        "lat": 40.3456,
+        "lon": -3.8249,
+        "nota": "coordenadas aproximadas de Alcorcón; solo para la previsión del tiempo"
       }
     },
     "cerro-del-espino": {
@@ -326,6 +336,11 @@
         "archivo": null,
         "verificado": false,
         "nota": "Pendiente"
+      },
+      "coordenadas": {
+        "lat": 40.4729,
+        "lon": -3.872,
+        "nota": "coordenadas aproximadas de Majadahonda; solo para la previsión del tiempo"
       }
     },
     "el-rubial": {
@@ -337,6 +352,11 @@
         "archivo": null,
         "verificado": false,
         "nota": "Pendiente: silueta"
+      },
+      "coordenadas": {
+        "lat": 37.4063,
+        "lon": -1.5829,
+        "nota": "coordenadas aproximadas de Águilas; solo para la previsión del tiempo"
       }
     },
     "el-plantio": {
@@ -348,6 +368,11 @@
         "archivo": null,
         "verificado": false,
         "nota": "Pendiente: silueta"
+      },
+      "coordenadas": {
+        "lat": 42.344,
+        "lon": -3.6969,
+        "nota": "coordenadas aproximadas de Burgos; solo para la previsión del tiempo"
       }
     }
   }

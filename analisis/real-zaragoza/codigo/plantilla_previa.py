@@ -78,11 +78,93 @@ def forma(registro, equipo, n=5):
     return ["V" if a > b else "E" if a == b else "D" for _, a, b in partidos[-n:]]
 
 
+SIMULACION = PROYECTO.parent / "grupo2-simulacion"
+
+
+def modelo(registro, local, visitante):
+    """Probabilidades 1X2 del modelo de Línea de Pase (simulación del grupo 2) para este partido."""
+    ruta = SIMULACION / "datos" / "salida" / "partidos_zaragoza.csv"
+    if not ruta.exists():
+        return None
+    for f in _csv(ruta):
+        if _mismo(registro, f["local"], local) and _mismo(registro, f["visitante"], visitante):
+            tras = None
+            try:
+                import json
+                tras = json.load(open(SIMULACION / "documentacion" / "validacion.json", encoding="utf-8")).get("tras_jornada")
+            except Exception:
+                pass
+            return {"local": float(f["victoria_local"]), "empate": float(f["empate"]),
+                    "visitante": float(f["victoria_visitante"]), "tras": tras}
+    return None
+
+
 def fila_clasificacion(registro, tabla, equipo):
     for f in tabla:
         if _mismo(registro, equipo, f["equipo"]):
             return f
     return None
+
+
+# ---------------------------------------------------------------- tiempo
+
+CIELOS = {0: "sol", 1: "sol", 2: "nubes", 3: "nubes", 45: "niebla", 48: "niebla"}
+
+
+def _cielo(codigo):
+    if codigo in CIELOS:
+        return CIELOS[codigo]
+    if codigo >= 95:
+        return "tormenta"
+    if codigo >= 71 and codigo <= 86:
+        return "nieve"
+    if codigo >= 51:
+        return "lluvia"
+    return "nubes"
+
+
+def prevision(p, registro):
+    """Tiempo a la hora del partido: el que venga en el JSON («tiempo») o la previsión de Open-Meteo para
+    las coordenadas del estadio. Devuelve None si no hay hora, coordenadas o respuesta."""
+    if p.get("tiempo"):
+        t = dict(p["tiempo"])
+        t.setdefault("cielo", _cielo(int(t.get("codigo", 3))))
+        return t
+    clave = pr.buscar(registro["estadios"], p.get("estadio", ""))
+    c = (registro["estadios"].get(clave) or {}).get("coordenadas")
+    if not c or not p.get("hora"):
+        return None
+    import json
+    import urllib.request
+    url = ("https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&timezone=Europe%2FMadrid"
+           "&hourly=temperature_2m,precipitation_probability,weather_code&start_date={f}&end_date={f}").format(
+        lat=c["lat"], lon=c["lon"], f=p["fecha"])
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "LineaDePase/1.0"}), timeout=20) as r:
+            h = json.load(r)["hourly"]
+        i = h["time"].index(f'{p["fecha"]}T{p["hora"][:2]}:00')
+        return {"temperatura": round(h["temperature_2m"][i]), "lluvia": h["precipitation_probability"][i],
+                "cielo": _cielo(h["weather_code"][i]), "fuente": "Open-Meteo"}
+    except Exception:
+        return None
+
+
+ICONOS = {
+    "sol": '<circle cx="20" cy="20" r="8" fill="#ffb020"/><g stroke="#ffb020" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g>',
+    "nubes": '<path d="M11 30h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#9aa3b2"/>',
+    "lluvia": '<path d="M11 24h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#7d8aa0"/><g stroke="#3b82f6" stroke-width="3" stroke-linecap="round"><path d="M14 29l-2 6M21 29l-2 6M28 29l-2 6"/></g>',
+    "tormenta": '<path d="M11 24h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#5b6577"/><path d="M21 25l-5 8h5l-3 6 8-10h-5l3-4z" fill="#ffb020"/>',
+    "nieve": '<path d="M11 24h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#9aa3b2"/><g fill="#9ec5ff"><circle cx="14" cy="32" r="2.5"/><circle cx="21" cy="35" r="2.5"/><circle cx="28" cy="32" r="2.5"/></g>',
+    "niebla": '<g stroke="#9aa3b2" stroke-width="3.5" stroke-linecap="round"><path d="M6 14h28M4 21h32M6 28h28"/></g>',
+}
+
+
+def _tiempo_html(t):
+    if not t:
+        return ""
+    lluvia = f' · {t["lluvia"]} % lluvia' if t.get("lluvia") is not None else ""
+    return (f'<span class="tiempo"><svg viewBox="0 0 40 40">{ICONOS.get(t["cielo"], ICONOS["nubes"])}</svg>'
+            f'{t["temperatura"]} °C{lluvia}</span>')
 
 
 # ---------------------------------------------------------------- recursos
@@ -140,11 +222,23 @@ def _fecha_larga(p):
     return f"{DIAS[d.weekday()]} {d.day} {MESES[d.month - 1]}", p.get("hora")
 
 
+def _modelo_html(m, L, V):
+    if not m:
+        return ""
+    pl, pe, pv = (round(m[k] * 100) for k in ("local", "empate", "visitante"))
+    tras = f" · TRAS LA J{m['tras']}" if m.get("tras") else ""
+    return (f'<div class="modelo"><div class="mtit">SEGÚN EL MODELO DE LÍNEA DE PASE{tras}</div>'
+            f'<div class="barra"><span style="flex:{pl};background:{L["color"]}">{pl} %</span>'
+            f'<span style="flex:{pe};background:#9aa3b2">{pe} %</span>'
+            f'<span style="flex:{pv};background:{V["color"]}">{pv} %</span></div>'
+            f'<div class="mley"><span>GANA {escape(L["nombre"].upper())}</span><span>EMPATE</span><span>GANA {escape(V["nombre"].upper())}</span></div></div>')
+
+
 def _cuadros(res):
     return "".join(f'<span class="r r{x}">{x}</span>' for x in res) or '<span class="sin">—</span>'
 
 
-def componer(p, rec, datos, formato, prueba):
+def componer(p, rec, datos, formato, prueba, estilo="noche"):
     ancho, alto = FORMATOS[formato]
     config = pr.cargar_config()
     dia, hora = _fecha_larga(p)
@@ -164,7 +258,8 @@ def componer(p, rec, datos, formato, prueba):
     sky_l = f'<img class="sky izq" src="{L["skyline"]}" alt="">' if L["skyline"] else ""
     sky_v = f'<img class="sky der" src="{V["skyline"]}" alt="">' if V["skyline"] else ""
     estadio_img = f'<img class="estadio" src="{rec["estadio"]["imagen"]}" alt="">' if rec["estadio"]["imagen"] else ""
-    tv = f' · {escape(p["tv"].upper())}' if p.get("tv") else ""
+    tv = (f'<span class="tv"><svg viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/>'
+          f'<path d="M14 36h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>{escape(p["tv"].upper())}</span>') if p.get("tv") else ""
     dato = escape(p.get("dato_clave") or "")
     marca_prueba = '<div class="prueba">PRUEBA · NO PUBLICAR</div>' if prueba else ""
     tras = datos["tras_jornada"]
@@ -175,7 +270,9 @@ def componer(p, rec, datos, formato, prueba):
       <div class="fila"><b>{pos(dl["tabla"])}</b><span class="mid">CLASIFICACIÓN</span><b>{pos(dv["tabla"])}</b></div>
       <div class="fila"><span class="forma">{_cuadros(dl["forma"])}</span><span class="mid">ÚLTIMOS 5</span><span class="forma">{_cuadros(dv["forma"])}</span></div>
       <div class="fila"><b>{goles(dl["tabla"])}</b><span class="mid">GOLES</span><b>{goles(dv["tabla"])}</b></div>
+      {_modelo_html(datos.get("modelo"), L, V)}
     </div>
+    {f'<div class="pregunta">{escape(p["pregunta"])}</div>' if p.get("pregunta") else ''}
     {f'<div class="dato"><span class="etq">EL DATO</span><p>{dato}</p></div>' if dato else ''}"""
 
     duelo = f"""
@@ -192,7 +289,8 @@ def componer(p, rec, datos, formato, prueba):
       <div class="linea"><span class="pill">PREVIA</span><span class="fase">{escape(fase)}</span></div>
       <div class="cuando">{dia}{f' <span class="hora">· {escape(hora)}</span>' if hora else ''}</div>
       {'' if hora else '<div class="sinhora">HORA POR CONFIRMAR</div>'}
-      <div class="donde">{escape(rec["estadio"]["nombre"].upper())}{tv}</div>
+      <div class="donde">{escape(rec["estadio"]["nombre"].upper())}</div>
+      <div class="extras">{tv}{_tiempo_html(datos.get("tiempo"))}</div>
     </div>"""
 
     pie = '<div class="pie"><span class="firma">Línea de Pase</span><span class="web">lineadepase.com</span></div>'
@@ -218,6 +316,8 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .hora{{color:{COL["senal"]}}}
 .sinhora{{font-weight:800;letter-spacing:2px;color:{COL["senal"]}}}
 .cuando{{white-space:nowrap}}
+.extras{{display:flex;gap:28px;align-items:center;font-weight:800;letter-spacing:1px}}
+.extras span{{display:inline-flex;align-items:center;gap:10px}} .extras svg{{width:1.3em;height:1.3em}}
 .donde{{font-weight:700;letter-spacing:1.5px;color:{COL["suave"]}}}
 .duelo{{position:relative}}
 .estadio{{position:absolute;left:50%;transform:translateX(-50%);opacity:.13}}
@@ -239,6 +339,13 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .forma{{display:flex;justify-content:center;gap:8px}}
 .r{{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;color:#fff;font-weight:900}}
 .rV{{background:{COL["V"]}}} .rE{{background:{COL["E"]}}} .rD{{background:{COL["D"]}}}
+.modelo{{padding:14px 0 10px;border-top:3px solid {COL["marino"]}}}
+.mtit{{text-align:center;font-weight:800;letter-spacing:2px;color:{COL["suave"]}}}
+.barra{{display:flex;gap:4px;margin:10px 0 6px;border-radius:10px;overflow:hidden}}
+.barra span{{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;min-width:60px;text-shadow:0 1px 2px rgba(0,0,0,.35)}}
+.mley{{display:grid;grid-template-columns:1fr auto 1fr;font-weight:800;letter-spacing:1px;color:{COL["suave"]}}}
+.mley span:last-child{{text-align:right}}
+.pregunta{{position:relative;z-index:2;font-weight:900;text-align:center;line-height:1.05}}
 .dato{{position:relative;z-index:2;background:{COL["marino"]};color:#fff;border-radius:18px;border-left:12px solid {COL["senal"]}}}
 .dato .etq{{font-weight:900;letter-spacing:2px;color:{COL["senal"]}}}
 .dato p{{font-weight:700;line-height:1.1}}
@@ -246,29 +353,62 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .firma{{font-weight:800;color:{COL["marino"]};border-bottom:5px solid {COL["senal"]};line-height:1}}
 .web{{font-weight:700;color:{COL["suave"]};letter-spacing:1px}}
 {_css_vertical() if formato == "vertical" else _css_web()}
+{_css_estilo(estilo, L, V)}
 </style></head><body>{marca_prueba}{cuerpo}
-<script>window.componer=()=>{{const fuera=[...document.querySelectorAll('.nom,.dato p,.cuando,.panel')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
+<script>window.componer=()=>{{const fuera=[...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
 return {{fuentes:[700,800,900].every(p=>document.fonts.check(`${{p}} 40px 'Big Shoulders Display'`)),fuera}}}}</script></body></html>"""
+
+
+ESTILOS = ("cal", "noche", "duelo")
+
+
+def _css_estilo(estilo, L, V):
+    """Variantes visuales de la previa sobre la misma composición."""
+    if estilo == "noche":
+        return f"""
+body{{background:radial-gradient(120% 80% at 50% 35%,#16295c 0%,{COL["marino"]} 55%,#060d22 100%);color:#fff}}
+body::before{{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px)}}
+body::after{{background:{COL["senal"]}}}
+.fase,.donde,.web{{color:#aab4c8}} .cuando{{color:#fff}}
+.estadio{{filter:invert(1);opacity:.10}}
+.sky{{filter:brightness(0) invert(1);opacity:.92}}
+.skylines::after{{background:{COL["senal"]}}}
+.nom{{background:rgba(13,27,63,.7);color:#fff}}
+.panel{{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid rgba(255,255,255,.14)}}
+.cab{{color:#fff;border-bottom-color:{COL["senal"]}}} .fila{{border-bottom-color:rgba(255,255,255,.12)}} .fila b{{color:#fff}} .mid{{color:#aab4c8}}
+.dato{{background:{COL["senal"]};border-left-color:#fff}} .dato .etq{{color:{COL["marino"]}}}
+.firma{{color:#fff}} .pregunta{{color:#fff}}
+.modelo{{border-top-color:{COL["senal"]}}} .mtit,.mley{{color:#aab4c8}}"""
+    if estilo == "duelo":
+        cl, cv = L["color"], V["color"]
+        return f"""
+body{{background:linear-gradient(105deg,{cl}22 0 49.8%,{cv}22 50.2% 100%),{COL["cal"]}}}
+body::after{{background:linear-gradient(90deg,{cl} 0 50%,{cv} 50% 100%);height:18px}}
+.vs{{color:#fff;background:{COL["senal"]};border-radius:50%;line-height:1;padding:.18em .22em;box-shadow:0 8px 24px rgba(255,106,43,.45)}}
+.skylines::after{{background:linear-gradient(90deg,{cl} 0 50%,{cv} 50% 100%)}}"""
+    return ""
 
 
 def _css_vertical():
     return """
 .cabecera{position:absolute;left:64px;right:64px;top:62px}
 .pill{font-size:34px} .fase{font-size:32px}
-.cuando{font-size:118px;margin-top:22px} .sinhora{font-size:34px;margin-top:4px} .donde{font-size:30px;margin-top:6px}
-.duelo{position:absolute;left:0;right:0;top:370px;height:430px}
+.cuando{font-size:118px;margin-top:22px} .sinhora{font-size:34px;margin-top:4px} .donde{font-size:30px;margin-top:6px} .extras{font-size:30px;margin-top:8px}
+.duelo{position:absolute;left:0;right:0;top:390px;height:370px}
 .estadio{top:0;width:760px}
-.skylines{bottom:0;height:200px} .sky{width:540px;height:200px}
+.skylines{bottom:0;height:180px} .sky{width:540px;height:180px}
 .eq{top:46px;width:420px} .eq.izq{left:30px} .eq.der{right:30px}
 .escudo{width:230px;height:250px} .escudo.hueco{width:230px;height:230px;font-size:26px;margin:0 auto}
 .nom{font-size:46px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
 .vs{left:50%;top:120px;transform:translateX(-50%);font-size:110px}
-.panel{position:absolute;left:64px;right:64px;top:836px;padding:6px 26px}
-.cab{font-size:30px;padding:14px 0 12px} .fila{padding:14px 0} .fila b{font-size:38px} .mid{font-size:22px;padding:0 14px}
-.r{width:38px;height:38px;font-size:24px}
-.dato{position:absolute;left:64px;right:64px;top:1128px;padding:16px 26px}
-.dato .etq{font-size:24px} .dato p{font-size:32px;margin-top:4px}
-.pie{position:absolute;left:64px;right:64px;bottom:28px} .firma{font-size:44px} .web{font-size:26px}
+.panel{position:absolute;left:64px;right:64px;top:782px;padding:4px 26px}
+.cab{font-size:28px;padding:10px 0 8px} .fila{padding:8px 0} .fila b{font-size:34px} .mid{font-size:20px;padding:0 14px}
+.mtit{font-size:20px} .barra span{font-size:24px;height:38px} .mley{font-size:18px}
+.pregunta{position:absolute;left:64px;right:64px;top:1150px;font-size:36px}
+.r{width:34px;height:34px;font-size:22px}
+.dato{position:absolute;left:64px;right:64px;top:1206px;padding:10px 24px}
+.dato .etq{font-size:20px} .dato p{font-size:26px;margin-top:2px}
+.pie{position:absolute;left:64px;right:64px;bottom:14px} .firma{font-size:36px} .web{font-size:24px}
 """
 
 
@@ -278,7 +418,7 @@ def _css_web():
 .colB{position:absolute;left:1060px;top:0;width:860px;height:1080px}
 .cabecera{position:absolute;left:72px;right:40px;top:64px}
 .pill{font-size:34px} .fase{font-size:32px}
-.cuando{font-size:124px;margin-top:20px} .sinhora{font-size:36px;margin-top:4px} .donde{font-size:32px;margin-top:6px}
+.cuando{font-size:124px;margin-top:20px} .sinhora{font-size:36px;margin-top:4px} .donde{font-size:32px;margin-top:6px} .extras{font-size:32px;margin-top:10px}
 .duelo{position:absolute;left:0;right:0;top:400px;height:620px}
 .estadio{top:10px;width:820px}
 .skylines{bottom:20px;height:230px} .sky{width:520px;height:230px}
@@ -286,18 +426,20 @@ def _css_web():
 .escudo{width:250px;height:270px} .escudo.hueco{width:250px;height:250px;font-size:28px;margin:0 auto}
 .nom{font-size:48px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
 .vs{left:50%;top:160px;transform:translateX(-50%);font-size:120px}
-.panel{position:absolute;left:20px;right:72px;top:120px;padding:8px 28px}
-.cab{font-size:30px;padding:16px 0 14px} .fila{padding:22px 0} .fila b{font-size:42px} .mid{font-size:22px;padding:0 14px}
+.panel{position:absolute;left:20px;right:72px;top:90px;padding:6px 28px}
+.cab{font-size:30px;padding:14px 0 12px} .fila{padding:14px 0} .fila b{font-size:40px} .mid{font-size:22px;padding:0 14px}
+.mtit{font-size:22px} .barra span{font-size:28px;height:46px} .mley{font-size:20px}
+.pregunta{position:absolute;left:20px;right:72px;top:600px;font-size:44px}
 .r{width:42px;height:42px;font-size:26px}
-.dato{position:absolute;left:20px;right:72px;top:640px;padding:22px 30px}
-.dato .etq{font-size:26px} .dato p{font-size:36px;margin-top:6px}
+.dato{position:absolute;left:20px;right:72px;top:800px;padding:16px 28px}
+.dato .etq{font-size:22px} .dato p{font-size:30px;margin-top:4px}
 .pie{position:absolute;left:20px;right:72px;bottom:56px} .firma{font-size:48px} .web{font-size:28px}
 """
 
 
 # ---------------------------------------------------------------- generación
 
-def generar(p, salida, prueba=False, registro=None, navegador=None):
+def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noche"):
     registro = registro or pr.cargar_equipos()
     control = pr.Control()
     for k in ("fecha", "competicion", "local", "visitante", "estadio"):
@@ -307,7 +449,10 @@ def generar(p, salida, prueba=False, registro=None, navegador=None):
     control.anotar("dato-clave", bool(p.get("dato_clave")) or prueba, "" if p.get("dato_clave") else "falta el dato clave")
     rec = recursos(p, registro, control, prueba)
     tras, tabla = clasificacion()
-    datos = {"tras_jornada": tras}
+    datos = {"tras_jornada": tras, "tiempo": prevision(p, registro), "modelo": modelo(registro, p["local"], p["visitante"])}
+    control.anotar("modelo", True, "probabilidades incluidas" if datos["modelo"] else "el modelo no tiene este partido: la previa sale sin probabilidades")
+    control.anotar("pregunta", bool(p.get("pregunta")) or prueba, "" if p.get("pregunta") else "falta la pregunta de la previa")
+    control.anotar("tiempo", True, "previsión incluida" if datos["tiempo"] else "sin previsión (aún lejos, sin hora o servicio no disponible): la previa sale sin el tiempo")
     for lado in ("local", "visitante"):
         datos[lado] = {"tabla": fila_clasificacion(registro, tabla, p[lado]), "forma": forma(registro, p[lado])}
         control.anotar(f"clasificacion-{lado}", datos[lado]["tabla"] is not None or p["competicion"].lower().startswith("copa"),
@@ -323,7 +468,7 @@ def generar(p, salida, prueba=False, registro=None, navegador=None):
             navegador = propio.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
         try:
             for formato, (w, h) in FORMATOS.items():
-                png, informe = pr.renderizar(navegador, componer(p, rec, datos, formato, prueba), w, h)
+                png, informe = pr.renderizar(navegador, componer(p, rec, datos, formato, prueba, estilo), w, h)
                 control.anotar(f"{formato}-tipografia", informe["fuentes"], "Big Shoulders Display cargada")
                 control.anotar(f"{formato}-nada-cortado", not informe["fuera"], ", ".join(informe["fuera"]))
                 if control.ok or prueba:
@@ -342,8 +487,9 @@ def main(argumentos=None):
     a.add_argument("partido")
     a.add_argument("--salida", default=str(DATOS / "salida" / "previa"))
     a.add_argument("--prueba", action="store_true")
+    a.add_argument("--estilo", choices=ESTILOS, default="noche")
     o = a.parse_args(argumentos)
-    r = generar(pr.leer_json(o.partido), o.salida, o.prueba)
+    r = generar(pr.leer_json(o.partido), o.salida, o.prueba, estilo=o.estilo)
     if r["archivos"]:
         print(("Prueba generada: " if o.prueba else "Imagen lista: ") + ", ".join(r["archivos"].values()))
     if r["motivos"]:
