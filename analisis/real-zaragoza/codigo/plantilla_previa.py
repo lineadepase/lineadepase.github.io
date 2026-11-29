@@ -85,6 +85,67 @@ def fila_clasificacion(registro, tabla, equipo):
     return None
 
 
+# ---------------------------------------------------------------- tiempo
+
+CIELOS = {0: "sol", 1: "sol", 2: "nubes", 3: "nubes", 45: "niebla", 48: "niebla"}
+
+
+def _cielo(codigo):
+    if codigo in CIELOS:
+        return CIELOS[codigo]
+    if codigo >= 95:
+        return "tormenta"
+    if codigo >= 71 and codigo <= 86:
+        return "nieve"
+    if codigo >= 51:
+        return "lluvia"
+    return "nubes"
+
+
+def prevision(p, registro):
+    """Tiempo a la hora del partido: el que venga en el JSON («tiempo») o la previsión de Open-Meteo para
+    las coordenadas del estadio. Devuelve None si no hay hora, coordenadas o respuesta."""
+    if p.get("tiempo"):
+        t = dict(p["tiempo"])
+        t.setdefault("cielo", _cielo(int(t.get("codigo", 3))))
+        return t
+    clave = pr.buscar(registro["estadios"], p.get("estadio", ""))
+    c = (registro["estadios"].get(clave) or {}).get("coordenadas")
+    if not c or not p.get("hora"):
+        return None
+    import json
+    import urllib.request
+    url = ("https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&timezone=Europe%2FMadrid"
+           "&hourly=temperature_2m,precipitation_probability,weather_code&start_date={f}&end_date={f}").format(
+        lat=c["lat"], lon=c["lon"], f=p["fecha"])
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "LineaDePase/1.0"}), timeout=20) as r:
+            h = json.load(r)["hourly"]
+        i = h["time"].index(f'{p["fecha"]}T{p["hora"][:2]}:00')
+        return {"temperatura": round(h["temperature_2m"][i]), "lluvia": h["precipitation_probability"][i],
+                "cielo": _cielo(h["weather_code"][i]), "fuente": "Open-Meteo"}
+    except Exception:
+        return None
+
+
+ICONOS = {
+    "sol": '<circle cx="20" cy="20" r="8" fill="#ffb020"/><g stroke="#ffb020" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g>',
+    "nubes": '<path d="M11 30h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#9aa3b2"/>',
+    "lluvia": '<path d="M11 24h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#7d8aa0"/><g stroke="#3b82f6" stroke-width="3" stroke-linecap="round"><path d="M14 29l-2 6M21 29l-2 6M28 29l-2 6"/></g>',
+    "tormenta": '<path d="M11 24h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#5b6577"/><path d="M21 25l-5 8h5l-3 6 8-10h-5l3-4z" fill="#ffb020"/>',
+    "nieve": '<path d="M11 24h19a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0 0 15z" fill="#9aa3b2"/><g fill="#9ec5ff"><circle cx="14" cy="32" r="2.5"/><circle cx="21" cy="35" r="2.5"/><circle cx="28" cy="32" r="2.5"/></g>',
+    "niebla": '<g stroke="#9aa3b2" stroke-width="3.5" stroke-linecap="round"><path d="M6 14h28M4 21h32M6 28h28"/></g>',
+}
+
+
+def _tiempo_html(t):
+    if not t:
+        return ""
+    lluvia = f' · {t["lluvia"]} % lluvia' if t.get("lluvia") is not None else ""
+    return (f'<span class="tiempo"><svg viewBox="0 0 40 40">{ICONOS.get(t["cielo"], ICONOS["nubes"])}</svg>'
+            f'{t["temperatura"]} °C{lluvia}</span>')
+
+
 # ---------------------------------------------------------------- recursos
 
 def _data(im):
@@ -164,7 +225,8 @@ def componer(p, rec, datos, formato, prueba, estilo="cal"):
     sky_l = f'<img class="sky izq" src="{L["skyline"]}" alt="">' if L["skyline"] else ""
     sky_v = f'<img class="sky der" src="{V["skyline"]}" alt="">' if V["skyline"] else ""
     estadio_img = f'<img class="estadio" src="{rec["estadio"]["imagen"]}" alt="">' if rec["estadio"]["imagen"] else ""
-    tv = f' · {escape(p["tv"].upper())}' if p.get("tv") else ""
+    tv = (f'<span class="tv"><svg viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/>'
+          f'<path d="M14 36h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>{escape(p["tv"].upper())}</span>') if p.get("tv") else ""
     dato = escape(p.get("dato_clave") or "")
     marca_prueba = '<div class="prueba">PRUEBA · NO PUBLICAR</div>' if prueba else ""
     tras = datos["tras_jornada"]
@@ -192,7 +254,8 @@ def componer(p, rec, datos, formato, prueba, estilo="cal"):
       <div class="linea"><span class="pill">PREVIA</span><span class="fase">{escape(fase)}</span></div>
       <div class="cuando">{dia}{f' <span class="hora">· {escape(hora)}</span>' if hora else ''}</div>
       {'' if hora else '<div class="sinhora">HORA POR CONFIRMAR</div>'}
-      <div class="donde">{escape(rec["estadio"]["nombre"].upper())}{tv}</div>
+      <div class="donde">{escape(rec["estadio"]["nombre"].upper())}</div>
+      <div class="extras">{tv}{_tiempo_html(datos.get("tiempo"))}</div>
     </div>"""
 
     pie = '<div class="pie"><span class="firma">Línea de Pase</span><span class="web">lineadepase.com</span></div>'
@@ -218,6 +281,8 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .hora{{color:{COL["senal"]}}}
 .sinhora{{font-weight:800;letter-spacing:2px;color:{COL["senal"]}}}
 .cuando{{white-space:nowrap}}
+.extras{{display:flex;gap:28px;align-items:center;font-weight:800;letter-spacing:1px}}
+.extras span{{display:inline-flex;align-items:center;gap:10px}} .extras svg{{width:1.3em;height:1.3em}}
 .donde{{font-weight:700;letter-spacing:1.5px;color:{COL["suave"]}}}
 .duelo{{position:relative}}
 .estadio{{position:absolute;left:50%;transform:translateX(-50%);opacity:.13}}
@@ -285,8 +350,8 @@ def _css_vertical():
     return """
 .cabecera{position:absolute;left:64px;right:64px;top:62px}
 .pill{font-size:34px} .fase{font-size:32px}
-.cuando{font-size:118px;margin-top:22px} .sinhora{font-size:34px;margin-top:4px} .donde{font-size:30px;margin-top:6px}
-.duelo{position:absolute;left:0;right:0;top:370px;height:430px}
+.cuando{font-size:118px;margin-top:22px} .sinhora{font-size:34px;margin-top:4px} .donde{font-size:30px;margin-top:6px} .extras{font-size:30px;margin-top:8px}
+.duelo{position:absolute;left:0;right:0;top:400px;height:400px}
 .estadio{top:0;width:760px}
 .skylines{bottom:0;height:200px} .sky{width:540px;height:200px}
 .eq{top:46px;width:420px} .eq.izq{left:30px} .eq.der{right:30px}
@@ -308,7 +373,7 @@ def _css_web():
 .colB{position:absolute;left:1060px;top:0;width:860px;height:1080px}
 .cabecera{position:absolute;left:72px;right:40px;top:64px}
 .pill{font-size:34px} .fase{font-size:32px}
-.cuando{font-size:124px;margin-top:20px} .sinhora{font-size:36px;margin-top:4px} .donde{font-size:32px;margin-top:6px}
+.cuando{font-size:124px;margin-top:20px} .sinhora{font-size:36px;margin-top:4px} .donde{font-size:32px;margin-top:6px} .extras{font-size:32px;margin-top:10px}
 .duelo{position:absolute;left:0;right:0;top:400px;height:620px}
 .estadio{top:10px;width:820px}
 .skylines{bottom:20px;height:230px} .sky{width:520px;height:230px}
@@ -337,7 +402,8 @@ def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="cal"
     control.anotar("dato-clave", bool(p.get("dato_clave")) or prueba, "" if p.get("dato_clave") else "falta el dato clave")
     rec = recursos(p, registro, control, prueba)
     tras, tabla = clasificacion()
-    datos = {"tras_jornada": tras}
+    datos = {"tras_jornada": tras, "tiempo": prevision(p, registro)}
+    control.anotar("tiempo", True, "previsión incluida" if datos["tiempo"] else "sin previsión (aún lejos, sin hora o servicio no disponible): la previa sale sin el tiempo")
     for lado in ("local", "visitante"):
         datos[lado] = {"tabla": fila_clasificacion(registro, tabla, p[lado]), "forma": forma(registro, p[lado])}
         control.anotar(f"clasificacion-{lado}", datos[lado]["tabla"] is not None or p["competicion"].lower().startswith("copa"),
