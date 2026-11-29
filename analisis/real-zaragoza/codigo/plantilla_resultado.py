@@ -653,11 +653,11 @@ def _cifras_svg(cifras, navy):
 
 
 def _mvp_svg(mvp, formato, ancho, alto, navy, oro):
-    """Jugador del partido según los datos, fuera del medallón: arriba en 4:5 y a la derecha en 16:9."""
+    """Jugador del partido según los datos, fuera del medallón: bajo el círculo en 4:5 y a la derecha en 16:9."""
     if not mvp:
         return ""
     if formato == "vertical":
-        x, y, w = ancho / 2, 30, 900
+        x, y, w = ancho / 2, alto - 126, 900
     else:
         x, y, w = ancho - 250, alto / 2 - 90, 420
     ancla = "middle"

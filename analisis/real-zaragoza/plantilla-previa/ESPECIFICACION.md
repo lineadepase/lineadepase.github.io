@@ -69,3 +69,10 @@ Cada imagen se adapta a su destino; las plantillas son la pieza principal, no la
 | LinkedIn y Facebook | 16:9 | 16:9 |
 
 La imagen principal resume; el detalle completo va en la web y en las imágenes de carrusel.
+
+## Datos primero (datos_plantilla.py)
+- **Jugador a seguir**: el del Zaragoza con más goles + asistencias en liga.
+- **En juego**: puntos y ventaja con el 2.º actual si gana, empata o pierde (solo liga; se calcula con la clasificación vigente).
+- **Coincide con el calendario**: fecha y rival deben figurar en `proximos.csv`; si no, bloquea.
+- **Textos**: `textos_previa_<fecha>.json` con texto alternativo y pie (modelo, jugador a seguir, en juego, pregunta).
+- Pendiente: historias 9:16 con cuenta atrás.
