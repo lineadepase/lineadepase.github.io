@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-03",
+  "hora": "21:00",
+  "competicion": "Copa del Rey",
+  "fase": "Segunda eliminatoria",
+  "local": "Real Zaragoza",
+  "visitante": "Burgos CF",
+  "estadio": "Ibercaja Estadio",
+  "tv": "M+ LaLiga 4",
+  "dato_clave": "El curso pasado, el Burgos eliminó aquí al Zaragoza: 0-1, con gol en el minuto 116.",
+  "pregunta": "¿Cuánto se notará la categoría de diferencia?",
+  "rival_externo": {
+    "posicion": 6,
+    "puntos": 27,
+    "gf": 21,
+    "gc": 20,
+    "forma": ["E", "V", "D", "V", "D"],
+    "liga": "2.ª División · J16",
+    "fuente": "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-hypermotion-burgos-cf-cadiz-cf-17 ; https://www.burgoscf.es/partidos ; https://www.tufutbolero.com/en/news/eibar-3-0-burgos-goals-from-guruzeta-magunazelaia-and-marton-5d55e1"
+  }
+}

@@ -14,6 +14,11 @@ JSON del partido:
     {"fecha": "2026-12-06", "hora": "18:30", "competicion": "Primera Federación", "fase": "Jornada 15",
      "local": "Real Zaragoza", "visitante": "Águilas FC", "estadio": "Ibercaja Estadio",
      "tv": "opcional", "dato_clave": "frase corta con un dato comprobado"}
+
+Solo para Copa, cuando el rival juega en otra categoría y no está en los datos del proyecto, se puede añadir
+«rival_externo»: {"posicion": 6, "puntos": 27, "gf": 21, "gc": 20, "forma": ["E", "V", "D", "V", "D"],
+"liga": "2.ª División · J16", "fuente": "enlaces de comprobación"}; el panel indica entonces la categoría
+y la jornada de cada equipo. Los datos deben estar comprobados.
 """
 
 import argparse
@@ -271,10 +276,15 @@ def componer(p, rec, datos, formato, prueba, estilo="noche"):
     dato = escape(p.get("dato_clave") or "")
     marca_prueba = '<div class="prueba">PRUEBA · NO PUBLICAR</div>' if prueba else ""
     tras = datos["tras_jornada"]
+    titulo = datos.get("titulo_panel") or f"TRAS LA J{tras}"
+
+    def cab(e, d):
+        liga = f'<small>{escape(d["liga"].upper())}</small>' if d.get("liga") else ""
+        return f'<span>{escape(e["nombre"].upper())}{liga}</span>'
 
     datos_html = f"""
     <div class="panel">
-      <div class="cab"><span>{escape(L["nombre"].upper())}</span><span class="mid">TRAS LA J{tras}</span><span>{escape(V["nombre"].upper())}</span></div>
+      <div class="cab">{cab(L, dl)}<span class="mid">{escape(titulo)}</span>{cab(V, dv)}</div>
       <div class="fila"><b>{pos(dl["tabla"])}</b><span class="mid">CLASIFICACIÓN</span><b>{pos(dv["tabla"])}</b></div>
       <div class="fila"><span class="forma">{_cuadros(dl["forma"])}</span><span class="mid">ÚLTIMOS 5</span><span class="forma">{_cuadros(dv["forma"])}</span></div>
       <div class="fila"><b>{goles(dl["tabla"])}</b><span class="mid">GOLES</span><b>{goles(dv["tabla"])}</b></div>
@@ -353,6 +363,7 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 .panel{{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(13,27,63,.10);position:relative;z-index:2}}
 .cab,.fila{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}}
 .cab{{font-weight:900;letter-spacing:1px;color:{COL["marino"]};border-bottom:3px solid {COL["marino"]}}}
+.cab small{{display:block;font-size:.62em;font-weight:800;letter-spacing:1.5px;color:{COL["senal"]}}}
 .fila{{border-bottom:1px solid #e3e7ee}} .fila:last-child{{border-bottom:none}}
 .fila b{{font-weight:800;color:{COL["tinta"]}}}
 .mid{{font-weight:800;letter-spacing:2px;color:{COL["suave"]}}}
@@ -417,8 +428,8 @@ def _css_vertical():
 .duelo{position:absolute;left:0;right:0;top:390px;height:370px}
 .estadio{top:-70px;width:760px}
 .skylines{bottom:0;height:180px} .sky{width:540px;height:180px}
-.eq{top:-74px;width:420px} .eq.izq{left:30px} .eq.der{right:30px}
-.escudo{width:230px;height:250px} .escudo.hueco{width:230px;height:230px;font-size:26px;margin:0 auto}
+.eq{top:-50px;width:420px} .eq.izq{left:30px} .eq.der{right:30px}
+.escudo{width:230px;height:226px} .escudo.hueco{width:230px;height:230px;font-size:26px;margin:0 auto}
 .nom{font-size:46px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
 .vs{left:50%;top:14px;transform:translateX(-50%);font-size:110px}
 .panel{position:absolute;left:64px;right:64px;top:782px;padding:4px 26px}
@@ -499,12 +510,25 @@ def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noch
     control.anotar("tiempo", True, "previsión incluida" if datos["tiempo"] else "sin previsión (aún lejos, sin hora o servicio no disponible): la previa sale sin el tiempo")
     for lado in ("local", "visitante"):
         datos[lado] = {"tabla": fila_clasificacion(registro, tabla, p[lado]), "forma": forma(registro, p[lado])}
+        ext = p.get("rival_externo")
+        if ext and p["competicion"].lower().startswith("copa") and not _mismo(registro, p[lado], "Real Zaragoza"):
+            faltan = [k for k in ("posicion", "puntos", "gf", "gc", "forma", "liga", "fuente") if ext.get(k) in (None, "", [])]
+            control.anotar("rival-externo", not faltan, "datos del rival con fuente" if not faltan else "faltan: " + ", ".join(faltan))
+            if not faltan:
+                datos[lado] = {"tabla": ext, "forma": list(ext["forma"]), "liga": ext["liga"]}
         control.anotar(f"clasificacion-{lado}", datos[lado]["tabla"] is not None or p["competicion"].lower().startswith("copa"),
                        "" if datos[lado]["tabla"] else "equipo fuera de la clasificación del grupo")
     import datos_plantilla as dp
     ok_cal, det_cal = dp.verificar_calendario(p)
     control.anotar("coincide-con-calendario", ok_cal or prueba, det_cal)
     datos["a_seguir"] = dp.jugador_a_seguir()
+    if any(datos[x].get("liga") for x in ("local", "visitante")):
+        datos["titulo_panel"] = "EN LIGA"
+        for lado in ("local", "visitante"):
+            if _mismo(registro, p[lado], "Real Zaragoza"):
+                datos[lado]["liga"] = f"1.ª Federación · J{tras}"
+        if datos["a_seguir"]:
+            datos["a_seguir"] = {**datos["a_seguir"], "texto": datos["a_seguir"]["texto"] + " en liga"}
     datos["en_juego"] = None
     if not p["competicion"].lower().startswith("copa"):
         import re as _re
