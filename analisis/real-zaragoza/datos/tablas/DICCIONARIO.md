@@ -102,9 +102,22 @@ Otras estadísticas de partido de fuentes públicas, en formato largo (una métr
 | `calidad` | «ok» si lo he podido contrastar; otro valor si hay dudas. | Texto | ok |
 | `fuente_url` | Página de la que saqué el dato. | Texto | https://www.besoccer.com/match/real-zaragoza/antequera/20… |
 
+## flashscore
+
+Estadísticas de FlashScore de cada partido de liga del Zaragoza (J1-J13), xG incluido, en formato largo (una métrica por fila). Descarga de FutPythonTrader; es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (446 filas).
+
+| Columna | Qué es | Tipo | Ejemplo |
+|---|---|---|---|
+| `partido_id` | Partido (ver tabla partidos). | Número entero | 1 |
+| `evento_flashscore` | Identificador del partido en FlashScore. | Texto | KhraXPz0 |
+| `metrica` | Métrica, con los mismos nombres que en sofascore.csv. Las que acaban en _ok son aciertos y las que acaban en _total, intentos; duelos_ganados_pct se calcula con los duelos ganados por cada equipo. | Texto | xg |
+| `zaragoza` | Valor del Zaragoza. | Número decimal | 2.36 |
+| `valor_rival` | Valor del rival. | Número decimal | 1.13 |
+| `fuente_url` | Ficha del partido en FlashScore. | Texto | https://www.flashscore.com/match/KhraXPz0/ |
+
 ## sofascore
 
-Estadísticas de Sofascore de cada partido, xG incluido, en formato largo (una métrica por fila). Archivo: `datos/entrada/sofascore.csv` (303 filas).
+Estadísticas de Sofascore de cada partido (J1-J8), xG incluido, en formato largo (una métrica por fila). Se conserva como archivo; las fichas usan flashscore.csv desde el 30/11/2026. Archivo: `datos/entrada/sofascore.csv` (303 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -213,7 +226,7 @@ Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/en
 
 ## incidencias
 
-Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (141 filas).
+Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (142 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|

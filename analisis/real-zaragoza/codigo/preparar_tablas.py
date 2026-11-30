@@ -159,9 +159,21 @@ TABLAS = {
             "fuente_url": "Página de la que saqué el dato.",
         },
     },
+    "flashscore": {
+        "archivo": "entrada/flashscore.csv",
+        "que_es": "Estadísticas de FlashScore de cada partido de liga del Zaragoza (J1-J13), xG incluido, en formato largo (una métrica por fila). Descarga de FutPythonTrader; es la fuente de las fichas desde el 30/11/2026.",
+        "columnas": {
+            "partido_id": "Partido (ver tabla partidos).",
+            "evento_flashscore": "Identificador del partido en FlashScore.",
+            "metrica": "Métrica, con los mismos nombres que en sofascore.csv. Las que acaban en _ok son aciertos y las que acaban en _total, intentos; duelos_ganados_pct se calcula con los duelos ganados por cada equipo.",
+            "zaragoza": "Valor del Zaragoza.",
+            "valor_rival": "Valor del rival.",
+            "fuente_url": "Ficha del partido en FlashScore.",
+        },
+    },
     "sofascore": {
         "archivo": "entrada/sofascore.csv",
-        "que_es": "Estadísticas de Sofascore de cada partido, xG incluido, en formato largo (una métrica por fila).",
+        "que_es": "Estadísticas de Sofascore de cada partido (J1-J8), xG incluido, en formato largo (una métrica por fila). Se conserva como archivo; las fichas usan flashscore.csv desde el 30/11/2026.",
         "columnas": {
             "partido_id": "Partido (ver tabla partidos).",
             "evento_sofascore": "Identificador del partido en Sofascore.",

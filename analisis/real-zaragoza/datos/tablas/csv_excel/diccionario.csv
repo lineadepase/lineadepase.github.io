@@ -50,6 +50,12 @@ estadisticas;zaragoza;Valor del Zaragoza.;Número entero;67
 estadisticas;valor_rival;Valor del rival.;Número entero;33
 estadisticas;calidad;"«ok» si lo he podido contrastar; otro valor si hay dudas.";Texto;ok
 estadisticas;fuente_url;Página de la que saqué el dato.;Texto;https://www.besoccer.com/match/real-zaragoza/antequera/20…
+flashscore;partido_id;Partido (ver tabla partidos).;Número entero;1
+flashscore;evento_flashscore;Identificador del partido en FlashScore.;Texto;KhraXPz0
+flashscore;metrica;"Métrica, con los mismos nombres que en sofascore.csv. Las que acaban en _ok son aciertos y las que acaban en _total, intentos; duelos_ganados_pct se calcula con los duelos ganados por cada equipo.";Texto;xg
+flashscore;zaragoza;Valor del Zaragoza.;Número decimal;2.36
+flashscore;valor_rival;Valor del rival.;Número decimal;1.13
+flashscore;fuente_url;Ficha del partido en FlashScore.;Texto;https://www.flashscore.com/match/KhraXPz0/
 sofascore;partido_id;Partido (ver tabla partidos).;Número entero;1
 sofascore;evento_sofascore;Identificador del partido en Sofascore.;Número entero;16599367
 sofascore;metrica;Métrica. Las que acaban en _ok son aciertos y las que acaban en _total, intentos.;Texto;posesion_pct
