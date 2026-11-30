@@ -26,7 +26,7 @@
     "fuente_partido": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038",
     "estados_previa": {
       "confirmado": "El Alcorcón y el Real Zaragoza empataron 1–1 en el Estadio Municipal de Santo Domingo.",
-      "pendiente": "La ficha no ofrece xG ni un desglose completo de los tiros; la clasificación tras la J14 se publicará cuando termine la jornada.",
+      "pendiente": "La ficha del club no ofrece xG ni un desglose completo de los tiros; las cifras de FlashScore se incorporaron el 30/11.",
       "despues": "El Alcorcón sigue sin perder en casa: cuatro victorias y cuatro empates en ocho partidos."
     },
     "imagen_social": "assets/compartir/previa-alcorcon-real-zaragoza-j14-social.jpg",
@@ -46,7 +46,7 @@
           "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/el-real-zaragoza/20261128205829163805.html"
         }
       ],
-      "respuesta_pregunta": "Sí. El Alcorcón empató 1–1 y sigue sin perder en Santo Domingo: cuatro victorias y cuatro empates en ocho partidos. Los dos goles llegaron de penalti y Westerveld detuvo un tercero. La ficha del club da 10 tiros del Alcorcón por 4 del Zaragoza, aunque sin xG publicado esas cifras miden volumen y no calidad. Son ocho partidos en casa: una muestra corta.",
+      "respuesta_pregunta": "Sí. El Alcorcón empató 1–1 y sigue sin perder en Santo Domingo: cuatro victorias y cuatro empates en ocho partidos. Los dos goles llegaron de penalti y Westerveld detuvo un tercero. FlashScore da 10 tiros y 1,98 en xG al Alcorcón, por 4 tiros y 1,08 del Zaragoza, con los penaltis incluidos. Son ocho partidos en casa: una muestra corta.",
       "momentos_clave": [
         {
           "minuto": "41",

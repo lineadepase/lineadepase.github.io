@@ -161,7 +161,7 @@ TABLAS = {
     },
     "flashscore": {
         "archivo": "entrada/flashscore.csv",
-        "que_es": "Estadísticas de FlashScore de cada partido de liga del Zaragoza (J1-J13), xG incluido, en formato largo (una métrica por fila). Descarga de FutPythonTrader; es la fuente de las fichas desde el 30/11/2026.",
+        "que_es": "Estadísticas de FlashScore de cada partido de liga del Zaragoza (J1-J14), xG incluido, en formato largo (una métrica por fila). Descarga de FutPythonTrader; es la fuente de las fichas desde el 30/11/2026.",
         "columnas": {
             "partido_id": "Partido (ver tabla partidos).",
             "evento_flashscore": "Identificador del partido en FlashScore.",

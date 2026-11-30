@@ -278,7 +278,11 @@ def solapes(t, cx, cy, eje_y_invertido=False):
     if cx == "tiros" and cy == "xg_por_tiro":
         mover.update({"Gimnàstic": (-6, 4, "right"),
                       "SD Huesca": (-6, -12, "right"),
-                      "Sant Andreu": (6, -12, "left")})
+                      "Sant Andreu": (-6, -12, "right")})
+    if cx == "xg_pp" and cy == "xg_contra_pp":
+        mover.update({"Real Murcia": (-6, -10, "right"),
+                      "UD Ibiza": (6, -10, "left"),
+                      "Juventud Torremolinos CF": (-6, -10, "right")})
     if cx == "posesion" and cy == "xg_pp":
         mover.update({"CE Europa": (-6, 10, "right"),
                       "Real Jaén": (-6, -10, "right"),
@@ -305,7 +309,7 @@ def mapa_dominio(t):
     ax.invert_yaxis()
     # Rótulos de los cuadrantes en las esquinas
     caja = dict(fontsize=8.5, color=TINTA_SUAVE, style="italic")
-    ax.text(0.98, 0.86, "Genera mucho y concede poco", transform=ax.transAxes, ha="right", va="top", **caja)
+    ax.text(0.98, 0.83, "Genera mucho y concede poco", transform=ax.transAxes, ha="right", va="top", **caja)
     ax.text(0.02, 0.02, "Genera poco y concede mucho", transform=ax.transAxes, ha="left", va="bottom", **caja)
     ax.set_xlabel("xG a favor por partido →")
     ax.set_ylabel("← xG en contra por partido (arriba, mejor)")
@@ -368,7 +372,7 @@ def eficacia(t):
             lbl.set_fontweight("bold")
     fig.suptitle("¿Quién rinde por encima de lo que generan sus ocasiones?", x=0.02, ha="left",
                  fontweight="bold", fontsize=13)
-    fig.text(0.02, -0.01, "Positivo: mejor de lo esperado. Solo partidos con xG; dos usan fuentes complementarias.", fontsize=8.5,
+    fig.text(0.02, -0.01, "Positivo: mejor de lo esperado. xG de FlashScore en todos los partidos.", fontsize=8.5,
              color=TINTA_SUAVE)
     fig.tight_layout()
     guardar(fig, "eficacia.png")
