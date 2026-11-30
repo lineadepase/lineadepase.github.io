@@ -1,6 +1,6 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LPGrupo=api;})(typeof window!=='undefined'?window:globalThis,()=>{
   'use strict';
-  const official=row=>{try{const h=new URL(row.fuente_xg).hostname;return h==='sofascore.com'||h.endsWith('.sofascore.com');}catch{return false;}};
+  const official=row=>{try{const h=new URL(row.fuente_xg).hostname;return h==='flashscore.com'||h.endsWith('.flashscore.com');}catch{return false;}};
   function filter(rows,{sede='',periodo='toda',jornada=8}={}){const first=periodo==='ultimas5'?Math.max(1,jornada-4):1;return rows.filter(r=>r.jornada>=first&&r.jornada<=jornada&&(!sede||r.sede===sede));}
   const definitions={
     puntos:{label:'Puntos',key:'points',direction:'Más puntos',description:'Tres puntos por victoria y uno por empate.'},
@@ -13,7 +13,7 @@
     tiros:{label:'Tiros',key:'tiros',direction:'Volumen de remates',description:'Número de tiros. El volumen no mide por sí solo la calidad de las ocasiones.'},
     posesion:{label:'Posesión (%)',key:'posesion_pct',direction:'Estilo de juego',description:'Porcentaje medio de posesión. Más posesión no implica necesariamente mayor rendimiento.'}
   };
-  function calc(rows,id,{modo='promedio',fuente='sofascore'}={}){
+  function calc(rows,id,{modo='promedio',fuente='principal'}={}){
     if(id==='pj')return {value:rows.length,count:rows.length};
     const metric=definitions[id];if(!metric)return {value:null,count:0};
     const valid=rows.filter(r=>(metric.key==='points'?Number.isFinite(r.goles_favor)&&Number.isFinite(r.goles_contra):Number.isFinite(r[metric.key]))&&(!metric.key.startsWith('xg')||fuente==='todas'||official(r)));

@@ -57,17 +57,17 @@ sofascore;zaragoza;Valor del Zaragoza.;Número decimal;74.0
 sofascore;valor_rival;Valor del rival.;Número decimal;26.0
 sofascore;fuente_url;Dirección de la API de Sofascore de la que copié el dato.;Texto;https://www.sofascore.com/api/v1/event/16599367/statistics
 grupo2_partidos;jornada;Jornada de liga.;Número entero;1
-grupo2_partidos;evento_sofascore;Identificador del partido en Sofascore.;Número entero;16599360
+grupo2_partidos;evento_sofascore;"Identificador del partido en Sofascore; vacío con los datos de FlashScore (el enlace está en fuente_url).";Número decimal;
 grupo2_partidos;fecha;Fecha del partido (AAAA-MM-DD).;Texto;2026-08-29
 grupo2_partidos;equipo;Equipo al que se refiere la fila (mismo nombre que en la clasificación).;Texto;Algeciras
 grupo2_partidos;rival;Rival en ese partido.;Texto;Cartagena
-grupo2_partidos;sede;Local o Visitante.;Texto;Casa
+grupo2_partidos;sede;Casa o Fuera.;Texto;Casa
 grupo2_partidos;goles_favor;Goles del equipo.;Número entero;1
 grupo2_partidos;goles_contra;Goles del rival.;Número entero;3
-grupo2_partidos;xg;Goles esperados (xG) según Sofascore. Vacío si Sofascore no lo da.;Número decimal;1.36
-grupo2_partidos;xg_rival;Lo mismo, del rival.;Número decimal;1.48
-grupo2_partidos;fuente_xg;"URL específica del xG; puede diferir de la fuente del resto de estadísticas.";Texto;https://www.sofascore.com/api/v1/event/16599360/statistics
-grupo2_partidos;nota_xg;Limitación del proveedor o modelo de los xG complementarios.;Texto;"Fuente complementaria; proveedor/modelo de xG no confirma…"
+grupo2_partidos;xg;Goles esperados (xG) según FlashScore. Vacío si la fuente no lo da.;Número decimal;1.91
+grupo2_partidos;xg_rival;Lo mismo, del rival.;Número decimal;1.37
+grupo2_partidos;fuente_xg;"URL específica del xG; puede diferir de la fuente del resto de estadísticas.";Texto;https://www.flashscore.com/match/GdZwuHx9/
+grupo2_partidos;nota_xg;Limitación del proveedor o modelo de los xG complementarios.;Número decimal;
 grupo2_partidos;ocasiones_claras;Ocasiones claras (big chances).;Número entero;7
 grupo2_partidos;ocasiones_claras_rival;Lo mismo, del rival.;Número entero;2
 grupo2_partidos;tiros;Tiros totales.;Número entero;21
@@ -90,15 +90,15 @@ grupo2_partidos;amarillas;Tarjetas amarillas.;Número entero;2
 grupo2_partidos;amarillas_rival;Lo mismo, del rival.;Número entero;3
 grupo2_partidos;rojas;Tarjetas rojas.;Número entero;0
 grupo2_partidos;rojas_rival;Lo mismo, del rival.;Número entero;1
-grupo2_partidos;duelos_ganados_pct;Duelos ganados, en %.;Número entero;57
+grupo2_partidos;duelos_ganados_pct;Duelos ganados, en % (con FlashScore, calculado a partir de los duelos ganados por cada equipo).;Número entero;57
 grupo2_partidos;duelos_ganados_pct_rival;Lo mismo, del rival.;Número entero;43
-grupo2_partidos;entradas_ultimo_tercio;Entradas al último tercio del campo.;Número entero;74
-grupo2_partidos;entradas_ultimo_tercio_rival;Lo mismo, del rival.;Número entero;54
-grupo2_partidos;recuperaciones;Recuperaciones de balón.;Número entero;36
-grupo2_partidos;recuperaciones_rival;Lo mismo, del rival.;Número entero;38
+grupo2_partidos;entradas_ultimo_tercio;Entradas al último tercio del campo.;Número decimal;
+grupo2_partidos;entradas_ultimo_tercio_rival;Lo mismo, del rival.;Número decimal;
+grupo2_partidos;recuperaciones;Recuperaciones de balón.;Número decimal;
+grupo2_partidos;recuperaciones_rival;Lo mismo, del rival.;Número decimal;
 grupo2_partidos;paradas;Paradas del portero.;Número entero;1
 grupo2_partidos;paradas_rival;Lo mismo, del rival.;Número entero;6
-grupo2_partidos;fuente_url;Dirección de la API de Sofascore de la que copié el dato.;Texto;https://www.sofascore.com/api/v1/event/16599360/statistics
+grupo2_partidos;fuente_url;Ficha del partido en la fuente de las estadísticas (FlashScore).;Texto;https://www.flashscore.com/match/GdZwuHx9/
 clasificacion;tras_jornada;Jornada después de la cual se toma la clasificación.;Número entero;6
 clasificacion;posicion;Puesto en la tabla.;Número entero;1
 clasificacion;equipo;Equipo.;Texto;Real Zaragoza

@@ -117,22 +117,22 @@ Estadísticas de Sofascore de cada partido, xG incluido, en formato largo (una m
 
 ## grupo2_partidos
 
-Todos los partidos del grupo 2 con estadísticas de Sofascore. Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. Archivo: `datos/entrada/grupo2_partidos.csv` (160 filas).
+Todos los partidos del grupo 2 con estadísticas de FlashScore (descarga de FutPythonTrader). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (260 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
 | `jornada` | Jornada de liga. | Número entero | 1 |
-| `evento_sofascore` | Identificador del partido en Sofascore. | Número entero | 16599360 |
+| `evento_sofascore` | Identificador del partido en Sofascore; vacío con los datos de FlashScore (el enlace está en fuente_url). | Número decimal |  |
 | `fecha` | Fecha del partido (AAAA-MM-DD). | Texto | 2026-08-29 |
 | `equipo` | Equipo al que se refiere la fila (mismo nombre que en la clasificación). | Texto | Algeciras |
 | `rival` | Rival en ese partido. | Texto | Cartagena |
-| `sede` | Local o Visitante. | Texto | Casa |
+| `sede` | Casa o Fuera. | Texto | Casa |
 | `goles_favor` | Goles del equipo. | Número entero | 1 |
 | `goles_contra` | Goles del rival. | Número entero | 3 |
-| `xg` | Goles esperados (xG) según Sofascore. Vacío si Sofascore no lo da. | Número decimal | 1.36 |
-| `xg_rival` | Lo mismo, del rival. | Número decimal | 1.48 |
-| `fuente_xg` | URL específica del xG; puede diferir de la fuente del resto de estadísticas. | Texto | https://www.sofascore.com/api/v1/event/16599360/statistics |
-| `nota_xg` | Limitación del proveedor o modelo de los xG complementarios. | Texto | Fuente complementaria; proveedor/modelo de xG no confirma… |
+| `xg` | Goles esperados (xG) según FlashScore. Vacío si la fuente no lo da. | Número decimal | 1.91 |
+| `xg_rival` | Lo mismo, del rival. | Número decimal | 1.37 |
+| `fuente_xg` | URL específica del xG; puede diferir de la fuente del resto de estadísticas. | Texto | https://www.flashscore.com/match/GdZwuHx9/ |
+| `nota_xg` | Limitación del proveedor o modelo de los xG complementarios. | Número decimal |  |
 | `ocasiones_claras` | Ocasiones claras (big chances). | Número entero | 7 |
 | `ocasiones_claras_rival` | Lo mismo, del rival. | Número entero | 2 |
 | `tiros` | Tiros totales. | Número entero | 21 |
@@ -155,15 +155,15 @@ Todos los partidos del grupo 2 con estadísticas de Sofascore. Una fila por equi
 | `amarillas_rival` | Lo mismo, del rival. | Número entero | 3 |
 | `rojas` | Tarjetas rojas. | Número entero | 0 |
 | `rojas_rival` | Lo mismo, del rival. | Número entero | 1 |
-| `duelos_ganados_pct` | Duelos ganados, en %. | Número entero | 57 |
+| `duelos_ganados_pct` | Duelos ganados, en % (con FlashScore, calculado a partir de los duelos ganados por cada equipo). | Número entero | 57 |
 | `duelos_ganados_pct_rival` | Lo mismo, del rival. | Número entero | 43 |
-| `entradas_ultimo_tercio` | Entradas al último tercio del campo. | Número entero | 74 |
-| `entradas_ultimo_tercio_rival` | Lo mismo, del rival. | Número entero | 54 |
-| `recuperaciones` | Recuperaciones de balón. | Número entero | 36 |
-| `recuperaciones_rival` | Lo mismo, del rival. | Número entero | 38 |
+| `entradas_ultimo_tercio` | Entradas al último tercio del campo. | Número decimal |  |
+| `entradas_ultimo_tercio_rival` | Lo mismo, del rival. | Número decimal |  |
+| `recuperaciones` | Recuperaciones de balón. | Número decimal |  |
+| `recuperaciones_rival` | Lo mismo, del rival. | Número decimal |  |
 | `paradas` | Paradas del portero. | Número entero | 1 |
 | `paradas_rival` | Lo mismo, del rival. | Número entero | 6 |
-| `fuente_url` | Dirección de la API de Sofascore de la que copié el dato. | Texto | https://www.sofascore.com/api/v1/event/16599360/statistics |
+| `fuente_url` | Ficha del partido en la fuente de las estadísticas (FlashScore). | Texto | https://www.flashscore.com/match/GdZwuHx9/ |
 
 ## clasificacion
 
@@ -213,7 +213,7 @@ Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/en
 
 ## incidencias
 
-Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (140 filas).
+Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (141 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
