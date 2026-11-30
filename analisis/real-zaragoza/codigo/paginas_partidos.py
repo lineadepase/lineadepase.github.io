@@ -756,7 +756,7 @@ def pagina_ultimo(d, sofa):
 def main():
     d = cargar()
     # Desde el 30/11/2026 las estadísticas por partido salen de FlashScore
-    # (flashscore.csv, J1-J13); sofascore.csv se conserva como archivo de la J1-J8.
+    # (flashscore.csv, J1-J14); sofascore.csv se conserva como archivo de la J1-J8.
     estadisticas = d["flashscore"] if len(d["flashscore"]) else d["sofascore"]
     sofa = sofascore_por_partido(estadisticas) if len(estadisticas) else {}
     pagina_jornadas(d, sofa)
