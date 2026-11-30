@@ -4,27 +4,38 @@
   "partidos_pendientes": 240,
   "clasificacion_reproducida": true,
   "simulaciones": 10000,
-  "penalizacion": 16,
+  "penalizacion": 8,
+  "peso_goles": 0.0,
+  "partidos_con_xg": 130,
+  "fuente_xg": "FlashScore (analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv)",
   "validacion_cruzada_log_verosimilitud": {
-    "0.5": -2.9717143265108534,
-    "1": -2.9625171223049422,
-    "2": -2.948183964326464,
-    "4": -2.9292567982985274,
-    "8": -2.910251210871458,
-    "16": -2.899258087638259,
-    "32": -2.9014703235438084,
-    "64": -2.9132383788266325
+    "0.5": -2.8694065981022354,
+    "1": -2.8664537075621395,
+    "2": -2.862047180843645,
+    "4": -2.857172367169072,
+    "8": -2.8553399252995533,
+    "16": -2.861589912644199,
+    "32": -2.8774087727594546,
+    "64": -2.897475749197548
   },
+  "validacion_cruzada_por_peso": {
+    "0.0": -2.8553399252995533,
+    "0.25": -2.8615556742930637,
+    "0.5": -2.872865195472181,
+    "0.75": -2.88534345655206,
+    "1.0": -2.899258087638259
+  },
+  "log_verosimilitud_solo_goles": -2.899258087638259,
   "referencia_sin_fuerzas_de_equipo": -2.9497085443470987,
-  "mejora_sobre_referencia": 0.05045045670883974,
-  "ventaja_local_multiplicativa": 1.3278978514893562,
+  "mejora_sobre_referencia": 0.09436861904754545,
+  "ventaja_local_multiplicativa": 1.2166687604429207,
   "suma_probabilidades_por_puesto": 1.0,
   "error_muestreo_maximo_pp": 0.98,
   "zaragoza": {
-    "ascenso_directo": 0.5195,
-    "playoff": 0.43,
-    "descenso": 0.0,
-    "puntos_medios": 74.7622
+    "ascenso_directo": 0.5655,
+    "playoff": 0.3838,
+    "descenso": 0.0002,
+    "puntos_medios": 75.532
   },
   "python": "3.11.18",
   "dependencias": {
