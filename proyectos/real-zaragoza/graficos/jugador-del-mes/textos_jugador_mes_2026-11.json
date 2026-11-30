@@ -1,0 +1,62 @@
+{
+  "alt": "Jugador del mes del Real Zaragoza en noviembre de 2026 según los datos: Jaume Jardí, 1 gol, 1 asistencia, 4 partidos, 212 minutos, 2,62 puntos por 90 minutos. Le siguen Joaquín (1,63) y Rubén Díez (1,52).",
+  "pie": "⭐ Jugador del mes · Noviembre 2026: Jaume Jardí\n📊 1 gol, 1 asistencia, 4 partidos, 212 minutos · 2,62 puntos por 90'\n🥈🥉 Joaquín 1,63 · Rubén Díez 1,52\nCómo se calcula: 3 por gol, 2 por asistencia, 0,5 por 90', +1 portería a cero (portero), −0,3 amarilla, −2 roja; por 90 minutos y con un mínimo de 180' en liga.\nDatos y método en lineadepase.com\n#RealZaragoza #PrimeraFederacion #AnaliticaDeportiva",
+  "ranking": [
+    {
+      "jugador": "Jaume Jardí",
+      "por90": 2.62,
+      "puntos": 6.18,
+      "partidos": 4,
+      "goles": 1,
+      "asistencias": 1,
+      "minutos": 212.0,
+      "justificacion": "1 gol, 1 asistencia, 4 partidos, 212 minutos"
+    },
+    {
+      "jugador": "Joaquín",
+      "por90": 1.63,
+      "puntos": 3.9,
+      "partidos": 4,
+      "goles": 1,
+      "asistencias": 0,
+      "minutos": 216.0,
+      "justificacion": "1 gol, 4 partidos, 216 minutos"
+    },
+    {
+      "jugador": "Rubén Díez",
+      "por90": 1.52,
+      "puntos": 5.51,
+      "partidos": 4,
+      "goles": 0,
+      "asistencias": 2,
+      "minutos": 325.0,
+      "justificacion": "2 asistencias, 4 partidos, 325 minutos"
+    }
+  ],
+  "partidos": [
+    {
+      "jornada": 11,
+      "rival": "SD Huesca",
+      "sede": "Casa",
+      "marcador": "2-0"
+    },
+    {
+      "jornada": 12,
+      "rival": "Real Jaén",
+      "sede": "Fuera",
+      "marcador": "4-0"
+    },
+    {
+      "jornada": 13,
+      "rival": "Rayo Majadahonda",
+      "sede": "Casa",
+      "marcador": "2-0"
+    },
+    {
+      "jornada": 14,
+      "rival": "Alcorcón",
+      "sede": "Fuera",
+      "marcador": "1-1"
+    }
+  ]
+}
