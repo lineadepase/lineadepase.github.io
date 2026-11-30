@@ -128,6 +128,12 @@ def main():
     formato = lambda v: f"{v:.3f}".replace(".", ",").replace("-", "−")
     ll_mejor = formato(validacion.get("validacion_cruzada_por_peso", {}).get(str(peso), 0))
     ll_goles = formato(validacion.get("log_verosimilitud_solo_goles", 0))
+    # Hasta qué jornada llegan las estadísticas de FlashScore (10 partidos por jornada).
+    jornada_xg = validacion.get("partidos_con_xg", 0) // 10
+    origen_resultados = (f"FlashScore hasta la J{jornada_xg} (los mismos marcadores registrados antes con Sofascore, "
+                         "El Periódico de Ceuta, futbolme y la web del Real Zaragoza)")
+    if jornada_xg < jornada:
+        origen_resultados += " y futbolme, contrastado con futboltotal, para las jornadas posteriores"
     copiar_recursos()
 
     cuerpo = f"""  <section class="cab-proyecto">
@@ -185,7 +191,7 @@ def main():
     <h2>Datos, código y comprobaciones</h2>
     <p>Siete pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="{CODIGO_GITHUB}">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
-    <p>Resultados: FlashScore hasta la J13 (los mismos marcadores registrados antes con Sofascore, El Periódico de Ceuta y futbolme) y futbolme, contrastado con futboltotal, para las jornadas posteriores. La clasificación calculada a partir de ellos coincide con la publicada. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
+    <p>Resultados: {origen_resultados}. La clasificación calculada a partir de ellos coincide con la publicada. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
     <p>xG: FlashScore, descargado de <a href="https://futpythontrader.com.br/datasets">FutPythonTrader</a> (<a href="../../analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv">grupo2_partidos.csv</a>). Validación completa del modelo en <a href="../../analisis/grupo2-simulacion/documentacion/validacion.json">validacion.json</a>.</p>
   </section>"""
     destino = escribir_pagina_zaragoza(

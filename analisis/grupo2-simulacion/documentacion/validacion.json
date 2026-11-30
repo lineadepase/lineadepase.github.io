@@ -4,44 +4,44 @@
   "partidos_pendientes": 240,
   "clasificacion_reproducida": true,
   "simulaciones": 10000,
-  "penalizacion": 8,
+  "penalizacion": 4,
   "peso_goles": 0.0,
-  "partidos_con_xg": 130,
+  "partidos_con_xg": 140,
   "fuente_xg": "FlashScore (analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv)",
   "validacion_cruzada_log_verosimilitud": {
-    "0.5": -2.8694065981022354,
-    "1": -2.8664537075621395,
-    "2": -2.862047180843645,
-    "4": -2.857172367169072,
-    "8": -2.8553399252995533,
-    "16": -2.861589912644199,
-    "32": -2.8774087727594546,
-    "64": -2.897475749197548
+    "0.5": -2.865590501442282,
+    "1": -2.8638189068896414,
+    "2": -2.8612843406309665,
+    "4": -2.8588833079495086,
+    "8": -2.859379153867567,
+    "16": -2.8666618099509504,
+    "32": -2.8817171798728802,
+    "64": -2.899924870585049
   },
   "validacion_cruzada_por_peso": {
-    "0.0": -2.8553399252995533,
-    "0.25": -2.8615556742930637,
-    "0.5": -2.872865195472181,
-    "0.75": -2.88534345655206,
+    "0.0": -2.8588833079495086,
+    "0.25": -2.8633382744150415,
+    "0.5": -2.8732726981643104,
+    "0.75": -2.886018019239873,
     "1.0": -2.899258087638259
   },
   "log_verosimilitud_solo_goles": -2.899258087638259,
   "referencia_sin_fuerzas_de_equipo": -2.9497085443470987,
-  "mejora_sobre_referencia": 0.09436861904754545,
-  "ventaja_local_multiplicativa": 1.2166687604429207,
+  "mejora_sobre_referencia": 0.0908252363975901,
+  "ventaja_local_multiplicativa": 1.258553281829818,
   "suma_probabilidades_por_puesto": 1.0,
   "error_muestreo_maximo_pp": 0.98,
   "zaragoza": {
-    "ascenso_directo": 0.5655,
-    "playoff": 0.3838,
-    "descenso": 0.0002,
-    "puntos_medios": 75.532
+    "ascenso_directo": 0.5865,
+    "playoff": 0.3708,
+    "descenso": 0.0001,
+    "puntos_medios": 76.6732
   },
-  "python": "3.11.18",
+  "python": "3.13.18",
   "dependencias": {
-    "pandas": "3.1.1",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "matplotlib": "3.11.2"
   }
 }

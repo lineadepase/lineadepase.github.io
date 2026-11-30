@@ -130,7 +130,7 @@ Estadísticas de Sofascore de cada partido (J1-J8), xG incluido, en formato larg
 
 ## grupo2_partidos
 
-Todos los partidos del grupo 2 con estadísticas de FlashScore (descarga de FutPythonTrader). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (260 filas).
+Todos los partidos del grupo 2 con estadísticas de FlashScore (descarga de FutPythonTrader). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (280 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -226,7 +226,7 @@ Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/en
 
 ## incidencias
 
-Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (142 filas).
+Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (143 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
