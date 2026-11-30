@@ -27,7 +27,7 @@ grupo2-simulacion/
 
 ## Datos
 
-Solo usa resultados: quién jugó contra quién, en qué campo y con qué marcador. Toma los marcadores de `analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv`; para jornadas sin estadísticas avanzadas los completa con `grupo2_resultados.csv`. No estima xG ni rellena estadísticas ausentes. Antes de simular, comprueba que los resultados reproducen exactamente partidos jugados, goles a favor y en contra, y puntos de la clasificación tras la última jornada (`clasificacion.csv`); si no cuadra, se detiene. Las métricas avanzadas del Grupo 2 (FlashScore) están completas hasta la J13.
+Solo usa resultados: quién jugó contra quién, en qué campo y con qué marcador. Toma los marcadores de `analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv`; para jornadas sin estadísticas avanzadas los completa con `grupo2_resultados.csv`. No estima xG ni rellena estadísticas ausentes. Antes de simular, comprueba que los resultados reproducen exactamente partidos jugados, goles a favor y en contra, y puntos de la clasificación tras la última jornada (`clasificacion.csv`); si no cuadra, se detiene. Las métricas avanzadas del Grupo 2 (FlashScore) están completas hasta la J14.
 
 ## Método
 
