@@ -112,7 +112,7 @@ clasificacion;puntos;Puntos.;Número entero;15
 clasificacion;fuente_url;Página de la que saqué el dato.;Texto;https://www.fotmob.com/es-419/teams/8394/overview
 proximos;jornada;Jornada.;Número entero;15
 proximos;competicion;Competición.;Texto;Primera Federación
-proximos;fecha;Fecha prevista (puede cambiar).;Texto;2026-12-06
+proximos;fecha;Fecha prevista (puede cambiar).;Texto;2026-12-07
 proximos;sede;«Casa» o «Fuera».;Texto;Casa
 proximos;rival;Rival.;Texto;CDA Águilas FC
 proximos;fuente_url;Página de la que saqué el dato.;Texto;https://www.fotmob.com/es/matches/real-zaragoza-vs-cda-ag…
