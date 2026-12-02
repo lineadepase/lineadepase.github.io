@@ -1,5 +1,19 @@
 [
   {
+    "fecha": "2026-11-30",
+    "tipo": "Publicación",
+    "titulo": "Jugador del mes: Jaume Jardí, noviembre de 2026",
+    "texto": "Jaume Jardí lidera la clasificación editorial de noviembre con 2,62 puntos por 90 minutos, un gol y una asistencia en 212 minutos. La ficha explica el criterio y sus límites.",
+    "url": "proyectos/real-zaragoza/jugador-del-mes.html"
+  },
+  {
+    "fecha": "2026-11-28",
+    "tipo": "Actualización",
+    "titulo": "J14: Alcorcón 1–1 Real Zaragoza",
+    "texto": "La ficha incorpora el marcador, los dos penaltis y la crónica del partido. Las métricas sin cobertura validada no se presentan como completas.",
+    "url": "proyectos/real-zaragoza/jornada-14.html"
+  },
+  {
     "fecha": "2026-11-21",
     "tipo": "Publicación",
     "titulo": "Resumen J13: Real Zaragoza 2–0 Rayo Majadahonda",

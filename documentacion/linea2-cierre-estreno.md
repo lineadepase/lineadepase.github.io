@@ -179,6 +179,10 @@ Verificación local: 21 pruebas Python, 45 JavaScript y 8 de navegador para Zara
 
 La RFEF fija Zaragoza–Burgos el jueves 3 de diciembre a las 21:00 (hora peninsular). La [ficha del partido](https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246) y la [agenda del Real Zaragoza](https://www.realzaragoza.com/agenda) aún muestran las 20:00. La candidata conserva las 21:00 y explica la discrepancia junto al ejemplo de previa. No se convierte la diferencia en una diferencia horaria: el encuentro es en Zaragoza y ambas páginas se refieren a la misma sede. El resultado permanece pendiente hasta que se juegue el partido.
 
+### Registro de novedades de la web actual · 2 de diciembre de 2026
+
+La portada pública ya muestra la jornada 14 y la ficha del jugador de noviembre está disponible, pero «Qué hay de nuevo» se había quedado en el 3 de noviembre. Se actualiza su fuente `datos/novedades.json` y se regenera la página conservando su canonical, tarjetas sociales y datos estructurados. Las dos entradas enlazan a la ficha de Jaume Jardí y al análisis de Alcorcón 1–1 Zaragoza. La candidata audita 81 páginas, 3.716 enlaces y recursos, 167 imágenes, 80 canonicals y 67 URLs indexables; no hay rutas, anclas, textos alternativos ni IDs duplicados problemáticos.
+
 
 ## Revisión posterior de identidad
 
