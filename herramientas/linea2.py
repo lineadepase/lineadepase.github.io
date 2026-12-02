@@ -8,7 +8,7 @@ R=Path(__file__).resolve().parents[1]
 D=R/'datalab-prototipo'
 sections={
 'datalab':('DataLab', 'Pregunta. Experimenta. Contrasta.', 'Experimenta, comprende e investiga. Cambia una variable antes de sacar conclusiones.', []),
-'museo':('Museo', 'El fútbol no siempre fue así.', 'Historia, reglas y cifras para entender cómo cambió el juego. Un archivo para mirar cada época en su contexto.', []),
+'museo':('Museo', 'Una ciudad. Un escudo. Muchas generaciones.', 'La historia del Real Zaragoza en sus equipos, títulos, estadios e imágenes de archivo con procedencia y licencia visibles.', []),
 'play':('Juegos', 'Primero intuye. Después comprueba.', 'Retos breves para mirar el partido con otras preguntas.', []),
 'zaragoza':('Zaragoza', 'Un equipo. Muchas preguntas.', 'Seguimiento de temporada con fecha de corte, fuentes y cobertura explícitas.', []),
 'pro':('Pro', 'Del gráfico a la decisión.', 'Proyectos, fuentes y cuaderno de investigación para sostener una conclusión con evidencia.', []),
@@ -99,9 +99,8 @@ def build():
    extra+=scenario_lab()+varied_lab()
   if k=='museo':
    from linea2_historia import history_exhibition
-   extra=history_exhibition()+museum()
    from linea2_cuaderno import museum_notebook
-   extra+=museum_notebook()
+   extra=history_exhibition()+museum()+museum_notebook()
   if k=='studio':
    extra=studio((R/'archivo-visual/index.html').read_text(encoding='utf-8'))
    from linea2_actualidad import match_templates

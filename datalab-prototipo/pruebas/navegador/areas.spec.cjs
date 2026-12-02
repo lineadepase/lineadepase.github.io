@@ -18,11 +18,18 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
   await expect(page.locator('nav [aria-current="page"]')).toHaveCount(1);
   await expect(page.locator('main .area-page-title')).toHaveText(area==='play'?'Juegos':new RegExp('^'+area+'$','i'));
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,elements:[...document.querySelectorAll('body *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(({el,rect})=>rect.width>0&&(rect.right>innerWidth+1||rect.left< -1)).map(({el,rect})=>`${el.tagName.toLowerCase()}${el.id?'#'+el.id:''}.${String(el.className?.baseVal||el.className||'').trim().replace(/\s+/g,'.')} [${Math.round(rect.left)},${Math.round(rect.right)}]`).slice(0,12)}));
+  expect(overflow.width<=overflow.viewport+1,`${area} overflow ${JSON.stringify(overflow)}`).toBe(true);
   if(area==='play'){
    await expect(page.locator('#tiros')).toHaveCount(0);
    await page.locator('[data-answer]').nth(1).click();
    await expect(page.locator('#respuesta')).toContainText('Correcto');
+  }
+  if(area==='museo'){
+   for(const image of await page.locator('#museo .gallery img').all()){
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).not.toHaveJSProperty('naturalWidth',0);
+   }
   }
   if(area==='datalab'){
    await page.locator('#prob').press('End');

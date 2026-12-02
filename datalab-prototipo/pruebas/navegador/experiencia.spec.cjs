@@ -115,6 +115,7 @@ test('Studio transfiere temporada y formato al mapa existente',async({page})=>{
   await page.locator('#studio-mapa-formato').selectOption('historias');
   await page.getByRole('button',{name:'Preparar mapa en el taller →',exact:true}).click();
   await expect(page).toHaveURL(/archivo-visual\/\?mapa-temporada=/);
+  await expect(page.locator(`#temporada-mapa option[value="${season}"]`)).toHaveCount(1,{timeout:30000});
   await expect(page.locator('#temporada-mapa')).toHaveValue(season);
   await expect(page.locator('#formato-mapa')).toHaveValue('historias');
 });

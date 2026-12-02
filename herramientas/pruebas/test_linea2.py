@@ -89,7 +89,23 @@ class CurrentEditorialTests(unittest.TestCase):
         self.assertIn('real-zaragoza-burgos-copa-2026-12-03.webp',html)
         self.assertIn('Horario: <a href="https://rfef.es/',html)
         self.assertIn('ficha del partido del club',html)
+        self.assertIn('3 de diciembre de 2026 a las 21:00',html)
+        self.assertNotIn('aún muestran las 20:00',html)
         self.assertIn('El flujo editorial y el taller visual cumplen funciones distintas',html)
+
+    def test_museo_recoge_historia_del_real_zaragoza_y_licencias_de_imagenes(self):
+        from linea2_historia import history_exhibition
+        html=history_exhibition()
+        for item in ('18 de marzo de 1932','1957','Los Cinco Magníficos','Los Zaraguayos','1995','2004','2025'):
+            with self.subTest(item=item):
+                self.assertIn(item,html)
+        for license_name in ('CC BY 4.0','CC BY-SA 2.0','CC BY-SA 3.0','dominio público'):
+            with self.subTest(license=license_name):
+                self.assertIn(license_name,html)
+        for image in ('escudo-1932.png','plantilla-1955-56.jpg','la-romareda-2006.jpg','trofeo-recopa.jpg'):
+            with self.subTest(image=image):
+                self.assertTrue((module.R/'assets/fotos/historia-zaragoza'/image).is_file())
+                self.assertIn(image,html)
 
 class PackageTests(unittest.TestCase):
     def test_explorador_solo_publica_datos_hasta_el_corte_y_omite_metricas_incompletas(self):
