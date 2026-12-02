@@ -16,7 +16,7 @@ El paquete A de cierre (alcance, inventario y estructura) está completado. El p
 | Museo | Exposición histórica «El juego que cambia», cronología de cuatro hitos y comparación de formatos 1991/2023; galería complementaria de dos obras y cuaderno descargable. |
 | Juegos (`/play/`) | Trivial de nueve preguntas en tres rondas, con explicación, recuento y reinicio; acceso a los juegos ya existentes. |
 | Zaragoza | Último resultado anterior al corte y explorador de liga con filtros de sede, resultado y cobertura; medias con tamaño de muestra, tabla enlazada a las fichas y CSV de la selección. |
-| Pro | Guía del proceso, acceso a recursos y ficha de investigación con guardado local explícito, recuperación, descarga y borrado. |
+| Pro | Tres recorridos con proyectos existentes (xT, perfiles y territorio), una ficha de ejemplo, guía del método y cuaderno con guardado local explícito, recuperación, descarga y borrado. |
 | Studio | Comparador y mapa de temporada conectados a los generadores existentes; borrador descargable de publicación con traslado de la pareja elegida en Zaragoza. |
 | Media | Vídeo de xG con subtítulos y lectura alternativa; logo e intros originales del autor, sin reproducción automática ni precarga del vídeo. |
 | Pasaporte | Áreas exploradas y nota locales; descarga en texto o JSON; importación validada con confirmación explícita de sustitución; borrado con aviso si el navegador lo rechaza. |
@@ -197,3 +197,10 @@ Informe de cierre y límites: [candidata](linea2-candidata.md). Las ocho entrada
 Se rehace la portada con verde de campo y se da identidad de página completa a las ocho áreas. Museo pasa a abrir con historia del fútbol y sus datos; las obras analíticas se conservan como galería complementaria. Play pasa a llamarse Juegos de forma visible y conserva rutas e identificadores guardados. Detalles y fuentes: [revisión de identidad](linea2-revision-identidad.md). La candidata previa sigue sin aprobación de publicación.
 
 La ejecución [46154179127](https://github.com/lineadepase/lineadepase.github.io/actions/runs/46154179127), sobre `fdec239`, terminó correctamente: **412 comprobaciones** (45 de lógica, 19 de generación y 116 por motor en Chromium, Firefox y WebKit). Los cuatro tamaños comprobados son 1440, 820, 390 y 320 píxeles. Las diez comprobaciones locales de candidata y las pruebas dirigidas de ratón y teclado también pasan.
+
+
+## Función de las áreas y ampliación de Pro
+
+DataLab se centra en experimentar y analizar; Studio, en preparar archivos y borradores; Media, en vídeos y explicaciones; Pro, en métodos y preparación de investigaciones. Cada entrada explica su cometido y qué permite obtener. Pro incorpora tres casos de estudio con regreso al área y una ficha de ejemplo que presenta un plan sin resultados calculados. [Detalle y verificación](linea2-funcion-areas.md).
+
+La ejecución [46155313789](https://github.com/lineadepase/lineadepase.github.io/actions/runs/46155313789), sobre `31bb521`, terminó correctamente el 28 de noviembre: **412 comprobaciones** (45 de lógica, 19 de generación y 116 por motor en Chromium, Firefox y WebKit), en cuatro tamaños. Resultado confirmado y cierre documentado el 2 de diciembre de 2026.
