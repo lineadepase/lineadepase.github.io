@@ -47,7 +47,7 @@ test('teclado e impresión conservan el acceso y las explicaciones',async({page}
  await page.keyboard.press('Enter');await expect(page.locator('#contenido')).toBeFocused();
  const first=page.locator('main details').first();await expect(first).not.toHaveAttribute('open');
  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await page.emulateMedia({media:'print'});
- await expect(page.locator('nav')).toBeHidden();await expect(first).toHaveAttribute('open','');
+ await expect(page.locator('nav[aria-label="Áreas de Línea de Pase"]')).toBeHidden();await expect(page.locator('.page-index')).toBeHidden();await expect(first).toHaveAttribute('open','');
  await expect(page.locator('#datalab')).toHaveCSS('background-color','rgb(255, 255, 255)');
  await page.screenshot({path:info.outputPath('impresion-datalab.png'),fullPage:true,animations:'disabled'});
  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await page.emulateMedia({media:'screen'});await expect(first).not.toHaveAttribute('open');

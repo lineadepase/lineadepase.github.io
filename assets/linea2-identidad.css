@@ -54,3 +54,11 @@ body[data-section=studio] .studio-matchroom{margin:54px 0;padding:30px;backgroun
 .pro-cases{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.zaragoza-month-sources{font-size:.86rem;border-top:1px solid #b8cce0;padding-top:16px}.studio-time-check{font-size:.84rem!important;background:#f3e8d8;border-left:3px solid #8c391e;padding:12px 14px}
 @media(max-width:700px){.studio-matchroom{padding:22px 16px!important;box-shadow:none!important}.studio-match-examples{grid-template-columns:1fr;gap:16px}.studio-match-example{padding:14px}.zaragoza-month{padding:22px 16px!important;margin:34px 0!important}}
 @media print{body[data-section=zaragoza] .zaragoza-month,body[data-section=studio] .studio-matchroom,.studio-match-example{background:#fff!important;box-shadow:none!important;border:1px solid #999;break-inside:avoid}.zaragoza-month a,.studio-match-example a{color:#111}.studio-match-examples{grid-template-columns:1fr 1fr}}
+
+/* Índice breve para recorrer las páginas largas sin perder el contexto. */
+.page-index{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 30px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 82%,var(--bg));font:600 .82rem/1.35 var(--mono)}
+.page-index-label{margin:0 6px 0 0;color:var(--muted);font:500 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.page-index a{display:inline-flex;align-items:center;min-height:34px;padding:5px 9px;border:1px solid transparent;color:var(--ink);text-decoration:none}
+.page-index a:hover{border-color:var(--accent);color:var(--accent)}
+.page-index a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){.page-index{gap:4px;padding:10px;margin:14px 0 22px}.page-index-label{flex-basis:100%;margin-bottom:4px}.page-index a{min-height:38px;padding-inline:8px}}

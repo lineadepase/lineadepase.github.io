@@ -49,14 +49,32 @@ Verificación de la candidata v8: auditoría automática de accesibilidad en esc
 
 La navegación queda tratada como una fila de pestañas: cada enlace recibe un fondo casi imperceptible y esquinas rectas; al pasar el puntero toma el acento de su área; el foco de teclado conserva su contorno visible; la activa añade borde y banda inferior de tres píxeles. En móvil se envuelve en dos filas. La última comprobación redujo el tinte de la pestaña activa para que el contraste de Studio supere 4,5:1.
 
-La revisión de la candidata registra 81 páginas, 3.788 enlaces y recursos locales, 179 imágenes sin alt ausente y sin rutas/anclas problemáticas; hay 80 canonicals y 67 entradas indexables en sitemap, con el pasaporte fuera del índice. Las interacciones principales de las ocho áreas pasan en Chromium a 1440, 820, 390 y 320 px (24/24 en ejecución serial); Axe pasa en los mismos cuatro tamaños. Los simuladores son responsivos y no equivalen a revisar físicamente cada dispositivo.
+La revisión de la candidata registra 81 páginas, 3.830 enlaces y recursos locales, 179 imágenes sin alt ausente y sin rutas/anclas problemáticas; hay 80 canonicals y 67 entradas indexables en sitemap, con el pasaporte fuera del índice. Las interacciones principales de las ocho áreas pasan en Chromium a 1440, 820, 390 y 320 px (24/24 en ejecución serial); Axe pasa en los mismos cuatro tamaños. Los simuladores son responsivos y no equivalen a revisar físicamente cada dispositivo.
 
-### Mejoras recomendadas para siguientes iteraciones
+### Mejoras propuestas y estado
 
-1. **Prioridad alta — facilitar el recorrido de páginas largas.** Museo, Zaragoza, DataLab y Studio acumulan muchas secciones en una sola página móvil. Añadir un índice breve de anclas tras el título, con navegación clara de vuelta arriba.
-2. **Prioridad alta — ajustar el valor inicial del experimento de remates.** DataLab abre con 100 % de gol por disparo, que produce un resultado determinista y visualmente extraño. Un ejemplo inicial del 20 % mantiene el cálculo didáctico y muestra incertidumbre desde el primer vistazo; etiquetarlo explícitamente como supuesto, no como tasa del Zaragoza.
-3. **Prioridad media — ganar margen de carga en la portada.** El conjunto de imágenes de inicio pesa 1.189 KiB frente a un límite de 1.200 KiB; las imágenes de carga inicial suman 38 KiB en la estimación del auditor y las demás se difieren. Optimizar una o dos miniaturas deja espacio para nuevas publicaciones sin tocar los originales.
-4. **Prioridad media — ampliar la cobertura de datos del Zaragoza.** El corte llega a J14, pero solo 6 de los 14 partidos tienen ficha estadística completa. Mantener el aviso visible y completar datos con fuentes revisables. El partido de Copa debe seguir identificado como Copa y fuera de las medias de liga.
-5. **Prioridad baja — ampliar gradualmente el archivo del Museo.** La historia del club tiene una base coherente, cronología y créditos. Se pueden sumar más piezas históricas cuando haya imágenes publicables con procedencia y licencia claras.
+1. **Recorrido móvil — resuelto en esta entrega.** Museo, Zaragoza, DataLab y Studio incluyen un índice de anclas tras el título y vuelta al inicio.
+2. **Experimento inicial — resuelto en esta entrega.** DataLab abre con el supuesto didáctico explícito del 20 % por disparo.
+3. **Carga de imágenes — resuelto en esta entrega.** Nueve piezas tienen vistas previas WebP. La auditoría de la candidata no encuentra páginas sobre el presupuesto de 1.200 KiB; la portada queda en 28 KiB de imágenes según esa estimación.
+4. **Datos del Zaragoza — requiere trabajo editorial antes de presentar la sección como cobertura estadística completa.** El corte local llega a J14 y el comparador de grupo también a J14 (29 de noviembre); 6 de 14 partidos tienen métricas completas verificadas. Se excluyen de las medias las fichas que no pasan la revisión. Mantener el aviso visible y completar las fuentes antes de ampliar conclusiones.
+5. **Museo — mejora gradual.** Añadir relatos y datos históricos del club con fuentes citadas y material visual cuyo derecho de publicación esté documentado.
 
-La revisión no detecta bloqueos de navegación o indexación. La candidata conserva las URLs anteriores y suma las siete áreas indexables; no se ha publicado ni fusionado `main`.
+La revisión no detecta bloqueos de navegación o indexación. La candidata conserva las URLs anteriores y añade siete áreas indexables; el pasaporte queda en `noindex,follow`. No se ha publicado ni fusionado `main`.
+
+
+## Cierre de la revisión final · 2 de diciembre de 2026
+
+- **Índice de recorrido** en Museo, Zaragoza, DataLab y Studio, con enlaces a secciones existentes y retorno al inicio de cada página. En móvil puede saltar directamente a la parte que interesa.
+- **DataLab:** el ejemplo de remates empieza ahora en 20 % por disparo. Con cinco intentos, el resultado calculado es 67,2 % de al menos un gol y 1,0 goles esperados. La página avisa que el 20 % es un supuesto didáctico, no una tasa del Real Zaragoza.
+- **Peso de imágenes de la portada:** nueve vistas previas WebP derivadas, manteniendo los originales y los enlaces a resolución completa. La auditoría vuelve a medir el ahorro sobre la copia candidata.
+- **Datos del Zaragoza:** las fichas del club permiten revisar los resultados y algunas métricas, pero varias desglosan menos tiros que el total declarado y publican ceros anómalos en campos como córners y faltas. No se promocionan esas fichas como completas. Se mantiene la cobertura estadística validada según los archivos fuente y el control local; los demás partidos no entran en las medias.
+- **Copa:** la plantilla de Studio conserva la hora de las 21:00, que figura en la confirmación de RFEF enlazada en la propia página. La ficha de agenda del club muestra una hora distinta; conviene dar prioridad a RFEF y volver a comprobar el horario antes de publicar la previa.
+
+## Próximas mejoras recomendadas
+
+1. **Datos y actualización:** acordar una fuente estadística estable para cada métrica, documentar su procedencia y automatizar la revisión tras cada jornada. No completar a mano una cifra que no esté publicada o no cuadre.
+2. **Museo:** convertir la cronología en piezas narrativas sobre hitos del Real Zaragoza, cada una con fuente, fecha y crédito/licencia de la imagen visibles.
+3. **Prueba con personas:** pedir a alguien que no haya participado en el diseño que encuentre una historia del Museo, una previa y un experimento de DataLab; corregir dudas de navegación antes de abrir la nueva versión.
+4. **Dispositivos reales:** completar una pasada en la tablet física y en un móvil real. Los anchos simulados de navegador no prueban comportamiento táctil, fuentes del dispositivo ni rendimiento real de red.
+
+La candidata mantiene la navegación temática, las rutas y los metadatos de publicación. La aprobación de publicación sigue pendiente; no se ha publicado ni fusionado a `main`.
