@@ -16,7 +16,7 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
   await page.getByRole('navigation',{name:'Áreas de Línea de Pase'}).getByRole('link',{name:new RegExp('^'+(area==='play'?'Juegos':area)+'$','i')}).click();
   await expect(page).toHaveURL(new RegExp('/'+area+'/$'));
   await expect(page.locator('nav [aria-current="page"]')).toHaveCount(1);
-  await expect(page.locator('main section')).toHaveCount(1);
+  await expect(page.locator('main .area-page-title')).toHaveText(area==='play'?'Juegos':new RegExp('^'+area+'$','i'));
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   if(area==='play'){

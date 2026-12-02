@@ -17,7 +17,7 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
 });
 
 
-test('candidata conserva las 58 rutas previas y prepara metadatos de las nuevas',async({page,request},info)=>{
+test('candidata conserva las rutas previas y prepara metadatos de las nuevas',async({page,request},info)=>{
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  const inventory=require('../../../documentacion/linea2-inventario.json');
  for(const item of inventory.rutas.filter(r=>r.en_sitemap)){
@@ -33,7 +33,7 @@ test('candidata conserva las 58 rutas previas y prepara metadatos de las nuevas'
   expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toContain('desarrollo');
   if(['','zaragoza','media'].includes(area))await page.screenshot({path:info.outputPath('candidata-'+(area||'inicio')+'.png'),fullPage:true,style:'nav{position:static!important;}',animations:'disabled'});
  }
- const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(65);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');
+ const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(67);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');
  await page.goto('/contacto/');await expect(page).toHaveURL(url=>url.pathname==='/sobre-mi/'&&url.hash==='#contacto');
  await page.goto('/play/');await page.locator('[data-resource="ciegas"]').getByRole('link').click();
  await expect(page.locator('[data-preferencias-cookies]')).toBeVisible();const panel=page.locator('section.consentimiento');if(await panel.isVisible())await panel.getByRole('button',{name:'Rechazar',exact:true}).click();
