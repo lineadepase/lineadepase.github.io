@@ -58,6 +58,7 @@ next.addEventListener('click',()=>{
  const note=document.createElement('p');note.textContent='La tanda usa situaciones y probabilidades ficticias para enseñar la idea. No evalúa a jugadores ni predice partidos.';
  const link=document.createElement('a');link.href='#sello-play';link.textContent='Guardar Juegos en mi pasaporte →';
  panel.append(heading,result,note,link);status.focus();
+ if(window.LDP2Share)window.LDP2Share.attach(panel,'¿Gol o no gol?',guesses,chances.length);
 });
 $('probability-reset').addEventListener('click',reset);
 render();

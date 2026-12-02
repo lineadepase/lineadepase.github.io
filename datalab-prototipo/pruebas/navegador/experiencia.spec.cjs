@@ -40,16 +40,20 @@ test('restauración del experimento y cambios por teclado',async({page})=>{
 test('reto completo y reinicio',async({page})=>{
   await page.goto(entry+'#play');
   await page.getByRole('button',{name:'75 %',exact:true}).click();
-  await page.getByRole('button',{name:'Siguiente pregunta',exact:true}).click();
+  await page.locator('#reto-siguiente').click();
   await page.getByRole('button',{name:'Sus ocasiones suman 2 goles esperados',exact:true}).click();
-  await page.getByRole('button',{name:'Siguiente pregunta',exact:true}).click();
+  await page.locator('#reto-siguiente').click();
   await page.getByRole('button',{name:'No, un solo partido no basta',exact:true}).click();
-  await page.getByRole('button',{name:'Ver resultado',exact:true}).click();
-  await expect(page.locator('#reto-progreso')).toContainText('3 de 3 aciertos');
-  await expect(page.locator('#reto-historial li')).toHaveCount(3);
-  await expect(page.locator('#reto-resumen')).toContainText('Has acertado 3 de 3');
-  await page.getByRole('button',{name:'Volver a empezar',exact:true}).click();
-  await expect(page.locator('#reto-progreso')).toContainText('Pregunta 1 de 3');
+  await page.locator('#reto-siguiente').click();
+  await page.getByRole('button',{name:'La probabilidad del modelo para ese remate, alrededor del 30 %',exact:true}).click();
+  await page.locator('#reto-siguiente').click();
+  await page.getByRole('button',{name:'Sus ocasiones sumaron el mismo valor esperado; el marcador puede ser distinto',exact:true}).click();
+  await page.locator('#reto-siguiente').click();
+  await expect(page.locator('#reto-progreso')).toContainText('5 de 5 aciertos');
+  await expect(page.locator('#reto-historial li')).toHaveCount(5);
+  await expect(page.locator('#reto-resumen')).toContainText('Has acertado 5 de 5');
+  await page.getByRole('button',{name:'Reiniciar ronda',exact:true}).click();
+  await expect(page.locator('#reto-progreso')).toContainText('Pregunta 1 de 5');
 });
 
 test('pasaporte persistente, descarga e importación con confirmación',async({page})=>{
@@ -272,7 +276,7 @@ test('índice permite encontrar las herramientas sin JavaScript',async({browser,
  const page=await context.newPage();await page.goto(entry);
  await page.locator('#indice-experiencias summary').click();
  const index=page.locator('#indice-experiencias');
- await expect(index.locator('a')).toHaveCount(14);
+ await expect(index.locator('a')).toHaveCount(18);
  await index.screenshot({path:info.outputPath('indice.png')});
  await index.getByRole('link',{name:'Redactar una publicación',exact:true}).click();
  await expect(page).toHaveURL(/#editorial-titulo$/);

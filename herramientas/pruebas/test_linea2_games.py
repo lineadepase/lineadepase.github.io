@@ -18,6 +18,7 @@ class GamesPageTests(unittest.TestCase):
             'JUEGO 01 · TRES RONDAS', 'JUEGO 02 · CINCO CASOS',
             '¿Gol o no gol?', 'probability-question', 'probability-summary',
             'Probabilidades y resultados simulados con fines didácticos.',
+            'Una pregunta, una semana', 'titulo-reto-semanal', 'JUEGO 05 · EXPLORA EL PARTIDO',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, html)
@@ -26,6 +27,23 @@ class GamesPageTests(unittest.TestCase):
         html = game_content()
         self.assertIn('La puntuación solo vive en esta partida; no se guarda ni se envía.', html)
         self.assertIn('con partidos y datos existentes', html)
+
+    def test_trivial_de_museo_enlaza_fuentes_primarias_para_cada_hito(self):
+        from linea2_historia import history_quiz
+        html = history_quiz()
+        for expected in ('trivial-historia', 'museo-quiz-opciones', 'museo-quiz-siguiente', 'role="status"', 'aria-live="polite"'):
+            self.assertIn(expected, html)
+        script = (ROOT / 'assets' / 'linea2-historia-quiz.js').read_text(encoding='utf-8')
+        for source in ('90-aniversario-del-real-zaragoza', 'la-romareda', '58-anos-del-primer-titulo', '92-anos-de-nobleza-y-valor', '16-anos-del-galacticazo'):
+            with self.subTest(source=source):
+                self.assertIn(source, script)
+
+    def test_compartir_solo_compone_un_marcador_y_requiere_accion_del_usuario(self):
+        script = (ROOT / 'assets' / 'linea2-compartir.js').read_text(encoding='utf-8')
+        self.assertIn('Comparte solo el resultado', script)
+        self.assertIn('navigator.share', script)
+        self.assertIn('navigator.clipboard.writeText', script)
+        self.assertNotIn('fetch(', script)
 
 
 if __name__ == '__main__':

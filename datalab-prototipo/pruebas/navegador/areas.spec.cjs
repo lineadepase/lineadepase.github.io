@@ -69,6 +69,31 @@ test('pasaporte y borrador de Pro continúan entre páginas',async({page})=>{
  await expect(page.locator('#nota')).toHaveValue('Mi nota permanece entre áreas.');
 });
 
+test('reto semanal y trivial histórico permiten jugar y compartir un resultado mínimo',async({page})=>{
+ await page.addInitScript(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async payload=>{window.__sharedPayload=payload;}});});
+ await page.goto(entry+'play/');
+ await expect(page.locator('#reto-semanal-fecha')).toContainText('Semana ISO');
+ await page.locator('#reto-semanal-opciones button').first().click();
+ await expect(page.locator('#reto-semanal-resumen')).toBeVisible();
+ await page.locator('#reto-semanal-resumen').getByRole('button',{name:'Compartir resultado'}).click();
+ const weekly=await page.evaluate(()=>window.__sharedPayload);
+ expect(weekly.text).toMatch(/Reto semanal: [01] de 1 aciertos/);
+ expect(weekly.text).not.toMatch(/nombre|respuesta|correo/i);
+ await page.goto(entry+'museo/');
+ const correct=[1,0,0,0,1];
+ for(let i=0;i<correct.length;i++){
+  await page.locator('#museo-quiz-opciones button').nth(correct[i]).click();
+  if(i<correct.length-1)await page.locator('#museo-quiz-siguiente').click();
+ }
+ await expect(page.locator('#museo-quiz-feedback a')).toHaveAttribute('href',/realzaragoza\.com/);
+ await page.locator('#museo-quiz-siguiente').click();
+ await expect(page.locator('#museo-quiz-resumen')).toContainText('5 de 5');
+ await page.locator('#museo-quiz-resumen').getByRole('button',{name:'Compartir resultado'}).click();
+ const museum=await page.evaluate(()=>window.__sharedPayload);
+ expect(museum.text).toContain('Trivial histórico del Real Zaragoza: 5 de 5');
+ expect(museum.text).not.toMatch(/nombre|respuesta|correo/i);
+});
+
 test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta',async({page},info)=>{
  await page.goto(entry+'zaragoza/');
  expect(await page.locator('#temporada-datos').evaluate(el=>JSON.parse(el.textContent).corte)).toBe('2026-11-28');

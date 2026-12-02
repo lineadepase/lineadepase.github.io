@@ -17,8 +17,8 @@ class Identifiers(HTMLParser):
 
 SCRIPTS = {
     'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia'],
-    'museo': ['museo'],
-    'play': ['reto', 'juego-probabilidad'],
+    'museo': ['historia-quiz', 'museo', 'compartir'],
+    'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'compartir'],
     'zaragoza': ['temporada'],
     'pro': ['investigacion'],
     'studio': ['studio', 'editorial'],
@@ -27,7 +27,7 @@ SCRIPTS = {
 }
 
 PAGE_INDEXES = {
-    'museo': [('Cronología del club', 'historia-cronologia'), ('Palmarés', 'historia-palmares'),
+    'museo': [('Cronología del club', 'historia-cronologia'), ('Trivial histórico', 'trivial-historia'), ('Palmarés', 'historia-palmares'),
               ('Archivo visual', 'archivo-visual-titulo'), ('Investigaciones y archivo', 'catalogo-museo')],
     'zaragoza': [('Jugador del mes', 'jugador-mes'), ('Explorador de temporada', 'titulo-explorador'),
                  ('Comparar jornadas', 'temporada-controles'), ('Seguimiento completo', 'catalogo-zaragoza')],

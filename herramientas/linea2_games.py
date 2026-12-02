@@ -80,7 +80,22 @@ def game_content():
       <noscript><p>Activa JavaScript para jugar. La probabilidad indica una frecuencia esperada en muchos remates comparables; no garantiza el desenlace de uno concreto.</p></noscript>
     </div>
   </section>
+  <section class="game-module game-weekly" aria-labelledby="titulo-reto-semanal">
+    <header class="game-module-head">
+      <p class="eyebrow">JUEGO 04 · RETO SEMANAL</p>
+      <h3 id="titulo-reto-semanal">Una pregunta, una semana</h3>
+      <p>Un reto breve de lectura del juego y cultura de datos. Cambia cada semana; la respuesta se queda en esta página.</p>
+    </header>
+    <div class="game-console" id="reto-semanal" data-weekly-challenge>
+      <p id="reto-semanal-fecha" class="game-progress" role="status" tabindex="-1"></p>
+      <h4 id="reto-semanal-pregunta" tabindex="-1"></h4>
+      <div id="reto-semanal-opciones" class="answers" role="group" aria-label="Opciones del reto semanal"></div>
+      <p id="reto-semanal-feedback" class="game-feedback" aria-live="polite"></p>
+      <div id="reto-semanal-resumen" class="game-result" hidden></div>
+      <noscript><p>Activa JavaScript para ver el reto de esta semana.</p></noscript>
+    </div>
+  </section>
 </div>
 <section class="game-library" aria-labelledby="titulo-mas-juegos">
-  <div class="section-head"><p class="eyebrow">JUEGO 04 · EXPLORA EL PARTIDO</p><h3 id="titulo-mas-juegos">Más formas de jugar con el fútbol</h3><p>Retos y exploradores conectados con partidos y datos existentes. Cada actividad explica qué usa y qué no permite concluir.</p></div>
+  <div class="section-head"><p class="eyebrow">JUEGO 05 · EXPLORA EL PARTIDO</p><h3 id="titulo-mas-juegos">Más formas de jugar con el fútbol</h3><p>Retos y exploradores conectados con partidos y datos existentes. Cada actividad explica qué usa y qué no permite concluir.</p></div>
 </section>'''
