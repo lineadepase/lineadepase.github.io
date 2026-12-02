@@ -77,7 +77,7 @@ La primera carga del inicio recibió **76.317 bytes de cuerpos de respuestas HTT
 ## Límites que deben acompañar a la entrega
 
 - La comprobación automática de accesibilidad no equivale a una certificación completa con lectores de pantalla.
-- Los tamaños de tablet y móvil son simulados. La comprobación de conexión no encontró un dispositivo disponible por ADB en esta sesión.
+- Los tamaños de tablet y móvil de la matriz son simulados. El 2 de diciembre se detectó por USB un dispositivo Android Odin2, pero la herramienta de interfaz no expone su pantalla Android como una ventana controlable; por ello, no se marca como completada la prueba física en ese dispositivo.
 - WebKit es un motor de prueba; no equivale a probar todas las versiones de Safari o un iPhone físico.
 - Los vídeos externos dependen de YouTube. Las pruebas bloquean peticiones externas y no certifican su reproducción completa.
 - Los datos se publican con sus cortes y cobertura, no como información en directo.

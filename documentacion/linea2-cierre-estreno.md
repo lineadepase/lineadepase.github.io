@@ -183,6 +183,8 @@ La RFEF fija Zaragoza–Burgos el jueves 3 de diciembre a las 21:00 (hora penins
 
 La portada pública ya muestra la jornada 14 y la ficha del jugador de noviembre está disponible, pero «Qué hay de nuevo» se había quedado en el 3 de noviembre. Se actualiza su fuente `datos/novedades.json` y se regenera la página conservando su canonical, tarjetas sociales y datos estructurados. Las dos entradas enlazan a la ficha de Jaume Jardí y al análisis de Alcorcón 1–1 Zaragoza. La candidata audita 81 páginas, 3.716 enlaces y recursos, 167 imágenes, 80 canonicals y 67 URLs indexables; no hay rutas, anclas, textos alternativos ni IDs duplicados problemáticos.
 
+La comprobación del 2 de diciembre detecta un dispositivo Android Odin2 conectado por USB, pero la herramienta de interfaz no expone su pantalla Android como una ventana controlable. La matriz táctil de 820 × 1180 píxeles es simulada; la aceptación física en esa tablet sigue pendiente.
+
 
 ## Revisión posterior de identidad
 
