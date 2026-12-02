@@ -41,6 +41,15 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
  expect(errors).toEqual([]);
 });
 
+test('el marco de 2.0 no desplaza la página en horizontal',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ for(const path of ['/','/datalab/','/museo/','/play/','/zaragoza/','/pro/','/studio/','/media/','/pasaporte/']){
+  await page.goto(path);
+  const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
+  expect(width.content,`${path}: contenido ${width.content}px, ventana ${width.viewport}px`).toBeLessThanOrEqual(width.viewport);
+ }
+});
+
 test('teclado e impresión conservan el acceso y las explicaciones',async({page},info)=>{
  const prefix=process.env.LDP_CANDIDATE_DIR?'':'/datalab-prototipo';
  await page.goto(prefix+'/datalab/');await page.keyboard.press('Tab');await expect(page.locator('.skip')).toBeFocused();

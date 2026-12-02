@@ -1,0 +1,54 @@
+# Revisión de Línea de Pase 2.0
+
+Revisión editorial, de procedencia y de preparación para publicación. Actualizada el 2 de diciembre de 2026.
+
+## Estructura acordada
+
+- **Inicio** es la portada de Línea de Pase 2.0 y orienta a quien llega por primera vez.
+- **DataLab** es una pestaña independiente para experimentar y entender métodos y datos.
+- **Museo** reúne historia del fútbol, archivo y piezas con procedencia visible.
+- **Juegos** aloja el trivial histórico y las actividades interactivas. El Museo invita a jugar, pero no duplica el juego.
+- **Zaragoza** sigue la temporada y compara jornadas con su cobertura y contexto.
+- **Pro** explica métodos y prepara investigaciones; **Studio** convierte resultados en piezas; **Media** sirve para ver y escuchar explicaciones.
+- **Pasaporte** guarda el recorrido y las notas en el navegador de quien lo usa.
+
+La copia de publicación prevista asigna Inicio a `/` y conserva las rutas históricas. El sitio actual sigue intacto hasta que se apruebe esa transición.
+
+## Datos de FutPythonTrader
+
+Los términos facilitados por el titular permiten uso personal, académico y analítico. El análisis del Zaragoza encaja en ese propósito: descarga privada, controles de calidad y publicación de resultados agregados, con fuente, fecha de corte y límites. No se sube el CSV ni se publican cuotas. Los términos compartidos no conceden expresamente una licencia para redistribuir el archivo original; por ello se mantiene fuera de Git y de la web. Si cambia el alcance del producto o el titular modifica sus términos, se revisa antes de ampliar el uso.
+
+Procedimiento reproducible: `python herramientas/actualizar_futpythontrader.py`. La rutina detiene la integración si la competición, temporada, estructura, partidos o indicadores contrastados no coinciden. El dataset se consulta en [FutPythonTrader · Datasets](https://futpythontrader.com.br/datasets).
+
+## Museo: revisión de imágenes
+
+Las cuatro imágenes actualmente mostradas tienen ficha de origen y condiciones visibles junto a cada pieza. Las variantes WebP son conversiones técnicas sin recorte ni retoque; las dos obras con cláusula ShareAlike indican ahora que su adaptación conserva la licencia correspondiente.
+
+| Pieza | Autoría y licencia que se muestra | Tratamiento |
+| --- | --- | --- |
+| Emblema de 1932 | Autor desconocido; dominio público según la ficha de Wikimedia Commons | Conversión WebP, atribución de procedencia |
+| Plantilla 1955–56 | Radabaus; CC BY 4.0 | Conversión WebP; crédito, licencia y cambios declarados |
+| La Romareda (2006) | Martin Belam / currybet; CC BY-SA 2.0 | Conversión WebP; se mantiene CC BY-SA 2.0 |
+| Trofeo de la Recopa (2007) | Willtron; CC BY-SA 3.0 | Conversión WebP; se mantiene CC BY-SA 3.0 |
+
+Enlaces originales: [emblema](https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png), [plantilla](https://commons.wikimedia.org/wiki/File:Plantilla_del_Real_Zaragoza_1955-1956.jpg), [estadio](https://commons.wikimedia.org/wiki/File:La_Romareda_(Zaragoza).jpg) y [trofeo](https://commons.wikimedia.org/wiki/File:Recopa_de_Europa_Real_Zaragoza.jpg). La verificación cubre la licencia publicada en esas fichas, no constituye una garantía jurídica de titularidad sobre marcas u otros derechos de terceros.
+
+Antes de añadir una imagen, guardar su URL de origen, autor, licencia, fecha de consulta, cambios realizados y texto alternativo. No reutilizar imágenes del club, retransmisiones o prensa por el mero hecho de que aparezcan en una página pública.
+
+## Reto semanal y contenido del Zaragoza
+
+- El reto de Juegos se selecciona por semana ISO de un banco de doce preguntas, cada una con explicación y enlace de ampliación. La rotación puede repetirse al completar el banco; no promete novedades editoriales cada semana.
+- Antes de añadir o cambiar preguntas, comprobar respuesta, explicación, enlace y compatibilidad móvil/teclado. Una afirmación sobre un partido o temporada debe enlazar a la fuente concreta; un ejemplo ficticio debe identificarse como tal.
+- Para el Zaragoza, mantener la fecha de corte y las fuentes de cada jornada; contrastar el marcador y los indicadores publicados. Una ausencia no se convierte en cero. Las lecturas editoriales se revisan después de recalcular los datos.
+- El CSV original y las cuotas permanecen privados. Publicar solo agregados necesarios para la pregunta analítica, con atribución y límites; conservar el registro local de controles para poder reproducir el resultado.
+
+## Controles antes de pasar la candidata a producción
+
+1. Preparar una copia limpia con `python herramientas/linea2_candidata.py --destino <carpeta-vacía-fuera-del-repositorio>`; no publicar desde el prototipo.
+2. Comprobar la conservación de páginas históricas, rutas, redirecciones, canónicas, sitemap, tarjetas sociales y estado `noindex,follow` del pasaporte.
+3. Ejecutar las pruebas Python y de navegador del repositorio en escritorio, tablet y móvil; revisar las capturas y los informes de accesibilidad y errores de consola.
+4. Verificar en la candidata el consentimiento antes de medir visitas, el enlace a privacidad, el funcionamiento sin almacenamiento local y el comportamiento de exportación del pasaporte.
+5. Revisar visualmente las páginas representativas de Inicio, DataLab, Museo, Juegos, Zaragoza, Pro, Studio y Media, además de teclado, impresión y carga inicial.
+6. Aprobar explícitamente la candidata antes de cualquier cambio en `main` o publicación.
+
+Estado de esta revisión: la separación de áreas y la candidata técnica están preparadas; el paso a producción sigue pendiente de revisión final de la candidata y aprobación del titular.
