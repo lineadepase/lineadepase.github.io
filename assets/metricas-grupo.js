@@ -11,7 +11,16 @@
     claras:{label:'Ocasiones claras a favor',key:'ocasiones_claras',direction:'Más ocasiones registradas',description:'Recuento de ocasiones claras del proveedor. No equivale a xG.'},
     clarasContra:{label:'Ocasiones claras en contra',key:'ocasiones_claras_rival',direction:'Menos ocasiones concedidas',description:'Ocasiones claras del rival registradas por el proveedor.'},
     tiros:{label:'Tiros',key:'tiros',direction:'Volumen de remates',description:'Número de tiros. El volumen no mide por sí solo la calidad de las ocasiones.'},
-    posesion:{label:'Posesión (%)',key:'posesion_pct',direction:'Estilo de juego',description:'Porcentaje medio de posesión. Más posesión no implica necesariamente mayor rendimiento.'}
+    posesion:{label:'Posesión (%)',key:'posesion_pct',direction:'Estilo de juego',description:'Porcentaje medio de posesión. Más posesión no implica necesariamente mayor rendimiento.'},
+    entradas:{label:'Entradas completadas',key:'entradas_completadas',direction:'Acciones por partido',description:'Volumen de entradas completadas. Depende de cuántas veces defendió cada equipo; no es una nota de rendimiento individual.'},
+    duelos:{label:'Duelos ganados',key:'duelos_ganados',direction:'Acciones por partido',description:'Recuento colectivo de duelos ganados. No está dividido por posición, minutos ni oportunidades.'},
+    intercepciones:{label:'Intercepciones',key:'intercepciones',direction:'Acciones por partido',description:'Pases rivales interceptados según el proveedor. Más acciones pueden reflejar más tiempo sin balón.'},
+    despejes:{label:'Despejes',key:'despejes',direction:'Acciones por partido',description:'Despejes colectivos registrados. Interpretarlos junto con la presión recibida y la posesión.'},
+    bloqueos:{label:'Tiros bloqueados',key:'tiros_bloqueados',direction:'Acciones por partido',description:'Remates bloqueados por el equipo. Es una medida de volumen defensivo, no de calidad individual.'},
+    pasesTercio:{label:'Pases completados al tercio final',key:'pases_tercio_final_completados',direction:'Progresión por partido',description:'Pases completados en el tercio final. El recuento no informa por sí solo de su peligro ni de la posesión total.'},
+    pasesFiltrados:{label:'Pases filtrados precisos',key:'pases_filtrados_precisos',direction:'Creación por partido',description:'Pases filtrados precisos registrados por el proveedor. No sustituye a un análisis de vídeo o de coordenadas.'},
+    xa:{label:'xA',key:'xa',direction:'Peligro creado por partido',description:'Asistencias esperadas del modelo del proveedor; no equivale a asistencias reales y puede diferir de otros modelos.'},
+    paradas:{label:'Paradas',key:'paradas',direction:'Trabajo del portero por partido',description:'Paradas del equipo. Reflejan también los tiros a puerta que recibió el portero; no son una medida aislada de calidad.'}
   };
   function calc(rows,id,{modo='promedio',fuente='sofascore'}={}){
     if(id==='pj')return {value:rows.length,count:rows.length};

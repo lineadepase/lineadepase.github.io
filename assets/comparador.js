@@ -3,18 +3,39 @@
   const state=document.getElementById('estado-comparador'),controls=document.getElementById('controles-comparador');
   if(!state||!controls)return;
   const result=document.getElementById('resultado-comparador'),provenance=document.getElementById('fuentes-comparadas');
-  const a=document.getElementById('equipo-a'),b=document.getElementById('equipo-b'),venue=document.getElementById('sede-comparador'),source=document.getElementById('fuentes-comparador'),mode=document.getElementById('modo-comparador'),period=document.getElementById('periodo-comparador');
+  const a=document.getElementById('equipo-a'),b=document.getElementById('equipo-b'),venue=document.getElementById('sede-comparador'),area=document.getElementById('area-comparador'),source=document.getElementById('fuentes-comparador'),mode=document.getElementById('modo-comparador'),period=document.getElementById('periodo-comparador');
   const format=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
   const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
-  const metrics=['pj','puntos','gf','gc','xg','xgc','claras','clarasContra','tiros','posesion'];
+  const metricGroups={
+    resultados:['pj','puntos','gf','gc','xg','xgc','claras','clarasContra','tiros','posesion'],
+    defensa:['pj','entradas','duelos','intercepciones','despejes','bloqueos','paradas'],
+    progresion:['pj','pasesTercio','pasesFiltrados','xa']
+  };
+  let metrics=metricGroups[area.value]||metricGroups.resultados;
   let exported=[];
-  function restore(){const params=new URL(location.href).searchParams;[['a',a],['b',b],['sede',venue],['fuente',source],['modo',mode],['periodo',period]].forEach(([key,select])=>{const value=params.get(key);if([...select.options].some(o=>o.value===value))select.value=value;});}
+  function restore(){const params=new URL(location.href).searchParams;[['a',a],['b',b],['sede',venue],['area',area],['fuente',source],['modo',mode],['periodo',period]].forEach(([key,select])=>{const value=params.get(key);if([...select.options].some(o=>o.value===value))select.value=value;});}
   restore();
-  fetch('../datos/comparador-grupo2.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+  Promise.all([
+    fetch('../datos/comparador-grupo2.json').then(r=>{if(!r.ok)throw Error();return r.json();}),
+    fetch('../datos/metricas-complementarias-grupo2.json').then(r=>r.ok?r.json():null).catch(()=>null)
+  ]).then(([data,advanced])=>{
+    const advancedIndex=new Map((advanced?.resumenes||[]).map(row=>[row.equipo+'|'+row.sede+'|'+row.periodo,row]));
+    const advancedKeys={entradas:'entradas_completadas',duelos:'duelos_ganados',intercepciones:'intercepciones',despejes:'despejes',bloqueos:'tiros_bloqueados',pasesTercio:'pases_tercio_final_completados',pasesFiltrados:'pases_filtrados_precisos',xa:'xa',paradas:'paradas'};
+    const metricNote=document.getElementById('nota-metricas-complementarias');
+    if(advanced&&metricNote){
+      metricNote.textContent='Las métricas colectivas complementarias llegan hasta la J'+advanced.jornada+' ('+advanced.fecha_corte+'), con '+advanced.partidos_completos+' partidos y '+advanced.equipos+' equipos. Son medias por partido; no son estadísticas individuales.';
+      const sourceLink=node('a','Fuente y términos');sourceLink.href=advanced.fuente_url;sourceLink.target='_blank';sourceLink.rel='noopener';
+      metricNote.append(document.createTextNode(' '),sourceLink);
+    }
     function update(save=true){
       const options={sede:venue.value,fuente:source.value,modo:mode.value,periodo:period.value,jornada:data.jornada};
-      const sample=LPGrupo.filter(data.partidos,options),names=[a.value,b.value],rows=names.map(team=>sample.filter(r=>r.equipo===team));
-      if(save){const url=new URL(location.href);Object.entries({a:a.value,b:b.value,sede:venue.value,fuente:source.value,modo:mode.value,periodo:period.value}).forEach(([k,v])=>url.searchParams.set(k,v));history.replaceState(null,'',url);}
+      const sample=LPGrupo.filter(data.partidos,options).map(row=>{
+        const summary=advancedIndex.get(row.equipo+'|'+venue.value+'|'+period.value);
+        if(!summary)return row;
+        const enriched={...row};Object.entries(advancedKeys).forEach(([id,key])=>{enriched[LPGrupo.definitions[id].key]=summary[key];});return enriched;
+      }),names=[a.value,b.value],rows=names.map(team=>sample.filter(r=>r.equipo===team));
+      metrics=metricGroups[area.value]||metricGroups.resultados;
+      if(save){const url=new URL(location.href);Object.entries({a:a.value,b:b.value,sede:venue.value,area:area.value,fuente:source.value,modo:mode.value,periodo:period.value}).forEach(([k,v])=>url.searchParams.set(k,v));history.replaceState(null,'',url);}
       result.replaceChildren();provenance.replaceChildren();exported=[];
       const wrap=node('div',undefined,'tabla-comparador'),table=node('table');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tabla comparativa; se puede desplazar horizontalmente');
       table.append(node('caption',names.join(' frente a ')+' · '+(venue.value||'Casa y fuera')+' · '+(period.value==='ultimas5'?'Últimas cinco jornadas':'Toda la temporada')));
@@ -42,9 +63,9 @@
       state.textContent=names[0]+' ('+rows[0].length+' partidos) frente a '+names[1]+' ('+rows[1].length+' partidos). '+(mode.value==='promedio'?'Valores por partido.':'Totales del filtro.')+' Corte: J'+data.jornada+'.';
       document.getElementById('ir-mapa').href='../mapa-grupo/index.html?equipo='+encodeURIComponent(a.value)+'&sede='+encodeURIComponent(venue.value)+'&fuente='+source.value+'&periodo='+period.value;
     }
-    controls.hidden=false;[a,b,venue,source,mode,period].forEach(s=>s.addEventListener('change',()=>update()));
+    controls.hidden=false;[a,b,venue,area,source,mode,period].forEach(s=>s.addEventListener('change',()=>update()));
     document.getElementById('intercambiar-equipos').addEventListener('click',()=>{[a.value,b.value]=[b.value,a.value];update();});
-    document.getElementById('restablecer-comparacion').addEventListener('click',()=>{a.value='Real Zaragoza';b.value='Villarreal B';venue.value='';source.value='sofascore';mode.value='promedio';period.value='toda';document.getElementById('estado-compartir').textContent='Comparación inicial restaurada.';update();});
+    document.getElementById('restablecer-comparacion').addEventListener('click',()=>{a.value='Real Zaragoza';b.value='Villarreal B';venue.value='';area.value='resultados';source.value='sofascore';mode.value='promedio';period.value='toda';document.getElementById('estado-compartir').textContent='Comparación inicial restaurada.';update();});
     document.getElementById('copiar-comparacion').addEventListener('click',async()=>{update();const url=location.href;try{await navigator.clipboard.writeText(url);document.getElementById('estado-compartir').textContent='Enlace copiado con todos los filtros.';}catch{const fallback=document.getElementById('enlace-comparacion');fallback.hidden=false;fallback.value=url;fallback.focus();fallback.select();document.getElementById('estado-compartir').textContent='El enlace está seleccionado y se puede copiar.';}});
     document.getElementById('descargar-comparacion').addEventListener('click',()=>{
       const canvas=document.createElement('canvas');canvas.width=1500;canvas.height=1130;const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1500,1130);ctx.fillStyle='#123923';ctx.font='bold 32px Arial';ctx.fillText('Primera Federación · Grupo 2',50,55);ctx.font='bold 25px Arial';ctx.fillText(a.value+' frente a '+b.value,50,99);ctx.font='19px Arial';ctx.fillText((venue.value||'Casa y fuera')+' · '+(period.value==='ultimas5'?'Últimas cinco jornadas':'Toda la temporada')+' · '+(mode.value==='promedio'?'Por partido':'Totales')+' · Corte J'+data.jornada,50,136);
@@ -54,5 +75,5 @@
       canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='linea-de-pase-comparacion-grupo2.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);},'image/png');
     });
     window.addEventListener('popstate',()=>{restore();update(false);});update(false);
-  }).catch(()=>{state.textContent='No se han podido cargar los datos. La tabla del análisis del grupo sigue disponible.';});
+  }).catch(error=>{console.error('Error al cargar o representar la comparación',error);state.textContent='No se han podido cargar los datos. La tabla del análisis del grupo sigue disponible.';});
 })();

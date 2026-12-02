@@ -37,9 +37,9 @@ Los datos de StatsBomb no se redistribuyen, como pide su acuerdo de uso: el cód
 
 ### CSV de Primera RFEF Grupo 2 (FutPythonTrader)
 
-La descarga se hace con la API oficial y queda en `analisis/real-zaragoza/datos/externos/futpythontrader/`, excluida de Git. Ejecuta `python herramientas/futpythontrader.py`; si `FUTPYTHONTRADER_API_KEY` no está definida, el programa pide la clave sin mostrarla. Se valida la liga, temporada, estructura y unicidad de los partidos antes de reemplazar el archivo local. Para validar una descarga manual: `python herramientas/futpythontrader.py --validate "ruta/al/archivo.csv"`.
+Para descargar y regenerar el análisis completo en un paso, ejecuta `python herramientas/actualizar_futpythontrader.py`. Si `FUTPYTHONTRADER_API_KEY` no está definida, la clave se pide de forma oculta. La copia de trabajo queda en `analisis/real-zaragoza/datos/externos/futpythontrader/`, excluida de Git. `--skip-download` reutiliza el CSV local ya validado. La rutina comprueba la competición, temporada, estructura, partidos duplicados y coincidencia con resultados, xG, ocasiones, tiros y posesión archivados; ante discrepancias se detiene antes de integrar.
 
-La descarga automatizada sirve para análisis local. No se publica el CSV ni se incorporan sus métricas al sitio hasta confirmar que los términos permiten redistribuir los datos derivados. La fuente indica que sus datos son para uso personal, académico y de análisis, pero no especifica una licencia de redistribución.
+El sitio solo recibe resúmenes colectivos agregados por equipo, sede y periodo, con atribución y enlace a la fuente; no se publica el CSV ni las cuotas. Los términos permiten uso personal, académico y de análisis, pero no especifican una licencia de redistribución. El contenido debe mantenerse como análisis atribuido y revisarse si cambia el alcance del uso.
 
 ## Forma de trabajo
 
