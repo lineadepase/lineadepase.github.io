@@ -72,6 +72,25 @@ class StudioTests(unittest.TestCase):
     def test_sin_pareja_no_inventa_opciones(self):
         self.assertIn('necesita dos jornadas', module.studio('<select id="comparar-jornada-a"><option value="1">Una</option></select>'))
 
+class CurrentEditorialTests(unittest.TestCase):
+    def test_jugador_del_mes_conserva_ranking_metodo_y_enlace_a_publicacion(self):
+        from linea2_actualidad import player_of_month
+        html=player_of_month(module.R)
+        self.assertIn('Jaume Jardí',html)
+        self.assertIn('2,62',html)
+        self.assertIn('180 minutos',html)
+        self.assertIn('jugador-del-mes.html',html)
+        self.assertIn('<caption>Puntos por 90 minutos',html)
+
+    def test_estudio_muestra_plantillas_distintas_y_fuentes_del_horario(self):
+        from linea2_actualidad import match_templates
+        html=match_templates(module.R)
+        self.assertIn('resultado-alcorcon-zaragoza.webp',html)
+        self.assertIn('real-zaragoza-burgos-copa-2026-12-03.webp',html)
+        self.assertIn('Horario: <a href="https://rfef.es/',html)
+        self.assertIn('ficha del partido del club',html)
+        self.assertIn('El flujo editorial y el taller visual cumplen funciones distintas',html)
+
 class PackageTests(unittest.TestCase):
     def test_explorador_solo_publica_datos_hasta_el_corte_y_omite_metricas_incompletas(self):
         data={'corte':'2026-11-21','partidos':[match(rival='</script><script>alert(1)</script>',completo=False,tiros_zaragoza=999),match('2026-12-01',rival='Futuro')]}
@@ -96,6 +115,12 @@ class PackageTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             root=Path(temp)
             (root/'datos').mkdir()
+            player=root/'proyectos/real-zaragoza/graficos/jugador-del-mes'
+            player.mkdir(parents=True)
+            (player/'textos_jugador_mes_2026-11.json').write_text(json.dumps({
+                'partidos':[{'jornada':11,'rival':'Rival','marcador':'1-0'}],
+                'ranking':[{'jugador':name,'por90':score,'goles':1,'asistencias':0,'partidos':1,'minutos':180}
+                           for name,score in [('Jugadora A',2.62),('Jugadora B',1.63),('Jugadora C',1.52)]]}),encoding='utf-8')
             (root/'archivo-visual').mkdir()
             (root/'datalab-prototipo').mkdir()
             (root/'index.html').write_text('Portada conservada',encoding='utf-8')
@@ -196,13 +221,13 @@ class CandidateTests(unittest.TestCase):
         import linea2_datos
         report=linea2_datos.audit(module.R)
         self.assertEqual(report['errores'],[])
-        self.assertEqual(report['resultados'],13)
+        self.assertEqual(report['resultados'],14)
         self.assertEqual(report['fichas_completas'],6)
-        self.assertEqual(report['fichas_pendientes'],[1,3,9,10,11,12,13])
+        self.assertEqual(report['fichas_pendientes'],[1,3,9,10,11,12,13,14])
         data=json.loads((module.R/'datos/zaragoza.json').read_text(encoding='utf-8'))
         group=json.loads((module.R/'datos/comparador-grupo2.json').read_text(encoding='utf-8'))
         note=linea2_datos.coverage_note(data,group)
-        self.assertIn('jornada 8',note);self.assertIn('jornada 13',note)
+        self.assertIn('jornada 14',note)
         self.assertIn('6 fichas',note)
 
 if __name__ == '__main__':

@@ -25,6 +25,12 @@ Los tres casos enlazan proyectos existentes y permiten volver a Pro. No se alter
 
 La ejecución [46155313789](https://github.com/lineadepase/lineadepase.github.io/actions/runs/46155313789), sobre `31bb521`, terminó correctamente el 28 de noviembre: **412 comprobaciones** (45 de lógica, 19 de generación y 116 por motor en Chromium, Firefox y WebKit), en cuatro tamaños. Resultado confirmado y cierre documentado el 2 de diciembre de 2026.
 
+## Novedades integradas
+
+Zaragoza incorpora la edición de noviembre del jugador del mes, con Jaume Jardí, clasificación y regla editorial explicada. El corte de datos local es la jornada 14; las fichas incompletas se mantienen identificadas. Studio presenta una previa de Copa y un resultado de liga como plantillas de comunicación distintas de sus generadores estadísticos. La discrepancia entre el horario de RFEF (21:00) y la ficha del club (20:00) queda señalada para revisión humana. En móvil, las tarjetas se apilan y el aviso conserva lectura y enlaces.
+
+El paquete local pasa 21 pruebas Python, 45 pruebas JavaScript y 8 pruebas de navegador en Chromium a 1440, 820, 390 y 320 px. Las auditorías estáticas verifican 73 páginas, 3.427 enlaces y recursos, 163 imágenes, nombres accesibles y controles táctiles. La candidata de revisión queda fuera del repositorio; no está publicada.
+
 Las diez comprobaciones locales de candidata pasan. La revisión detectó un salto de altura al recalcular tamaños de exportación en Studio: se reserva el espacio de la tabla para mantener estables los botones, se anuncia el estado de cálculo y se actualizan las versiones de los recursos. La prueba mide que la zona no se contraiga; las descargas reales pasan también en WebKit de escritorio y tablet simulada. Se revisaron los cuatro espacios a 1440 y 320 píxeles, también con la ficha de ejemplo abierta: sin desbordamientos. Se comprobaron las tres rutas de regreso a Pro. La auditoría de la candidata comprueba 79 páginas, 65 URLs indexables y 3.537 enlaces y recursos locales.
 
 Las comprobaciones de móvil son simuladas. Main, la portada pública y el sitemap del repositorio siguen sin cambiar; la aprobación de publicación continúa pendiente.

@@ -169,6 +169,13 @@ La ejecución [46151963572](https://github.com/lineadepase/lineadepase.github.io
 La copia independiente conserva las 58 URLs previas y prepara 65 indexables; supera la auditoría de 79 páginas y 3.496 enlaces y recursos locales. El informe [de candidata](linea2-candidata.md) registra fuentes, cortes, ajustes de rutas, correcciones y límites. Se han revisado capturas de escritorio y móvil y la impresión sobre blanco. No hay dispositivo accesible por ADB. La edición pública, main y el sitemap del árbol de desarrollo permanecen sin activar.
 
 
+## Cierre del paquete de actualidad: jugador del mes y partido
+
+Se han conectado los archivos de la web actual al corte de Zaragoza hasta J14 y añadido a la navegación editorial el jugador de noviembre, con criterio y procedencia transparentes. Studio enseña el nuevo formato de previa y una pieza de resultado real. Se conservan las URLs históricas, las imágenes y sus textos alternativos; la página de candidata genera canonical y sitemap sin alterar `main` ni activar el despliegue.
+
+Verificación local: 21 pruebas Python, 45 JavaScript y 8 de navegador para Zaragoza y Studio en cuatro anchos. Auditorías: 73 páginas, 3.427 enlaces y recursos, 163 imágenes con texto alternativo revisado, 72 canonicals correctos, 60 URLs del sitemap de desarrollo y 7 controles con al menos 44 px. La candidata independiente prepara 67 URLs indexables y preserva 59 páginas históricas. Se revisó visualmente Studio en escritorio y móvil; las tarjetas y el aviso de horario se leen en una columna a 390 px. El horario Zaragoza–Burgos queda pendiente de confirmar entre la RFEF (21:00) y la ficha del club (20:00). No se publica ni se fusiona `main`.
+
+
 ## Revisión posterior de identidad
 
 Por indicación del usuario, la portada incorpora más carácter y las ocho entradas expresan su temática en toda la página. El Museo se orienta a historia del fútbol con fuentes; Juegos sustituye al nombre visible Play sin cambiar su URL ni el progreso guardado. [Informe de la revisión](linea2-revision-identidad.md). Se mantiene pendiente la aprobación de publicación.

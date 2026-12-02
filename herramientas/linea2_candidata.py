@@ -97,9 +97,11 @@ def prepare(root, destination):
     (destination.parent / (destination.name+'-regeneracion.log')).write_bytes(result.stdout+result.stderr)
     if result.returncode:
         raise RuntimeError('La actualización habitual falló en la candidata: '+result.stderr.decode('utf-8',errors='replace')[-2000:])
+    new_indexable = sum(area != 'pasaporte' for area in AREAS)
     report = {'estado': 'Candidata local, sin publicar', 'rutas_nuevas': [f'/{a}/' for a in AREAS],
               'paginas_historicas_conservadas': len(hashes), 'indexables_previas': baseline['urls_sitemap'],
-              'sitemap_preparado': 65, 'pasaporte': 'noindex,follow', 'aprobacion_publicacion': 'Pendiente'}
+              'sitemap_preparado': baseline['urls_sitemap'] + new_indexable,
+              'pasaporte': 'noindex,follow', 'aprobacion_publicacion': 'Pendiente'}
     (destination / 'candidata-linea2.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return report
 

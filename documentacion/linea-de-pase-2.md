@@ -1,12 +1,12 @@
 # Línea de Pase 2.0 — estado y mantenimiento
 
-El trabajo está en `desarrollo/linea-de-pase-2`. La entrada es `/datalab-prototipo/`, con `noindex,nofollow`. No se ha sustituido la portada, publicado la web ni fusionado main. Las URLs históricas y su SEO se conservan.
+El trabajo está en `desarrollo/linea-de-pase-2`. La entrada es `/datalab-prototipo/`, con `noindex,nofollow`. No se ha sustituido la portada, publicado la web ni fusionado main. El origen se ha puesto al día con la web actual: conserva 60 URLs indexables y las dos páginas nuevas de J14 y del jugador de noviembre.
 
 ## Estado actual y siguiente paquete
 
-El paquete A de cierre (alcance, inventario y estructura) está completado. El paquete B está completado y verificado: ocho áreas separadas y nuevo inicio por recorridos; su validación se registra al final. El paquete C está completado y verificado: catálogo, presentación e integración de recursos existentes. El paquete D también está completado: datos, SEO, accesibilidad automática, navegadores y candidata independiente. Solo queda el paquete E de revisión, aprobación y publicación. El [plan de cierre del estreno](linea2-cierre-estreno.md) contiene el alcance, las rutas previstas, los criterios de aceptación y los paquetes pendientes. El [inventario](linea2-inventario.md) registra 71 páginas: 62 de la base anterior y nueve nuevas entradas de desarrollo. El sitemap público conserva 58 URLs. Ninguna de las nuevas rutas previstas se ha activado.
+El paquete A de cierre (alcance, inventario y estructura) está completado. El paquete B está completado y verificado: ocho áreas separadas y nuevo inicio por recorridos. El paquete C integra los recursos existentes y el D cubre datos, SEO, accesibilidad, navegadores y candidata independiente. El paquete E de revisión, aprobación y publicación sigue pendiente. La última actualización eleva el inventario a 73 páginas y 60 URLs indexables de base; la candidata prepara 67 al añadir las siete rutas indexables de áreas. El [plan de cierre del estreno](linea2-cierre-estreno.md) y el [inventario](linea2-inventario.md) detallan rutas y criterios. Ninguna nueva ruta se ha publicado.
 
-Última validación funcional: 412 comprobaciones (45 de lógica, 19 de generación y 348 de navegador entre Chromium, Firefox y WebKit). La ejecución y la revisión del paquete C se registran al final de este documento. La auditoría local de canonicals, enlaces, imágenes y accesibilidad estática se ha repetido durante el inventario sin incidencias. Los apartados cronológicos posteriores conservan resultados y pendientes de etapas anteriores; no sustituyen este resumen ni el plan de cierre.
+Última validación funcional cerrada: 412 comprobaciones (45 de lógica, 19 de generación y 348 de navegador entre Chromium, Firefox y WebKit) sobre la edición anterior, seguida por el paquete actual de actualidad J14, jugador del mes y plantillas editoriales. Los resultados nuevos se documentan al final. Los apartados cronológicos posteriores conservan resultados de etapas anteriores; no sustituyen este resumen ni el plan de cierre.
 
 ## Experiencias implementadas
 
@@ -15,9 +15,9 @@ El paquete A de cierre (alcance, inventario y estructura) está completado. El p
 | DataLab | Cinco experimentos: simulador, distribución binomial, intervalo de Wilson, comparación de escenarios y secuencia de probabilidades distintas. Modelos didácticos con supuestos explícitos. |
 | Museo | Exposición histórica «El juego que cambia», cronología de cuatro hitos y comparación de formatos 1991/2023; galería complementaria de dos obras y cuaderno descargable. |
 | Juegos (`/play/`) | Trivial de nueve preguntas en tres rondas, con explicación, recuento y reinicio; acceso a los juegos ya existentes. |
-| Zaragoza | Último resultado anterior al corte y explorador de liga con filtros de sede, resultado y cobertura; medias con tamaño de muestra, tabla enlazada a las fichas y CSV de la selección. |
-| Pro | Tres recorridos con proyectos existentes (xT, perfiles y territorio), una ficha de ejemplo, guía del método y cuaderno con guardado local explícito, recuperación, descarga y borrado. |
-| Studio | Comparador y mapa de temporada conectados a los generadores existentes; borrador descargable de publicación con traslado de la pareja elegida en Zaragoza. |
+| Zaragoza | Corte hasta J14 (28/11/2026), explorador de 14 resultados y seis fichas estadísticas completas; la J14 incompleta se excluye de las medias. Incluye la edición de noviembre del jugador del mes, tabla del top 3, método, límites y enlaces a los partidos originales. |
+| Pro | Cuatro recorridos con proyectos existentes (xT, perfiles, territorio y publicaciones de partido), ficha de ejemplo, método y cuaderno local. El índice del jugador del mes se presenta como métrica editorial parcial, no como valoración completa. |
+| Studio | Comparador y mapa de temporada conectados a los generadores existentes; ejemplos contrastables de las plantillas 16:9 de previa y resultado, con función y fuente separadas. |
 | Media | Vídeo de xG con subtítulos y lectura alternativa; logo e intros originales del autor, sin reproducción automática ni precarga del vídeo. |
 | Pasaporte | Áreas exploradas y nota locales; descarga en texto o JSON; importación validada con confirmación explícita de sustitución; borrado con aviso si el navegador lo rechaza. |
 
@@ -25,7 +25,13 @@ La portada del prototipo ofrece tres recorridos: curiosidad, Zaragoza y creació
 
 ## Datos y métodos
 
-El explorador usa los resultados de `datos/zaragoza.json` anteriores o iguales a su fecha de corte. Solo incluye liga. Las métricas de fichas incompletas se excluyen también del JSON incorporado al navegador y del CSV; no se representan como ceros. El CSV conserva corte, cobertura y enlace al análisis de cada jornada. Las medias de tiros y posesión muestran por separado su muestra disponible. Los filtros describen una selección; no demuestran causalidad ni constituyen un modelo predictivo.
+El explorador usa los resultados de `datos/zaragoza.json` hasta el 28/11/2026 (J14), revisados contra los archivos fuente locales. Incluye 14 marcadores; solo seis fichas son completas. Las ocho incompletas, incluida la J14, no aportan métricas ni se representan como ceros. El CSV conserva corte, cobertura y enlace al análisis de cada jornada. Las medias muestran el tamaño de muestra. Los filtros describen una selección; no demuestran causalidad ni predicen resultados. El grupo queda al corte de la J14, 29/11/2026, por el calendario de encuentros restantes.
+
+## Novedades de la web incorporadas (2 de diciembre de 2026)
+
+- Se incorpora a la base de desarrollo la página pública «Jugador del mes: Jaume Jardí, noviembre de 2026», fechada el 30/11, su índice de datos y la imagen web original. Zaragoza presenta el top 3, la regla de 180 minutos, el cálculo por 90′, las limitaciones y accesos a las fichas J11–J14. El índice no se confunde con un premio oficial ni una medición global de rendimiento.
+- J14 se actualiza a Alcorcón 1–1 Zaragoza y la crónica deja de presentar la previa como análisis actual. El resultado se contrasta con la ficha oficial del [Real Zaragoza](https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038) y la crónica de [Sport Aragón](https://www.sportaragon.com/futbol-aragon/real-zaragoza/el-real-zaragoza/20261128205829163805.html). Las cifras de xG identifican por separado a FlashScore y sus límites.
+- Studio compara la nueva previa de Copa Zaragoza–Burgos con el resultado J14: una abre contexto y pregunta; la otra fija marcador, fecha y sede. La hora del cartel se contrasta con el [calendario oficial de la RFEF](https://rfef.es/es/noticias/establecidos-los-dias-horarios-y-canales-de-la-segunda-eliminatoria-de-copa) y la ficha del [club](https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246). Como ambos muestran 21:00 y 20:00 respectivamente, la discrepancia queda visible para revalidar antes de reutilizar la pieza.
 
 La distribución de goles se calcula exactamente por convolución de ensayos Bernoulli independientes. La demostración de incertidumbre usa el intervalo de Wilson bilateral al 95 %, contrastado con la referencia metodológica del [NIST](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm). No estima el talento de futbolistas reales y advierte que los disparos reales tienen dificultad variable.
 
@@ -204,3 +210,12 @@ La ejecución [46154179127](https://github.com/lineadepase/lineadepase.github.io
 DataLab se centra en experimentar y analizar; Studio, en preparar archivos y borradores; Media, en vídeos y explicaciones; Pro, en métodos y preparación de investigaciones. Cada entrada explica su cometido y qué permite obtener. Pro incorpora tres casos de estudio con regreso al área y una ficha de ejemplo que presenta un plan sin resultados calculados. [Detalle y verificación](linea2-funcion-areas.md).
 
 La ejecución [46155313789](https://github.com/lineadepase/lineadepase.github.io/actions/runs/46155313789), sobre `31bb521`, terminó correctamente el 28 de noviembre: **412 comprobaciones** (45 de lógica, 19 de generación y 116 por motor en Chromium, Firefox y WebKit), en cuatro tamaños. Resultado confirmado y cierre documentado el 2 de diciembre de 2026.
+
+
+## Actualidad del Zaragoza y plantillas de partido
+
+Se incorpora al recorrido de Zaragoza el artículo de noviembre de 2026: Jaume Jardí encabeza la clasificación editorial con 2,62 puntos por 90 minutos, sujeto al mínimo de 180 minutos. La ficha muestra también a Joaquín y Rubén Díez, explica el índice y aclara que no es un premio oficial del club. El corte local de la temporada llega a la jornada 14 (28 de noviembre); seis fichas están completas y ocho siguen pendientes, por lo que las comparaciones de cobertura incompleta no se presentan como definitivas.
+
+Studio muestra dos plantillas reales con funciones separadas: la previa contextual de Copa y la pieza del resultado de liga. La previa de Zaragoza–Burgos usa el arte editorial recibido y enlaza las fuentes del horario. Hay una discrepancia que debe confirmarse antes de reutilizar la pieza: la RFEF indica 21:00 y la ficha consultada del club 20:00. El resultado Alcorcón–Zaragoza lleva a su crónica; el dato de xG se atribuye al proveedor y no se trata como medición universal.
+
+Comprobaciones locales de este paquete: 21 pruebas Python, 45 pruebas JavaScript, 8 pruebas de navegador en cuatro anchos (1440, 820, 390 y 320 píxeles), más auditorías de rutas, canonicals, 163 imágenes, nombres accesibles y controles. La copia de revisión queda en `outputs/Linea-de-Pase-2-actualidad-v3`: 81 páginas, 3.711 enlaces/recursos, 167 imágenes y 67 URLs indexables. La rama de desarrollo conserva las 60 URLs indexables previas. Esta candidata no se ha publicado ni fusionado con `main`.

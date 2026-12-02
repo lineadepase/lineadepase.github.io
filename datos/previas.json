@@ -7,31 +7,64 @@
     ],
     "fecha_partido": "2026-11-28",
     "fecha_publicacion": "2026-11-26",
-    "fecha_actualizacion": "2026-11-26",
-    "titulo": "Alcorcón – Real Zaragoza",
-    "etiqueta": "Primera Federación · J14 · 28 de noviembre",
-    "resumen": "El líder, con 30 puntos, visita a un Alcorcón tercero con 24 que no ha perdido en casa: 15 de 21 puntos en Santo Domingo.",
+    "fecha_actualizacion": "2026-11-28",
+    "titulo": "Alcorcón 1–1 Real Zaragoza: un punto desde los once metros",
+    "etiqueta": "Primera Federación · J14 · Resultado final",
+    "resumen": "Aparicio y Pau Sans marcaron de penalti antes del descanso y Westerveld detuvo otro al inicio de la segunda parte. El Zaragoza suma 31 puntos y 15 de 24 fuera de casa.",
     "pregunta_abierta": "¿Seguirá el Alcorcón sin perder en Santo Domingo ante el líder?",
     "fuera_de_plano": "El balance por sede reúne siete partidos del Alcorcón en casa y siete salidas del Zaragoza. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
-    "imagen": "proyectos/real-zaragoza/graficos/previa/alcorcon-real-zaragoza-j14.webp",
+    "imagen": "proyectos/real-zaragoza/graficos/jornada-14/resultado-alcorcon-zaragoza.webp",
     "ancho": 1672,
     "alto": 941,
-    "alt": "Verja metálica de un estadio iluminado de noche, cerrada con un gran candado amarillo y oxidado; debajo brilla una llave blanca y azul, y al fondo se ven gradas amarillas y el césped.",
-    "pie": "Ilustración creada con IA para Línea de pase.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j14\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j14\">El líder visita un campo sin derrotas</h2><p>El Real Zaragoza llega a la jornada 14 como líder, con 30 puntos y seis de ventaja sobre el Villarreal B y el Alcorcón, después de ganar 2-0 al Rayo Majadahonda. El Alcorcón es tercero con 24 puntos y una sola derrota en trece jornadas, la misma cifra que el Zaragoza.</p><p>La sede marca el contraste. El Alcorcón no ha perdido en Santo Domingo: cuatro victorias y tres empates, 15 puntos de 21 con 17 goles a favor y 7 en contra. El Zaragoza ha sumado 14 de 21 fuera, con 15 goles marcados y 9 recibidos.</p><p>Los dos llegan en buena racha: 13 puntos en los últimos cinco partidos para el Zaragoza y 11 para el Alcorcón, que encadena tres victorias. Son trece jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 13. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "alt": "Imagen del resultado: medallón amarillo y blanco con los escudos del AD Alcorcón y del Real Zaragoza a los lados de un balón, el marcador 1-1, el Estadio Santo Domingo arriba y la franja «28/11/2026 · Primera Federación · Jornada 14».",
+    "pie": "Imagen del resultado de Línea de pase.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j14\"><p class=\"etiqueta\">El partido, después del 1–1</p><h2 id=\"noticia-previa-j14\">Dos penaltis, un punto y una pregunta abierta</h2><p>Esteban Aparicio adelantó al Alcorcón desde el punto de penalti en el minuto 41. Pau Sans empató, también de penalti, en el 45+5. Westerveld detuvo un segundo lanzamiento de Aparicio tras el descanso. El marcador final fue 1–1.</p><p>Con el empate, el Zaragoza cerró la jornada 14 con 31 puntos; el Villarreal B quedó con 27 y el Alcorcón con 25. El equipo local prolongó su racha sin perder en Santo Domingo: cuatro victorias y cuatro empates en ocho partidos.</p><p>FlashScore registró 10 tiros y 1,98 xG para el Alcorcón frente a 4 tiros y 1,08 xG para el Zaragoza, incluidos los penaltis. El xG depende del modelo del proveedor y describe ocasiones: no cambia el resultado ni basta para concluir qué equipo controló el partido.</p><p class=\"nota\">Marcador contrastado en la <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038\" rel=\"noopener\">ficha oficial del Real Zaragoza</a> y en la <a href=\"https://www.sportaragon.com/futbol-aragon/real-zaragoza/el-real-zaragoza/20261128205829163805.html\" rel=\"noopener\">crónica de Sport Aragón</a>. Las estadísticas de FlashScore son una fuente separada.</p></section>",
     "rival": "Alcorcón",
     "hora": "18:45",
     "estadio": "Estadio Municipal de Santo Domingo",
     "competicion": "Primera Federación · Jornada 14",
-    "fuente_partido": "https://futbolme.com/resultados-directo/equipo/ad-alcorcon/161/calendario",
+    "fuente_partido": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038",
     "estados_previa": {
-      "confirmado": "El partido se juega el sábado 28 de noviembre a las 18:45 en el Estadio Municipal de Santo Domingo (Alcorcón).",
-      "pendiente": "La emisión televisiva, las convocatorias y los onces.",
-      "despues": "Se revisará si el Alcorcón mantuvo su racha sin perder en casa ante el líder."
+      "confirmado": "El Alcorcón y el Real Zaragoza empataron 1–1 en el Estadio Municipal de Santo Domingo.",
+      "pendiente": "La ficha del club no ofrece xG ni un desglose completo de los tiros; las cifras de FlashScore se incorporaron el 30/11.",
+      "despues": "El Alcorcón sigue sin perder en casa: cuatro victorias y cuatro empates en ocho partidos."
     },
     "imagen_social": "assets/compartir/previa-alcorcon-real-zaragoza-j14-social.jpg",
     "ancho_social": 1200,
-    "alto_social": 675
+    "alto_social": 675,
+    "postpartido_url": "proyectos/real-zaragoza/jornada-14.html",
+    "resultado_confirmado": {
+      "marcador": "1–1",
+      "fecha_verificacion": "2026-11-28T21:10:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Real Zaragoza: ficha del partido AD Alcorcón - Real Zaragoza",
+          "url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038"
+        },
+        {
+          "nombre": "Sport Aragón: El Real Zaragoza no se rinde en Alcorcón y suma un buen punto en un exigente partido",
+          "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/el-real-zaragoza/20261128205829163805.html"
+        }
+      ],
+      "respuesta_pregunta": "Sí. El Alcorcón empató 1–1 y sigue sin perder en Santo Domingo: cuatro victorias y cuatro empates en ocho partidos. Los dos goles llegaron de penalti y Westerveld detuvo un tercero. FlashScore da 10 tiros y 1,98 en xG al Alcorcón, por 4 tiros y 1,08 del Zaragoza, con los penaltis incluidos. Son ocho partidos en casa: una muestra corta.",
+      "momentos_clave": [
+        {
+          "minuto": "41",
+          "marcador": "1–0",
+          "hecho": "Esteban Aparicio transformó el penalti señalado por una acción de Ademo dentro del área."
+        },
+        {
+          "minuto": "45+5",
+          "marcador": "1–1",
+          "hecho": "Pau Sans, derribado en el área en el añadido, empató de penalti antes del descanso."
+        },
+        {
+          "minuto": "56",
+          "marcador": "1–1",
+          "hecho": "Entraron Jaume Jardí y Tobajas por Edu Espiau y Lucas Terrer, poco después de que Westerveld detuviera un penalti a Aparicio."
+        }
+      ]
+    }
   },
   {
     "jornada": 13,
@@ -46,10 +79,10 @@
     "pregunta_abierta": "¿Sumará el Rayo Majadahonda su primer punto lejos de casa ante el líder?",
     "fuera_de_plano": "El balance por sede reúne cinco partidos del Zaragoza en casa y seis salidas del Rayo Majadahonda. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
     "imagen": "proyectos/real-zaragoza/graficos/jornada-13/resultado-zaragoza-rayo-majadahonda.webp",
-    "ancho": 1672,
-    "alto": 941,
-    "alt": "Marcador final Real Zaragoza 2–0 Rayo Majadahonda en la jornada 13, con goles de Marco Sangalli (37') y Edu Espiau (68') y el titular «Un gol por banda y otro desde el banquillo».",
-    "pie": "Imagen de Línea de pase con el marcador final.",
+    "ancho": 1920,
+    "alto": 1080,
+    "alt": "Imagen del resultado: medallón blanco y rojo con los escudos del Real Zaragoza y del Rayo Majadahonda a los lados de un balón, el marcador 2-0, el Ibercaja Estadio arriba, los skylines de Zaragoza y de Majadahonda sobre los nombres de los equipos y la franja «21/11/2026 · Primera Federación · Jornada 13».",
+    "pie": "Imagen del resultado de Línea de pase.",
     "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j13\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j13\">El líder recibe al penúltimo</h2><p>El Real Zaragoza llega a la jornada 13 como líder, con 27 puntos y cuatro de ventaja sobre el Villarreal B, después de ganar 0-4 en Jaén. El Rayo Majadahonda es penúltimo con 7 puntos, 20 menos, tras perder 0-1 en casa ante el Águilas.</p><p>La sede marca la mayor diferencia. El Zaragoza ha sumado 13 de 15 puntos en el Ibercaja Estadio, con 10 goles a favor y 3 en contra. El Rayo no ha puntuado fuera: seis derrotas, con 2 goles marcados y 10 recibidos.</p><p>La forma reciente va en la misma línea: 11 puntos en los últimos cinco partidos para el Zaragoza y 3 para el Rayo. Son doce jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 12. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
     "rival": "Rayo Majadahonda",
     "hora": "16:30",

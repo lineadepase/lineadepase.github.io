@@ -1,7 +1,7 @@
 {
   "descripcion": "Inventario local; clasificación editorial para 2.0, no auditoría de contenidos ni de producción.",
-  "paginas": 71,
-  "urls_sitemap": 58,
+  "paginas": 73,
+  "urls_sitemap": 60,
   "por_area": {
     "DataLab": 5,
     "Media": 3,
@@ -11,7 +11,7 @@
     "Prototipo": 10,
     "Studio": 2,
     "Transversal": 5,
-    "Zaragoza": 34
+    "Zaragoza": 36
   },
   "rutas": [
     {
@@ -54,7 +54,7 @@
         "../assets/mejoras.js?v=20261104clsfix1",
         "../assets/experiencia.js?v=20261104clsmobile1",
         "../assets/vendor/qrcodegen.js",
-        "../assets/archivo-visual.js?v=20261028af"
+        "../assets/archivo-visual.js?v=20261128estable1"
       ]
     },
     {
@@ -128,7 +128,8 @@
         "../../assets/linea2-laboratorios.js",
         "../../assets/linea2-escenarios.js",
         "../../assets/linea2-secuencia.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -146,7 +147,8 @@
         "../assets/linea2-cuaderno.js",
         "../assets/linea2-editorial.js",
         "../assets/linea2-museo.js",
-        "../assets/linea2-secuencia.js"
+        "../assets/linea2-secuencia.js",
+        "../assets/linea2-acceso.js"
       ]
     },
     {
@@ -159,7 +161,8 @@
       "en_sitemap": false,
       "scripts": [
         "../../assets/linea2-core.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -172,7 +175,8 @@
       "en_sitemap": false,
       "scripts": [
         "../../assets/linea2-core.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -186,7 +190,8 @@
       "scripts": [
         "../../assets/linea2-core.js",
         "../../assets/linea2-museo.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -199,21 +204,23 @@
       "en_sitemap": false,
       "scripts": [
         "../../assets/linea2-core.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
       "archivo": "datalab-prototipo/play/index.html",
       "ruta": "/datalab-prototipo/play/",
       "area_principal": "Prototipo",
-      "titulo": "Play · Línea de Pase 2.0 · Prototipo",
+      "titulo": "Juegos · Línea de Pase 2.0 · Prototipo",
       "canonical": "https://lineadepase.com/datalab-prototipo/play/",
       "robots": "noindex,nofollow",
       "en_sitemap": false,
       "scripts": [
         "../../assets/linea2-core.js",
         "../../assets/linea2-reto.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -227,7 +234,8 @@
       "scripts": [
         "../../assets/linea2-core.js",
         "../../assets/linea2-investigacion.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -242,7 +250,8 @@
         "../../assets/linea2-core.js",
         "../../assets/linea2-studio.js",
         "../../assets/linea2-editorial.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -256,7 +265,8 @@
       "scripts": [
         "../../assets/linea2-core.js",
         "../../assets/linea2-temporada.js",
-        "../../assets/linea2-pasaporte.js"
+        "../../assets/linea2-pasaporte.js",
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -693,6 +703,21 @@
       ]
     },
     {
+      "archivo": "proyectos/real-zaragoza/jornada-14.html",
+      "ruta": "/proyectos/real-zaragoza/jornada-14.html",
+      "area_principal": "Zaragoza",
+      "titulo": "J14: Alcorcón 1-1 Real Zaragoza · Línea de pase",
+      "canonical": "https://lineadepase.com/proyectos/real-zaragoza/jornada-14.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "../../assets/tema.js?v=20261105mapcls1",
+        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/experiencia.js?v=20261104clsmobile1"
+      ]
+    },
+    {
       "archivo": "proyectos/real-zaragoza/jornada-2.html",
       "ruta": "/proyectos/real-zaragoza/jornada-2.html",
       "area_principal": "Zaragoza",
@@ -824,6 +849,23 @@
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
         "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/experiencia.js?v=20261104clsmobile1"
+      ]
+    },
+    {
+      "archivo": "proyectos/real-zaragoza/jugador-del-mes.html",
+      "ruta": "/proyectos/real-zaragoza/jugador-del-mes.html",
+      "area_principal": "Zaragoza",
+      "titulo": "Jugador del mes: Jaume Jardí, noviembre de 2026 · Línea de pase",
+      "canonical": "https://lineadepase.com/proyectos/real-zaragoza/jugador-del-mes.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "../../assets/tema.js?v=20261105mapcls1",
+        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/compartir-previa.js?v=20261027",
+        "../../assets/estado-partido.js?v=20261101a",
         "../../assets/experiencia.js?v=20261104clsmobile1"
       ]
     },

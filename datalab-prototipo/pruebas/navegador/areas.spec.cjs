@@ -57,8 +57,14 @@ test('pasaporte y borrador de Pro continúan entre páginas',async({page})=>{
  await expect(page.locator('#nota')).toHaveValue('Mi nota permanece entre áreas.');
 });
 
-test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta',async({page})=>{
+test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta',async({page},info)=>{
  await page.goto(entry+'zaragoza/');
+ expect(await page.locator('#temporada-datos').evaluate(el=>JSON.parse(el.textContent).corte)).toBe('2026-11-28');
+ await expect(page.locator('#jugador-mes')).toContainText('Jaume Jardí');
+ await page.locator('#jugador-mes img').scrollIntoViewIfNeeded();
+ await expect(page.locator('#jugador-mes img')).toHaveJSProperty('complete',true);
+ await expect(page.locator('#jugador-mes img')).not.toHaveJSProperty('naturalWidth',0);
+ await page.screenshot({path:info.outputPath('zaragoza-actualidad.png'),fullPage:true,animations:'disabled'});
  const boxes=page.locator('[data-compare-id]');await boxes.nth(1).check();await boxes.nth(2).check();
  const compare=new URL(await page.locator('#temporada-studio').getAttribute('href'));
  expect(compare.pathname).toBe('/archivo-visual/');
@@ -74,6 +80,20 @@ test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta
  expect(text).not.toContain('/datalab-prototipo/proyectos/');
  await page.goto(entry+'studio/?partido_a=invalido&partido_b=invalido');
  await expect(page.locator('#editorial-estado')).toContainText('no está disponible');
+});
+
+test('Studio distingue la previa de Copa del resultado de liga',async({page},info)=>{
+ await page.goto(entry+'studio/');
+ await expect(page.locator('#piezas-de-jornada')).toContainText('Antes se plantea la pregunta');
+ await expect(page.locator('#piezas-de-jornada img')).toHaveCount(2);
+ for(const image of await page.locator('#piezas-de-jornada img').all()){
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toHaveJSProperty('complete',true);
+  expect(await image.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
+ }
+ await expect(page.getByRole('link',{name:'calendario oficial de la RFEF'})).toHaveAttribute('href',/rfef\.es/);
+ await expect(page.locator('#piezas-de-jornada')).toContainText('J14');
+ await page.screenshot({path:info.outputPath('studio-plantillas.png'),fullPage:true,animations:'disabled'});
 });
 
 test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas',async({page})=>{

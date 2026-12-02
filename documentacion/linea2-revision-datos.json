@@ -1,9 +1,9 @@
 {
-  "corte_zaragoza": "2026-11-21",
-  "corte_grupo": "2026-10-18",
-  "jornada_zaragoza": 13,
-  "jornada_grupo": 8,
-  "resultados": 13,
+  "corte_zaragoza": "2026-11-28",
+  "corte_grupo": "2026-11-29",
+  "jornada_zaragoza": 14,
+  "jornada_grupo": 14,
+  "resultados": 14,
   "fichas_completas": 6,
   "fichas_pendientes": [
     1,
@@ -12,7 +12,8 @@
     10,
     11,
     12,
-    13
+    13,
+    14
   ],
   "alcance": "Consistencia con archivos de origen locales; no certifica todas las fuentes externas ni actualiza el corte.",
   "errores": [],
@@ -106,6 +107,13 @@
       "fecha": "2026-11-21",
       "rival": "Rayo Majadahonda",
       "fuente": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-13-real-zaragoza-vs-cf-rayo-4022",
+      "metricas_validadas": false
+    },
+    {
+      "jornada": 14,
+      "fecha": "2026-11-28",
+      "rival": "Alcorcón",
+      "fuente": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038",
       "metricas_validadas": false
     }
   ]

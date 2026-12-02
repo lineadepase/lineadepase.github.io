@@ -1,7 +1,7 @@
 {
- "corte": "2026-11-21",
- "jornada": 13,
- "clasificacion_tras": 13,
+ "corte": "2026-11-28",
+ "jornada": 14,
+ "clasificacion_tras": 14,
  "partidos": [
   {
    "partido_id": 1,
@@ -31,7 +31,7 @@
    "resultado": "Victoria",
    "puntos": 3,
    "puntos_acumulados": 3,
-   "posicion_rival": 11,
+   "posicion_rival": 9,
    "tiros_zaragoza": 19.0,
    "tiros_rival": 10.0,
    "posesion_pct": 67.0,
@@ -65,7 +65,7 @@
    "resultado": "Victoria",
    "puntos": 3,
    "puntos_acumulados": 9,
-   "posicion_rival": 5,
+   "posicion_rival": 4,
    "tiros_zaragoza": 17.0,
    "tiros_rival": 8.0,
    "posesion_pct": 62.0,
@@ -82,7 +82,7 @@
    "resultado": "Victoria",
    "puntos": 3,
    "puntos_acumulados": 12,
-   "posicion_rival": 6,
+   "posicion_rival": 5,
    "tiros_zaragoza": 8.0,
    "tiros_rival": 8.0,
    "posesion_pct": 56.0,
@@ -116,7 +116,7 @@
    "resultado": "Empate",
    "puntos": 1,
    "puntos_acumulados": 16,
-   "posicion_rival": 10,
+   "posicion_rival": 13,
    "tiros_zaragoza": 16.0,
    "tiros_rival": 15.0,
    "posesion_pct": 65.0,
@@ -133,7 +133,7 @@
    "resultado": "Empate",
    "puntos": 1,
    "puntos_acumulados": 17,
-   "posicion_rival": 4,
+   "posicion_rival": 6,
    "tiros_zaragoza": 9.0,
    "tiros_rival": 9.0,
    "posesion_pct": 49.0,
@@ -184,7 +184,7 @@
    "resultado": "Victoria",
    "puntos": 3,
    "puntos_acumulados": 24,
-   "posicion_rival": 15,
+   "posicion_rival": 12,
    "tiros_zaragoza": 18.0,
    "tiros_rival": 1.0,
    "posesion_pct": 54.0,
@@ -201,7 +201,7 @@
    "resultado": "Victoria",
    "puntos": 3,
    "puntos_acumulados": 27,
-   "posicion_rival": 9,
+   "posicion_rival": 7,
    "tiros_zaragoza": null,
    "tiros_rival": null,
    "posesion_pct": null,
@@ -222,6 +222,23 @@
    "tiros_zaragoza": 16.0,
    "tiros_rival": 5.0,
    "posesion_pct": 64.0,
+   "completo": false
+  },
+  {
+   "partido_id": 14,
+   "jornada": 14,
+   "fecha": "2026-11-28",
+   "sede": "Fuera",
+   "rival": "Alcorcón",
+   "goles_favor": 1,
+   "goles_contra": 1,
+   "resultado": "Empate",
+   "puntos": 1,
+   "puntos_acumulados": 31,
+   "posicion_rival": 3,
+   "tiros_zaragoza": 4.0,
+   "tiros_rival": 10.0,
+   "posesion_pct": 52.0,
    "completo": false
   }
  ],
@@ -732,78 +749,112 @@
    "rol_goleador": "Suplente",
    "penalti": false,
    "propia_puerta": false
+  },
+  {
+   "partido_id": 14,
+   "rival": "Alcorcón",
+   "sede": "Fuera",
+   "sentido": "Contra",
+   "minuto_texto": "41",
+   "tramo": "31–45+",
+   "jugador": "Esteban Aparicio",
+   "asistencia": "",
+   "rol_goleador": "",
+   "penalti": true,
+   "propia_puerta": false
+  },
+  {
+   "partido_id": 14,
+   "rival": "Alcorcón",
+   "sede": "Fuera",
+   "sentido": "Favor",
+   "minuto_texto": "45+5",
+   "tramo": "31–45+",
+   "jugador": "Pau Sans",
+   "asistencia": "",
+   "rol_goleador": "Titular",
+   "penalti": true,
+   "propia_puerta": false
   }
  ],
  "jugadores": [
   {
    "jugador": "Westerveld",
-   "partidos": 12,
-   "titularidades": 12,
-   "minutos": 1080.0,
+   "partidos": 13,
+   "titularidades": 13,
+   "minutos": 1170.0,
    "goles": 0,
    "asistencias": 0
   },
   {
    "jugador": "Diego González",
-   "partidos": 12,
-   "titularidades": 12,
-   "minutos": 1040.0,
+   "partidos": 13,
+   "titularidades": 13,
+   "minutos": 1130.0,
    "goles": 2,
    "asistencias": 1
   },
   {
-   "jugador": "Jaume Jardí",
-   "partidos": 13,
-   "titularidades": 12,
-   "minutos": 985.0,
-   "goles": 6,
-   "asistencias": 5
-  },
-  {
    "jugador": "Marco Sangalli",
-   "partidos": 12,
-   "titularidades": 10,
-   "minutos": 978.0,
+   "partidos": 13,
+   "titularidades": 11,
+   "minutos": 1068.0,
    "goles": 1,
    "asistencias": 0
   },
   {
    "jugador": "Rubo",
-   "partidos": 11,
-   "titularidades": 11,
-   "minutos": 972.0,
+   "partidos": 12,
+   "titularidades": 12,
+   "minutos": 1062.0,
    "goles": 2,
    "asistencias": 0
   },
   {
-   "jugador": "Lucas Terrer",
-   "partidos": 11,
-   "titularidades": 9,
-   "minutos": 830.0,
+   "jugador": "Jaume Jardí",
+   "partidos": 14,
+   "titularidades": 12,
+   "minutos": 1019.0,
+   "goles": 6,
+   "asistencias": 5
+  },
+  {
+   "jugador": "P. Ademo",
+   "partidos": 12,
+   "titularidades": 11,
+   "minutos": 902.0,
    "goles": 0,
    "asistencias": 0
   },
   {
-   "jugador": "P. Ademo",
-   "partidos": 11,
+   "jugador": "Lucas Terrer",
+   "partidos": 12,
    "titularidades": 10,
-   "minutos": 812.0,
+   "minutos": 886.0,
    "goles": 0,
    "asistencias": 0
   },
   {
    "jugador": "Rubén Díez",
-   "partidos": 11,
-   "titularidades": 9,
-   "minutos": 726.0,
+   "partidos": 12,
+   "titularidades": 10,
+   "minutos": 792.0,
    "goles": 0,
    "asistencias": 3
   },
   {
+   "jugador": "Óscar Ureña",
+   "partidos": 13,
+   "titularidades": 7,
+   "minutos": 628.0,
+   "goles": 4,
+   "asistencias": 1
+  },
+  {
    "jugador": "Joaquín",
-   "partidos": 11,
+   "partidos": 12,
    "titularidades": 6,
-   "minutos": 620.0,
+   "minutos": 625.0,
    "goles": 1,
    "asistencias": 0
   },
@@ -816,28 +867,28 @@
    "asistencias": 0
   },
   {
-   "jugador": "Óscar Ureña",
-   "partidos": 12,
-   "titularidades": 7,
-   "minutos": 604.0,
-   "goles": 4,
-   "asistencias": 1
-  },
-  {
    "jugador": "Pau Sans",
-   "partidos": 12,
-   "titularidades": 3,
-   "minutos": 437.0,
-   "goles": 2,
+   "partidos": 13,
+   "titularidades": 4,
+   "minutos": 503.0,
+   "goles": 3,
    "asistencias": 1
   },
   {
    "jugador": "Edu Espiau",
-   "partidos": 9,
-   "titularidades": 5,
-   "minutos": 429.0,
+   "partidos": 10,
+   "titularidades": 6,
+   "minutos": 485.0,
    "goles": 4,
    "asistencias": 2
+  },
+  {
+   "jugador": "J. Gabilondo",
+   "partidos": 7,
+   "titularidades": 5,
+   "minutos": 445.0,
+   "goles": 0,
+   "asistencias": 0
   },
   {
    "jugador": "Iker Vadillo",
@@ -856,6 +907,14 @@
    "asistencias": 0
   },
   {
+   "jugador": "Yussif Saidu",
+   "partidos": 10,
+   "titularidades": 3,
+   "minutos": 390.0,
+   "goles": 1,
+   "asistencias": 0
+  },
+  {
    "jugador": "Ander Herrera",
    "partidos": 6,
    "titularidades": 5,
@@ -864,26 +923,10 @@
    "asistencias": 0
   },
   {
-   "jugador": "Yussif Saidu",
-   "partidos": 9,
-   "titularidades": 3,
-   "minutos": 366.0,
-   "goles": 1,
-   "asistencias": 0
-  },
-  {
-   "jugador": "J. Gabilondo",
-   "partidos": 6,
-   "titularidades": 4,
-   "minutos": 355.0,
-   "goles": 0,
-   "asistencias": 0
-  },
-  {
    "jugador": "Marcos Cuenca",
-   "partidos": 9,
-   "titularidades": 2,
-   "minutos": 224.0,
+   "partidos": 10,
+   "titularidades": 3,
+   "minutos": 309.0,
    "goles": 1,
    "asistencias": 1
   },
@@ -905,9 +948,9 @@
   },
   {
    "jugador": "J. Tobajas",
-   "partidos": 5,
+   "partidos": 6,
    "titularidades": 0,
-   "minutos": 118.0,
+   "minutos": 152.0,
    "goles": 0,
    "asistencias": 0
   },
@@ -940,232 +983,240 @@
   {
    "posicion": 1,
    "equipo": "Real Zaragoza",
-   "pj": 13,
+   "pj": 14,
    "g": 9,
-   "e": 3,
+   "e": 4,
    "p": 1,
-   "gf": 27,
-   "gc": 12,
-   "puntos": 30
+   "gf": 28,
+   "gc": 13,
+   "puntos": 31
   },
   {
    "posicion": 2,
    "equipo": "Villarreal B",
-   "pj": 13,
-   "g": 6,
+   "pj": 14,
+   "g": 7,
    "e": 6,
    "p": 1,
-   "gf": 28,
-   "gc": 17,
-   "puntos": 24
+   "gf": 32,
+   "gc": 18,
+   "puntos": 27
   },
   {
    "posicion": 3,
    "equipo": "Alcorcón",
-   "pj": 13,
+   "pj": 14,
    "g": 6,
-   "e": 6,
+   "e": 7,
    "p": 1,
-   "gf": 25,
-   "gc": 14,
-   "puntos": 24
+   "gf": 26,
+   "gc": 15,
+   "puntos": 25
   },
   {
    "posicion": 4,
-   "equipo": "Real Murcia",
-   "pj": 13,
+   "equipo": "Cartagena",
+   "pj": 14,
    "g": 7,
-   "e": 2,
-   "p": 4,
-   "gf": 16,
-   "gc": 11,
-   "puntos": 23
+   "e": 4,
+   "p": 3,
+   "gf": 24,
+   "gc": 16,
+   "puntos": 25
   },
   {
    "posicion": 5,
-   "equipo": "Cartagena",
-   "pj": 13,
-   "g": 6,
-   "e": 4,
-   "p": 3,
-   "gf": 21,
+   "equipo": "UD Ibiza",
+   "pj": 14,
+   "g": 7,
+   "e": 3,
+   "p": 4,
+   "gf": 25,
    "gc": 15,
-   "puntos": 22
+   "puntos": 24
   },
   {
    "posicion": 6,
-   "equipo": "UD Ibiza",
-   "pj": 13,
-   "g": 6,
-   "e": 3,
-   "p": 4,
-   "gf": 22,
-   "gc": 15,
-   "puntos": 21
+   "equipo": "Real Murcia",
+   "pj": 14,
+   "g": 7,
+   "e": 2,
+   "p": 5,
+   "gf": 16,
+   "gc": 13,
+   "puntos": 23
   },
   {
    "posicion": 7,
-   "equipo": "Hércules",
-   "pj": 13,
+   "equipo": "Real Jaén",
+   "pj": 14,
    "g": 6,
-   "e": 3,
+   "e": 4,
    "p": 4,
-   "gf": 15,
-   "gc": 15,
-   "puntos": 21
+   "gf": 25,
+   "gc": 25,
+   "puntos": 22
   },
   {
    "posicion": 8,
-   "equipo": "Real Madrid Castilla",
-   "pj": 13,
-   "g": 5,
-   "e": 4,
-   "p": 4,
-   "gf": 16,
-   "gc": 15,
-   "puntos": 19
+   "equipo": "Hércules",
+   "pj": 14,
+   "g": 6,
+   "e": 3,
+   "p": 5,
+   "gf": 15,
+   "gc": 16,
+   "puntos": 21
   },
   {
    "posicion": 9,
-   "equipo": "Real Jaén",
-   "pj": 13,
+   "equipo": "Antequera",
+   "pj": 14,
    "g": 5,
-   "e": 4,
+   "e": 5,
    "p": 4,
    "gf": 21,
-   "gc": 23,
-   "puntos": 19
+   "gc": 18,
+   "puntos": 20
   },
   {
    "posicion": 10,
-   "equipo": "Atlético Madrileño",
-   "pj": 13,
-   "g": 4,
+   "equipo": "Real Madrid Castilla",
+   "pj": 14,
+   "g": 5,
    "e": 5,
    "p": 4,
-   "gf": 23,
-   "gc": 20,
-   "puntos": 17
+   "gf": 16,
+   "gc": 15,
+   "puntos": 20
   },
   {
    "posicion": 11,
-   "equipo": "Antequera",
-   "pj": 13,
-   "g": 4,
-   "e": 5,
-   "p": 4,
-   "gf": 20,
-   "gc": 18,
-   "puntos": 17
+   "equipo": "Sant Andreu",
+   "pj": 14,
+   "g": 5,
+   "e": 4,
+   "p": 5,
+   "gf": 19,
+   "gc": 16,
+   "puntos": 19
   },
   {
    "posicion": 12,
-   "equipo": "Algeciras",
-   "pj": 13,
-   "g": 5,
-   "e": 2,
-   "p": 6,
-   "gf": 18,
-   "gc": 19,
-   "puntos": 17
+   "equipo": "SD Huesca",
+   "pj": 14,
+   "g": 4,
+   "e": 6,
+   "p": 4,
+   "gf": 15,
+   "gc": 18,
+   "puntos": 18
   },
   {
    "posicion": 13,
-   "equipo": "Sant Andreu",
-   "pj": 13,
+   "equipo": "Atlético Madrileño",
+   "pj": 14,
    "g": 4,
-   "e": 4,
+   "e": 5,
    "p": 5,
-   "gf": 17,
-   "gc": 16,
-   "puntos": 16
+   "gf": 23,
+   "gc": 23,
+   "puntos": 17
   },
   {
    "posicion": 14,
    "equipo": "Gimnàstic",
-   "pj": 13,
+   "pj": 14,
    "g": 4,
-   "e": 4,
+   "e": 5,
    "p": 5,
    "gf": 18,
    "gc": 20,
-   "puntos": 16
+   "puntos": 17
   },
   {
    "posicion": 15,
-   "equipo": "SD Huesca",
-   "pj": 13,
-   "g": 3,
-   "e": 6,
-   "p": 4,
-   "gf": 13,
-   "gc": 18,
-   "puntos": 15
+   "equipo": "Algeciras",
+   "pj": 14,
+   "g": 5,
+   "e": 2,
+   "p": 7,
+   "gf": 18,
+   "gc": 21,
+   "puntos": 17
   },
   {
    "posicion": 16,
    "equipo": "CE Europa",
-   "pj": 13,
+   "pj": 14,
    "g": 4,
    "e": 1,
-   "p": 8,
-   "gf": 11,
-   "gc": 22,
+   "p": 9,
+   "gf": 12,
+   "gc": 26,
    "puntos": 13
   },
   {
    "posicion": 17,
    "equipo": "CDA Águilas FC",
-   "pj": 13,
+   "pj": 14,
    "g": 2,
    "e": 6,
-   "p": 5,
-   "gf": 11,
-   "gc": 18,
+   "p": 6,
+   "gf": 13,
+   "gc": 22,
    "puntos": 12
   },
   {
    "posicion": 18,
    "equipo": "Juventud Torremolinos CF",
-   "pj": 13,
+   "pj": 14,
    "g": 2,
    "e": 5,
-   "p": 6,
-   "gf": 14,
-   "gc": 23,
+   "p": 7,
+   "gf": 15,
+   "gc": 26,
    "puntos": 11
   },
   {
    "posicion": 19,
    "equipo": "Rayo Majadahonda",
-   "pj": 13,
+   "pj": 14,
    "g": 2,
-   "e": 1,
+   "e": 2,
    "p": 10,
    "gf": 8,
    "gc": 18,
-   "puntos": 7
+   "puntos": 8
   },
   {
    "posicion": 20,
    "equipo": "CD Teruel",
-   "pj": 13,
+   "pj": 14,
    "g": 1,
-   "e": 4,
+   "e": 5,
    "p": 8,
    "gf": 5,
    "gc": 20,
-   "puntos": 7
+   "puntos": 8
   }
  ],
  "proximos": [
   {
-   "jornada": 14,
+   "jornada": 15,
    "competicion": "Primera Federación",
-   "fecha": "2026-11-28",
+   "fecha": "2026-12-07",
+   "sede": "Casa",
+   "rival": "CDA Águilas FC",
+   "posicion_rival": 17
+  },
+  {
+   "jornada": 16,
+   "competicion": "Primera Federación",
+   "fecha": "2026-12-12",
    "sede": "Fuera",
-   "rival": "AD Alcorcón",
-   "posicion_rival": 3
+   "rival": "Real Madrid Castilla",
+   "posicion_rival": 10
   }
  ],
  "fichas": [
@@ -1958,6 +2009,59 @@
    "a_puerta_zaragoza": 5.0,
    "a_puerta_rival": 1.0,
    "posesion_pct": 64.0
+  },
+  {
+   "partido_id": 14,
+   "competicion": "Primera Federación",
+   "jornada": 14,
+   "fecha": "2026-11-28",
+   "sede": "Fuera",
+   "rival": "Alcorcón",
+   "goles_favor": 1,
+   "goles_contra": 1,
+   "gf_descanso": 1,
+   "gc_descanso": 1,
+   "goles": [
+    {
+     "sentido": "Contra",
+     "minuto": "41",
+     "jugador": "Esteban Aparicio",
+     "asistencia": null,
+     "penalti": true,
+     "propia_puerta": false
+    },
+    {
+     "sentido": "Favor",
+     "minuto": "45+5",
+     "jugador": "Pau Sans",
+     "asistencia": null,
+     "penalti": true,
+     "propia_puerta": false
+    }
+   ],
+   "tarjetas": [
+    {
+     "jugador": "Rubén Díez",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "Rubo",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "J. Gabilondo",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "P. Ademo",
+     "tarjeta": "Amarilla"
+    }
+   ],
+   "tiros_zaragoza": 4.0,
+   "tiros_rival": 10.0,
+   "a_puerta_zaragoza": 4.0,
+   "a_puerta_rival": 3.0,
+   "posesion_pct": 52.0
   }
  ],
  "copa": [
