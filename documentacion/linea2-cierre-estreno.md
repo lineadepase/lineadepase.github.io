@@ -175,6 +175,10 @@ Se han conectado los archivos de la web actual al corte de Zaragoza hasta J14 y 
 
 Verificación local: 21 pruebas Python, 45 JavaScript y 8 de navegador para Zaragoza y Studio en cuatro anchos. CI: [360 pruebas de navegador superadas](https://github.com/lineadepase/lineadepase.github.io/actions/runs/46876908538), 120 por motor en Chromium, Firefox y WebKit; cuatro tamaños por motor. Auditorías de candidata: 81 páginas, 3.711 enlaces y recursos, 167 imágenes, 80 canonicals y 67 URLs indexables. El árbol de desarrollo conserva sus 60 URLs del sitemap; la copia nueva preserva 59 páginas históricas. Se revisaron visualmente Studio y Zaragoza en escritorio y móvil; la imagen del jugador carga al entrar en la tarjeta y la comparación conserva su tabla adaptable. El horario Zaragoza–Burgos queda pendiente de confirmar entre la RFEF (21:00) y la ficha del club (20:00). No se publica ni se fusiona `main`.
 
+### Verificación del horario de Copa · 2 de diciembre de 2026
+
+La RFEF fija Zaragoza–Burgos el jueves 3 de diciembre a las 21:00 (hora peninsular). La [ficha del partido](https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246) y la [agenda del Real Zaragoza](https://www.realzaragoza.com/agenda) aún muestran las 20:00. La candidata conserva las 21:00 y explica la discrepancia junto al ejemplo de previa. No se convierte la diferencia en una diferencia horaria: el encuentro es en Zaragoza y ambas páginas se refieren a la misma sede. El resultado permanece pendiente hasta que se juegue el partido.
+
 
 ## Revisión posterior de identidad
 
