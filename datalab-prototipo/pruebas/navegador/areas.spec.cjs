@@ -84,7 +84,7 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  await expect(page.locator('#museo-quiz')).toHaveCount(0);
  await page.getByRole('link',{name:'Ir al trivial histórico →',exact:true}).click();
  await expect(page).toHaveURL(/\/play\/#trivial-historico$/);
- const correct=[1,0,0,0,1];
+ const correct=[1,0,0,1,0];
  for(let i=0;i<correct.length;i++){
   await page.locator('#museo-quiz-opciones button').nth(correct[i]).click();
   if(i<correct.length-1)await page.locator('#museo-quiz-siguiente').click();
@@ -96,6 +96,34 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  const history=await page.evaluate(()=>window.__sharedPayload);
  expect(history.text).toContain('Trivial histórico del Real Zaragoza: 5 de 5');
  expect(history.text).not.toMatch(/nombre|respuesta|correo/i);
+ await page.locator('#museo-quiz-epoca').selectOption('nuevo-milenio');
+ await expect(page.locator('#museo-quiz-progreso')).toContainText('Pregunta 1 de 5 · Aciertos: 0');
+ await expect(page.locator('#museo-quiz-pregunta')).toContainText('final de Copa de 2001');
+ await page.locator('#museo-quiz-opciones button').nth(0).click();
+ await expect(page.locator('#museo-quiz-feedback')).toContainText('Correcto.');
+ await expect(page.locator('#museo-quiz-feedback a')).toHaveAttribute('href',/final-copera-el-titulo-de-2001/);
+ await page.locator('#museo-quiz-epoca').selectOption('fundacion');
+ await expect(page.locator('#museo-quiz-pregunta')).toContainText('¿En qué año nació');
+});
+
+test('DataLab descarga fichas reproducibles con los valores actuales de los cinco experimentos',async({page})=>{
+ const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto(entry+'datalab/');
+ for(const [id,value] of [['tiros','8'],['prob','25'],['muestra-tiros','40'],['muestra-goles','9']])
+  await page.locator('#'+id).evaluate((el,next)=>{el.value=next;el.dispatchEvent(new Event('input',{bubbles:true}));},value);
+ let [download]=await Promise.all([page.waitForEvent('download'),page.locator('#datalab-ficha-json').click()]);
+ let book=JSON.parse(await fs.readFile(await download.path(),'utf8'));
+ expect(book.experimentos).toHaveLength(5);
+ expect(book.experimentos[0].parametros).toEqual({remates:8,probabilidadPorRemate:0.25});
+ expect(book.experimentos[0].resultados.golesEsperados).toBe(2);
+ expect(book.experimentos[2].parametros).toEqual({remates:40,golesObservados:9});
+ expect(book.experimentos[4].parametros.probabilidadesPorRemate).toEqual([0.1,0.2,0.3]);
+ expect(book.experimentos.every(item=>item.formula&&item.supuestos&&item.resultados)).toBeTruthy();
+ [download]=await Promise.all([page.waitForEvent('download'),page.locator('#datalab-ficha-csv').click()]);
+ const csv=await fs.readFile(await download.path(),'utf8');
+ expect(csv).toContain('Mismo xG, distinta historia');
+ expect(csv).toContain('supuestos');
+ expect(errors).toEqual([]);
 });
 
 test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta',async({page},info)=>{

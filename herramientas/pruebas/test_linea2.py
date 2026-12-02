@@ -166,6 +166,7 @@ class AreaPagesTests(unittest.TestCase):
             self.assertEqual(len(list(root.rglob('index.html'))),9)
             datalab=(root/'datalab/index.html').read_text(encoding='utf-8')
             self.assertIn('linea2-lab.js',datalab)
+            self.assertIn('linea2-datalab-fichas.js',datalab)
             self.assertNotIn('linea2-reto.js',datalab)
             self.assertNotIn('linea2-temporada.js',datalab)
             self.assertIn('noindex,nofollow',datalab)

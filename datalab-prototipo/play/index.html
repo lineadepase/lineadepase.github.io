@@ -98,6 +98,14 @@
       <p>Recuerda cinco hitos del club. Cada respuesta incluye una explicación y una fuente oficial para seguir investigando.</p>
     </header>
     <div class="game-console" id="museo-quiz">
+      <label for="museo-quiz-epoca">Elige una época</label>
+      <select id="museo-quiz-epoca" aria-describedby="museo-quiz-ayuda">
+        <option value="fundacion">Fundación y La Romareda · 1932–1957</option>
+        <option value="magnificos">Los Magníficos y los Zaraguayos · 1960–1970</option>
+        <option value="copas">Copas y noches europeas · 1980–1990</option>
+        <option value="nuevo-milenio">El cambio de siglo · 2000–2004</option>
+      </select>
+      <p id="museo-quiz-ayuda">Cada ronda tiene cinco preguntas, explicaciones y enlaces a fuentes oficiales. Puedes cambiar de época cuando quieras.</p>
       <p id="museo-quiz-progreso" class="game-progress" role="status" tabindex="-1"></p>
       <h4 id="museo-quiz-pregunta" tabindex="-1"></h4>
       <div id="museo-quiz-opciones" class="answers" role="group" aria-label="Respuestas del trivial histórico"></div>

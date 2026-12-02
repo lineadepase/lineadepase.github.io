@@ -16,7 +16,7 @@ class Identifiers(HTMLParser):
 
 
 SCRIPTS = {
-    'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia'],
+    'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia', 'datalab-fichas'],
     'museo': ['museo'],
     'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'historia-quiz', 'compartir'],
     'zaragoza': ['temporada'],
