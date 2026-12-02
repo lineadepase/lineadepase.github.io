@@ -16,7 +16,7 @@ La copia de publicación prevista asigna Inicio a `/` y conserva las rutas hist�
 
 ## Datos de FutPythonTrader
 
-Los términos facilitados por el titular permiten uso personal, académico y analítico. El análisis del Zaragoza encaja en ese propósito: descarga privada, controles de calidad y publicación de resultados agregados, con fuente, fecha de corte y límites. No se sube el CSV ni se publican cuotas. Los términos compartidos no conceden expresamente una licencia para redistribuir el archivo original; por ello se mantiene fuera de Git y de la web. Si cambia el alcance del producto o el titular modifica sus términos, se revisa antes de ampliar el uso.
+Los [términos de uso publicados](https://futpythontrader.com.br/terms), actualizados el 30/11/2026, permiten uso personal, académico y analítico. El análisis del Zaragoza encaja en ese propósito: descarga privada, controles de calidad y publicación de resultados agregados, con fuente, fecha de corte y límites. No se sube el CSV ni se publican cuotas. Los términos no conceden expresamente una licencia para redistribuir el archivo original; por ello se mantiene fuera de Git y de la web. Si cambia el alcance del producto o el titular modifica sus términos, se revisa antes de ampliar el uso.
 
 Procedimiento reproducible: `python herramientas/actualizar_futpythontrader.py`. La rutina detiene la integración si la competición, temporada, estructura, partidos o indicadores contrastados no coinciden. El dataset se consulta en [FutPythonTrader · Datasets](https://futpythontrader.com.br/datasets).
 
