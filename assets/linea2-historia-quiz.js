@@ -32,6 +32,7 @@
       { q: '¿Cuántas Copas del Rey había ganado el Zaragoza tras la final de 2004?', a: ['Cuatro', 'Cinco', 'Seis'], c: 2, why: 'La final de 2004 fue el sexto título copero del club.', src: 'https://www.realzaragoza.com/noticias/escarapela-con-el-numero-de-copas-ganadas-en-la-manga', label: 'Palmarés y seis títulos coperos' }
     ]
   };
+  const extraRounds = window.LDP2HistoriaQuiz || {};
   const progress = document.getElementById('museo-quiz-progreso');
   const title = document.getElementById('museo-quiz-pregunta');
   const options = document.getElementById('museo-quiz-opciones');
@@ -39,7 +40,13 @@
   const next = document.getElementById('museo-quiz-siguiente');
   const result = document.getElementById('museo-quiz-resumen');
   const era = document.getElementById('museo-quiz-epoca');
-  let questions = rounds[era.value] || rounds.fundacion;
+  const level = document.getElementById('museo-quiz-nivel');
+  const levelNames = { inicio: 'Inicio', medio: 'Medio', experto: 'Experto' };
+  function questionsForSelection() {
+    if (level.value === 'inicio') return rounds[era.value] || rounds.fundacion;
+    return extraRounds[era.value]?.[level.value] || rounds.fundacion;
+  }
+  let questions = questionsForSelection();
   const history = [];
   let index = 0;
   let score = 0;
@@ -47,7 +54,7 @@
   function render() {
     const item = questions[index];
     title.textContent = item.q;
-    progress.textContent = 'Pregunta ' + (index + 1) + ' de ' + questions.length + ' · Aciertos: ' + score;
+    progress.textContent = 'Pregunta ' + (index + 1) + ' de ' + questions.length + ' · Nivel ' + levelNames[level.value] + ' · Aciertos: ' + score;
     feedback.replaceChildren();
     result.hidden = true;
     next.disabled = true;
@@ -84,7 +91,7 @@
       li.textContent = 'Pregunta ' + (i + 1) + ' · ' + (hit ? 'Acierto' : 'Para revisar');
       return li;
     }));
-    progress.textContent = 'Pregunta ' + (index + 1) + ' de ' + questions.length + ' · Aciertos: ' + score;
+    progress.textContent = 'Pregunta ' + (index + 1) + ' de ' + questions.length + ' · Nivel ' + levelNames[level.value] + ' · Aciertos: ' + score;
     next.disabled = false;
   }
   next.addEventListener('click', () => {
@@ -111,11 +118,13 @@
     document.getElementById('museo-quiz-historial').replaceChildren();
     render(); title.focus();
   });
-  era.addEventListener('change', () => {
-    questions = rounds[era.value] || rounds.fundacion;
+  function resetRound() {
+    questions = questionsForSelection();
     index = 0; score = 0; history.length = 0;
     document.getElementById('museo-quiz-historial').replaceChildren();
     render(); title.focus();
-  });
+  }
+  era.addEventListener('change', resetRound);
+  level.addEventListener('change', resetRound);
   render();
 })();

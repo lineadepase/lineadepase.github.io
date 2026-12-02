@@ -31,6 +31,15 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
    await expect(page.locator('#respuesta')).toContainText('Correcto');
   }
   if(area==='museo'){
+   await expect(page.locator('#historia-recorridos')).toBeVisible();
+   await page.locator('#historia-decada').selectOption('1990s');
+   await expect(page.locator('#historia-cronologia article[data-decade="1980s"]')).toBeHidden();
+   await expect(page.locator('#historia-cronologia article[data-decade="1990s"]')).toHaveCount(2);
+   await page.getByRole('button',{name:'Orígenes y estadio'}).click();
+   await expect(page.locator('#historia-cronologia article[data-decade="1930s"]')).toBeVisible();
+   await expect(page.locator('#historia-cronologia article[data-decade="1960s"]')).toBeHidden();
+   await page.getByRole('button',{name:'Ver toda la cronología'}).click();
+   await expect(page.locator('#historia-cronologia article:visible')).toHaveCount(10);
    for(const image of await page.locator('#museo .gallery img').all()){
     await image.scrollIntoViewIfNeeded();
     await expect(image).not.toHaveJSProperty('naturalWidth',0);
@@ -97,13 +106,20 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  expect(history.text).toContain('Trivial histórico del Real Zaragoza: 5 de 5');
  expect(history.text).not.toMatch(/nombre|respuesta|correo/i);
  await page.locator('#museo-quiz-epoca').selectOption('nuevo-milenio');
- await expect(page.locator('#museo-quiz-progreso')).toContainText('Pregunta 1 de 5 · Aciertos: 0');
+ await expect(page.locator('#museo-quiz-progreso')).toContainText('Pregunta 1 de 5 · Nivel Inicio · Aciertos: 0');
  await expect(page.locator('#museo-quiz-pregunta')).toContainText('final de Copa de 2001');
  await page.locator('#museo-quiz-opciones button').nth(0).click();
  await expect(page.locator('#museo-quiz-feedback')).toContainText('Correcto.');
  await expect(page.locator('#museo-quiz-feedback a')).toHaveAttribute('href',/final-copera-el-titulo-de-2001/);
  await page.locator('#museo-quiz-epoca').selectOption('fundacion');
  await expect(page.locator('#museo-quiz-pregunta')).toContainText('¿En qué año nació');
+ await page.locator('#museo-quiz-nivel').selectOption('medio');
+ await expect(page.locator('#museo-quiz-progreso')).toContainText('Nivel Medio');
+ await expect(page.locator('#museo-quiz-pregunta')).toContainText('apodos identificaban');
+ await expect(page.locator('#museo-quiz-feedback a')).toHaveCount(0);
+ await page.locator('#museo-quiz-nivel').selectOption('experto');
+ await expect(page.locator('#museo-quiz-progreso')).toContainText('Pregunta 1 de 5 · Nivel Experto · Aciertos: 0');
+ await expect(page.locator('#museo-quiz-pregunta')).toContainText('Campo de Torrero');
 });
 
 test('DataLab descarga fichas reproducibles con los valores actuales de los cinco experimentos',async({page})=>{
@@ -123,6 +139,18 @@ test('DataLab descarga fichas reproducibles con los valores actuales de los cinc
  const csv=await fs.readFile(await download.path(),'utf8');
  expect(csv).toContain('Mismo xG, distinta historia');
  expect(csv).toContain('supuestos');
+ await expect(page.locator('#datalab-muestra-grafico li')).toHaveCount(6);
+ await expect(page.locator('#datalab-muestra-media')).toContainText('14,3 tiros de media en 6 partidos');
+ await page.locator('#datalab-muestra-metrica').selectOption('posesion');
+ await expect(page.locator('#datalab-muestra-media')).toContainText('60,5 % de media en 6 partidos');
+ [download]=await Promise.all([page.waitForEvent('download'),page.locator('#datalab-muestra-json').click()]);
+ const sample=JSON.parse(await fs.readFile(await download.path(),'utf8'));
+ expect(sample.partidos).toHaveLength(6);
+ expect(sample.partidos.every(match=>match.url.startsWith('https://'))).toBeTruthy();
+ [download]=await Promise.all([page.waitForEvent('download'),page.locator('#datalab-muestra-csv').click()]);
+ const sampleCsv=await fs.readFile(await download.path(),'utf8');
+ expect(sampleCsv).toContain('FC Cartagena');
+ expect(sampleCsv).toContain('besoccer.com');
  expect(errors).toEqual([]);
 });
 

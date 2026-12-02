@@ -5,19 +5,25 @@ def historical_trivia():
     return '''
   <section class="game-module game-historical-trivia" id="trivial-historico" aria-labelledby="titulo-trivial-historico">
     <header class="game-module-head">
-      <p class="eyebrow">JUEGO 05 · CINCO PREGUNTAS</p>
+      <p class="eyebrow">JUEGO 05 · 60 PREGUNTAS / TRES NIVELES</p>
       <h3 id="titulo-trivial-historico">Trivial histórico del Real Zaragoza</h3>
-      <p>Recuerda cinco hitos del club. Cada respuesta incluye una explicación y una fuente oficial para seguir investigando.</p>
+      <p>Elige época y nivel. Cada ronda plantea cinco preguntas, explica la respuesta y enlaza su fuente oficial.</p>
     </header>
     <div class="game-console" id="museo-quiz">
       <label for="museo-quiz-epoca">Elige una época</label>
       <select id="museo-quiz-epoca" aria-describedby="museo-quiz-ayuda">
-        <option value="fundacion">Fundación y La Romareda · 1932–1957</option>
+        <option value="fundacion">Orígenes, Torrero y La Romareda · 1923–1957</option>
         <option value="magnificos">Los Magníficos y los Zaraguayos · 1960–1970</option>
         <option value="copas">Copas y noches europeas · 1980–1990</option>
         <option value="nuevo-milenio">El cambio de siglo · 2000–2004</option>
       </select>
-      <p id="museo-quiz-ayuda">Cada ronda tiene cinco preguntas, explicaciones y enlaces a fuentes oficiales. Puedes cambiar de época cuando quieras.</p>
+      <label for="museo-quiz-nivel">Elige la dificultad</label>
+      <select id="museo-quiz-nivel" aria-describedby="museo-quiz-ayuda">
+        <option value="inicio">Inicio · repaso de los hitos</option>
+        <option value="medio">Medio · detalles de cada época</option>
+        <option value="experto">Experto · fechas y contexto</option>
+      </select>
+      <p id="museo-quiz-ayuda">Cuatro épocas × tres niveles × cinco preguntas. Cambiar época o nivel inicia otra ronda; cada respuesta conserva su fuente oficial.</p>
       <p id="museo-quiz-progreso" class="game-progress" role="status" tabindex="-1"></p>
       <h4 id="museo-quiz-pregunta" tabindex="-1"></h4>
       <div id="museo-quiz-opciones" class="answers" role="group" aria-label="Respuestas del trivial histórico"></div>

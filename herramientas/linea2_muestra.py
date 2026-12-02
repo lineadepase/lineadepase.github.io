@@ -1,0 +1,73 @@
+"""Muestra conservadora de partidos con estadísticas completas y trazables."""
+import csv
+import json
+from html import escape
+
+
+def load_sample(root):
+    data = json.loads((root / 'datos/zaragoza.json').read_text(encoding='utf-8'))
+    folder = root / 'analisis/real-zaragoza/datos/entrada'
+    with (folder / 'tiros.csv').open(encoding='utf-8-sig', newline='') as stream:
+        shots = {int(row['partido_id']): row for row in csv.DictReader(stream)}
+    sample = []
+    for match in data.get('partidos', []):
+        if match.get('completo') is not True:
+            continue
+        source = shots.get(match['partido_id'])
+        if not source or source.get('completo') != 'si':
+            raise ValueError(f"J{match['jornada']}: la ficha completa no coincide con tiros.csv")
+        values = {}
+        for key, field in [('tiros', 'tiros_zaragoza'), ('tiros_rival', 'tiros_rival'),
+                           ('a_puerta', 'a_puerta_zaragoza'), ('a_puerta_rival', 'a_puerta_rival'),
+                           ('posesion', 'posesion_pct')]:
+            expected = source.get(field)
+            value = match.get(field)
+            if expected in ('', None) or (value is not None and float(expected) != float(value)):
+                raise ValueError(f"J{match['jornada']}: {key} sin validar con su fuente local")
+            values[key] = float(expected)
+        url = source.get('fuente_url', '')
+        if not url.startswith('https://'):
+            raise ValueError(f"J{match['jornada']}: falta enlace de procedencia")
+        sample.append({
+            'jornada': match['jornada'], 'fecha': match['fecha'], 'rival': match['rival'],
+            'sede': match['sede'], 'marcador': f"{match['goles_favor']}–{match['goles_contra']}",
+            **values, 'fuente': source.get('fuente', 'Fuente consultada'), 'url': url,
+        })
+    if not sample:
+        raise ValueError('DataLab necesita al menos una ficha estadística completa')
+    return {'corte': data['corte'], 'resultados_liga': len(data.get('partidos', [])), 'partidos': sample}
+
+
+def observed_sample(root):
+    try:
+        data = load_sample(root)
+    except FileNotFoundError:
+        return '''<section class="lab-wide observed-sample" id="datalab-muestra-zaragoza" aria-labelledby="titulo-muestra-zaragoza"><p class="eyebrow">LABORATORIO 06 / DATOS OBSERVADOS</p><h3 id="titulo-muestra-zaragoza">Muestra en preparación</h3><p>Esta copia no incluye las tablas de procedencia necesarias para validar partidos. No se muestran estadísticas hasta que estén disponibles.</p></section>'''
+    metrics = [
+        ('tiros', 'Tiros totales', 'remates'),
+        ('a_puerta', 'Tiros a puerta', 'remates a puerta'),
+        ('posesion', 'Posesión del Zaragoza', '%'),
+    ]
+    options = ''.join(f'<option value="{key}">{label}</option>' for key, label, _ in metrics)
+    items = []
+    for match in data['partidos']:
+        value = match['tiros']
+        width = min(100, max(0, value / max(item['tiros'] for item in data['partidos']) * 100))
+        items.append(
+            f'<li><div class="sample-row-heading"><span>J{match["jornada"]:02d} · {escape(match["rival"])}</span>'
+            f'<strong>{value:g} tiros</strong></div><div class="sample-bar" aria-hidden="true"><span style="width:{width:.1f}%"></span></div>'
+            f'<p>{escape(match["marcador"])} · {escape(match["sede"])} · {escape(match["fecha"])} · '
+            f'<a href="{escape(match["url"], quote=True)}" rel="external">Fuente: {escape(match["fuente"])}</a></p></li>'
+        )
+    average = sum(match['tiros'] for match in data['partidos']) / len(data['partidos'])
+    payload = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    return f'''<section class="lab-wide observed-sample" id="datalab-muestra-zaragoza" aria-labelledby="titulo-muestra-zaragoza">
+<p class="eyebrow">LABORATORIO 06 / DATOS OBSERVADOS</p><h3 id="titulo-muestra-zaragoza">Del modelo didáctico a una muestra del Zaragoza</h3>
+<p>Explora estadísticas de partidos con cobertura completa y verificación contra el archivo de trabajo. No es una media de toda la temporada: solo entran <strong>{len(data['partidos'])} de {data['resultados_liga']} resultados</strong> con las tres variables validadas.</p>
+<div class="observed-sample-controls"><label for="datalab-muestra-metrica">Variable que quieres comparar</label><select id="datalab-muestra-metrica">{options}</select>
+<div class="observed-sample-result"><p id="datalab-muestra-media" class="observed-average" aria-live="polite">{average:.1f} tiros de media en {len(data['partidos'])} partidos</p><p id="datalab-muestra-corte">Corte de datos: {escape(data['corte'])} · Media descriptiva, sin valor predictivo.</p></div></div>
+<ol class="observed-sample-chart" id="datalab-muestra-grafico">{''.join(items)}</ol>
+<details class="observed-sample-table"><summary>Ver la tabla completa y las fuentes de cada partido</summary><div class="table-scroll" role="region" tabindex="0" aria-label="Estadísticas de los partidos completos de la muestra"><table><caption>Partidos incluidos en la muestra observada</caption><thead><tr><th>Jornada</th><th>Rival</th><th>Marcador</th><th>Tiros</th><th>A puerta</th><th>Posesión</th><th>Fuente</th></tr></thead><tbody>{''.join(f'<tr><th scope="row">J{m["jornada"]:02d}</th><td>{escape(m["rival"])}</td><td>{escape(m["marcador"])}</td><td>{m["tiros"]:g}</td><td>{m["a_puerta"]:g}</td><td>{m["posesion"]:g}%</td><td><a href="{escape(m["url"], quote=True)}" rel="external">{escape(m["fuente"])}</a></td></tr>' for m in data['partidos'])}</tbody></table></div></details>
+<p class="observed-sample-note">La muestra omite los partidos con datos ausentes o incompletos; un cero no sustituye un dato que falta. Las estadísticas se anotaron y contrastaron partido a partido. El CSV de FutPythonTrader no se distribuye desde esta página: los términos compartidos permiten uso personal, académico y analítico, pero no especifican autorización para republicar sus ficheros.</p>
+<div class="game-actions"><button id="datalab-muestra-csv" type="button">Descargar esta muestra · CSV</button><button id="datalab-muestra-json" class="quiet-button" type="button">Descargar esta muestra · JSON</button></div><p id="datalab-muestra-estado" role="status" aria-live="polite"></p>
+<script type="application/json" id="datalab-muestra-json-datos">{payload}</script><noscript><p>La tabla completa y sus fuentes siguen disponibles sin JavaScript. Actívalo para cambiar la métrica del gráfico y descargar la muestra.</p></noscript></section>'''
