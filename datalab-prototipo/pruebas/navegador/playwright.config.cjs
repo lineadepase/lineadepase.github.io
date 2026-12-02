@@ -3,6 +3,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'../../..');
 const servedRoot=process.env.LDP_CANDIDATE_DIR||root;
 const engine=process.env.LDP_ENGINE||'chromium';
+const python=process.platform==='win32'?'python':'python3';
 if(!['chromium','firefox','webkit'].includes(engine))throw new Error('Motor de navegador desconocido');
 module.exports=defineConfig({
   testDir:__dirname,
@@ -20,5 +21,5 @@ module.exports=defineConfig({
     {name:'movil',use:{browserName:engine,viewport:{width:390,height:844},isMobile:engine!=='firefox',hasTouch:engine!=='firefox'}},
     {name:'movil-estrecho',use:{browserName:engine,viewport:{width:320,height:740},isMobile:engine!=='firefox',hasTouch:engine!=='firefox'}}
   ],
-  webServer:{command:'python3 -m http.server 4173 --bind 127.0.0.1',cwd:servedRoot,url:'http://127.0.0.1:4173/datalab-prototipo/',reuseExistingServer:false,timeout:30000}
+  webServer:{command:`${python} -m http.server 4173 --bind 127.0.0.1`,cwd:servedRoot,url:'http://127.0.0.1:4173/datalab-prototipo/',reuseExistingServer:false,timeout:30000}
 });
