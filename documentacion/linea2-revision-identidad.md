@@ -38,3 +38,9 @@ Las pruebas de dispositivo son simuladas y la comprobación automática de acces
 Por indicación del usuario, la franja del logo se extiende a todo el ancho de pantalla con un degradado verde tomado de la propia marca. La firma de edición y el acceso al pasaporte usan colores claros; una línea verde grisácea separa la navegación, que conserva el color propio de cada sección. En pantallas de 320 px el logo reduce su ancho a 160 px para mantener en una sola fila el acceso al pasaporte. Los contenidos, nombres y URLs no cambian.
 
 Verificación de la candidata v7: pruebas de rutas/metadatos y accesibilidad automática en escritorio, tablet simulada y móviles de 390 y 320 px; todas las páginas cargan el mismo fondo de cabecera y no hay desplazamiento horizontal. La matriz pasó en accesibilidad en los cuatro tamaños; la comprobación aislada de rutas de tablet pasó al repetirla tras una caída intermitente del servidor local. La candidata sigue sin publicar y no modifica `main`.
+
+## Indicador del área activa · 2 de diciembre de 2026
+
+El menú muestra ahora el nombre de la sección en su color temático y una banda de tres píxeles en el borde inferior del enlace actual. La banda no altera la altura del menú; se conservan `aria-current="page"` y el indicador visible de foco por teclado.
+
+Verificación de la candidata v8: auditoría automática de accesibilidad en escritorio, tablet simulada y móviles de 390 y 320 px (cuatro pasadas). Revisé las ocho áreas en los cuatro anchos: el enlace actual coincide con el color temático y no aparece desplazamiento horizontal.
