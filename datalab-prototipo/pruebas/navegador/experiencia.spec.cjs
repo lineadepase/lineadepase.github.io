@@ -276,7 +276,7 @@ test('índice permite encontrar las herramientas sin JavaScript',async({browser,
  const page=await context.newPage();await page.goto(entry);
  await page.locator('#indice-experiencias summary').click();
  const index=page.locator('#indice-experiencias');
- await expect(index.locator('a')).toHaveCount(18);
+ await expect(index.locator('a')).toHaveCount(19);
  await index.screenshot({path:info.outputPath('indice.png')});
  await index.getByRole('link',{name:'Redactar una publicación',exact:true}).click();
  await expect(page).toHaveURL(/#editorial-titulo$/);

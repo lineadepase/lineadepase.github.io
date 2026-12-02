@@ -18,7 +18,7 @@ class GamesPageTests(unittest.TestCase):
             'JUEGO 01 · TRES RONDAS', 'JUEGO 02 · CINCO CASOS',
             '¿Gol o no gol?', 'probability-question', 'probability-summary',
             'Probabilidades y resultados simulados con fines didácticos.',
-            'Una pregunta, una semana', 'titulo-reto-semanal', 'JUEGO 05 · EXPLORA EL PARTIDO',
+            'Una pregunta, una semana', 'titulo-reto-semanal', 'JUEGO 05 · CINCO PREGUNTAS',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, html)
@@ -28,11 +28,14 @@ class GamesPageTests(unittest.TestCase):
         self.assertIn('La puntuación solo vive en esta partida; no se guarda ni se envía.', html)
         self.assertIn('con partidos y datos existentes', html)
 
-    def test_trivial_de_museo_enlaza_fuentes_primarias_para_cada_hito(self):
-        from linea2_historia import history_quiz
-        html = history_quiz()
-        for expected in ('trivial-historia', 'museo-quiz-opciones', 'museo-quiz-siguiente', 'role="status"', 'aria-live="polite"'):
+    def test_trivial_historico_vive_en_juegos_y_conserva_fuentes_primarias(self):
+        from linea2_historia import history_exhibition
+        html = game_content()
+        for expected in ('trivial-historico', 'Trivial histórico del Real Zaragoza', 'museo-quiz-opciones', 'museo-quiz-siguiente', 'role="status"', 'aria-live="polite"'):
             self.assertIn(expected, html)
+        museum = history_exhibition()
+        self.assertIn('Ir al trivial histórico →', museum)
+        self.assertNotIn('id="museo-quiz"', museum)
         script = (ROOT / 'assets' / 'linea2-historia-quiz.js').read_text(encoding='utf-8')
         for source in ('90-aniversario-del-real-zaragoza', 'la-romareda', '58-anos-del-primer-titulo', '92-anos-de-nobleza-y-valor', '16-anos-del-galacticazo'):
             with self.subTest(source=source):

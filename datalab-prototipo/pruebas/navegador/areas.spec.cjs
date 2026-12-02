@@ -9,6 +9,7 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto(entry+'inicio/');
  await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('h1')).toHaveText('El partido acaba.La curiosidad sigue.');
+ await expect(page.getByRole('link',{name:'Elige un recorrido ↓'})).toHaveAttribute('href','#recorridos');
  const mainNav=page.getByRole('navigation',{name:'Áreas de Línea de Pase'});
  await expect(mainNav.getByRole('link').first()).toHaveText('Inicio');
  await expect(mainNav.locator('[aria-current="page"]')).toHaveText('Inicio');
@@ -80,6 +81,9 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  expect(weekly.text).toMatch(/Reto semanal: [01] de 1 aciertos/);
  expect(weekly.text).not.toMatch(/nombre|respuesta|correo/i);
  await page.goto(entry+'museo/');
+ await expect(page.locator('#museo-quiz')).toHaveCount(0);
+ await page.getByRole('link',{name:'Ir al trivial histórico →',exact:true}).click();
+ await expect(page).toHaveURL(/\/play\/#trivial-historico$/);
  const correct=[1,0,0,0,1];
  for(let i=0;i<correct.length;i++){
   await page.locator('#museo-quiz-opciones button').nth(correct[i]).click();
@@ -89,9 +93,9 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  await page.locator('#museo-quiz-siguiente').click();
  await expect(page.locator('#museo-quiz-resumen')).toContainText('5 de 5');
  await page.locator('#museo-quiz-resumen').getByRole('button',{name:'Compartir resultado'}).click();
- const museum=await page.evaluate(()=>window.__sharedPayload);
- expect(museum.text).toContain('Trivial histórico del Real Zaragoza: 5 de 5');
- expect(museum.text).not.toMatch(/nombre|respuesta|correo/i);
+ const history=await page.evaluate(()=>window.__sharedPayload);
+ expect(history.text).toContain('Trivial histórico del Real Zaragoza: 5 de 5');
+ expect(history.text).not.toMatch(/nombre|respuesta|correo/i);
 });
 
 test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta',async({page},info)=>{

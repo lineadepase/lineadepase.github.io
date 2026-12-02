@@ -17,8 +17,8 @@ class Identifiers(HTMLParser):
 
 SCRIPTS = {
     'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia'],
-    'museo': ['historia-quiz', 'museo', 'compartir'],
-    'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'compartir'],
+    'museo': ['museo'],
+    'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'historia-quiz', 'compartir'],
     'zaragoza': ['temporada'],
     'pro': ['investigacion'],
     'studio': ['studio', 'editorial'],
@@ -27,8 +27,11 @@ SCRIPTS = {
 }
 
 PAGE_INDEXES = {
-    'museo': [('Cronología del club', 'historia-cronologia'), ('Trivial histórico', 'trivial-historia'), ('Palmarés', 'historia-palmares'),
+    'museo': [('Cronología del club', 'historia-cronologia'), ('Trivial histórico en Juegos', '../play/#trivial-historico'), ('Palmarés', 'historia-palmares'),
               ('Archivo visual', 'archivo-visual-titulo'), ('Investigaciones y archivo', 'catalogo-museo')],
+    'play': [('Trivial de fútbol y datos', 'reto-tema'), ('Detective de datos', 'detective-pregunta'),
+             ('¿Gol o no gol?', 'probability-question'), ('Reto semanal', 'titulo-reto-semanal'),
+             ('Trivial histórico del Zaragoza', 'trivial-historico'), ('Más actividades', 'titulo-mas-juegos')],
     'zaragoza': [('Jugador del mes', 'jugador-mes'), ('Explorador de temporada', 'titulo-explorador'),
                  ('Comparar jornadas', 'temporada-controles'), ('Seguimiento completo', 'catalogo-zaragoza')],
     'datalab': [('Experimento de remates', 'titulo-experimento-remates'), ('Distribución de goles', 'titulo-distribucion'),
@@ -73,6 +76,7 @@ def build_pages(destination, sections, fragments):
     def adapt(fragment, current):
         fragment = re.sub(r'\b(href|src|action|poster)="([^"]*)"',
                           lambda m: f'{m[1]}="{reference(m[2], current)}"', fragment)
+        fragment = re.sub(r'([?&]ldp_origen=)[^&#"]+', lambda m: m[1] + current, fragment)
         for original, preview in IMAGE_PREVIEWS.items():
             fragment = fragment.replace(f'src="{original}"', f'src="{preview}"')
         return fragment
@@ -86,7 +90,7 @@ def build_pages(destination, sections, fragments):
         intro = '' if key == 'inicio' else f'''<div class="page-intro"><a href="../inicio/">← Inicio por recorridos</a><p class="prototype">Prototipo de desarrollo · sin publicar</p><h1 class="area-page-title">{escape(title)}</h1></div>'''
         page_index = ''
         if key in PAGE_INDEXES:
-            links = ''.join(f'<a href="#{anchor}">{escape(label)}</a>' for label, anchor in PAGE_INDEXES[key])
+            links = ''.join('<a href="{}">{}</a>'.format(escape(anchor if anchor.startswith('../') else '#'+anchor), escape(label)) for label, anchor in PAGE_INDEXES[key])
             page_index = f'<nav class="page-index" aria-label="Índice de secciones"><p class="page-index-label">En esta página</p>{links}<a href="#contenido">↑ Volver arriba</a></nav>'
         return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://lineadepase.com/datalab-prototipo/{key}/"><title>{escape(title)} · Línea de Pase 2.0 · Prototipo</title><meta name="description" content="{escape(title)}: entrada de desarrollo de Línea de Pase 2.0."><link rel="icon" href="../../assets/icono.svg"><link rel="stylesheet" href="../../assets/linea2.css"><link rel="stylesheet" href="../../assets/linea2-areas.css"><link rel="stylesheet" href="../../assets/linea2-identidad.css"></head><body data-section="{key}" data-area-root="../" data-site-root="../../"><a class="skip" href="#contenido">Saltar al contenido</a><header><a class="brand" href="../inicio/"><img class="brand-original" src="../../assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio del prototipo"></a><span class="edition">Del campo al dato.</span><a href="../pasaporte/">Mi pasaporte ↗</a></header><nav aria-label="Áreas de Línea de Pase">{navigation}</nav><main id="contenido" tabindex="-1">{intro}{page_index}{body}</main><footer><a href="../inicio/#indice-experiencias">Todas las experiencias</a> · <a href="../">Vista continua anterior</a> · <a href="../../">Web actual</a><p>Ángel Marqueta Alonso · Línea de Pase. Las páginas y datos históricos conservan sus direcciones.</p><a href="../../privacidad/">Privacidad</a></footer>{js}</body></html>'''
 
@@ -116,7 +120,7 @@ def build_pages(destination, sections, fragments):
                          lambda m: f'href="../{owners[m[1]]}/#{m[1]}"' if m[1] in owners else m[0], orientation)
     menu = ''.join(f'<article class="card directory-{area}"><h3><a href="../{area}/">{escape(values[0])} →</a></h3><p>{escape(values[2])}</p></article>'
                    for area, values in sections.items())
-    body = '<section class="orientation"><div class="home-statement"><p class="eyebrow">LÍNEA DE PASE / FÚTBOL CON OTRA MIRADA</p><h1>El partido acaba.<br>La curiosidad sigue.</h1><p>Un lugar para experimentar con datos, recorrer la historia del fútbol y poner a prueba lo que crees saber.</p><a class="cta" href="../datalab/">Abrir el laboratorio ↗</a><a class="home-secondary" href="../museo/">Entrar en el Museo →</a></div><aside class="home-field" aria-label="Tres maneras de descubrir el fútbol"><span class="field-label">DEL CAMPO AL DATO</span><div class="field-pitch" aria-hidden="true"><i></i><b>?</b></div><ol><li><span>01</span> Cambia una variable.</li><li><span>02</span> Viaja a otra época.</li><li><span>03</span> Discute con evidencia.</li></ol></aside></section>' + orientation + '<div class="directory-heading"><p class="eyebrow">OCHO PUERTAS / UN MISMO JUEGO</p><h2>¿Qué quieres descubrir?</h2></div><div class="grid area-directory">' + menu + '</div>'
+    body = '<section class="orientation"><div class="home-statement"><p class="eyebrow">LÍNEA DE PASE / FÚTBOL CON OTRA MIRADA</p><h1>El partido acaba.<br>La curiosidad sigue.</h1><p>Un lugar para experimentar con datos, recorrer la historia del fútbol y poner a prueba lo que crees saber.</p><a class="cta" href="#recorridos">Elige un recorrido ↓</a><a class="home-secondary" href="../museo/">Entrar en el Museo →</a></div><aside class="home-field" aria-label="Tres maneras de descubrir el fútbol"><span class="field-label">DEL CAMPO AL DATO</span><div class="field-pitch" aria-hidden="true"><i></i><b>?</b></div><ol><li><span>01</span> Cambia una variable.</li><li><span>02</span> Viaja a otra época.</li><li><span>03</span> Discute con evidencia.</li></ol></aside></section>' + orientation + '<div class="directory-heading"><p class="eyebrow">OCHO PUERTAS / UN MISMO JUEGO</p><h2>¿Qué quieres descubrir?</h2></div><div class="grid area-directory">' + menu + '</div>'
     folder = destination / 'inicio'
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'index.html').write_text(shell('inicio', 'Elige tu recorrido', body, []), encoding='utf-8')
