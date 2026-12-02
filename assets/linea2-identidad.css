@@ -1,6 +1,15 @@
 /* Identidades de página: campo, laboratorio, archivo, marcador y mesa de trabajo. */
 body[data-section]{background:var(--bg)}
 body[data-section=inicio]{--bg:#123d35;--paper:#f5f1e7;--ink:#fff8e9;--muted:#c6d9cf;--accent:#ffd172;--line:#78978a;--wash:#214c41;background-image:linear-gradient(115deg,#0a2c27,#174b3d)}
+/* La cabecera prolonga el verde real del logotipo y funciona como firma común de las ocho áreas. */
+body[data-section] header{position:relative;isolation:isolate;color:#f5f1e7}
+body[data-section] header::before{content:"";position:absolute;z-index:-1;left:50%;top:0;bottom:0;width:100vw;transform:translateX(-50%);background:linear-gradient(112deg,#0a3528 0%,#0d4938 62%,#165a43 100%)}
+body[data-section] header .edition{color:#f0c77c}
+body[data-section] header>a:last-child{padding:7px 12px;border:1px solid #a7b6a4;border-radius:2px;color:#fff8e9;text-decoration:none}
+body[data-section] header>a:last-child:hover{background:#ffffff18;color:#fff8e9}
+body[data-section] nav{border-top:1px solid #87978b}
+body[data-section=inicio] nav{border-top-color:#b1bf9f}
+@media(max-width:360px){body[data-section] header{gap:8px;padding-inline:12px}body[data-section] header .brand-original{width:160px}}
 body[data-section=inicio] .page-intro{display:none}
 body[data-section=inicio] .orientation{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:center;padding:64px 0;border-bottom:1px solid var(--line)}
 .home-statement h1{font:700 clamp(3.1rem,5.7vw,5rem)/.98 var(--serif);letter-spacing:-.055em;max-width:900px;margin:24px 0;color:var(--ink)}

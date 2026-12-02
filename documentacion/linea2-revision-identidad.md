@@ -32,3 +32,9 @@ La ejecución [46154179127](https://github.com/lineadepase/lineadepase.github.io
 Se han revisado capturas de las nueve entradas en escritorio y móvil de 320 píxeles: sin desbordamiento horizontal y con un único encabezado principal visible. Se corrigieron los contrastes de las tarjetas del inicio, la cabecera de la exposición y el botón audiovisual. La copia supera la auditoría de 79 páginas, 65 URLs indexables y 3.519 enlaces y recursos locales. Se han vuelto a probar las descargas y la continuidad del pasaporte conservando el formato anterior.
 
 Las pruebas de dispositivo son simuladas y la comprobación automática de accesibilidad no es una certificación completa. La web pública y main no se han modificado. La candidata anterior queda sustituida visualmente por esta revisión; ninguna de las dos está aprobada para publicar.
+
+## Cabecera común de marca · 2 de diciembre de 2026
+
+Por indicación del usuario, la franja del logo se extiende a todo el ancho de pantalla con un degradado verde tomado de la propia marca. La firma de edición y el acceso al pasaporte usan colores claros; una línea verde grisácea separa la navegación, que conserva el color propio de cada sección. En pantallas de 320 px el logo reduce su ancho a 160 px para mantener en una sola fila el acceso al pasaporte. Los contenidos, nombres y URLs no cambian.
+
+Verificación de la candidata v7: pruebas de rutas/metadatos y accesibilidad automática en escritorio, tablet simulada y móviles de 390 y 320 px; todas las páginas cargan el mismo fondo de cabecera y no hay desplazamiento horizontal. La matriz pasó en accesibilidad en los cuatro tamaños; la comprobación aislada de rutas de tablet pasó al repetirla tras una caída intermitente del servidor local. La candidata sigue sin publicar y no modifica `main`.
