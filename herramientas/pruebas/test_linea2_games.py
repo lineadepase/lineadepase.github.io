@@ -16,6 +16,8 @@ class GamesPageTests(unittest.TestCase):
             'detective-progreso', 'detective-respuesta',
             'role="status"', 'aria-live="polite"',
             'JUEGO 01 · TRES RONDAS', 'JUEGO 02 · CINCO CASOS',
+            '¿Gol o no gol?', 'probability-question', 'probability-summary',
+            'Probabilidades y resultados simulados con fines didácticos.',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, html)

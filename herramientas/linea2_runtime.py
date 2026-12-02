@@ -6,7 +6,7 @@ def build_runtime(root):
     if not assets.exists():
         return  # Los fixtures de HTML no necesitan generar JavaScript.
     bundles = {
-        'linea2.js': ['lab', 'reto', 'studio', 'pasaporte'],
+        'linea2.js': ['lab', 'reto', 'juego-probabilidad', 'studio', 'pasaporte'],
         'linea2-experiencias.js': ['laboratorios', 'temporada'],
         'linea2-cuaderno.js': ['escenarios', 'investigacion'],
     }

@@ -9,6 +9,9 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto(entry+'inicio/');
  await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('h1')).toHaveText('El partido acaba.La curiosidad sigue.');
+ const mainNav=page.getByRole('navigation',{name:'Áreas de Línea de Pase'});
+ await expect(mainNav.getByRole('link').first()).toHaveText('Inicio');
+ await expect(mainNav.locator('[aria-current="page"]')).toHaveText('Inicio');
  await expect(page.locator('#tiros')).toHaveCount(0);
  const menuTitle=await page.locator('.area-directory h3').first().boundingBox();expect(menuTitle.width).toBeGreaterThan(100);
  await page.screenshot({path:info.outputPath('inicio.png'),fullPage:true,animations:'disabled'});
@@ -22,6 +25,7 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
   expect(overflow.width<=overflow.viewport+1,`${area} overflow ${JSON.stringify(overflow)}`).toBe(true);
   if(area==='play'){
    await expect(page.locator('#tiros')).toHaveCount(0);
+   await expect(page.locator('#probability-question')).toBeVisible();
    await page.locator('[data-answer]').nth(1).click();
    await expect(page.locator('#respuesta')).toContainText('Correcto');
   }
@@ -38,8 +42,9 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
   }
   await page.screenshot({path:info.outputPath(area+'.png'),fullPage:true,animations:'disabled',style:'nav{position:static!important;}'});
  }
- await page.getByRole('link',{name:'← Inicio por recorridos',exact:true}).click();
+ await mainNav.getByRole('link',{name:'Inicio',exact:true}).click();
  await expect(page).toHaveURL(/\/inicio\/$/);
+ await expect(mainNav.locator('[aria-current="page"]')).toHaveText('Inicio');
  expect(errors).toEqual([]);
 });
 

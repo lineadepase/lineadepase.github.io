@@ -18,7 +18,7 @@ class Identifiers(HTMLParser):
 SCRIPTS = {
     'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia'],
     'museo': ['museo'],
-    'play': ['reto'],
+    'play': ['reto', 'juego-probabilidad'],
     'zaragoza': ['temporada'],
     'pro': ['investigacion'],
     'studio': ['studio', 'editorial'],
@@ -78,8 +78,9 @@ def build_pages(destination, sections, fragments):
         return fragment
 
     def shell(key, title, body, scripts):
-        navigation = ''.join(f'<a href="../{area}/"' + (' aria-current="page"' if key == area else '') +
-                             f'>{escape(values[0])}</a>' for area, values in sections.items())
+        navigation = '<a href="../inicio/"' + (' aria-current="page"' if key == 'inicio' else '') + '>Inicio</a>'
+        navigation += ''.join(f'<a href="../{area}/"' + (' aria-current="page"' if key == area else '') +
+                              f'>{escape(values[0])}</a>' for area, values in sections.items())
         js = ''.join(f'<script src="../../assets/linea2-{name}.js" defer></script>'
                      for name in ['core', *scripts, 'pasaporte', 'acceso'])
         intro = '' if key == 'inicio' else f'''<div class="page-intro"><a href="../inicio/">← Inicio por recorridos</a><p class="prototype">Prototipo de desarrollo · sin publicar</p><h1 class="area-page-title">{escape(title)}</h1></div>'''

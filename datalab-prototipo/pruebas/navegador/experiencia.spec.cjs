@@ -189,6 +189,22 @@ test('trivial cambia de tema, explica respuestas y enlaza al pasaporte',async({p
  await expect(page.locator('#detective-historial li')).toHaveCount(0);
 });
 
+test('¿Gol o no gol? separa la estimación del resultado simulado',async({page})=>{
+ await page.goto(entry+'#play');
+ await expect(page.locator('#probability-value')).toHaveText('12 %');
+ for(let i=0;i<5;i++){
+  await page.locator(i%2===0?'#probability-yes':'#probability-no').click();
+  await expect(page.locator('#probability-feedback')).toContainText(/Hubo gol\.|No hubo gol\./);
+  await page.locator('#probability-next').click();
+ }
+ await expect(page.locator('#probability-summary')).toContainText(/En esta simulación hubo \d+ goles/);
+ await expect(page.locator('#probability-summary')).toContainText('2,11 goles esperados');
+ await expect(page.locator('#probability-summary')).toContainText('No evalúa a jugadores');
+ await page.locator('#probability-reset').click();
+ await expect(page.locator('#probability-progress')).toContainText('Ocasión 1 de 5');
+ await expect(page.locator('#probability-history li')).toHaveCount(0);
+});
+
 
 test('Studio prepara un borrador trazable y descarta vistas antiguas',async({page})=>{
  await page.goto(entry+'#studio');

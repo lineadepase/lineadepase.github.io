@@ -58,7 +58,7 @@ def experience_index():
     groups = [
         ('DataLab', [('Simular una serie de remates','tiros'),('Explorar todos los resultados','titulo-distribucion'),('Comprobar el tamaño de muestra','titulo-muestra'),('Comparar dos escenarios','titulo-escenarios'),('Construir una secuencia de remates','titulo-secuencia')]),
         ('Museo', [('Explorar la historia y las obras','museo'),('Preparar mi cuaderno de visita','museo-cuaderno-titulo')]),
-        ('Juegos', [('Elegir una ronda del trivial','reto-tema')]),
+        ('Juegos', [('Elegir una ronda del trivial','reto-tema'), ('Resolver casos del Detective','detective-pregunta'), ('Jugar ¿Gol o no gol?','probability-question')]),
         ('Zaragoza', [('Filtrar y comparar jornadas','titulo-explorador')]),
         ('Pro', [('Preparar una investigación','pro-ficha')]),
         ('Studio', [('Crear una lámina o un mapa','studio'),('Redactar una publicación','editorial-titulo')]),
