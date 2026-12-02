@@ -115,7 +115,8 @@ def build():
    from linea2_recorridos import professional_routes
    extra=professional_routes()+extra+research_form()
   if k=='play':
-   extra='''<div class="experiment"><div><h3>El trivial del dato</h3><p>Tres rondas temáticas de tres preguntas. Cada respuesta incluye una explicación. Cambiar de tema inicia una partida nueva; no se guarda la puntuación.</p><label for="reto-tema">Elige tu ronda</label><select id="reto-tema"><option value="intuicion">Intuición y goles esperados</option><option value="lectura">Leer el partido</option><option value="metodo">Investigar con criterio</option></select><p id="reto-progreso" role="status" tabindex="-1"></p><p id="reto-pregunta" tabindex="-1">Con dos disparos independientes al 50 %, ¿cuál es la probabilidad de marcar al menos una vez?</p><div class="answers"><button data-answer="50">50 %</button><button data-answer="75">75 %</button><button data-answer="100">100 %</button></div><p id="respuesta" aria-live="polite"></p><ol id="reto-historial" aria-label="Resultados de tus respuestas"></ol><div id="reto-resumen" hidden></div><button id="reto-siguiente" type="button" disabled>Siguiente pregunta</button><button id="reto-reiniciar" type="button">Volver a empezar</button><noscript><p>Activa JavaScript para responder. Solución del primer reto: 75 %. La probabilidad de fallar ambos es 25 %.</p></noscript></div></div>'''
+   from linea2_games import game_content
+   extra=game_content()
   if k=='zaragoza':
    data=json.loads((R/'datos/zaragoza.json').read_text(encoding='utf-8'))
    from linea2_experiencias import season

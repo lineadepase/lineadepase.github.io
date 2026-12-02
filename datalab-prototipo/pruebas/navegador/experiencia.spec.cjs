@@ -162,7 +162,11 @@ test('trivial cambia de tema, explica respuestas y enlaza al pasaporte',async({p
  await page.locator('#reto-siguiente').click();
  await page.locator('[data-answer]').nth(2).click();
  await page.locator('#reto-siguiente').click();
- await expect(page.locator('#reto-resumen')).toContainText('3 de 3');
+ await page.locator('[data-answer]').nth(1).click();
+ await page.locator('#reto-siguiente').click();
+ await page.locator('[data-answer]').nth(1).click();
+ await page.locator('#reto-siguiente').click();
+ await expect(page.locator('#reto-resumen')).toContainText('5 de 5');
  await expect(page.locator('#reto-resumen a').first()).toHaveAttribute('href','#sello-play');
  await page.locator('#reto-tema').selectOption('metodo');
  await expect(page.locator('#reto-progreso')).toContainText('Aciertos: 0');
@@ -172,6 +176,17 @@ test('trivial cambia de tema, explica respuestas y enlaza al pasaporte',async({p
  await expect(page.locator('#respuesta')).toContainText('definición');
  await page.locator('#reto-reiniciar').click();
  await expect(page.locator('[data-answer]').nth(0)).toBeEnabled();
+ const detectiveAnswers=[0,1,2,1,1];
+ for(let i=0;i<detectiveAnswers.length;i++){
+  await page.locator('#detective-opciones button').nth(detectiveAnswers[i]).click();
+  await expect(page.locator('#detective-respuesta')).toContainText(i===0?'La posesión describe':/\S+/);
+  await page.locator('#detective-siguiente').click();
+ }
+ await expect(page.locator('#detective-resumen')).toContainText('5 de 5');
+ await expect(page.locator('#detective-resumen a')).toHaveAttribute('href','#sello-play');
+ await page.locator('#detective-reiniciar').click();
+ await expect(page.locator('#detective-progreso')).toContainText('Caso 1 de 5');
+ await expect(page.locator('#detective-historial li')).toHaveCount(0);
 });
 
 
