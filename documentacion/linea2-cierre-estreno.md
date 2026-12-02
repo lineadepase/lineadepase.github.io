@@ -181,7 +181,7 @@ La RFEF fija Zaragoza–Burgos el jueves 3 de diciembre a las 21:00 (hora penins
 
 ### Museo zaragocista y hora confirmada · 2 de diciembre de 2026
 
-Por indicación del usuario, el eje principal del Museo pasa de la historia general del fútbol a la historia del Real Zaragoza: fundación de 1932, La Romareda, Magníficos, Zaraguayos, Recopa de 1995, Copa de 2004 y despedida del estadio en 2025. Mantiene redes de pases y xT como archivo complementario. La exposición incorpora créditos visibles para cinco recursos visuales de Wikimedia Commons y sus licencias CC BY/CC BY-SA o dominio público; se conserva el archivo original sin recortar ni transformar. Los marcadores históricos propios se distinguen de las fotografías de archivo.
+Por indicación del usuario, el eje principal del Museo pasa de la historia general del fútbol a la historia del Real Zaragoza: fundación de 1932, La Romareda, Magníficos, Zaraguayos, Recopa de 1995, Copa de 2004 y despedida del estadio en 2025. Mantiene redes de pases y xT como archivo complementario. La exposición incorpora créditos visibles para cuatro fotografías de Wikimedia Commons y sus licencias CC BY/CC BY-SA o dominio público. Se conservan los originales y se sirven versiones WebP proporcionales de 720 px, sin recorte ni retoque visual; los pies declaran la optimización. Los marcadores históricos propios se distinguen de las fotografías de archivo.
 
 El usuario confirma el horario del partido de Copa Zaragoza–Burgos: jueves 3 de diciembre a las 21:00. Studio muestra esa hora sin el aviso previo de discrepancia.
 
