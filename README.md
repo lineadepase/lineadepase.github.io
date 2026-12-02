@@ -35,6 +35,12 @@ python analisis/futbol-femenino/codigo/analisis.py
 
 Los datos de StatsBomb no se redistribuyen, como pide su acuerdo de uso: el código los descarga en una carpeta local.
 
+### CSV de Primera RFEF Grupo 2 (FutPythonTrader)
+
+La descarga se hace con la API oficial y queda en `analisis/real-zaragoza/datos/externos/futpythontrader/`, excluida de Git. Ejecuta `python herramientas/futpythontrader.py`; si `FUTPYTHONTRADER_API_KEY` no está definida, el programa pide la clave sin mostrarla. Se valida la liga, temporada, estructura y unicidad de los partidos antes de reemplazar el archivo local. Para validar una descarga manual: `python herramientas/futpythontrader.py --validate "ruta/al/archivo.csv"`.
+
+La descarga automatizada sirve para análisis local. No se publica el CSV ni se incorporan sus métricas al sitio hasta confirmar que los términos permiten redistribuir los datos derivados. La fuente indica que sus datos son para uso personal, académico y de análisis, pero no especifica una licencia de redistribución.
+
 ## Forma de trabajo
 
 - Datos públicos, con la fuente y la fecha de corte en cada análisis.
