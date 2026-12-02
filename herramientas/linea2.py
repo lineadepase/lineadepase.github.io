@@ -122,8 +122,8 @@ def build():
    from linea2_datos import coverage_note
    group_path=R/'datos/comparador-grupo2.json'
    note=coverage_note(data,json.loads(group_path.read_text(encoding='utf-8'))) if group_path.exists() else ''
-   from linea2_actualidad import player_of_month
-   extra=snapshot(data)+note+player_of_month(R)+season(data,(R/'archivo-visual/index.html').read_text(encoding='utf-8'))
+   from linea2_actualidad import player_of_month, team_context
+   extra=snapshot(data)+note+team_context(R)+player_of_month(R)+season(data,(R/'archivo-visual/index.html').read_text(encoding='utf-8'))
   if k=='pasaporte':
    extra='''<div class="experiment"><div><noscript><p>El pasaporte necesita JavaScript para guardar tu recorrido. Puedes seguir explorando todas las áreas y sus enlaces.</p></noscript><p id="progreso" aria-live="polite"></p><progress id="pasaporte-barra" max="7" value="0" aria-label="Áreas exploradas"></progress><p><a id="pasaporte-retomar" href="#datalab">Continuar por DataLab →</a></p><div id="sellos"></div><label for="nota">¿Qué has aprendido?</label><textarea id="nota" maxlength="2000" rows="4"></textarea><p id="guardado" role="status"></p><button id="exportar">Descargar pasaporte</button><button id="borrar">Borrar mi recorrido</button><details class="passport-transfer"><summary>Llevar mi pasaporte a otro navegador</summary><p>Descarga una copia JSON y elígela en el otro dispositivo. La importación sustituye el recorrido solo cuando lo confirmas. El archivo puede contener tu nota personal; se lee en este navegador.</p><button id="pasaporte-json" type="button">Descargar copia JSON</button><label for="pasaporte-archivo">Elegir una copia de pasaporte</label><input id="pasaporte-archivo" type="file" accept=".json,application/json"><p id="pasaporte-importacion" role="status"></p><button id="pasaporte-aplicar" type="button" disabled>Sustituir mi recorrido por esta copia</button></details></div><div><h3>Un recuerdo de tu visita</h3><p>Marca cada área después de explorarla. Puedes descargar una copia y borrar tus datos cuando quieras. No se crea una cuenta ni se envían tus notas.</p></div></div>'''
   from linea2_recorridos import purpose

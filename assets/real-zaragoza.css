@@ -138,3 +138,4 @@
 .datos-centro>div{padding:1rem;border:1px solid var(--linea);border-radius:8px;background:var(--papel)}
 .datos-centro dt{font-weight:700}.datos-centro dd{margin:.4rem 0 0}
 @media(max-width:640px){.datos-centro{grid-template-columns:1fr}}
+.revision-metodo{margin:18px 0 26px;padding:16px 18px;background:#eef4fa;border-left:4px solid #0758a6;color:#15344f;line-height:1.6}.revision-metodo strong{color:#0758a6}

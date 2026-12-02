@@ -62,3 +62,12 @@ body[data-section=studio] .studio-matchroom{margin:54px 0;padding:30px;backgroun
 .page-index a:hover{border-color:var(--accent);color:var(--accent)}
 .page-index a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:600px){.page-index{gap:4px;padding:10px;margin:14px 0 22px}.page-index-label{flex-basis:100%;margin-bottom:4px}.page-index a{min-height:38px;padding-inline:8px}}
+
+/* Balance de resultados separado de las métricas de rendimiento incompletas. */
+body[data-section=zaragoza] .zaragoza-team-context{margin:38px 0;padding:24px;background:#f4f8fc;border-left:4px solid #0758a6;color:#15344f}
+.zaragoza-team-context h3{margin:6px 0 16px;font:700 clamp(1.35rem,2.4vw,2rem)/1.2 system-ui;color:#0758a6}
+.team-context-lead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-bottom:1px solid #b8cce0;padding-bottom:14px}
+.team-context-lead p{margin:0}.team-context-splits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.team-context-splits article{padding:14px;background:#fff;border:1px solid #cfdeec}.team-context-splits h4{margin:0 0 6px}.team-context-splits p{margin:0;font-size:.92rem}
+.team-context-limit,.zaragoza-award-limit{font-size:.87rem;line-height:1.55}.zaragoza-award-limit{margin:18px 0;padding:14px 16px;background:#f7f4ed;border-left:3px solid #8c6b28}
+@media(max-width:600px){body[data-section=zaragoza] .zaragoza-team-context{padding:18px 14px}.team-context-splits{grid-template-columns:1fr}}

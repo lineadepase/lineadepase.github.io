@@ -3,6 +3,48 @@ import json
 from html import escape
 
 
+def team_context(root):
+    """Resume resultados de liga con cálculos replicables, sin imputar métricas."""
+    data = json.loads((root / 'datos/zaragoza.json').read_text(encoding='utf-8'))
+    matches = data.get('partidos', [])
+    if not matches:
+        raise ValueError('El resumen del Zaragoza necesita partidos de origen')
+
+    def aggregate(rows):
+        gf = sum(row['goles_favor'] for row in rows)
+        gc = sum(row['goles_contra'] for row in rows)
+        outcomes = [row.get('resultado') or (
+            'Victoria' if row['goles_favor'] > row['goles_contra'] else
+            'Derrota' if row['goles_favor'] < row['goles_contra'] else 'Empate')
+            for row in rows]
+        wins = outcomes.count('Victoria')
+        draws = outcomes.count('Empate')
+        losses = outcomes.count('Derrota')
+        points = sum(row.get('puntos', 3 if outcome == 'Victoria' else 1 if outcome == 'Empate' else 0)
+                     for row, outcome in zip(rows, outcomes))
+        return {'gf': gf, 'gc': gc, 'wins': wins, 'draws': draws,
+                'losses': losses, 'points': points, 'played': len(rows)}
+
+    overall = aggregate(matches)
+    home = aggregate([row for row in matches if row['sede'] == 'Casa'])
+    away = aggregate([row for row in matches if row['sede'] == 'Fuera'])
+    cutoff = escape(data['corte'])
+    points_per_match = overall['points'] / overall['played']
+    points_pct = 100 * overall['points'] / (3 * overall['played'])
+
+    def split(label, item):
+        return (f'<article><h4>{label}</h4><p><strong>{item["points"]} puntos</strong> · '
+                f'{item["gf"]}–{item["gc"]} goles · {item["wins"]}V '
+                f'{item["draws"]}E {item["losses"]}D</p></article>')
+
+    return f'''<section class="zaragoza-team-context" aria-labelledby="zaragoza-balance-titulo">
+<p class="eyebrow">BALANCE DE LIGA · CORTE {cutoff}</p><h3 id="zaragoza-balance-titulo">El resultado y el rendimiento no son lo mismo</h3>
+<div class="team-context-lead"><p><strong>{overall['points']} de {3 * overall['played']} puntos</strong> · {points_per_match:.2f} por partido · {overall['gf']} goles a favor y {overall['gc']} en contra ({overall['gf'] - overall['gc']:+d}).</p><p>{points_pct:.1f} % de los puntos posibles en {overall['played']} jornadas.</p></div>
+<div class="team-context-splits">{split('En casa', home)}{split('Fuera', away)}</div>
+<p class="team-context-limit">Este balance resume resultados de liga, no estima la calidad de las ocasiones ni explica por sí solo el juego. Solo 6 de las 14 fichas tienen métricas de partido completas verificadas; esas métricas pendientes no se rellenan ni se mezclan en las medias.</p>
+</section>'''
+
+
 def player_of_month(root):
     source = root / 'proyectos/real-zaragoza/graficos/jugador-del-mes/textos_jugador_mes_2026-11.json'
     data = json.loads(source.read_text(encoding='utf-8'))
@@ -28,12 +70,13 @@ def player_of_month(root):
         for index, row in enumerate(ranking[:3], 1)
     )
     return f'''<section class="zaragoza-month" id="jugador-mes" aria-labelledby="jugador-mes-titulo">
-<div class="zaragoza-month-head"><p class="eyebrow">NOVEDAD · NOVIEMBRE DE 2026</p><h3 id="jugador-mes-titulo">Jaume Jardí, jugador del mes por datos</h3>
-<p>{leader['goles']} gol, {leader['asistencias']} asistencia, {leader['partidos']} partidos y {decimal(leader['minutos'])} minutos. Su índice fue de <strong>{decimal(leader['por90'])} puntos por 90 minutos</strong>, el mayor entre quienes superaron el mínimo de participación.</p></div>
-<figure class="zaragoza-month-art"><a href="../proyectos/real-zaragoza/jugador-del-mes.html"><img src="../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Gráfico del jugador del mes de noviembre de 2026: Jaume Jardí lidera con 2,62 puntos por 90 minutos; Joaquín suma 1,63 y Rubén Díez 1,52."></a><figcaption>La pieza completa conserva el método y el listado de partidos.</figcaption></figure>
+<div class="zaragoza-month-head"><p class="eyebrow">EDICIÓN HISTÓRICA · NOVIEMBRE DE 2026</p><h3 id="jugador-mes-titulo">Jaume Jardí lidera el índice ofensivo observable</h3>
+<p>{leader['goles']} gol, {leader['asistencias']} asistencia, {leader['partidos']} partidos y {decimal(leader['minutos'])} minutos. Sumó <strong>{decimal(leader['por90'])} puntos por 90 minutos</strong> en el índice descriptivo publicado para noviembre.</p></div>
+<figure class="zaragoza-month-art"><a href="../proyectos/real-zaragoza/jugador-del-mes.html"><img src="../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" alt="Gráfico original de noviembre de 2026: Jaume Jardí encabezó el índice ofensivo observable con 2,62 puntos por 90 minutos."></a><figcaption>Gráfico original de la edición de noviembre; la ficha explica qué mide y qué deja fuera.</figcaption></figure>
 <p class="zaragoza-month-games"><strong>Partidos incluidos:</strong> {games}.</p>
-<div class="table-scroll" role="region" aria-label="Clasificación del jugador del mes" tabindex="0"><table><caption>Puntos por 90 minutos en los partidos de liga de noviembre</caption><thead><tr><th scope="col">Puesto</th><th scope="col">Jugador</th><th scope="col">Puntos/90′</th><th scope="col">Goles</th><th scope="col">Asistencias</th><th scope="col">Partidos</th><th scope="col">Minutos</th></tr></thead><tbody>{rows}</tbody></table></div>
-<details class="zaragoza-month-method"><summary>Qué mide y qué deja fuera este índice</summary><p>Suma 3 puntos por gol, 2 por asistencia, 0,5 por cada 90 minutos, 1 por portería a cero para el portero, −0,3 por amarilla y −2 por roja. Divide esa puntuación por minutos y la expresa por 90. En noviembre se exigieron al menos 180 minutos; Pau Sans quedó fuera con 138.</p><p>Es una clasificación editorial reproducible con minutos, goles, asistencias y tarjetas disponibles. No es un premio del club ni una medición completa de rendimiento: no incorpora defensa, presión o calidad de las ocasiones.</p><p><a href="../proyectos/real-zaragoza/jugador-del-mes.html">Leer la publicación original y sus fuentes →</a> · <a href="../proyectos/real-zaragoza/jornada-14.html">Ver la jornada 14 y el empate en Alcorcón →</a></p></details>
+<div class="table-scroll" role="region" aria-label="Clasificación del índice ofensivo observable" tabindex="0"><table><caption>Índice ofensivo observable por 90 minutos · liga · noviembre</caption><thead><tr><th scope="col">Puesto</th><th scope="col">Jugador</th><th scope="col">Puntos/90′</th><th scope="col">Goles</th><th scope="col">Asistencias</th><th scope="col">Partidos</th><th scope="col">Minutos</th></tr></thead><tbody>{rows}</tbody></table></div>
+<aside class="zaragoza-award-limit"><strong>No equivale al mejor jugador global.</strong> El cálculo publicado solo observa goles, asistencias, minutos y tarjetas. No puntúa de forma comparable defensa, creación, presión ni rendimiento de portería; por eso esta edición no puede decidir de forma justa si un defensa fue el mejor. Pau Sans, por ejemplo, marcó dos goles en 138 minutos y quedó fuera por el umbral de 180.</aside>
+<details class="zaragoza-month-method"><summary>Qué mide el índice de noviembre y cómo será la siguiente versión</summary><p>El índice histórico suma 3 puntos por gol, 2 por asistencia y 0,5 por cada 90 minutos; añade 1 al portero por portería a cero y resta 0,3 por amarilla y 2 por roja. Divide el total por minutos y lo expresa por 90. El componente de minutos se convierte en los mismos 0,5 puntos por 90 para todos: no distingue quién rindió mejor. El umbral de 180 minutos reduce, pero no elimina, el efecto de muestras cortas.</p><p>La próxima versión solo dará un premio global cuando haya datos individuales comparables para las cuatro áreas: ataque (incluida calidad de ocasión), creación/progresión, defensa/presión y portería. Comparará cada jugador con su rol, ajustará por minutos y oportunidades, exigirá cobertura mínima y publicará las variables, fuentes y límites. Así un defensa o un portero sí podrán ganar por su rendimiento. Con las fichas actuales no se puede recalcular noviembre de forma honesta.</p><p><a href="../proyectos/real-zaragoza/jugador-del-mes.html">Consultar la publicación original →</a> · <a href="../proyectos/real-zaragoza/jornada-14.html">Ver la jornada 14 y sus fuentes →</a></p></details>
 <p class="zaragoza-month-sources"><strong>Registro para contrastar:</strong> <a href="../proyectos/real-zaragoza/jornada-11.html">J11</a> · <a href="../proyectos/real-zaragoza/jornada-12.html">J12</a> · <a href="../proyectos/real-zaragoza/jornada-13.html">J13</a> · <a href="../proyectos/real-zaragoza/jornada-14.html">J14</a>.</p>
 </section>'''
 
@@ -51,7 +94,7 @@ def match_templates(root):
 <article class="studio-match-example studio-match-result"><p class="eyebrow">RESULTADO · PRIMERA FEDERACIÓN · J14</p>
 <figure><a href="../proyectos/real-zaragoza/jornada-14.html"><img src="../proyectos/real-zaragoza/graficos/jornada-14/resultado-alcorcon-zaragoza.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Resultado final de la jornada 14: AD Alcorcón 1–1 Real Zaragoza, disputado el 28 de noviembre de 2026 en el Estadio Santo Domingo."></a><figcaption>Ejemplo de resultado con el local y su estadio identificados. Abre la crónica para consultar los hechos.</figcaption></figure>
 <p>El marcador final es la pieza principal. La ficha desarrolla cronología, alineaciones y contexto con las estadísticas que realmente están disponibles.</p>
-<p class="studio-sources"><a href="../proyectos/real-zaragoza/jornada-14.html">Leer resultado y análisis completo →</a> · <a href="../proyectos/real-zaragoza/jugador-del-mes.html">Ver la edición de noviembre del jugador del mes →</a>.</p></article>
+<p class="studio-sources"><a href="../proyectos/real-zaragoza/jornada-14.html">Leer resultado y análisis completo →</a> · <a href="../proyectos/real-zaragoza/jugador-del-mes.html">Ver el índice descriptivo de noviembre →</a>.</p></article>
 </div>
 <p class="studio-matchroom-note"><strong>El flujo editorial y el taller visual cumplen funciones distintas.</strong> Estas plantillas preparan comunicación de partido; Studio crea gráficos y mapas con datos existentes. Ninguna pieza sustituye la comprobación humana de fuentes, cortes, cobertura y texto alternativo.</p>
 </section>'''

@@ -80,7 +80,8 @@ class CurrentEditorialTests(unittest.TestCase):
         self.assertIn('2,62',html)
         self.assertIn('180 minutos',html)
         self.assertIn('jugador-del-mes.html',html)
-        self.assertIn('<caption>Puntos por 90 minutos',html)
+        self.assertIn('<caption>Índice ofensivo observable por 90 minutos',html)
+        self.assertIn('No equivale al mejor jugador global',html)
 
     def test_estudio_muestra_plantillas_distintas_y_fuentes_del_horario(self):
         from linea2_actualidad import match_templates

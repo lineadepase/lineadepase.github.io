@@ -77,4 +77,15 @@ La revisión no detecta bloqueos de navegación o indexación. La candidata cons
 3. **Prueba con personas:** pedir a alguien que no haya participado en el diseño que encuentre una historia del Museo, una previa y un experimento de DataLab; corregir dudas de navegación antes de abrir la nueva versión.
 4. **Dispositivos reales:** completar una pasada en la tablet física y en un móvil real. Los anchos simulados de navegador no prueban comportamiento táctil, fuentes del dispositivo ni rendimiento real de red.
 
+
+## Revisión del reconocimiento del jugador y análisis del Zaragoza · 2 de diciembre de 2026
+
+- La puntuación publicada para noviembre es un índice limitado de goles, asistencias, minutos y tarjetas. No permite sostener una elección neutral entre posiciones: no incluye defensa, creación, presión ni una evaluación comparable de portería. El extra de minutos equivale a los mismos 0,5 puntos por 90 para todos; el umbral de 180 minutos excluyó, por ejemplo, a Pau Sans (dos goles en 138 minutos).
+- La edición de noviembre conserva su URL y la clasificación que se publicó, pero ahora explica su alcance en el artículo, la novedad y el área Zaragoza. No se le atribuyen al modelo datos que no existen.
+- El protocolo futuro contempla cuatro dimensiones y comparación por rol, minutos y oportunidades, junto con mínimos de cobertura y una validación de sensibilidad antes de fijar ponderaciones. Un defensa o un portero sí puede ganar cuando haya datos individuales suficientes. El método detallado está en [metodo-reconocimiento-jugador.md](metodo-reconocimiento-jugador.md).
+- Zaragoza muestra ahora balance de liga con puntos por partido, diferencia de goles y partición casa/fuera calculados desde `datos/zaragoza.json`. La página separa este balance de resultados de las métricas de rendimiento incompletas: 6 de 14 fichas estadísticas completas.
+- Verificación final del paquete: 44 pruebas unitarias de Python. La tanda completa de 120 recorridos de navegador aprobó 116; cuatro dieron errores de navegación/descarga al ejecutarse en paralelo. La repetición de los tres flujos implicados en cuatro tamaños (12/12) y una repetición adicional del flujo de Museo en escritorio pasaron. La candidata conserva las URLs anteriores y se revisa en escritorio, tablet simulada y dos anchos móviles; el hardware real queda pendiente.
+- La regeneración preserva el comparador del Grupo 2 en J14 cuando el CSV de respaldo está atrasado en J8; una fuente CSV más nueva prevalece. Se verifican ambos casos para evitar retrocesos silenciosos de datos.
+- La página del índice de noviembre se titula y describe como índice ofensivo observable, también en metadatos sociales y datos estructurados. La URL histórica se conserva; el gráfico prioritario aparece en la primera carga.
+
 La candidata mantiene la navegación temática, las rutas y los metadatos de publicación. La aprobación de publicación sigue pendiente; no se ha publicado ni fusionado a `main`.

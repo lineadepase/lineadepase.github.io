@@ -191,11 +191,10 @@ def enrich(raw, file):
 
 def generate_comparator(page):
     rows = read_csv('analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv')
-    fields = ['jornada', 'fecha', 'equipo', 'rival', 'sede', 'goles_favor', 'goles_contra', 'xg', 'xg_rival', 'ocasiones_claras', 'ocasiones_claras_rival', 'tiros', 'posesion_pct', 'fuente_url', 'fuente_xg']
-    numeric = set(fields) - {'fecha', 'equipo', 'rival', 'sede', 'fuente_url', 'fuente_xg'}
-    records = [{key: (float(row[key]) if row[key] else None) if key in numeric else row[key] for key in fields} for row in rows]
-    assert len({(r['equipo'], r['jornada']) for r in records}) == len(records)
-    data = {'jornada': int(max(r['jornada'] for r in records)), 'fecha': max(r['fecha'] for r in records), 'partidos': records}
+    stored_path = ROOT/'datos/comparador-grupo2.json'
+    previous = json.loads(stored_path.read_text(encoding='utf-8')) if stored_path.exists() else None
+    data = comparator_payload(rows, previous)
+    records = data['partidos']
     from cortes import nota_corte_grupo
     seguimiento = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
     corte = nota_corte_grupo(data['jornada'], data['fecha'], seguimiento['jornada'], seguimiento['corte'])
@@ -211,6 +210,44 @@ def generate_comparator(page):
     body += '<p id="estado-comparador" role="status" aria-live="polite">Cargando comparación…</p><p class="nota">Las barras utilizan una escala común para los veinte equipos del filtro. La marca vertical señala la media del grupo. En móvil, la tabla se puede desplazar horizontalmente.</p><div id="resultado-comparador"></div><p class="nota">Por partido, la referencia se calcula con todos los registros disponibles del grupo tras aplicar los filtros; en totales, se muestra la media de los equipos. La posesión siempre conserva su media porcentual. El selector de fuente afecta únicamente a xG. Las fuentes complementarias pueden utilizar modelos diferentes.</p><details class="desplegable"><summary>Consultar cobertura y procedencia de los xG</summary><div id="fuentes-comparadas"></div></details><noscript><p>La tabla del <a href="../proyectos/real-zaragoza/grupo-2.html">análisis del grupo</a> está disponible sin JavaScript.</p></noscript><p><a href="../datos/comparador-grupo2.json" download>Descargar los datos del comparador (JSON)</a> · <a href="../proyectos/real-zaragoza/grupo-2.html#metodo-grupo">Método y límites del análisis</a></p><script src="../assets/metricas-grupo.js?v=20261021g" defer></script><script src="../assets/comparador.js?v=20261021g" defer></script>'
     (ROOT/'comparador').mkdir(exist_ok=True)
     (ROOT/'comparador/index.html').write_text(page('Compara dos equipos del Grupo 2', 'Elige dos equipos y explora sus resultados, la producción ofensiva y las ocasiones que conceden.', body), encoding='utf-8')
+
+
+def comparator_payload(rows, previous=None):
+    """No rebaja un corte publicado más reciente al regenerar la web."""
+    fields = ['jornada', 'fecha', 'equipo', 'rival', 'sede', 'goles_favor', 'goles_contra',
+              'xg', 'xg_rival', 'ocasiones_claras', 'ocasiones_claras_rival', 'tiros',
+              'posesion_pct', 'fuente_url', 'fuente_xg']
+    numeric = set(fields) - {'fecha', 'equipo', 'rival', 'sede', 'fuente_url', 'fuente_xg'}
+    records = [{key: (float(row[key]) if row[key] else None) if key in numeric else row[key]
+                for key in fields} for row in rows]
+    if not records:
+        raise ValueError('El comparador necesita partidos del grupo')
+    csv_round = int(max(record['jornada'] for record in records))
+    fresh = {'jornada': csv_round, 'fecha': max(record['fecha'] for record in records), 'partidos': records}
+
+    if not isinstance(previous, dict) or not isinstance(previous.get('partidos'), list):
+        return fresh
+    previous_rows = previous['partidos']
+    try:
+        previous_round = int(previous['jornada'])
+        previous_latest = max(int(row['jornada']) for row in previous_rows)
+        teams = {row['equipo'] for row in previous_rows}
+        keys = [(int(row['jornada']), row['equipo']) for row in previous_rows]
+        complete_shape = all(
+            all(field in row for field in fields) and
+            row['fecha'] <= previous['fecha'] and
+            row['sede'] in {'Casa', 'Fuera'} and
+            row['fuente_url'].startswith('https://')
+            for row in previous_rows
+        )
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return fresh
+
+    if (previous_round > csv_round and previous_latest == previous_round and
+            len(teams) >= 20 and len(keys) == len(set(keys)) and
+            len(previous_rows) >= 20 * previous_round and complete_shape):
+        return previous
+    return fresh
 
 
 def generate_selection(page):
