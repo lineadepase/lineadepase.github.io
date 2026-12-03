@@ -35,6 +35,7 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
  }
  const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(69);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');expect(sitemap).not.toContain('https://lineadepase.com/aviso-legal/');
  await page.goto('/condiciones-de-uso/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/condiciones-de-uso/');
+ await page.goto('/privacidad/');await expect(page.locator('main')).toContainText('datos de eventos durante 2 meses');await expect(page.locator('main')).toContainText('datos de usuario durante 14 meses');await expect(page.locator('main')).toContainText('interacciones con formularios');
  await page.goto('/aviso-legal/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/aviso-legal/');
  await expect(page.getByText('Borrador pendiente de datos del titular.')).toBeVisible();
  for(const path of ['/','/sobre-mi/','/condiciones-de-uso/','/privacidad/']){await page.goto(path);await expect(page.locator('footer').getByRole('link',{name:'Condiciones de uso'})).toHaveCount(1);await expect(page.locator('footer').getByRole('link',{name:'Aviso legal'})).toHaveCount(1);}
