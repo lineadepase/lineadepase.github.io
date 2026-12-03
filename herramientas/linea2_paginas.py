@@ -16,10 +16,10 @@ class Identifiers(HTMLParser):
 
 
 SCRIPTS = {
-    'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia', 'datalab-fichas', 'muestra-zaragoza'],
+    'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia', 'datalab-fichas', 'muestra-zaragoza', 'datalab-historico'],
     'museo': ['museo', 'museo-cronologia'],
     'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'historia-quiz-banco', 'historia-quiz', 'cronologia-juego', 'compartir'],
-    'zaragoza': ['temporada'],
+    'zaragoza': ['temporada', 'forma-zaragoza'],
     'pro': ['investigacion'],
     'studio': ['studio', 'editorial'],
     'media': [],
@@ -32,7 +32,7 @@ PAGE_INDEXES = {
     'play': [('Trivial de fútbol y datos', 'reto-tema'), ('Detective de datos', 'detective-pregunta'),
              ('¿Gol o no gol?', 'probability-question'), ('Reto semanal', 'titulo-reto-semanal'),
              ('Trivial histórico del Zaragoza', 'trivial-historico'), ('¿Qué ocurrió antes?', 'cronologia-a-ciegas'), ('Más actividades', 'titulo-mas-juegos')],
-    'zaragoza': [('Jugador del mes', 'jugador-mes'), ('Explorador de temporada', 'titulo-explorador'),
+    'zaragoza': [('Jugador del mes', 'jugador-mes'), ('Forma jornada a jornada', 'zaragoza-forma'), ('Explorador de temporada', 'titulo-explorador'),
                  ('Comparar jornadas', 'temporada-controles'), ('Seguimiento completo', 'catalogo-zaragoza')],
     'datalab': [('Experimento de remates', 'titulo-experimento-remates'), ('Distribución de goles', 'titulo-distribucion'),
                 ('Muestras e incertidumbre', 'titulo-muestra'), ('Escenarios', 'titulo-escenarios'),
@@ -43,6 +43,7 @@ PAGE_INDEXES = {
 
 IMAGE_PREVIEWS = {
     '../../assets/fotos/historia-zaragoza/escudo-1932.webp': '../../assets/linea2-previews/escudo-1932-card.webp',
+    '../../assets/fotos/historia-zaragoza/escudo-1951.webp': '../../assets/linea2-previews/escudo-1951-card.webp',
     '../../assets/fotos/historia-zaragoza/plantilla-1955-56.webp': '../../assets/linea2-previews/plantilla-1955-56-card.webp',
     '../../assets/fotos/historia-zaragoza/la-romareda-2006.webp': '../../assets/linea2-previews/la-romareda-2006-card.webp',
     '../../assets/fotos/historia-zaragoza/trofeo-recopa.webp': '../../assets/linea2-previews/trofeo-recopa-card.webp',

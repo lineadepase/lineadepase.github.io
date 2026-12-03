@@ -1,5 +1,6 @@
 """Novedades verificadas de la temporada y sus piezas editoriales."""
 import json
+import csv
 from html import escape
 
 
@@ -31,6 +32,36 @@ def team_context(root):
     cutoff = escape(data['corte'])
     points_per_match = overall['points'] / overall['played']
     points_pct = 100 * overall['points'] / (3 * overall['played'])
+    source_path = root / 'analisis/real-zaragoza/datos/entrada/partidos.csv'
+    source_urls = {}
+    if source_path.exists():
+        with source_path.open(encoding='utf-8-sig', newline='') as stream:
+            source_urls = {int(row['partido_id']): row['fuente_url'] for row in csv.DictReader(stream)}
+    trajectory = []
+    running_points = 0
+    for row in matches:
+        if type(row.get('goles_favor')) is not int or type(row.get('goles_contra')) is not int:
+            continue
+        url = source_urls.get(row.get('partido_id'), '') or row.get('fuente_url', '')
+        if url and not url.startswith('https://'):
+            raise ValueError(f"J{row['jornada']}: falta fuente del marcador")
+        running_points += row.get('puntos', 3 if row['goles_favor'] > row['goles_contra'] else 1 if row['goles_favor'] == row['goles_contra'] else 0)
+        result = row.get('resultado') or ('Victoria' if row['goles_favor'] > row['goles_contra'] else 'Derrota' if row['goles_favor'] < row['goles_contra'] else 'Empate')
+        trajectory.append({
+            'jornada': row['jornada'], 'fecha': row['fecha'], 'rival': row['rival'],
+            'sede': row['sede'], 'gf': row['goles_favor'], 'gc': row['goles_contra'],
+            'puntos': row.get('puntos', 3 if result == 'Victoria' else 1 if result == 'Empate' else 0),
+            'puntos_acumulados': running_points, 'resultado': result, 'url': url,
+        })
+    recent = trajectory[-5:]
+    recent_points = sum(row['puntos'] for row in recent)
+    recent_gf = sum(row['gf'] for row in recent)
+    recent_gc = sum(row['gc'] for row in recent)
+    trajectory_json = json.dumps(trajectory, ensure_ascii=True).replace('</', '<\\/')
+    recent_list = ''.join(
+        f'<li><span>J{row["jornada"]:02d} · {escape(row["rival"])}</span><strong>{row["gf"]}–{row["gc"]}</strong></li>'
+        for row in recent
+    )
 
     def split(label, item):
         return (f'<article><h4>{label}</h4><p><strong>{item["points"]} puntos</strong> · '
@@ -42,6 +73,7 @@ def team_context(root):
 <div class="team-context-lead"><p><strong>{overall['points']} de {3 * overall['played']} puntos</strong> · {points_per_match:.2f} por partido · {overall['gf']} goles a favor y {overall['gc']} en contra ({overall['gf'] - overall['gc']:+d}).</p><p>{points_pct:.1f} % de los puntos posibles en {overall['played']} jornadas.</p></div>
 <div class="team-context-splits">{split('En casa', home)}{split('Fuera', away)}</div>
 <p class="team-context-limit">Este balance resume resultados de liga, no estima la calidad de las ocasiones ni explica por sí solo el juego. Solo 6 de las 14 fichas tienen métricas de partido completas verificadas; esas métricas pendientes no se rellenan ni se mezclan en las medias.</p>
+<div class="team-form" id="zaragoza-forma" aria-labelledby="zaragoza-forma-titulo"><p class="eyebrow">SEGUIMIENTO · FORMA POR JORNADA</p><h4 id="zaragoza-forma-titulo">Últimos cinco: {recent_points} de 15 puntos</h4><p>En ese tramo marcó {recent_gf} goles y encajó {recent_gc}. Cambia el gráfico para comparar puntos de cada jornada, acumulados o diferencia de goles. Los marcadores se enlazan a su fuente; el gráfico describe el resultado, no atribuye causas.</p><ol class="team-form-recent" aria-label="Resultados de los últimos cinco partidos">{recent_list}</ol><div class="history-chart-controls"><label for="zaragoza-forma-metrica">Ver</label><select id="zaragoza-forma-metrica"><option value="puntos">Puntos por jornada</option><option value="puntos_acumulados">Puntos acumulados</option><option value="diferencia">Diferencia de goles</option></select><p id="zaragoza-forma-resumen" role="status" aria-live="polite"></p></div><svg id="zaragoza-forma-grafico" class="history-chart" viewBox="0 0 900 300" role="img" aria-label="Gráfico del resultado de liga por jornada. La tabla incluye todos los marcadores y fuentes."></svg><details><summary>Ver los 14 resultados y su procedencia</summary><div class="table-scroll" role="region" tabindex="0" aria-label="Resultados de liga por jornada y fuente"><table><caption>Real Zaragoza · Primera Federación 2026/27 · corte {cutoff}</caption><thead><tr><th>Jornada</th><th>Fecha</th><th>Rival</th><th>Sede</th><th>Marcador</th><th>Puntos</th><th>Acumulado</th><th>Fuente</th></tr></thead><tbody>{''.join(f'<tr><th scope="row">J{row["jornada"]:02d}</th><td>{escape(row["fecha"])}</td><td>{escape(row["rival"])}</td><td>{escape(row["sede"])}</td><td>{row["gf"]}–{row["gc"]}</td><td>{row["puntos"]}</td><td>{row["puntos_acumulados"]}</td><td><a href="{escape(row["url"], quote=True)}" rel="external">Fuente del marcador</a></td></tr>' if row['url'] else f'<tr><th scope="row">J{row["jornada"]:02d}</th><td>{escape(row["fecha"])}</td><td>{escape(row["rival"])}</td><td>{escape(row["sede"])}</td><td>{row["gf"]}–{row["gc"]}</td><td>{row["puntos"]}</td><td>{row["puntos_acumulados"]}</td><td>No disponible en esta copia</td></tr>' for row in trajectory)}</tbody></table></div></details><script type="application/json" id="zaragoza-forma-datos">{trajectory_json}</script></div>
 </section>'''
 
 

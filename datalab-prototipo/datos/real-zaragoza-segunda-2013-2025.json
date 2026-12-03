@@ -9,7 +9,9 @@
       "e": 14,
       "p": 15,
       "gf": 49,
-      "gc": 53
+      "gc": 53,
+      "puntos": 53,
+      "puntos_por_partido": 1.26
     },
     {
       "temporada": "2014/15",
@@ -18,7 +20,9 @@
       "e": 16,
       "p": 11,
       "gf": 61,
-      "gc": 58
+      "gc": 58,
+      "puntos": 61,
+      "puntos_por_partido": 1.45
     },
     {
       "temporada": "2015/16",
@@ -27,7 +31,9 @@
       "e": 13,
       "p": 12,
       "gf": 50,
-      "gc": 44
+      "gc": 44,
+      "puntos": 64,
+      "puntos_por_partido": 1.52
     },
     {
       "temporada": "2016/17",
@@ -36,7 +42,9 @@
       "e": 14,
       "p": 16,
       "gf": 50,
-      "gc": 52
+      "gc": 52,
+      "puntos": 50,
+      "puntos_por_partido": 1.19
     },
     {
       "temporada": "2017/18",
@@ -45,7 +53,9 @@
       "e": 11,
       "p": 11,
       "gf": 57,
-      "gc": 44
+      "gc": 44,
+      "puntos": 71,
+      "puntos_por_partido": 1.69
     },
     {
       "temporada": "2018/19",
@@ -54,7 +64,9 @@
       "e": 12,
       "p": 17,
       "gf": 49,
-      "gc": 51
+      "gc": 51,
+      "puntos": 51,
+      "puntos_por_partido": 1.21
     },
     {
       "temporada": "2019/20",
@@ -63,7 +75,9 @@
       "e": 11,
       "p": 13,
       "gf": 59,
-      "gc": 53
+      "gc": 53,
+      "puntos": 65,
+      "puntos_por_partido": 1.55
     },
     {
       "temporada": "2020/21",
@@ -72,7 +86,9 @@
       "e": 11,
       "p": 18,
       "gf": 37,
-      "gc": 43
+      "gc": 43,
+      "puntos": 50,
+      "puntos_por_partido": 1.19
     },
     {
       "temporada": "2021/22",
@@ -81,7 +97,9 @@
       "e": 20,
       "p": 10,
       "gf": 39,
-      "gc": 46
+      "gc": 46,
+      "puntos": 56,
+      "puntos_por_partido": 1.33
     },
     {
       "temporada": "2022/23",
@@ -90,7 +108,9 @@
       "e": 17,
       "p": 13,
       "gf": 40,
-      "gc": 39
+      "gc": 39,
+      "puntos": 53,
+      "puntos_por_partido": 1.26
     },
     {
       "temporada": "2023/24",
@@ -99,7 +119,9 @@
       "e": 15,
       "p": 15,
       "gf": 42,
-      "gc": 42
+      "gc": 42,
+      "puntos": 51,
+      "puntos_por_partido": 1.21
     },
     {
       "temporada": "2024/25",
@@ -108,7 +130,9 @@
       "e": 12,
       "p": 17,
       "gf": 56,
-      "gc": 63
+      "gc": 63,
+      "puntos": 51,
+      "puntos_por_partido": 1.21
     }
   ],
   "fuente": "OpenFootball Espana",

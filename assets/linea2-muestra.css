@@ -30,8 +30,28 @@ body[data-section="datalab"] .observed-sample{border-top-color:#17648a;backgroun
 .observed-sample-table summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .observed-sample-table table{min-width:720px}
 .observed-sample-note{padding:12px 15px;border-left:3px solid #8e6034;background:#f3eee3;font-size:.88rem}
+.history-chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:18px 0 8px;padding:14px;background:#e8f1f5;border:1px solid #adc6d3}
+.history-chart-controls label{font-weight:700}
+.history-chart-controls select{min-height:44px;max-width:100%;padding:8px 12px;border:1px solid #6f9aad;background:#fff;color:#12344a;font:inherit}
+.history-chart-controls p{flex-basis:100%;margin:0;line-height:1.5}
+.history-chart{display:block;width:100%;height:auto;overflow:visible;margin:10px 0 18px;background:#fff;border:1px solid #d5e0e5}
+.history-chart-grid{stroke:#dbe5e9;stroke-width:1}
+.history-chart-axis,.history-chart-value{fill:#385466;font:12px system-ui,sans-serif}
+.history-chart-bar{fill:#17648a}
+.history-chart-bar.is-negative{fill:#a15b3b}
+.history-chart-value{font-size:10px;font-weight:700}
+.team-form{margin:22px 0;padding-top:18px;border-top:1px solid #b9ccd5}
+.team-form h4{margin:6px 0;font-size:1.2rem}
+.team-form>p:not(.eyebrow){max-width:85ch;line-height:1.6}
+.team-form-recent{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:18px 0}
+.team-form-recent li{display:flex;flex-direction:column;gap:7px;padding:12px;background:#f8fbfc;border-top:3px solid #17648a}
+.team-form-recent li span{font-size:.82rem}
+.team-form-recent li strong{font-size:1.15rem}
+.team-form details{margin-top:16px;border-top:1px solid #b9ccd5;border-bottom:1px solid #b9ccd5}
+.team-form details>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.team-form table{min-width:800px}
 body[data-section="datalab"] .observed-sample .game-actions{margin-top:16px}
-@media(max-width:700px){.history-navigation{padding:18px 14px}.history-route-buttons{display:grid;grid-template-columns:1fr 1fr}.history-route-buttons button{font-size:.77rem}.history-decade-control{align-items:stretch;flex-direction:column}.observed-sample-controls{grid-template-columns:1fr;padding:16px 13px}.observed-sample-result{grid-column:1}.sample-row-heading{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:700px){.history-navigation{padding:18px 14px}.history-route-buttons{display:grid;grid-template-columns:1fr 1fr}.history-route-buttons button{font-size:.77rem}.history-decade-control{align-items:stretch;flex-direction:column}.observed-sample-controls{grid-template-columns:1fr;padding:16px 13px}.observed-sample-result{grid-column:1}.sample-row-heading{align-items:flex-start;flex-direction:column;gap:2px}.history-chart{min-height:140px}.history-chart-controls{align-items:stretch;flex-direction:column}.history-chart-controls select{width:100%}.team-form-recent{grid-template-columns:1fr 1fr}.team-form-recent li:last-child{grid-column:1/-1}}
 @media(max-width:390px){.history-route-buttons{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.history-timeline article{transition:opacity .15s ease}}
 @media print{.history-navigation,.observed-sample .game-actions{display:none!important}.observed-sample-controls{background:#fff}.observed-sample-chart{break-inside:avoid}}

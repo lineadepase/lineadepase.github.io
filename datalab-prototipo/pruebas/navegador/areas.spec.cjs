@@ -171,6 +171,11 @@ test('DataLab descarga fichas reproducibles con los valores actuales de los cinc
  const sampleCsv=await fs.readFile(await download.path(),'utf8');
  expect(sampleCsv).toContain('FC Cartagena');
  expect(sampleCsv).toContain('besoccer.com');
+ await expect(page.locator('#datalab-zaragoza-historico')).toContainText('Doce temporadas');
+ await expect(page.locator('#datalab-historico-grafico rect')).toHaveCount(12);
+ await page.locator('#datalab-historico-metrica').selectOption('difference');
+ await expect(page.locator('#datalab-historico-resumen')).toContainText('diferencia de goles');
+ await expect(page.locator('#datalab-historico-grafico rect')).toHaveCount(12);
  expect(errors).toEqual([]);
 });
 
@@ -181,6 +186,12 @@ test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta
  await page.locator('#jugador-mes img').scrollIntoViewIfNeeded();
  await expect(page.locator('#jugador-mes img')).toHaveJSProperty('complete',true);
  await expect(page.locator('#jugador-mes img')).not.toHaveJSProperty('naturalWidth',0);
+ await expect(page.locator('#zaragoza-forma-grafico rect')).toHaveCount(14);
+ await page.locator('#zaragoza-forma-metrica').selectOption('puntos_acumulados');
+ await expect(page.locator('#zaragoza-forma-resumen')).toContainText('acumulado:');
+ await page.locator('#zaragoza-forma details').first().locator('summary').click();
+ await expect(page.locator('#zaragoza-forma tbody tr')).toHaveCount(14);
+ await expect(page.locator('#zaragoza-forma tbody a[href^="https://"]')).toHaveCount(14);
  await page.screenshot({path:info.outputPath('zaragoza-actualidad.png'),fullPage:true,animations:'disabled'});
  const boxes=page.locator('[data-compare-id]');await boxes.nth(1).check();await boxes.nth(2).check();
  const compare=new URL(await page.locator('#temporada-studio').getAttribute('href'));
@@ -220,6 +231,10 @@ test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas'
  const link=await page.locator('#laboratorios-url').inputValue();expect(new URL(link).pathname).toBe(entry+'datalab/');
  await page.goto(link);await expect(page.locator('#resultado')).toHaveText('75 %');
  await page.getByRole('navigation').getByRole('link',{name:'Museo',exact:true}).click();
+ const crest=page.locator('img[alt*="1951"]');
+ await crest.scrollIntoViewIfNeeded();
+ await expect(crest).toHaveJSProperty('complete',true);
+ await expect(crest).not.toHaveJSProperty('naturalWidth',0);
  await page.locator('#museo-observo').fill('Mi observación.');
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Descargar mi cuaderno de visita'}).click();
  const text=await fs.readFile(await(await download).path(),'utf8');
