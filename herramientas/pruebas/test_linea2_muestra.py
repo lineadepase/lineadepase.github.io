@@ -16,6 +16,8 @@ class ObservedSampleTests(unittest.TestCase):
         html = historical_second_division()
         for expected in ('Doce temporadas', '504 partidos', 'xG ni datos de rendimiento individual', 'openfootball.github.io', 'repositorio CC0', 'real-zaragoza-segunda-2013-2025.csv'):
             self.assertIn(expected, html)
+        self.assertIn('href="datos/real-zaragoza-segunda-2013-2025.csv"', html)
+        self.assertIn('href="datos/real-zaragoza-segunda-2013-2025.json"', html)
 
     def test_solo_incluye_partidos_completos_con_valores_y_fuentes_contrastables(self):
         data = load_sample(ROOT)

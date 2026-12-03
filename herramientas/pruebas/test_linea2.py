@@ -103,10 +103,12 @@ class CurrentEditorialTests(unittest.TestCase):
         for license_name in ('CC BY 4.0','CC BY-SA 2.0','CC BY-SA 3.0','dominio público'):
             with self.subTest(license=license_name):
                 self.assertIn(license_name,html)
-        for image in ('escudo-1932.png','plantilla-1955-56.jpg','la-romareda-2006.jpg','trofeo-recopa.jpg'):
+        for image in ('escudo-1932.png','plantilla-1955-56.jpg','la-romareda-2006.jpg','la-romareda-2016.jpg','trofeo-recopa.jpg'):
             with self.subTest(image=image):
                 self.assertTrue((module.R/'assets/fotos/historia-zaragoza'/image).is_file())
                 self.assertIn(image,html)
+        self.assertIn('CC0 1.0, dedicación al dominio público mundial',html)
+        self.assertIn('El proyecto de La Romareda llegaría después',html)
 
 class PackageTests(unittest.TestCase):
     def test_explorador_solo_publica_datos_hasta_el_corte_y_omite_metricas_incompletas(self):
@@ -161,6 +163,7 @@ class AreaPagesTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             root=Path(temp)
             fragments={key:f'<section id="{key}"><h2 id="titulo-{key}">{value[0]}</h2></section>' for key,value in module.sections.items()}
+            fragments['datalab'] += '<a href="datos/real-zaragoza-segunda-2013-2025.csv">Descargar histórico</a>'
             fragments['zaragoza']+='<script type="application/json" id="temporada-datos">{"partidos":[]}</script>'
             linea2_paginas.build_pages(root,module.sections,fragments)
             self.assertEqual(len(list(root.rglob('index.html'))),9)
@@ -170,6 +173,7 @@ class AreaPagesTests(unittest.TestCase):
             self.assertNotIn('linea2-reto.js',datalab)
             self.assertNotIn('linea2-temporada.js',datalab)
             self.assertIn('noindex,nofollow',datalab)
+            self.assertIn('href="../datos/real-zaragoza-segunda-2013-2025.csv"',datalab)
             self.assertIn('aria-current="page">DataLab',datalab)
             studio=(root/'studio/index.html').read_text(encoding='utf-8')
             self.assertIn('id="temporada-datos"',studio)

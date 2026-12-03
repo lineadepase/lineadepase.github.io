@@ -153,6 +153,7 @@ def build():
  # La portada usa vistas ligeras; las imágenes originales siguen disponibles al abrir cada pieza.
  previews={
   '../assets/fotos/historia-zaragoza/escudo-1932.webp':'../assets/linea2-previews/escudo-1932-card.webp',
+  '../assets/fotos/historia-zaragoza/la-romareda-2016.webp':'../assets/linea2-previews/la-romareda-2016-card.webp',
   '../assets/fotos/historia-zaragoza/plantilla-1955-56.webp':'../assets/linea2-previews/plantilla-1955-56-card.webp',
   '../assets/fotos/historia-zaragoza/la-romareda-2006.webp':'../assets/linea2-previews/la-romareda-2006-card.webp',
   '../assets/fotos/historia-zaragoza/trofeo-recopa.webp':'../assets/linea2-previews/trofeo-recopa-card.webp',

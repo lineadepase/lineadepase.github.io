@@ -176,6 +176,11 @@ test('DataLab descarga fichas reproducibles con los valores actuales de los cinc
  await page.locator('#datalab-historico-metrica').selectOption('difference');
  await expect(page.locator('#datalab-historico-resumen')).toContainText('diferencia de goles');
  await expect(page.locator('#datalab-historico-grafico rect')).toHaveCount(12);
+ for(const ext of ['csv','json']){
+  const link=page.locator(`#datalab-zaragoza-historico a[href$=".${ext}"]`);
+  const response=await page.request.get(new URL(await link.getAttribute('href'),page.url()).toString());
+  expect(response.status(),`descarga histórica ${ext}`).toBe(200);
+ }
  expect(errors).toEqual([]);
 });
 
@@ -235,6 +240,11 @@ test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas'
  await crest.scrollIntoViewIfNeeded();
  await expect(crest).toHaveJSProperty('complete',true);
  await expect(crest).not.toHaveJSProperty('naturalWidth',0);
+ const stadium=page.locator('img[alt*="2016"]');
+ await stadium.scrollIntoViewIfNeeded();
+ await expect(stadium).toHaveJSProperty('complete',true);
+ await expect(stadium).not.toHaveJSProperty('naturalWidth',0);
+ await expect(page.locator('#historia-cronologia')).toContainText('El proyecto de La Romareda llegaría después');
  await page.locator('#museo-observo').fill('Mi observación.');
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Descargar mi cuaderno de visita'}).click();
  const text=await fs.readFile(await(await download).path(),'utf8');

@@ -44,6 +44,7 @@ PAGE_INDEXES = {
 IMAGE_PREVIEWS = {
     '../../assets/fotos/historia-zaragoza/escudo-1932.webp': '../../assets/linea2-previews/escudo-1932-card.webp',
     '../../assets/fotos/historia-zaragoza/escudo-1951.webp': '../../assets/linea2-previews/escudo-1951-card.webp',
+    '../../assets/fotos/historia-zaragoza/la-romareda-2016.webp': '../../assets/linea2-previews/la-romareda-2016-card.webp',
     '../../assets/fotos/historia-zaragoza/plantilla-1955-56.webp': '../../assets/linea2-previews/plantilla-1955-56-card.webp',
     '../../assets/fotos/historia-zaragoza/la-romareda-2006.webp': '../../assets/linea2-previews/la-romareda-2006-card.webp',
     '../../assets/fotos/historia-zaragoza/trofeo-recopa.webp': '../../assets/linea2-previews/trofeo-recopa-card.webp',
@@ -63,6 +64,8 @@ def build_pages(destination, sections, fragments):
         owners.update({identifier: key for identifier in parser.ids})
 
     def reference(value, current):
+        if current == 'datalab' and value.startswith('datos/real-zaragoza-segunda-'):
+            return '../' + value
         if value.startswith('../'):
             return '../' + value
         if value == '#indice-experiencias':
