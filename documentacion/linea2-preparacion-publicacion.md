@@ -20,6 +20,10 @@ La portada y las páginas históricas comparten seis entradas principales: **Ini
 
 El generador incorpora esta navegación al preparar una candidata y verifica que el contenido de las páginas históricas no cambie fuera de su menú. Las entradas antiguas y canónicas se conservan; el pasaporte continúa fuera del sitemap con `noindex,follow`.
 
+## Información legal
+
+La candidata incorpora condiciones de uso y enlaza las condiciones, el aviso legal y la política de privacidad/cookies desde el pie. El aviso legal continúa con `noindex` porque faltan datos del titular que no deben suponerse: nombre legal completo, NIF, domicilio o dirección profesional/de notificaciones, correo electrónico directo y confirmación de los datos registrales que procedan. La política de privacidad identifica canales de ejercicio de derechos y mantiene la explicación del consentimiento de Analytics y del almacenamiento local del pasaporte. La lista de comprobaciones y los textos legales están en `documentacion/revision-legal-pendientes.md`; no se presenta la candidata como legalmente validada.
+
 ## Datos de FutPythonTrader
 
 Los [términos de uso publicados](https://futpythontrader.com.br/terms), actualizados el 30/11/2026, permiten uso personal, académico y analítico. El análisis del Zaragoza encaja en ese propósito: descarga privada, controles de calidad y publicación de resultados agregados, con fuente, fecha de corte y límites. No se sube el CSV ni se publican cuotas. Los términos no conceden expresamente una licencia para redistribuir el archivo original; por ello se mantiene fuera de Git y de la web. Si cambia el alcance del producto o el titular modifica sus términos, se revisa antes de ampliar el uso.
@@ -53,7 +57,7 @@ Antes de añadir una imagen, guardar su URL de origen, autor, licencia, fecha de
 1. Preparar una copia limpia con `python herramientas/linea2_candidata.py --destino <carpeta-vacía-fuera-del-repositorio>`; no publicar desde el prototipo.
 2. Comprobar la conservación de páginas históricas, rutas, redirecciones, canónicas, sitemap, tarjetas sociales y estado `noindex,follow` del pasaporte.
 3. Ejecutar las pruebas Python y de navegador del repositorio en escritorio, tablet y móvil; revisar las capturas y los informes de accesibilidad y errores de consola.
-4. Verificar en la candidata el consentimiento antes de medir visitas, el enlace a privacidad, el funcionamiento sin almacenamiento local y el comportamiento de exportación del pasaporte.
+4. Verificar en la candidata el consentimiento antes de medir visitas, los tres enlaces legales, el funcionamiento sin almacenamiento local y el comportamiento de exportación del pasaporte.
 5. Revisar visualmente las páginas representativas de Inicio, DataLab, Museo, Juegos, Zaragoza, Pro, Studio y Media, además de teclado, impresión y carga inicial.
 6. Aprobar explícitamente la candidata antes de cualquier cambio en `main` o publicación.
 

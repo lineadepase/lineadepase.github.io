@@ -2,7 +2,7 @@
 
 Generado con `python herramientas/inventario_linea2.py`. Clasificación editorial de archivos locales; no certifica vigencia, datos ni publicación.
 
-**73 páginas HTML · 60 URLs en sitemap.** Se excluyen fragmentos de análisis, dependencias e informes de pruebas.
+**76 páginas HTML · 62 URLs en sitemap.** Se excluyen fragmentos de análisis, dependencias e informes de pruebas.
 
 Cada ruta se asigna a un área principal para planificar; puede aparecer enlazada desde otras. Todas se conservan. El prototipo queda separado del catálogo público.
 
@@ -15,17 +15,19 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | Pro | 3 |
 | Prototipo | 10 |
 | Studio | 2 |
-| Transversal | 5 |
-| Zaragoza | 36 |
+| Transversal | 7 |
+| Zaragoza | 37 |
 
 | Ruta que se conserva | Área principal | Título | Sitemap |
 | --- | --- | --- | --- |
 | `/404.html` | Transversal | Página no encontrada · Línea de pase | No |
 | `/archivo/` | Media | Archivo de análisis · Línea de pase | Sí |
 | `/archivo-visual/` | Studio | Archivo visual por jornada · Línea de pase | Sí |
+| `/aviso-legal/` | Transversal | Aviso legal · Línea de Pase | No |
 | `/balance-de-preguntas/` | Play | Balance de preguntas · Línea de pase | Sí |
 | `/comparador/` | Zaragoza | Compara dos equipos del Grupo 2 · Línea de pase | Sí |
 | `/conceptos/` | DataLab | Conceptos para leer el fútbol con datos · Línea de pase | Sí |
+| `/condiciones-de-uso/` | Transversal | Condiciones de uso · Línea de Pase | Sí |
 | `/contacto/` | Transversal | Contacto · Línea de pase | No |
 | `/datalab-prototipo/datalab/` | Prototipo | DataLab · Línea de Pase 2.0 · Prototipo | No |
 | `/datalab-prototipo/` | Prototipo | Línea de Pase 2.0 · Prototipo | No |
@@ -57,7 +59,7 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/proyectos/liga-f-xt/` | DataLab | El peligro empieza antes del último pase · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/evolucion.html` | Zaragoza | Real Zaragoza 2026/27: puntos, goles y tiros · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/goles-en-video.html` | Zaragoza | Los goles del Real Zaragoza, vistos uno a uno · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/grupo-2.html` | Zaragoza | Grupo 2 de Primera Federación · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/grupo-2.html` | Zaragoza | Grupo 2 de Primera Federación: resultados J14 y datos avanzados J8 · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/` | Zaragoza | Real Zaragoza 2026/27: análisis y estadísticas · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/informe-completo.html` | Zaragoza | Informe completo: Real Zaragoza 2026/27 · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-1.html` | Zaragoza | J1: Gimnàstic de Tarragona 2-0 Real Zaragoza · Línea de pase | Sí |
@@ -75,8 +77,9 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/proyectos/real-zaragoza/jornada-8.html` | Zaragoza | J8: Real Murcia 0-0 Real Zaragoza · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-9.html` | Zaragoza | J9: CE Europa 0-1 Real Zaragoza · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornadas.html` | Zaragoza | Real Zaragoza 2026/27, jornada a jornada · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/jugador-del-mes.html` | Zaragoza | Jugador del mes: Jaume Jardí, noviembre de 2026 · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/jugador-del-mes.html` | Zaragoza | Índice ofensivo observable del Real Zaragoza · Noviembre 2026 · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/plantilla.html` | Zaragoza | Plantilla Real Zaragoza 2026/27: minutos y goles · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-copa-burgos-20261203.html` | Zaragoza | Previa de Copa: Real Zaragoza–Burgos CF · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/previa-copa-tudelano-20261027.html` | Zaragoza | Tudelano 0–4 Real Zaragoza: análisis de la Copa · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/previa-jornada-10.html` | Zaragoza | Previa: Real Zaragoza – Villarreal B · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/previa-jornada-11.html` | Zaragoza | Previa: Real Zaragoza – SD Huesca · Línea de pase | Sí |

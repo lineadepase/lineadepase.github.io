@@ -33,7 +33,11 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
   expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toContain('desarrollo');
   if(['','zaragoza','media'].includes(area))await page.screenshot({path:info.outputPath('candidata-'+(area||'inicio')+'.png'),fullPage:true,style:'nav{position:static!important;}',animations:'disabled'});
  }
- const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(68);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');
+ const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(69);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');expect(sitemap).not.toContain('https://lineadepase.com/aviso-legal/');
+ await page.goto('/condiciones-de-uso/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/condiciones-de-uso/');
+ await page.goto('/aviso-legal/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/aviso-legal/');
+ await expect(page.getByText('Borrador pendiente de datos del titular.')).toBeVisible();
+ for(const path of ['/','/sobre-mi/','/condiciones-de-uso/','/privacidad/']){await page.goto(path);await expect(page.locator('footer').getByRole('link',{name:'Condiciones de uso'})).toHaveCount(1);await expect(page.locator('footer').getByRole('link',{name:'Aviso legal'})).toHaveCount(1);}
  await page.goto('/contacto/');await expect(page).toHaveURL(url=>url.pathname==='/sobre-mi/'&&url.hash==='#contacto');
  await page.goto('/play/');await page.locator('[data-resource="ciegas"]').getByRole('link').click();
  await expect(page.locator('[data-preferencias-cookies]')).toBeVisible();const panel=page.locator('section.consentimiento');if(await panel.isVisible())await panel.getByRole('button',{name:'Rechazar',exact:true}).click();
@@ -85,8 +89,8 @@ test('la previa de Copa conserva horario y fuentes sin anticipar marcador',async
  await expect(image).toBeVisible();
  expect(await image.evaluate(node=>node.complete&&node.naturalWidth===1920)).toBe(true);
  await page.goto(process.env.LDP_CANDIDATE_DIR?'/zaragoza/':'/datalab-prototipo/zaragoza/');
- await expect(page.getByRole('link',{name:'Copa · Burgos'})).toBeVisible();
- await expect(page.getByRole('link',{name:'Leer la previa del partido →'})).toHaveAttribute('href',/previa-copa-burgos-20261203\.html$/);
+ await expect(page.getByRole('link',{name:'Copa · Burgos'})).toHaveCount(0);
+ await expect(page.getByRole('link',{name:'Leer la previa del partido →'})).toHaveCount(0);
 });
 
 test('el marco de 2.0 no desplaza la página en horizontal',async({page})=>{

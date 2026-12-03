@@ -61,13 +61,71 @@ def navigation_html(path):
 
 
 def normalize_global_navigation(html):
-    """Hide only the global menu when checking that historical pages survived."""
+    """Ignore shared navigation and legal links when checking historic content."""
+    html = re.sub(
+        r'\s*(?:·\s*)?<a href="/condiciones-de-uso/">Condiciones de uso</a>'
+        r'\s*·\s*<a href="/aviso-legal/">Aviso legal</a>\s*',
+        '', html)
     pattern = re.compile(r'<nav\b[^>]*>.*?</nav>', re.I | re.S)
     return pattern.sub(lambda m: '<!-- GLOBAL_NAV -->' if (
         'aria-label="Áreas de Línea de Pase"' in m.group(0)
         or ('class="nav"' in m.group(0) and 'aria-label="Principal"' in m.group(0))
         or 'aria-label="Navegación principal"' in m.group(0)
     ) else m.group(0), html)
+
+
+def add_legal_footer_links(html):
+    """Expose the legal pages beside privacy preferences on pages with that footer."""
+    # SEO generation may leave both the original footer block and its marked
+    # generated copy in a new legal page. Keep the original and merge into it.
+    block_count = len(re.findall(r'<div class="cookies-enlaces">', html, re.I))
+    if block_count > 1:
+        html = re.sub(
+            r'\s*<!-- Preferencias de cookies -->\s*<div class="cookies-enlaces">'
+            r'.*?</div>\s*<!-- /Preferencias de cookies -->',
+            '', html, flags=re.I | re.S)
+    pattern = re.compile(r'(<div class="cookies-enlaces">)(.*?)(</div>)', re.I | re.S)
+
+    def update(match):
+        body = match.group(2)
+        missing = []
+        if '/condiciones-de-uso/' not in body:
+            missing.append('<a href="/condiciones-de-uso/">Condiciones de uso</a>')
+        if '/aviso-legal/' not in body:
+            missing.append('<a href="/aviso-legal/">Aviso legal</a>')
+        if not missing:
+            return match.group(0)
+        links = ' · '.join(missing)
+        button = re.search(r'<button\b', body, re.I)
+        if button:
+            before = body[:button.start()].rstrip()
+            separator = ' · ' if before and not before.endswith('·') else ' '
+            body = before + separator + links + ' ' + body[button.start():]
+        else:
+            body += (' · ' if body.strip() else '') + links
+        return match.group(1) + body + match.group(3)
+
+    updated = pattern.sub(update, html)
+    if updated != html or block_count:
+        return updated
+    # The prototype footer does not expose cookie preferences. Add a compact
+    # legal row there so the legal pages remain discoverable on every area.
+    footer = re.compile(r'</footer\s*>', re.I)
+    opening = re.search(r'<footer\b.*?</footer\s*>', html, re.I | re.S)
+    if not opening:
+        return html
+    contents = opening.group(0)
+    links = []
+    if not re.search(r'href=["\'][^"\']*privacidad/', contents, re.I):
+        links.append('<a href="/privacidad/">Privacidad y cookies</a>')
+    if not re.search(r'href=["\'][^"\']*condiciones-de-uso/', contents, re.I):
+        links.append('<a href="/condiciones-de-uso/">Condiciones de uso</a>')
+    if not re.search(r'href=["\'][^"\']*aviso-legal/', contents, re.I):
+        links.append('<a href="/aviso-legal/">Aviso legal</a>')
+    if not links:
+        return html
+    legal_row = '<div class="cookies-enlaces">' + ' · '.join(links) + '</div>'
+    return footer.sub(legal_row + '</footer>', html, count=1)
 
 
 def apply_shared_navigation(destination):
@@ -152,6 +210,13 @@ def render_release(root, destination):
     ET.indent(tree)
     tree.write(destination / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     apply_shared_navigation(destination)
+    for file in destination.rglob('*.html'):
+        if 'datalab-prototipo' in file.parts:
+            continue
+        source = file.read_text(encoding='utf-8')
+        updated = add_legal_footer_links(source)
+        if updated != source:
+            file.write_text(updated, encoding='utf-8')
 
 
 def prepare(root, destination):

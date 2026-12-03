@@ -12,4 +12,8 @@ def incorporar_etiqueta(html):
     html = re.sub(r'<!-- Consentimiento de analítica -->.*?<!-- /Consentimiento de analítica -->\r?\n?', '', html, flags=re.S)
     html = re.sub(r'<!-- Preferencias de cookies -->.*?<!-- /Preferencias de cookies -->\r?\n?', '', html, flags=re.S)
     html = html.replace('<head>', '<head>' + salto + ETIQUETA.replace('\n', salto), 1)
+    # Pages with a hand-authored preferences control already have the required
+    # footer row. Avoid adding a second copy beside it.
+    if re.search(r'<div class="cookies-enlaces">', html, flags=re.I):
+        return html
     return html.replace('</footer>', PIE.replace('\n', salto) + salto + '</footer>', 1)

@@ -2,9 +2,11 @@
 404.html,/404.html,Transversal,Página no encontrada · Línea de pase,,"noindex,follow",False
 archivo/index.html,/archivo/,Media,Archivo de análisis · Línea de pase,https://lineadepase.com/archivo/,,True
 archivo-visual/index.html,/archivo-visual/,Studio,Archivo visual por jornada · Línea de pase,https://lineadepase.com/archivo-visual/,,True
+aviso-legal/index.html,/aviso-legal/,Transversal,Aviso legal · Línea de Pase,https://lineadepase.com/aviso-legal/,"noindex,follow",False
 balance-de-preguntas/index.html,/balance-de-preguntas/,Play,Balance de preguntas · Línea de pase,https://lineadepase.com/balance-de-preguntas/,,True
 comparador/index.html,/comparador/,Zaragoza,Compara dos equipos del Grupo 2 · Línea de pase,https://lineadepase.com/comparador/,,True
 conceptos/index.html,/conceptos/,DataLab,Conceptos para leer el fútbol con datos · Línea de pase,https://lineadepase.com/conceptos/,,True
+condiciones-de-uso/index.html,/condiciones-de-uso/,Transversal,Condiciones de uso · Línea de Pase,https://lineadepase.com/condiciones-de-uso/,,True
 contacto/index.html,/contacto/,Transversal,Contacto · Línea de pase,https://lineadepase.com/sobre-mi/#contacto,noindex,False
 datalab-prototipo/datalab/index.html,/datalab-prototipo/datalab/,Prototipo,DataLab · Línea de Pase 2.0 · Prototipo,https://lineadepase.com/datalab-prototipo/datalab/,"noindex,nofollow",False
 datalab-prototipo/index.html,/datalab-prototipo/,Prototipo,Línea de Pase 2.0 · Prototipo,https://lineadepase.com/datalab-prototipo/,"noindex,nofollow",False
@@ -36,7 +38,7 @@ proyectos/liga-f-perfiles/index.html,/proyectos/liga-f-perfiles/,DataLab,¿En qu
 proyectos/liga-f-xt/index.html,/proyectos/liga-f-xt/,DataLab,El peligro empieza antes del último pase · Línea de pase,https://lineadepase.com/proyectos/liga-f-xt/,,True
 proyectos/real-zaragoza/evolucion.html,/proyectos/real-zaragoza/evolucion.html,Zaragoza,"Real Zaragoza 2026/27: puntos, goles y tiros · Línea de pase",https://lineadepase.com/proyectos/real-zaragoza/evolucion.html,,True
 proyectos/real-zaragoza/goles-en-video.html,/proyectos/real-zaragoza/goles-en-video.html,Zaragoza,"Los goles del Real Zaragoza, vistos uno a uno · Línea de pase",https://lineadepase.com/proyectos/real-zaragoza/goles-en-video.html,,True
-proyectos/real-zaragoza/grupo-2.html,/proyectos/real-zaragoza/grupo-2.html,Zaragoza,Grupo 2 de Primera Federación · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/grupo-2.html,,True
+proyectos/real-zaragoza/grupo-2.html,/proyectos/real-zaragoza/grupo-2.html,Zaragoza,Grupo 2 de Primera Federación: resultados J14 y datos avanzados J8 · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/grupo-2.html,,True
 proyectos/real-zaragoza/index.html,/proyectos/real-zaragoza/,Zaragoza,Real Zaragoza 2026/27: análisis y estadísticas · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/,,True
 proyectos/real-zaragoza/informe-completo.html,/proyectos/real-zaragoza/informe-completo.html,Zaragoza,Informe completo: Real Zaragoza 2026/27 · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/informe-completo.html,,True
 proyectos/real-zaragoza/jornada-1.html,/proyectos/real-zaragoza/jornada-1.html,Zaragoza,J1: Gimnàstic de Tarragona 2-0 Real Zaragoza · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/jornada-1.html,,True
@@ -54,8 +56,9 @@ proyectos/real-zaragoza/jornada-7.html,/proyectos/real-zaragoza/jornada-7.html,Z
 proyectos/real-zaragoza/jornada-8.html,/proyectos/real-zaragoza/jornada-8.html,Zaragoza,J8: Real Murcia 0-0 Real Zaragoza · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/jornada-8.html,,True
 proyectos/real-zaragoza/jornada-9.html,/proyectos/real-zaragoza/jornada-9.html,Zaragoza,J9: CE Europa 0-1 Real Zaragoza · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/jornada-9.html,,True
 proyectos/real-zaragoza/jornadas.html,/proyectos/real-zaragoza/jornadas.html,Zaragoza,"Real Zaragoza 2026/27, jornada a jornada · Línea de pase",https://lineadepase.com/proyectos/real-zaragoza/jornadas.html,,True
-proyectos/real-zaragoza/jugador-del-mes.html,/proyectos/real-zaragoza/jugador-del-mes.html,Zaragoza,"Jugador del mes: Jaume Jardí, noviembre de 2026 · Línea de pase",https://lineadepase.com/proyectos/real-zaragoza/jugador-del-mes.html,,True
+proyectos/real-zaragoza/jugador-del-mes.html,/proyectos/real-zaragoza/jugador-del-mes.html,Zaragoza,Índice ofensivo observable del Real Zaragoza · Noviembre 2026 · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/jugador-del-mes.html,,True
 proyectos/real-zaragoza/plantilla.html,/proyectos/real-zaragoza/plantilla.html,Zaragoza,Plantilla Real Zaragoza 2026/27: minutos y goles · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/plantilla.html,,True
+proyectos/real-zaragoza/previa-copa-burgos-20261203.html,/proyectos/real-zaragoza/previa-copa-burgos-20261203.html,Zaragoza,Previa de Copa: Real Zaragoza–Burgos CF · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/previa-copa-burgos-20261203.html,,True
 proyectos/real-zaragoza/previa-copa-tudelano-20261027.html,/proyectos/real-zaragoza/previa-copa-tudelano-20261027.html,Zaragoza,Tudelano 0–4 Real Zaragoza: análisis de la Copa · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/previa-copa-tudelano-20261027.html,,True
 proyectos/real-zaragoza/previa-jornada-10.html,/proyectos/real-zaragoza/previa-jornada-10.html,Zaragoza,Previa: Real Zaragoza – Villarreal B · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-10.html,,True
 proyectos/real-zaragoza/previa-jornada-11.html,/proyectos/real-zaragoza/previa-jornada-11.html,Zaragoza,Previa: Real Zaragoza – SD Huesca · Línea de pase,https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-11.html,,True

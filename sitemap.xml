@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lineadepase.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://lineadepase.com/archivo-visual/</loc>
@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://lineadepase.com/archivo/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://lineadepase.com/balance-de-preguntas/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://lineadepase.com/comparador/</loc>
@@ -23,6 +23,9 @@
   <url>
     <loc>https://lineadepase.com/conceptos/</loc>
     <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/condiciones-de-uso/</loc>
   </url>
   <url>
     <loc>https://lineadepase.com/datos-en-revision/</loc>
@@ -54,7 +57,7 @@
   </url>
   <url>
     <loc>https://lineadepase.com/novedades/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://lineadepase.com/partidos-espejo/</loc>
@@ -66,7 +69,7 @@
   </url>
   <url>
     <loc>https://lineadepase.com/preguntas-del-partido/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://lineadepase.com/privacidad/</loc>
@@ -94,7 +97,7 @@
   </url>
   <url>
     <loc>https://lineadepase.com/proyectos/real-zaragoza/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://lineadepase.com/proyectos/real-zaragoza/evolucion.html</loc>
@@ -182,6 +185,7 @@
   </url>
   <url>
     <loc>https://lineadepase.com/proyectos/real-zaragoza/previa-copa-burgos-20261203.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://lineadepase.com/proyectos/real-zaragoza/previa-copa-tudelano-20261027.html</loc>

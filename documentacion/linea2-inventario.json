@@ -1,7 +1,7 @@
 {
   "descripcion": "Inventario local; clasificación editorial para 2.0, no auditoría de contenidos ni de producción.",
-  "paginas": 73,
-  "urls_sitemap": 60,
+  "paginas": 76,
+  "urls_sitemap": 62,
   "por_area": {
     "DataLab": 5,
     "Media": 3,
@@ -10,8 +10,8 @@
     "Pro": 3,
     "Prototipo": 10,
     "Studio": 2,
-    "Transversal": 5,
-    "Zaragoza": 36
+    "Transversal": 7,
+    "Zaragoza": 37
   },
   "rutas": [
     {
@@ -58,6 +58,19 @@
       ]
     },
     {
+      "archivo": "aviso-legal/index.html",
+      "ruta": "/aviso-legal/",
+      "area_principal": "Transversal",
+      "titulo": "Aviso legal · Línea de Pase",
+      "canonical": "https://lineadepase.com/aviso-legal/",
+      "robots": "noindex,follow",
+      "en_sitemap": false,
+      "scripts": [
+        "../assets/tema.js",
+        "../assets/consentimiento.js"
+      ]
+    },
+    {
       "archivo": "balance-de-preguntas/index.html",
       "ruta": "/balance-de-preguntas/",
       "area_principal": "Play",
@@ -85,8 +98,8 @@
         "../assets/tema.js?v=20261105mapcls1",
         "../assets/mejoras.js?v=20261104clsfix1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/metricas-grupo.js?v=20261021g",
-        "../assets/comparador.js?v=20261021g"
+        "../assets/metricas-grupo.js?v=20261202fp1",
+        "../assets/comparador.js?v=20261202fp1"
       ]
     },
     {
@@ -102,6 +115,20 @@
         "../assets/tema.js?v=20261105mapcls1",
         "../assets/mejoras.js?v=20261104clsfix1",
         "../assets/experiencia.js?v=20261104clsmobile1"
+      ]
+    },
+    {
+      "archivo": "condiciones-de-uso/index.html",
+      "ruta": "/condiciones-de-uso/",
+      "area_principal": "Transversal",
+      "titulo": "Condiciones de uso · Línea de Pase",
+      "canonical": "https://lineadepase.com/condiciones-de-uso/",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "../assets/tema.js",
+        "../assets/consentimiento.js"
       ]
     },
     {
@@ -128,6 +155,9 @@
         "../../assets/linea2-laboratorios.js",
         "../../assets/linea2-escenarios.js",
         "../../assets/linea2-secuencia.js",
+        "../../assets/linea2-datalab-fichas.js",
+        "../../assets/linea2-muestra-zaragoza.js",
+        "../../assets/linea2-datalab-historico.js",
         "../../assets/linea2-pasaporte.js",
         "../../assets/linea2-acceso.js"
       ]
@@ -142,12 +172,22 @@
       "en_sitemap": false,
       "scripts": [
         "../assets/linea2-core.js",
+        "../assets/linea2-compartir.js",
         "../assets/linea2.js",
+        "../assets/linea2-reto-semanal.js",
+        "../assets/linea2-historia-quiz-banco.js",
+        "../assets/linea2-historia-quiz.js",
+        "../assets/linea2-cronologia-juego.js",
         "../assets/linea2-experiencias.js",
         "../assets/linea2-cuaderno.js",
         "../assets/linea2-editorial.js",
         "../assets/linea2-museo.js",
+        "../assets/linea2-museo-cronologia.js",
         "../assets/linea2-secuencia.js",
+        "../assets/linea2-datalab-fichas.js",
+        "../assets/linea2-datalab-historico.js",
+        "../assets/linea2-muestra-zaragoza.js",
+        "../assets/linea2-forma-zaragoza.js",
         "../assets/linea2-acceso.js"
       ]
     },
@@ -190,6 +230,7 @@
       "scripts": [
         "../../assets/linea2-core.js",
         "../../assets/linea2-museo.js",
+        "../../assets/linea2-museo-cronologia.js",
         "../../assets/linea2-pasaporte.js",
         "../../assets/linea2-acceso.js"
       ]
@@ -219,6 +260,12 @@
       "scripts": [
         "../../assets/linea2-core.js",
         "../../assets/linea2-reto.js",
+        "../../assets/linea2-juego-probabilidad.js",
+        "../../assets/linea2-reto-semanal.js",
+        "../../assets/linea2-historia-quiz-banco.js",
+        "../../assets/linea2-historia-quiz.js",
+        "../../assets/linea2-cronologia-juego.js",
+        "../../assets/linea2-compartir.js",
         "../../assets/linea2-pasaporte.js",
         "../../assets/linea2-acceso.js"
       ]
@@ -265,6 +312,7 @@
       "scripts": [
         "../../assets/linea2-core.js",
         "../../assets/linea2-temporada.js",
+        "../../assets/linea2-forma-zaragoza.js",
         "../../assets/linea2-pasaporte.js",
         "../../assets/linea2-acceso.js"
       ]
@@ -377,7 +425,7 @@
         "../assets/mejoras.js?v=20261104clsfix1",
         "../assets/experiencia.js?v=20261104clsmobile1",
         "../assets/metricas-grupo.js?v=20261021d",
-        "../assets/mapa-grupo.js?v=20261105reservacomp1"
+        "../assets/mapa-grupo.js?v=20261105mapcls1"
       ]
     },
     {
@@ -584,7 +632,7 @@
       "archivo": "proyectos/real-zaragoza/grupo-2.html",
       "ruta": "/proyectos/real-zaragoza/grupo-2.html",
       "area_principal": "Zaragoza",
-      "titulo": "Grupo 2 de Primera Federación · Línea de pase",
+      "titulo": "Grupo 2 de Primera Federación: resultados J14 y datos avanzados J8 · Línea de pase",
       "canonical": "https://lineadepase.com/proyectos/real-zaragoza/grupo-2.html",
       "robots": "",
       "en_sitemap": true,
@@ -856,7 +904,7 @@
       "archivo": "proyectos/real-zaragoza/jugador-del-mes.html",
       "ruta": "/proyectos/real-zaragoza/jugador-del-mes.html",
       "area_principal": "Zaragoza",
-      "titulo": "Jugador del mes: Jaume Jardí, noviembre de 2026 · Línea de pase",
+      "titulo": "Índice ofensivo observable del Real Zaragoza · Noviembre 2026 · Línea de pase",
       "canonical": "https://lineadepase.com/proyectos/real-zaragoza/jugador-del-mes.html",
       "robots": "",
       "en_sitemap": true,
@@ -884,6 +932,23 @@
         "../../assets/experiencia.js?v=20261104clsmobile1",
         "../../assets/d3.v7.8.5.min.js",
         "../../assets/zaragoza-panel.js?v=20261024j9"
+      ]
+    },
+    {
+      "archivo": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
+      "ruta": "/proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
+      "area_principal": "Zaragoza",
+      "titulo": "Previa de Copa: Real Zaragoza–Burgos CF · Línea de pase",
+      "canonical": "https://lineadepase.com/proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "../../assets/tema.js?v=20261105mapcls1",
+        "../../assets/compartir-previa.js?v=20261027",
+        "../../assets/estado-partido.js?v=20261101a",
+        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/experiencia.js?v=20261104clsmobile1"
       ]
     },
     {

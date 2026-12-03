@@ -274,7 +274,8 @@ class CatalogueTests(unittest.TestCase):
 
 class CandidateTests(unittest.TestCase):
     def test_navegacion_comun_separa_explorar_de_crear(self):
-        from linea2_candidata import navigation_html, normalize_global_navigation
+        from linea2_candidata import (add_legal_footer_links, navigation_html,
+                                      normalize_global_navigation)
         nav = navigation_html('/pro/')
         self.assertIn('aria-label="Navegación principal"', nav)
         self.assertIn('<summary aria-current="page">Recursos</summary>', nav)
@@ -285,6 +286,26 @@ class CandidateTests(unittest.TestCase):
         old = '<main>Texto</main><nav class="nav" aria-label="Principal">Viejo</nav><footer>Pie</footer>'
         new = '<main>Texto</main>' + nav + '<footer>Pie</footer>'
         self.assertEqual(normalize_global_navigation(old), normalize_global_navigation(new))
+        footer = '<div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a><button data-preferencias-cookies>Preferencias</button></div>'
+        updated = add_legal_footer_links(footer)
+        self.assertIn('href="/condiciones-de-uso/"', updated)
+        self.assertIn('href="/aviso-legal/"', updated)
+        self.assertEqual(updated.count('/aviso-legal/'), 1)
+        self.assertEqual(add_legal_footer_links(updated), updated)
+        self.assertEqual(normalize_global_navigation(footer), normalize_global_navigation(updated))
+        fallback = add_legal_footer_links('<footer><a href="/pasaporte/">Pasaporte</a></footer>')
+        self.assertIn('href="/condiciones-de-uso/"', fallback)
+        self.assertIn('href="/aviso-legal/"', fallback)
+        self.assertEqual(add_legal_footer_links(fallback), fallback)
+        existing_privacy = add_legal_footer_links('<footer><a href="/privacidad/">Privacidad</a></footer>')
+        self.assertEqual(existing_privacy.count('/privacidad/'), 1)
+
+    def test_integracion_analytics_no_duplica_el_pie_de_preferencias(self):
+        import google_analytics
+        source = '<html><head></head><body><footer><div class="cookies-enlaces"><a href="/privacidad/">Privacidad</a><button data-preferencias-cookies>Preferencias</button></div></footer></body></html>'
+        output = google_analytics.incorporar_etiqueta(source)
+        self.assertEqual(output.count('class="cookies-enlaces"'), 1)
+        self.assertEqual(output.count('data-preferencias-cookies'), 1)
 
     def test_rutas_y_metadatos_preparados_sin_activar_la_web(self):
         from linea2_candidata import public_html
@@ -297,13 +318,12 @@ class CandidateTests(unittest.TestCase):
         self.assertIn('content="noindex,nofollow"',source)
         self.assertIn('content="noindex,follow"',public_html(source,'pasaporte','Recorrido local.'))
 
-    def test_public_html_conserva_la_previa_de_copa_en_zaragoza(self):
+    def test_public_html_no_muestra_una_previa_de_copa_ya_pasada(self):
         from linea2_candidata import public_html
         source=(module.R/'datalab-prototipo/zaragoza/index.html').read_text(encoding='utf-8')
         output=public_html(source,'zaragoza','Seguimiento del Real Zaragoza.')
-        self.assertIn('copa-burgos-titulo',output)
-        self.assertIn('21:00 · Ibercaja Estadio',output)
-        self.assertIn('/proyectos/real-zaragoza/previa-copa-burgos-20261203.html',output)
+        self.assertNotIn('copa-burgos-titulo',output)
+        self.assertNotIn('/proyectos/real-zaragoza/previa-copa-burgos-20261203.html',output)
 
     def test_previas_conserva_la_portada_nueva_y_exige_su_marca(self):
         import previas
