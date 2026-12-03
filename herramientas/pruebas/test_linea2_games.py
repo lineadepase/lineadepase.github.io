@@ -28,6 +28,15 @@ class GamesPageTests(unittest.TestCase):
         html = game_content()
         self.assertIn('La puntuación solo vive en esta partida; no se guarda ni se envía.', html)
         self.assertIn('con partidos y datos existentes', html)
+        self.assertIn('se guarda solo en este navegador', html)
+
+    def test_reto_de_cronologia_guarda_solo_el_record_en_almacenamiento_local(self):
+        html = game_content()
+        script = (ROOT / 'assets' / 'linea2-cronologia-juego.js').read_text(encoding='utf-8')
+        self.assertIn('cronologia-opciones', html)
+        self.assertIn('ldp2.museo.cronologia.v1', script)
+        self.assertIn('localStorage.setItem', script)
+        self.assertNotIn('fetch(', script)
 
     def test_trivial_historico_vive_en_juegos_y_conserva_fuentes_primarias(self):
         from linea2_historia import history_exhibition
@@ -44,7 +53,7 @@ class GamesPageTests(unittest.TestCase):
         for year in ('1986', '1994', '1995', '2001'):
             with self.subTest(year=year):
                 self.assertIn(f'history-year">{year}', museum)
-        for decade in ('1930s', '1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2020s'):
+        for decade in ('1930s', '1940s', '1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2020s'):
             with self.subTest(decade=decade):
                 self.assertIn(f'data-decade="{decade}"', museum)
         filters = (ROOT / 'assets' / 'linea2-museo-cronologia.js').read_text(encoding='utf-8')

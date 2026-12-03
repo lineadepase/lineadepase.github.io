@@ -71,3 +71,28 @@ def observed_sample(root):
 <p class="observed-sample-note">La muestra omite los partidos con datos ausentes o incompletos; un cero no sustituye un dato que falta. Las estadísticas se anotaron y contrastaron partido a partido. El CSV de FutPythonTrader no se distribuye desde esta página: los términos compartidos permiten uso personal, académico y analítico, pero no especifican autorización para republicar sus ficheros.</p>
 <div class="game-actions"><button id="datalab-muestra-csv" type="button">Descargar esta muestra · CSV</button><button id="datalab-muestra-json" class="quiet-button" type="button">Descargar esta muestra · JSON</button></div><p id="datalab-muestra-estado" role="status" aria-live="polite"></p>
 <script type="application/json" id="datalab-muestra-json-datos">{payload}</script><noscript><p>La tabla completa y sus fuentes siguen disponibles sin JavaScript. Actívalo para cambiar la métrica del gráfico y descargar la muestra.</p></noscript></section>'''
+
+
+SEGUNDA_ZARAGOZA = [
+    {"temporada":"2013/14","pj":42,"g":13,"e":14,"p":15,"gf":49,"gc":53},
+    {"temporada":"2014/15","pj":42,"g":15,"e":16,"p":11,"gf":61,"gc":58},
+    {"temporada":"2015/16","pj":42,"g":17,"e":13,"p":12,"gf":50,"gc":44},
+    {"temporada":"2016/17","pj":42,"g":12,"e":14,"p":16,"gf":50,"gc":52},
+    {"temporada":"2017/18","pj":42,"g":20,"e":11,"p":11,"gf":57,"gc":44},
+    {"temporada":"2018/19","pj":42,"g":13,"e":12,"p":17,"gf":49,"gc":51},
+    {"temporada":"2019/20","pj":42,"g":18,"e":11,"p":13,"gf":59,"gc":53},
+    {"temporada":"2020/21","pj":42,"g":13,"e":11,"p":18,"gf":37,"gc":43},
+    {"temporada":"2021/22","pj":42,"g":12,"e":20,"p":10,"gf":39,"gc":46},
+    {"temporada":"2022/23","pj":42,"g":12,"e":17,"p":13,"gf":40,"gc":39},
+    {"temporada":"2023/24","pj":42,"g":12,"e":15,"p":15,"gf":42,"gc":42},
+    {"temporada":"2024/25","pj":42,"g":13,"e":12,"p":17,"gf":56,"gc":63},
+]
+
+
+def historical_second_division():
+    rows = []
+    for row in SEGUNDA_ZARAGOZA:
+        points = row['g'] * 3 + row['e']
+        rows.append(f"<tr><th scope=\"row\">{row['temporada']}</th>" + ''.join(
+            f"<td>{row[key]}</td>" for key in ('pj','g','e','p','gf','gc')) + f"<td>{points}</td></tr>")
+    return f'''<section class="lab-wide observed-sample" id="datalab-zaragoza-historico" aria-labelledby="titulo-zaragoza-historico"><p class="eyebrow">ARCHIVO / RESULTADOS DE LIGA</p><h3 id="titulo-zaragoza-historico">Doce temporadas del Zaragoza en Segunda</h3><p>Un registro descriptivo de 504 partidos entre 2013/14 y 2024/25. Incluye victorias, empates, derrotas y goles de liga; no contiene tiros, xG ni datos de rendimiento individual.</p><div class="table-scroll" role="region" tabindex="0" aria-label="Resultados del Real Zaragoza en Segunda División por temporada"><table><caption>Real Zaragoza · Segunda División · 2013/14–2024/25</caption><thead><tr><th>Temporada</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts*</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p>*Puntos calculados con el sistema 3 por victoria y 1 por empate; no sustituyen la clasificación oficial en caso de sanciones o desempates. Cifras derivadas de resultados finales CC0 de OpenFootball. Se excluyen 2012/13 (el club jugaba en Primera) y 2025/26 (temporada de fuente incompleta en la serie consultada); no representa la categoría actual.</p><p><a href="../datos/real-zaragoza-segunda-2013-2025.csv" download>Descargar tabla histórica · CSV</a> · <a href="../datos/real-zaragoza-segunda-2013-2025.json" download>Descargar · JSON</a></p><p class="history-source">Fuente y licencia: <a href="https://openfootball.github.io/espana/index.html">OpenFootball España · temporadas</a> · <a href="https://github.com/openfootball/espana">repositorio CC0</a>. Estadísticas derivadas por Línea de Pase; cada temporada incluye 42 partidos.</p></section>'''

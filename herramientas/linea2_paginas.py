@@ -18,7 +18,7 @@ class Identifiers(HTMLParser):
 SCRIPTS = {
     'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia', 'datalab-fichas', 'muestra-zaragoza'],
     'museo': ['museo', 'museo-cronologia'],
-    'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'historia-quiz-banco', 'historia-quiz', 'compartir'],
+    'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'historia-quiz-banco', 'historia-quiz', 'cronologia-juego', 'compartir'],
     'zaragoza': ['temporada'],
     'pro': ['investigacion'],
     'studio': ['studio', 'editorial'],
@@ -31,12 +31,12 @@ PAGE_INDEXES = {
               ('Archivo visual', 'archivo-visual-titulo'), ('Investigaciones y archivo', 'catalogo-museo')],
     'play': [('Trivial de fútbol y datos', 'reto-tema'), ('Detective de datos', 'detective-pregunta'),
              ('¿Gol o no gol?', 'probability-question'), ('Reto semanal', 'titulo-reto-semanal'),
-             ('Trivial histórico del Zaragoza', 'trivial-historico'), ('Más actividades', 'titulo-mas-juegos')],
+             ('Trivial histórico del Zaragoza', 'trivial-historico'), ('¿Qué ocurrió antes?', 'cronologia-a-ciegas'), ('Más actividades', 'titulo-mas-juegos')],
     'zaragoza': [('Jugador del mes', 'jugador-mes'), ('Explorador de temporada', 'titulo-explorador'),
                  ('Comparar jornadas', 'temporada-controles'), ('Seguimiento completo', 'catalogo-zaragoza')],
     'datalab': [('Experimento de remates', 'titulo-experimento-remates'), ('Distribución de goles', 'titulo-distribucion'),
                 ('Muestras e incertidumbre', 'titulo-muestra'), ('Escenarios', 'titulo-escenarios'),
-                ('Secuencia de tiros', 'titulo-secuencia'), ('Muestra real del Zaragoza', 'datalab-muestra-zaragoza'), ('Investigaciones', 'catalogo-datalab')],
+                ('Secuencia de tiros', 'titulo-secuencia'), ('Muestra actual del Zaragoza', 'datalab-muestra-zaragoza'), ('Histórico en Segunda', 'datalab-zaragoza-historico'), ('Investigaciones', 'catalogo-datalab')],
     'studio': [('Plantillas de jornada', 'piezas-jornada-titulo'), ('Generador editorial', 'editorial-titulo'),
                ('Talleres y piezas', 'catalogo-studio')],
 }

@@ -131,6 +131,10 @@ def game_content():
     </div>
   </section>''' + historical_trivia() + '''
 </div>
+<section class="game-module game-timeline" id="cronologia-a-ciegas" aria-labelledby="titulo-cronologia-a-ciegas">
+  <header class="game-module-head"><p class="eyebrow">JUEGO 06 · ARCHIVO EN ORDEN</p><h3 id="titulo-cronologia-a-ciegas">¿Qué ocurrió antes?</h3><p>Elige cuál de dos hitos del Real Zaragoza sucedió primero. Son cinco duelos tomados de la cronología del Museo; la mejor puntuación se guarda solo en este navegador.</p></header>
+  <div class="game-console"><p id="cronologia-record" class="game-progress" role="status" aria-live="polite"></p><p id="cronologia-duelo" class="game-progress"></p><div id="cronologia-opciones" class="answers" role="group" aria-label="Elige el acontecimiento anterior"></div><p id="cronologia-feedback" class="game-feedback" aria-live="polite"></p><button id="cronologia-siguiente" class="cta" type="button" disabled>Siguiente duelo</button><button id="cronologia-reiniciar" class="quiet-button" type="button">Volver a empezar</button></div>
+</section>
 <section class="game-library" aria-labelledby="titulo-mas-juegos">
   <div class="section-head"><p class="eyebrow">MÁS ACTIVIDADES · EXPLORA EL PARTIDO</p><h3 id="titulo-mas-juegos">Más formas de jugar con el fútbol</h3><p>Retos y exploradores conectados con partidos y datos existentes. Cada actividad explica qué usa y qué no permite concluir.</p></div>
 </section>'''

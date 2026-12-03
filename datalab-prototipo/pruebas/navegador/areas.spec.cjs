@@ -39,7 +39,10 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
    await expect(page.locator('#historia-cronologia article[data-decade="1930s"]')).toBeVisible();
    await expect(page.locator('#historia-cronologia article[data-decade="1960s"]')).toBeHidden();
    await page.getByRole('button',{name:'Ver toda la cronología'}).click();
-   await expect(page.locator('#historia-cronologia article:visible')).toHaveCount(10);
+   await expect(page.locator('#historia-cronologia article:visible')).toHaveCount(12);
+   await page.locator('#historia-decada').selectOption('1940s');
+   await expect(page.locator('#historia-cronologia article:visible')).toHaveCount(1);
+   await expect(page.locator('#historia-cronologia')).toContainText('Campeones de España de aficionados');
    for(const image of await page.locator('#museo .gallery img').all()){
     await image.scrollIntoViewIfNeeded();
     await expect(image).not.toHaveJSProperty('naturalWidth',0);
@@ -49,6 +52,9 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
    await page.locator('#prob').press('End');
    await expect(page.locator('#resultado')).toHaveText('100 %');
    await expect(page.locator('#temporada-datos')).toHaveCount(0);
+   await expect(page.locator('#datalab-zaragoza-historico tbody tr')).toHaveCount(12);
+   await expect(page.locator('#datalab-zaragoza-historico')).toContainText('504 partidos');
+   await expect(page.locator('#datalab-zaragoza-historico')).toContainText('CC0');
   }
   await page.screenshot({path:info.outputPath(area+'.png'),fullPage:true,animations:'disabled',style:'nav{position:static!important;}'});
  }
@@ -120,6 +126,20 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  await page.locator('#museo-quiz-nivel').selectOption('experto');
  await expect(page.locator('#museo-quiz-progreso')).toContainText('Pregunta 1 de 5 · Nivel Experto · Aciertos: 0');
  await expect(page.locator('#museo-quiz-pregunta')).toContainText('Campo de Torrero');
+});
+
+test('reto de cronología guarda su mejor puntuación de forma local',async({page})=>{
+ await page.goto(entry+'play/');
+ await expect(page.locator('#cronologia-opciones button')).toHaveCount(2);
+ for(let i=0;i<5;i++){
+  await page.locator('#cronologia-opciones button').first().click();
+  await page.locator('#cronologia-siguiente').click();
+ }
+ await expect(page.locator('#cronologia-record')).toContainText('Mejor puntuación en este navegador:');
+ const saved=await page.evaluate(()=>localStorage.getItem('ldp2.museo.cronologia.v1'));
+ expect(Number(saved)).toBeGreaterThanOrEqual(0);expect(Number(saved)).toBeLessThanOrEqual(5);
+ await page.reload();
+ await expect(page.locator('#cronologia-record')).toContainText('Mejor puntuación en este navegador: '+saved+' de 5');
 });
 
 test('DataLab descarga fichas reproducibles con los valores actuales de los cinco experimentos',async({page})=>{

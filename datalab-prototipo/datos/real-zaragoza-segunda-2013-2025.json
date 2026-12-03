@@ -1,0 +1,118 @@
+{
+  "equipo": "Real Zaragoza",
+  "competicion": "Segunda Division",
+  "temporadas": [
+    {
+      "temporada": "2013/14",
+      "pj": 42,
+      "g": 13,
+      "e": 14,
+      "p": 15,
+      "gf": 49,
+      "gc": 53
+    },
+    {
+      "temporada": "2014/15",
+      "pj": 42,
+      "g": 15,
+      "e": 16,
+      "p": 11,
+      "gf": 61,
+      "gc": 58
+    },
+    {
+      "temporada": "2015/16",
+      "pj": 42,
+      "g": 17,
+      "e": 13,
+      "p": 12,
+      "gf": 50,
+      "gc": 44
+    },
+    {
+      "temporada": "2016/17",
+      "pj": 42,
+      "g": 12,
+      "e": 14,
+      "p": 16,
+      "gf": 50,
+      "gc": 52
+    },
+    {
+      "temporada": "2017/18",
+      "pj": 42,
+      "g": 20,
+      "e": 11,
+      "p": 11,
+      "gf": 57,
+      "gc": 44
+    },
+    {
+      "temporada": "2018/19",
+      "pj": 42,
+      "g": 13,
+      "e": 12,
+      "p": 17,
+      "gf": 49,
+      "gc": 51
+    },
+    {
+      "temporada": "2019/20",
+      "pj": 42,
+      "g": 18,
+      "e": 11,
+      "p": 13,
+      "gf": 59,
+      "gc": 53
+    },
+    {
+      "temporada": "2020/21",
+      "pj": 42,
+      "g": 13,
+      "e": 11,
+      "p": 18,
+      "gf": 37,
+      "gc": 43
+    },
+    {
+      "temporada": "2021/22",
+      "pj": 42,
+      "g": 12,
+      "e": 20,
+      "p": 10,
+      "gf": 39,
+      "gc": 46
+    },
+    {
+      "temporada": "2022/23",
+      "pj": 42,
+      "g": 12,
+      "e": 17,
+      "p": 13,
+      "gf": 40,
+      "gc": 39
+    },
+    {
+      "temporada": "2023/24",
+      "pj": 42,
+      "g": 12,
+      "e": 15,
+      "p": 15,
+      "gf": 42,
+      "gc": 42
+    },
+    {
+      "temporada": "2024/25",
+      "pj": 42,
+      "g": 13,
+      "e": 12,
+      "p": 17,
+      "gf": 56,
+      "gc": 63
+    }
+  ],
+  "fuente": "OpenFootball Espana",
+  "licencia": "CC0",
+  "url": "https://github.com/openfootball/espana",
+  "cobertura": "2013/14-2024/25; 42 partidos por temporada"
+}
