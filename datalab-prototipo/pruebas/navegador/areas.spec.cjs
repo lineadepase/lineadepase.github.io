@@ -48,6 +48,11 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
     await expect(image).not.toHaveJSProperty('naturalWidth',0);
    }
   }
+  if(area==='zaragoza'){
+   await expect(page.locator('.team-context-freshness')).toBeVisible();
+   await expect(page.locator('.team-context-freshness')).toContainText('Último corte:');
+   await expect(page.locator('.team-context-freshness')).toContainText('Los encuentros posteriores no están incluidos.');
+  }
   if(area==='datalab'){
    await page.locator('#prob').press('End');
    await expect(page.locator('#resultado')).toHaveText('100 %');

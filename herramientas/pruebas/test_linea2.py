@@ -96,6 +96,7 @@ class CurrentEditorialTests(unittest.TestCase):
 
     def test_museo_recoge_historia_del_real_zaragoza_y_licencias_de_imagenes(self):
         from linea2_historia import history_exhibition
+        import linea2_datos
         html=history_exhibition()
         for item in ('18 de marzo de 1932','1957','Los Cinco Magníficos','Los Zaraguayos','1995','2004','2025'):
             with self.subTest(item=item):
@@ -109,6 +110,36 @@ class CurrentEditorialTests(unittest.TestCase):
                 self.assertIn(image,html)
         self.assertIn('CC0 1.0, dedicación al dominio público mundial',html)
         self.assertIn('El proyecto de La Romareda llegaría después',html)
+
+        registry=json.loads((module.R/'documentacion/museo-imagenes.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(registry['imagenes']),6)
+        for item in registry['imagenes']:
+            with self.subTest(image=item['id']):
+                self.assertTrue(item['fuente'].startswith('https://'))
+                self.assertTrue(item['autor'])
+                self.assertTrue(item['licencia'])
+                self.assertTrue(item['alcance'])
+                self.assertTrue(item['adaptacion'])
+                self.assertTrue((module.R/item['archivo_original']).is_file())
+                self.assertTrue((module.R/item['archivo_web']).is_file())
+        report=linea2_datos.audit_museum_rights(module.R)
+        self.assertEqual(report['errores'],[])
+        self.assertEqual(report['imagenes'],6)
+
+    def test_vigencia_del_corte_se_clasifica_y_se_muestra_en_zaragoza(self):
+        import linea2_datos
+        from datetime import date
+        cases=[('2026-12-03','reciente',0),('2026-11-28','revisar',5),
+               ('2026-11-25','desactualizado',8),('2026-12-04','fecha_futura',-1)]
+        for cutoff,state,age in cases:
+            with self.subTest(cutoff=cutoff):
+                result=linea2_datos.freshness(cutoff,date(2026,12,3))
+                self.assertEqual((result['estado'],result['dias']),(state,age))
+        from linea2_actualidad import team_context
+        html=team_context(module.R)
+        self.assertIn('class="team-context-freshness freshness-revisar"',html)
+        self.assertIn('Último corte: 2026-11-28',html)
+        self.assertIn('Los encuentros posteriores no están incluidos.',html)
 
 class PackageTests(unittest.TestCase):
     def test_explorador_solo_publica_datos_hasta_el_corte_y_omite_metricas_incompletas(self):

@@ -15,6 +15,13 @@
     13,
     14
   ],
+  "vigencia": {
+    "corte": "2026-11-28",
+    "revision": "2026-12-03",
+    "dias": 5,
+    "estado": "revisar",
+    "aviso": "Conviene comprobar y actualizar los datos tras el siguiente encuentro."
+  },
   "alcance": "Consistencia con archivos de origen locales; no certifica todas las fuentes externas ni actualiza el corte.",
   "errores": [],
   "jornadas": [

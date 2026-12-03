@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "proposito": "Registro de procedencia, licencias y adaptaciones de las imágenes del Museo de Línea de Pase 2.0.",
+  "revisado": "2026-12-03",
+  "regla": "Conservar autoría, ficha original y licencia junto a cada pieza. Las obras marcadas como dominio público se limitan a los territorios indicados por su ficha; no se presume dominio público mundial.",
+  "imagenes": [
+    {
+      "id": "escudo-1932",
+      "titulo": "Emblema histórico atribuido a 1932",
+      "autor": "Desconocido",
+      "licencia": "Dominio público por expiración del plazo de obra anónima",
+      "alcance": "Unión Europea y países con plazo equivalente según la ficha de Commons; no se asume cobertura mundial.",
+      "archivo_original": "assets/fotos/historia-zaragoza/escudo-1932.png",
+      "archivo_web": "assets/fotos/historia-zaragoza/escudo-1932.webp",
+      "adaptacion": "Conversión técnica a WebP, sin retoque visual.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png"
+    },
+    {
+      "id": "escudo-1951",
+      "titulo": "Recreación digital del emblema de 1951",
+      "autor": "Desconocido",
+      "licencia": "Dominio público por expiración del plazo de obra anónima",
+      "alcance": "Unión Europea y países con plazo equivalente según la ficha de Commons; no se asume cobertura mundial.",
+      "archivo_original": "assets/fotos/historia-zaragoza/escudo-1951.png",
+      "archivo_web": "assets/fotos/historia-zaragoza/escudo-1951.webp",
+      "adaptacion": "Conversión técnica a WebP, sin recorte. La página aclara que no es una fotografía ni una pieza original.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1951.png"
+    },
+    {
+      "id": "plantilla-1955-56",
+      "titulo": "Plantilla del Real Zaragoza 1955–56",
+      "autor": "Radabaus",
+      "licencia": "CC BY 4.0",
+      "alcance": "Internacional, sujeto a las condiciones de atribución de la licencia.",
+      "archivo_original": "assets/fotos/historia-zaragoza/plantilla-1955-56.jpg",
+      "archivo_web": "assets/fotos/historia-zaragoza/plantilla-1955-56.webp",
+      "adaptacion": "Conversión técnica a WebP y reducción a 720 px, sin recorte ni retoque visual.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Plantilla_del_Real_Zaragoza_1955-1956.jpg",
+      "licencia_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "la-romareda-2006",
+      "titulo": "Exterior de La Romareda, 2006",
+      "autor": "currybet (Martin Belam)",
+      "licencia": "CC BY-SA 2.0",
+      "alcance": "Internacional, con atribución y compartir igual para adaptaciones.",
+      "archivo_original": "assets/fotos/historia-zaragoza/la-romareda-2006.jpg",
+      "archivo_web": "assets/fotos/historia-zaragoza/la-romareda-2006.webp",
+      "adaptacion": "Conversión técnica a WebP, sin recorte ni retoque; la adaptación conserva CC BY-SA 2.0.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:La_Romareda_(Zaragoza).jpg",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "id": "la-romareda-2016",
+      "titulo": "La Romareda, 8 de septiembre de 2016",
+      "autor": "Zarateman",
+      "licencia": "CC0 1.0",
+      "alcance": "Dedicación mundial al dominio público, en la medida permitida por la ley.",
+      "archivo_original": "assets/fotos/historia-zaragoza/la-romareda-2016.jpg",
+      "archivo_web": "assets/fotos/historia-zaragoza/la-romareda-2016.webp",
+      "adaptacion": "Conversión técnica a WebP, sin recorte ni retoque.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Zaragoza_-_Estadio_de_La_Romareda_1.jpg",
+      "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "trofeo-recopa",
+      "titulo": "Trofeo de la Recopa, fotografiado en 2007",
+      "autor": "Willtron",
+      "licencia": "CC BY-SA 3.0",
+      "alcance": "Internacional, con atribución y compartir igual para adaptaciones.",
+      "archivo_original": "assets/fotos/historia-zaragoza/trofeo-recopa.jpg",
+      "archivo_web": "assets/fotos/historia-zaragoza/trofeo-recopa.webp",
+      "adaptacion": "Conversión técnica a WebP, sin recorte ni retoque; la adaptación conserva CC BY-SA 3.0.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Recopa_de_Europa_Real_Zaragoza.jpg",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ]
+}

@@ -5,7 +5,52 @@ import json
 from pathlib import Path
 
 
-def audit(root):
+def freshness(cutoff, today=None):
+    """Clasifica la antigüedad del corte respecto a la fecha de construcción."""
+    cutoff_date = date.fromisoformat(cutoff)
+    checked_on = today or date.today()
+    age = (checked_on - cutoff_date).days
+    if age < 0:
+        return {'corte': cutoff, 'revision': checked_on.isoformat(), 'dias': age,
+                'estado': 'fecha_futura', 'aviso': 'El corte es posterior a la fecha de revisión; comprueba la fecha del equipo.'}
+    if age <= 3:
+        state, message = 'reciente', 'Corte reciente.'
+    elif age <= 7:
+        state, message = 'revisar', 'Conviene comprobar y actualizar los datos tras el siguiente encuentro.'
+    else:
+        state, message = 'desactualizado', 'Actualización pendiente: comprueba los resultados posteriores al corte antes de reutilizar el panel.'
+    return {'corte': cutoff, 'revision': checked_on.isoformat(), 'dias': age,
+            'estado': state, 'aviso': message}
+
+
+def audit_museum_rights(root):
+    """Comprueba que cada imagen del Museo tenga ficha y archivos locales."""
+    manifest_path = root / 'documentacion/museo-imagenes.json'
+    registry = json.loads(manifest_path.read_text(encoding='utf-8'))
+    errors = []
+    seen = set()
+    for item in registry.get('imagenes', []):
+        image_id = item.get('id', '(sin id)')
+        if image_id in seen:
+            errors.append(f'{image_id}: id duplicado')
+        seen.add(image_id)
+        for field in ('titulo', 'autor', 'licencia', 'alcance', 'adaptacion'):
+            if not item.get(field):
+                errors.append(f'{image_id}: falta {field}')
+        if not item.get('fuente', '').startswith('https://'):
+            errors.append(f'{image_id}: fuente no HTTPS')
+        if item.get('licencia', '').startswith('CC BY') and not item.get('licencia_url', '').startswith('https://'):
+            errors.append(f'{image_id}: falta enlace de licencia')
+        for field in ('archivo_original', 'archivo_web'):
+            relative_path = item.get(field, '')
+            if not relative_path or not (root / relative_path).is_file():
+                errors.append(f'{image_id}: falta {field}')
+    if not registry.get('imagenes'):
+        errors.append('El registro del Museo no contiene imágenes')
+    return {'imagenes': len(registry.get('imagenes', [])), 'errores': errors}
+
+
+def audit(root, today=None):
     data = json.loads((root / 'datos/zaragoza.json').read_text(encoding='utf-8'))
     group = json.loads((root / 'datos/comparador-grupo2.json').read_text(encoding='utf-8'))
     folder = root / 'analisis/real-zaragoza/datos/entrada'
@@ -58,10 +103,14 @@ def audit(root):
                      'fuente': original['fuente_url'], 'metricas_validadas': match.get('completo') is True})
     if set(source) != seen:
         errors.append('El conjunto de jornadas de origen no coincide con el JSON')
+    current_freshness = freshness(data['corte'], today)
+    if current_freshness['estado'] == 'fecha_futura':
+        errors.append(current_freshness['aviso'])
     return {'corte_zaragoza': data['corte'], 'corte_grupo': group['fecha'],
             'jornada_zaragoza': data['jornada'], 'jornada_grupo': group['jornada'],
             'resultados': len(rows), 'fichas_completas': sum(r['metricas_validadas'] for r in rows),
             'fichas_pendientes': [r['jornada'] for r in rows if not r['metricas_validadas']],
+            'vigencia': current_freshness,
             'alcance': 'Consistencia con archivos de origen locales; no certifica todas las fuentes externas ni actualiza el corte.',
             'errores': errors, 'jornadas': rows}
 
@@ -69,9 +118,11 @@ def audit(root):
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     result = audit(root)
+    rights = audit_museum_rights(root)
     (root / 'documentacion/linea2-revision-datos.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in result.items() if k != 'jornadas'}, ensure_ascii=False))
-    raise SystemExit(bool(result['errores']))
+    print(json.dumps({'registro_derechos_museo': rights}, ensure_ascii=False))
+    raise SystemExit(bool(result['errores'] or rights['errores']))
 
 
 def coverage_note(data, group):

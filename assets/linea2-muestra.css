@@ -40,6 +40,11 @@ body[data-section="datalab"] .observed-sample{border-top-color:#17648a;backgroun
 .history-chart-bar{fill:#17648a}
 .history-chart-bar.is-negative{fill:#a15b3b}
 .history-chart-value{font-size:10px;font-weight:700}
+.team-context-freshness{display:flex;flex-wrap:wrap;gap:4px 14px;margin:18px 0;padding:12px 15px;border-left:4px solid #47705d;background:#edf4ef;color:#263e34;line-height:1.45}
+.team-context-freshness strong{font-family:Georgia,serif}
+.team-context-freshness span:last-child{flex-basis:100%}
+.team-context-freshness.freshness-revisar{border-left-color:#a66a1e;background:#fff5e3;color:#4b371f}
+.team-context-freshness.freshness-desactualizado,.team-context-freshness.freshness-fecha_futura{border-left-color:#a5483e;background:#fff0ee;color:#512922}
 .team-form{margin:22px 0;padding-top:18px;border-top:1px solid #b9ccd5}
 .team-form h4{margin:6px 0;font-size:1.2rem}
 .team-form>p:not(.eyebrow){max-width:85ch;line-height:1.6}
