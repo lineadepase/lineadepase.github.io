@@ -41,6 +41,36 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
  expect(errors).toEqual([]);
 });
 
+test('la navegación común explica y agrupa las áreas sin ocultar las rutas',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ const nav=page.getByRole('navigation',{name:'Navegación principal'});
+ await page.goto('/');
+ await expect(nav.locator(':scope > a')).toHaveText(['Inicio','DataLab','Zaragoza','Pasaporte']);
+ await expect(nav.locator('details.nav-group')).toHaveCount(2);
+ await nav.getByText('Descubrir',{exact:true}).click();
+ await expect(nav.getByRole('link',{name:/^Museo Historia y archivo/})).toBeVisible();
+ await expect(nav.getByRole('link',{name:/^Juegos Retos y trivial/})).toBeVisible();
+ await expect(nav.getByRole('link',{name:/^Media Vídeos, artículos/})).toBeVisible();
+ await nav.getByRole('link',{name:/^Museo Historia/}).click();
+ await expect(page).toHaveURL(/\/museo\/$/);
+ await expect(nav.locator('details[open]')).toHaveCount(1);
+ await nav.getByText('Recursos',{exact:true}).click();
+ await expect(nav.getByRole('link',{name:/^Pro Método y proyectos/})).toBeVisible();
+ await expect(nav.getByRole('link',{name:/^Studio Crear láminas/})).toBeVisible();
+ await nav.getByRole('link',{name:/^Pro Método/}).click();
+ await expect(page).toHaveURL(/\/pro\/$/);
+ await expect(nav.locator('details[open] summary')).toHaveText('Recursos');
+ for(const path of ['/videos/','/archivo-visual/','/proyectos/real-zaragoza/']){
+  await page.goto(path);
+  const consent=page.locator('section.consentimiento');
+  if(await consent.isVisible())await consent.getByRole('button',{name:'Rechazar',exact:true}).click();
+  const mobileMenu=page.getByRole('button',{name:'Menú',exact:true});
+  if(await mobileMenu.count()&&await mobileMenu.isVisible())await mobileMenu.click();
+  await expect(page.getByRole('navigation',{name:'Navegación principal'})).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'));
+ }
+});
+
 test('la previa de Copa conserva horario y fuentes sin anticipar marcador',async({page})=>{
  const path='/proyectos/real-zaragoza/previa-copa-burgos-20261203.html';
  const response=await page.goto(path);expect(response.status()).toBe(200);

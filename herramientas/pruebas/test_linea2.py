@@ -273,6 +273,19 @@ class CatalogueTests(unittest.TestCase):
                 with self.subTest(url=invalid),self.assertRaises(ValueError):catalog.load_catalogue(root)
 
 class CandidateTests(unittest.TestCase):
+    def test_navegacion_comun_separa_explorar_de_crear(self):
+        from linea2_candidata import navigation_html, normalize_global_navigation
+        nav = navigation_html('/pro/')
+        self.assertIn('aria-label="Navegación principal"', nav)
+        self.assertIn('<summary aria-current="page">Recursos</summary>', nav)
+        self.assertIn('Método y proyectos de análisis', nav)
+        self.assertIn('Crear láminas y publicaciones', nav)
+        self.assertIn('Historia y archivo del fútbol', nav)
+        self.assertIn('aria-current="page">Pro<span>', nav)
+        old = '<main>Texto</main><nav class="nav" aria-label="Principal">Viejo</nav><footer>Pie</footer>'
+        new = '<main>Texto</main>' + nav + '<footer>Pie</footer>'
+        self.assertEqual(normalize_global_navigation(old), normalize_global_navigation(new))
+
     def test_rutas_y_metadatos_preparados_sin_activar_la_web(self):
         from linea2_candidata import public_html
         source=(module.R/'datalab-prototipo/play/index.html').read_text(encoding='utf-8')

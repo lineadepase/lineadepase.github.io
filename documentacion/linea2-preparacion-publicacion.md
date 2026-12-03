@@ -1,6 +1,6 @@
 # Revisión de Línea de Pase 2.0
 
-Revisión editorial, de procedencia y de preparación para publicación. Actualizada el 2 de diciembre de 2026.
+Revisión editorial, de procedencia y de preparación para publicación. Actualizada el 3 de diciembre de 2026.
 
 ## Estructura acordada
 
@@ -13,6 +13,12 @@ Revisión editorial, de procedencia y de preparación para publicación. Actuali
 - **Pasaporte** guarda el recorrido y las notas en el navegador de quien lo usa.
 
 La copia de publicación prevista asigna Inicio a `/` y conserva las rutas históricas. El sitio actual sigue intacto hasta que se apruebe esa transición.
+
+## Navegación común
+
+La portada y las páginas históricas comparten seis entradas principales: **Inicio**, **DataLab**, **Zaragoza**, **Descubrir**, **Recursos** y **Pasaporte**. Descubrir agrupa Museo, Juegos y Media; Recursos agrupa Pro y Studio. Los menús nativos explican cada destino y mantienen su URL. Museo es historia y archivo; Juegos contiene retos y trivial; Media reúne vídeos, artículos y explicaciones; Pro presenta método y proyectos de análisis; Studio sirve para crear láminas y publicaciones.
+
+El generador incorpora esta navegación al preparar una candidata y verifica que el contenido de las páginas históricas no cambie fuera de su menú. Las entradas antiguas y canónicas se conservan; el pasaporte continúa fuera del sitemap con `noindex,follow`.
 
 ## Datos de FutPythonTrader
 
@@ -52,3 +58,7 @@ Antes de añadir una imagen, guardar su URL de origen, autor, licencia, fecha de
 6. Aprobar explícitamente la candidata antes de cualquier cambio en `main` o publicación.
 
 Estado de esta revisión: la separación de áreas y la candidata técnica están preparadas; el paso a producción sigue pendiente de revisión final de la candidata y aprobación del titular.
+
+## Comprobación de horario de Copa · 3 de diciembre de 2026
+
+La previa Real Zaragoza–Burgos conserva las 21:00 de los [horarios publicados por la RFEF](https://rfef.es/es/noticias/establecidos-los-dias-horarios-y-canales-de-la-segunda-eliminatoria-de-copa). La [ficha de partido del club](https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246) muestra las 20:00; ante la discrepancia, enlazar el horario de competición de la RFEF y no presentar el dato como si ambas páginas coincidieran.
