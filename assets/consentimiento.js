@@ -20,16 +20,23 @@
   /* Campaña de llegada (utm_*): se recuerda solo en esta pestaña para que,
      si la analítica se acepta en otra página, la visita conserve su origen. */
   const CAMPANA = 'lineadepase-campana';
-  const UTM = {utm_source: 'campaign_source', utm_medium: 'campaign_medium',
-    utm_campaign: 'campaign_name', utm_content: 'campaign_content', utm_term: 'campaign_term'};
+  const FUENTES_CAMPANA = new Set(['facebook', 'instagram', 'linkedin', 'youtube', 'mypublicinbox',
+    'whatsapp', 'newsletter', 'email', 'tiktok', 'threads', 'x', 'twitter', 'google',
+    'lineadepase', 'realzaragoza', 'futpythontrader', 'football-data']);
+  const MEDIOS_CAMPANA = new Set(['social', 'video', 'email', 'referral', 'organic', 'qr',
+    'print', 'paid', 'cpc', 'newsletter', 'link', 'campaign', 'offline']);
+  function limpiarCampana(dato) {
+    if (!dato || typeof dato !== 'object') return null;
+    const fuente = typeof dato.campaign_source === 'string' ? dato.campaign_source.trim().toLowerCase() : '';
+    const medio = typeof dato.campaign_medium === 'string' ? dato.campaign_medium.trim().toLowerCase() : '';
+    if (!FUENTES_CAMPANA.has(fuente)) return null;
+    const limpia = {campaign_source: fuente};
+    if (MEDIOS_CAMPANA.has(medio)) limpia.campaign_medium = medio;
+    return limpia;
+  }
   function campanaDeLaUrl() {
     const params = new URLSearchParams(location.search);
-    const datos = {};
-    for (const [utm, campo] of Object.entries(UTM)) {
-      const valor = (params.get(utm) || '').trim().slice(0, 100);
-      if (valor) datos[campo] = valor;
-    }
-    return datos.campaign_source ? datos : null;
+    return limpiarCampana({campaign_source: params.get('utm_source'), campaign_medium: params.get('utm_medium')});
   }
   const campanaActual = campanaDeLaUrl();
   try {
@@ -37,11 +44,25 @@
   }
   catch (_) { /* Sin almacenamiento de sesión, solo cuenta la campaña de esta página. */ }
   function campanaGuardada() {
-    if (campanaActual) return null; /* Google ya la lee de la dirección actual. */
+    if (campanaActual) return campanaActual;
+    try { return limpiarCampana(JSON.parse(sessionStorage.getItem(CAMPANA))); }
+    catch (_) { return null; }
+  }
+
+  function urlAnaliticaSinParametros(valor) {
+    if (!valor) return '';
     try {
-      const dato = JSON.parse(sessionStorage.getItem(CAMPANA));
-      return dato && typeof dato.campaign_source === 'string' ? dato : null;
-    } catch (_) { return null; }
+      const url = new URL(valor);
+      url.search = '';
+      url.hash = '';
+      return url.href;
+    } catch (_) { return ''; }
+  }
+  function parametrosPaginaAnalitica() {
+    const parametros = {page_location: urlAnaliticaSinParametros(location.href)};
+    const referencia = urlAnaliticaSinParametros(document.referrer);
+    if (referencia) parametros.page_referrer = referencia;
+    return parametros;
   }
   function olvidarCampana() {
     try { sessionStorage.removeItem(CAMPANA); } catch (_) { /* Nada que borrar. */ }
@@ -79,7 +100,7 @@
     gtag('js', new Date());
     gtag('config', ID, Object.assign(
       {allow_google_signals: false, allow_ad_personalization_signals: false},
-      campanaGuardada() || {}));
+      parametrosPaginaAnalitica(), campanaGuardada() || {}));
     olvidarCampana();
     const script = document.createElement('script');
     script.async = true;

@@ -5,7 +5,7 @@ const path = require('node:path');
 const fuente = fs.readFileSync(path.join(__dirname, '../../assets/consentimiento.js'), 'utf8');
 const clave = 'lineadepase-consentimiento-v1';
 
-function entorno(inicial = null, bloqueado = false) {
+function entorno(inicial = null, bloqueado = false, navegacion = {}) {
   const eventos = {}, nodos = {}, scripts = [], borrados = [];
   let almacenado = inicial, recargas = 0;
   const nodo = () => ({hidden: false, dataset: {}, textContent: '', isConnected: true,
@@ -18,7 +18,7 @@ function entorno(inicial = null, bloqueado = false) {
   aviso.querySelectorAll = () => [aceptar, rechazar];
   const preferencias = nodo();
   const doc = {
-    readyState: 'complete', activeElement: nodo(),
+    readyState: 'complete', activeElement: nodo(), referrer: navegacion.referrer || '',
     head: {appendChild(s) { scripts.push(s); }}, body: {appendChild(n) { nodos.aviso = n; }, prepend(n) { nodos.aviso = n; }},
     querySelector() { return null; },
     createElement(tipo) { return tipo === 'section' ? aviso : nodo(); },
@@ -29,12 +29,20 @@ function entorno(inicial = null, bloqueado = false) {
     set(valor) { borrados.push(valor); }
   });
   const win = {addEventListener(tipo, fn) { eventos[tipo] = fn; }};
-  const contexto = {window: win, document: doc, Date, Number, JSON, URLSearchParams,
+  let sesion = null;
+  const contexto = {window: win, document: doc, Date, Number, JSON, URLSearchParams, URL, Set,
     localStorage: {
       getItem() { if (bloqueado) throw Error('Bloqueado'); return almacenado; },
       setItem(k, v) { if (bloqueado) throw Error('Bloqueado'); almacenado = v; }
     },
-    location: {hostname: 'lineadepase.com', pathname: '/proyectos/index.html', search: '', reload() {recargas++;}}
+    sessionStorage: {
+      getItem() { if (bloqueado) throw Error('Bloqueado'); return sesion; },
+      setItem(k, v) { if (bloqueado) throw Error('Bloqueado'); sesion = v; },
+      removeItem() { sesion = null; }
+    },
+    location: {hostname: 'lineadepase.com', pathname: '/proyectos/index.html',
+      href: navegacion.href || 'https://lineadepase.com/proyectos/index.html',
+      search: navegacion.search || '', reload() {recargas++;}}
   };
   vm.runInNewContext(fuente, contexto);
   return {win, scripts, borrados, aviso, aceptar, rechazar, preferencias, eventos,
@@ -68,6 +76,26 @@ assert.equal(otra.scripts.length, 1, 'Se conserva una aceptación vigente');
 otra.setAlmacenado(JSON.stringify({estado: 'rechazado', fecha: Date.now()}));
 otra.eventos.storage({key: clave});
 assert.equal(otra.recargas, 1, 'La revocación en otra pestaña desactiva esta página');
+
+const protegida = entorno(vigente, false, {
+  href: 'https://lineadepase.com/proyectos/index.html?email=privado%40ejemplo.es&utm_source=linkedin&utm_medium=social&utm_campaign=secreto#nota',
+  search: '?email=privado%40ejemplo.es&utm_source=linkedin&utm_medium=social&utm_campaign=secreto',
+  referrer: 'https://example.com/articulo?email=privado%40ejemplo.es#origen'
+});
+const configProtegida = protegida.win.dataLayer.map(x => Array.from(x)).find(x => x[0] === 'config')[2];
+assert.equal(configProtegida.page_location, 'https://lineadepase.com/proyectos/index.html');
+assert.equal(configProtegida.page_referrer, 'https://example.com/articulo');
+assert.equal(configProtegida.campaign_source, 'linkedin');
+assert.equal(configProtegida.campaign_medium, 'social');
+assert(!('campaign_name' in configProtegida) && !('campaign_content' in configProtegida) && !('campaign_term' in configProtegida),
+  'Se omiten los campos de campaña de texto libre');
+
+const fuenteDesconocida = entorno(vigente, false, {
+  href: 'https://lineadepase.com/?utm_source=correo-personal&email=privado%40ejemplo.es',
+  search: '?utm_source=correo-personal&email=privado%40ejemplo.es'
+});
+const configDesconocida = fuenteDesconocida.win.dataLayer.map(x => Array.from(x)).find(x => x[0] === 'config')[2];
+assert(!('campaign_source' in configDesconocida), 'No se envían fuentes de campaña arbitrarias');
 const caducada = entorno(JSON.stringify({estado: 'aceptado', fecha: Date.now() - 181 * 86400000}));
 assert.equal(caducada.scripts.length, 0, 'Una elección caducada no autoriza seguimiento');
 assert.equal(caducada.aviso.hidden, false);
