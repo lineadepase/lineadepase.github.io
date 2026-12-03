@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import linea2_experiencias as experiences
+import registrar_resultado_copa as cup_import
 
 spec = importlib.util.spec_from_file_location('linea2', Path(__file__).resolve().parents[1] / 'linea2.py')
 module = importlib.util.module_from_spec(spec)
@@ -15,6 +16,34 @@ spec.loader.exec_module(module)
 
 def match(day='2026-11-20', **values):
     return dict(fecha=day, jornada=13, rival='Rival <A>', sede='Casa', goles_favor=2, goles_contra=1) | values
+
+class CupResultImportTests(unittest.TestCase):
+    def valid_record(self, **values):
+        return ({'estado':'finalizado','competicion':'Copa del Rey','fecha':'2026-12-03',
+                 'local':'Real Zaragoza','visitante':'Burgos CF','goles_local':2,'goles_visitante':1,
+                 'fuentes':['https://www.realzaragoza.com/partidos/partido-5246',
+                            'https://www.burgoscf.es/partidos/partido-5246']} | values)
+
+    def test_bloquea_previa_futuro_y_fuentes_no_oficiales(self):
+        from datetime import date
+        for record in (self.valid_record(estado='programado'),
+                       self.valid_record(fecha='2026-12-04'),
+                       self.valid_record(fuentes=['https://example.com/a','https://example.org/b'])):
+            with self.subTest(record=record), self.assertRaises(ValueError):
+                cup_import.validate(record, today=date(2026,12,3))
+
+    def test_registra_copa_aparte_de_liga_y_no_sobrescribe_conflictos(self):
+        from datetime import date
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            destination=cup_import.store_result(self.valid_record(),root,today=date(2026,12,3))
+            data=json.loads(destination.read_text(encoding='utf-8'))
+            self.assertEqual(len(data['partidos']),1)
+            self.assertEqual(data['partidos'][0]['goles_local'],2)
+            cup_import.store_result(self.valid_record(),root,today=date(2026,12,3))
+            self.assertEqual(len(json.loads(destination.read_text(encoding='utf-8'))['partidos']),1)
+            with self.assertRaisesRegex(ValueError,'ficha distinta'):
+                cup_import.store_result(self.valid_record(goles_local=3),root,today=date(2026,12,3))
 
 class SnapshotTests(unittest.TestCase):
     def render(self, matches):
@@ -112,7 +141,7 @@ class CurrentEditorialTests(unittest.TestCase):
         self.assertIn('El proyecto de La Romareda llegaría después',html)
 
         registry=json.loads((module.R/'documentacion/museo-imagenes.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(registry['imagenes']),6)
+        self.assertEqual(len(registry['imagenes']),7)
         for item in registry['imagenes']:
             with self.subTest(image=item['id']):
                 self.assertTrue(item['fuente'].startswith('https://'))
@@ -124,7 +153,10 @@ class CurrentEditorialTests(unittest.TestCase):
                 self.assertTrue((module.R/item['archivo_web']).is_file())
         report=linea2_datos.audit_museum_rights(module.R)
         self.assertEqual(report['errores'],[])
-        self.assertEqual(report['imagenes'],6)
+        self.assertEqual(report['imagenes'],7)
+        self.assertIn('1929–2026',html)
+        self.assertIn('CC BY-SA 4.0',html)
+        self.assertTrue((module.R/'assets/fotos/historia-zaragoza/rendimiento-liguero-1929-2026.svg').is_file())
 
     def test_vigencia_del_corte_se_clasifica_y_se_muestra_en_zaragoza(self):
         import linea2_datos

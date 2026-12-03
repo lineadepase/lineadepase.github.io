@@ -73,6 +73,18 @@
       "adaptacion": "Conversión técnica a WebP, sin recorte ni retoque; la adaptación conserva CC BY-SA 3.0.",
       "fuente": "https://commons.wikimedia.org/wiki/File:Recopa_de_Europa_Real_Zaragoza.jpg",
       "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "rendimiento-liguero-1929-2026",
+      "titulo": "Trayectoria liguera del Real Zaragoza, 1929–2026",
+      "autor": "Ghost456",
+      "licencia": "CC BY-SA 4.0",
+      "alcance": "Internacional, con atribución y compartir igual para adaptaciones.",
+      "archivo_original": "assets/fotos/historia-zaragoza/rendimiento-liguero-1929-2026.svg",
+      "archivo_web": "assets/fotos/historia-zaragoza/rendimiento-liguero-1929-2026.svg",
+      "adaptacion": "Distribución del SVG sin cambios; la exposición aclara que representa categorías por temporada y no resultados de partidos.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_league_performance_1929-present.svg",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   ]
 }
