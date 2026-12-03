@@ -1,5 +1,34 @@
 [
   {
+    "jornada": "Copa-2",
+    "pagina": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
+    "alias": [],
+    "fecha_partido": "2026-12-03",
+    "fecha_publicacion": "2026-12-03",
+    "fecha_actualizacion": "2026-12-03",
+    "titulo": "Real Zaragoza–Burgos CF: previa de Copa",
+    "etiqueta": "Copa del Rey · Segunda eliminatoria",
+    "resumen": "El Zaragoza recibe al Burgos CF en una eliminatoria a partido único. La previa reúne horario y contexto confirmados; el resultado y las estadísticas se incorporarán después de su comprobación.",
+    "pregunta_abierta": "¿Cómo resolverá el Zaragoza una eliminatoria que se decide en un solo encuentro?",
+    "fuera_de_plano": "Esta previa no predice el marcador ni compara el rendimiento individual: no hay una serie homogénea de eventos para evaluar por igual a atacantes, defensas y porteros.",
+    "imagen": "proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "alt": "Previa ilustrada del Real Zaragoza–Burgos CF de Copa del Rey: jueves 3 de diciembre a las 21:00 en Ibercaja Estadio, con contexto de clasificación y del último enfrentamiento copero.",
+    "pie": "Gráfico editorial de Línea de pase; el contexto de forma corresponde a los datos disponibles antes del partido.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-copa-burgos\"><p class=\"etiqueta\">El cruce</p><h2 id=\"noticia-copa-burgos\">Una noche de Copa en el Ibercaja Estadio</h2><p>El Real Zaragoza y el Burgos CF se enfrentan en la segunda eliminatoria de la Copa del Rey, a partido único, el jueves 3 de diciembre a las 21:00. La designación de la RFEF fija ese horario; la ficha oficial del Zaragoza identifica el encuentro en el Ibercaja Estadio.</p><p>La Copa ofrece un contexto distinto al de la liga: el pase se decide en un solo encuentro. El análisis previo no anticipa un marcador; presenta la cita y deja las conclusiones de juego para después de revisar lo ocurrido y la cobertura estadística disponible.</p><p class=\"nota\">Fuentes de la fecha y el horario: <a href=\"https://rfef.es/sites/default/files/designaciones_copa_sm_el_rey_-_temp_2026-27_-_eliminatoria_2_jueves.pdf?cb=f8dbd433#page=1\" rel=\"noopener\">designaciones oficiales de la RFEF</a> y <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246\" rel=\"noopener\">ficha del partido del Real Zaragoza</a>.</p></section>",
+    "rival": "Burgos CF",
+    "hora": "21:00",
+    "estadio": "Ibercaja Estadio",
+    "competicion": "Copa del Rey · Segunda eliminatoria",
+    "fuente_partido": "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246",
+    "estados_previa": {
+      "confirmado": "La RFEF y la ficha oficial del club sitúan el partido el jueves 3 de diciembre a las 21:00 en el Ibercaja Estadio.",
+      "pendiente": "Las alineaciones y el marcador todavía no están confirmados en esta ficha.",
+      "despues": "El resultado y cualquier lectura estadística se añadirán tras contrastar el final y revisar qué datos individuales están disponibles."
+    }
+  },
+  {
     "jornada": 14,
     "pagina": "proyectos/real-zaragoza/previa-jornada-14.html",
     "alias": [

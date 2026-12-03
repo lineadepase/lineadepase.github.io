@@ -284,6 +284,14 @@ class CandidateTests(unittest.TestCase):
         self.assertIn('content="noindex,nofollow"',source)
         self.assertIn('content="noindex,follow"',public_html(source,'pasaporte','Recorrido local.'))
 
+    def test_public_html_conserva_la_previa_de_copa_en_zaragoza(self):
+        from linea2_candidata import public_html
+        source=(module.R/'datalab-prototipo/zaragoza/index.html').read_text(encoding='utf-8')
+        output=public_html(source,'zaragoza','Seguimiento del Real Zaragoza.')
+        self.assertIn('copa-burgos-titulo',output)
+        self.assertIn('21:00 · Ibercaja Estadio',output)
+        self.assertIn('/proyectos/real-zaragoza/previa-copa-burgos-20261203.html',output)
+
     def test_previas_conserva_la_portada_nueva_y_exige_su_marca(self):
         import previas
         with TemporaryDirectory() as temp:

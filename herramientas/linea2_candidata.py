@@ -97,10 +97,15 @@ def prepare(root, destination):
     (destination.parent / (destination.name+'-regeneracion.log')).write_bytes(result.stdout+result.stderr)
     if result.returncode:
         raise RuntimeError('La actualización habitual falló en la candidata: '+result.stderr.decode('utf-8',errors='replace')[-2000:])
-    new_indexable = sum(area != 'pasaporte' for area in AREAS)
+    # actualizar_seo regenera las páginas de trabajo. Reaplica las rutas
+    # públicas desde la fuente revisada para que esa regeneración no las deje
+    # en una versión anterior a los cambios editoriales de la candidata.
+    render_release(root, destination)
+    prepared_sitemap = ET.parse(destination / 'sitemap.xml')
+    prepared_count = sum(1 for node in prepared_sitemap.getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))
     report = {'estado': 'Candidata local, sin publicar', 'rutas_nuevas': [f'/{a}/' for a in AREAS],
               'paginas_historicas_conservadas': len(hashes), 'indexables_previas': baseline['urls_sitemap'],
-              'sitemap_preparado': baseline['urls_sitemap'] + new_indexable,
+              'sitemap_preparado': prepared_count,
               'pasaporte': 'noindex,follow', 'aprobacion_publicacion': 'Pendiente'}
     (destination / 'candidata-linea2.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return report

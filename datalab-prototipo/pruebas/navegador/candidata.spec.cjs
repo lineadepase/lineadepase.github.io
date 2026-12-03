@@ -33,7 +33,7 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
   expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toContain('desarrollo');
   if(['','zaragoza','media'].includes(area))await page.screenshot({path:info.outputPath('candidata-'+(area||'inicio')+'.png'),fullPage:true,style:'nav{position:static!important;}',animations:'disabled'});
  }
- const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(67);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');
+ const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(68);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');
  await page.goto('/contacto/');await expect(page).toHaveURL(url=>url.pathname==='/sobre-mi/'&&url.hash==='#contacto');
  await page.goto('/play/');await page.locator('[data-resource="ciegas"]').getByRole('link').click();
  await expect(page.locator('[data-preferencias-cookies]')).toBeVisible();const panel=page.locator('section.consentimiento');if(await panel.isVisible())await panel.getByRole('button',{name:'Rechazar',exact:true}).click();
@@ -41,12 +41,30 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
  expect(errors).toEqual([]);
 });
 
+test('la previa de Copa conserva horario y fuentes sin anticipar marcador',async({page})=>{
+ const path='/proyectos/real-zaragoza/previa-copa-burgos-20261203.html';
+ const response=await page.goto(path);expect(response.status()).toBe(200);
+ await expect(page.getByRole('heading',{level:1,name:'Real Zaragoza–Burgos CF: previa de Copa'})).toBeVisible();
+ const state=page.locator('.estado-partido-detalle');
+ await expect(state).toHaveAttribute('data-resultado-confirmado','false');
+ await expect(state).toHaveAttribute('data-marcador','');
+ await expect(page.getByRole('link',{name:'designaciones oficiales de la RFEF'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'ficha del partido del Real Zaragoza'})).toBeVisible();
+ await expect(page.locator('.resultado-confirmado')).toHaveCount(0);
+ const image=page.locator('figure.imagen-editorial-previa img');
+ await expect(image).toBeVisible();
+ expect(await image.evaluate(node=>node.complete&&node.naturalWidth===1920)).toBe(true);
+ await page.goto(process.env.LDP_CANDIDATE_DIR?'/zaragoza/':'/datalab-prototipo/zaragoza/');
+ await expect(page.getByRole('link',{name:'Copa · Burgos'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Leer la previa del partido →'})).toHaveAttribute('href',/previa-copa-burgos-20261203\.html$/);
+});
+
 test('el marco de 2.0 no desplaza la página en horizontal',async({page})=>{
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  for(const path of ['/','/datalab/','/museo/','/play/','/zaragoza/','/pro/','/studio/','/media/','/pasaporte/']){
   await page.goto(path);
-  const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
-  expect(width.content,`${path}: contenido ${width.content}px, ventana ${width.viewport}px`).toBeLessThanOrEqual(width.viewport);
+  const width=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(el=>{const r=el.getBoundingClientRect();return{tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:el.scrollWidth,client:el.clientWidth,overflow:getComputedStyle(el).overflowX};}).filter(el=>el.right>innerWidth+2&&el.width>40).sort((a,b)=>b.right-a.right).slice(0,12)}));
+  expect(width.content,`${path}: contenido ${width.content}px, ventana ${width.viewport}px; desbordes: ${JSON.stringify(width.offenders)}`).toBeLessThanOrEqual(width.viewport);
  }
 });
 

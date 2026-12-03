@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from previas import guardar, publicar_liga, sincronizar, ordenar, con_imagen, partido_iniciado
+from previas import guardar, publicar_liga, sincronizar, ordenar, con_imagen, partido_iniciado, portada
 
 
 class PublicacionPrevias(unittest.TestCase):
@@ -76,6 +76,22 @@ class PublicacionPrevias(unittest.TestCase):
         entries=[{'fecha_partido':'2026-10-31'},{'fecha_partido':'2026-10-27'},{'fecha_partido':'2026-10-23'}]
         self.assertEqual([x['fecha_partido'] for x in ordenar(entries,'2026-10-27')],['2026-10-27','2026-10-31','2026-10-23'])
         self.assertEqual([x['fecha_partido'] for x in ordenar(entries,'2026-10-28')],['2026-10-31','2026-10-27','2026-10-23'])
+
+    def test_partido_de_hoy_se_muestra_programado_y_sin_marcador_inventado(self):
+        entry={'jornada':'Copa-2','pagina':'proyectos/real-zaragoza/previa-copa.html',
+               'fecha_partido':'2026-12-03','fecha_publicacion':'2026-12-03','titulo':'Zaragoza – Burgos',
+               'etiqueta':'Copa del Rey','resumen':'Previa con horario confirmado.','hora':'21:00',
+               'estadio':'Ibercaja Estadio','competicion':'Copa del Rey','imagen':'assets/jcopa.webp',
+               'ancho':1200,'alto':675,'alt':'Previa ilustrada'}
+        (self.root/'assets/jcopa.webp').write_bytes(b'image-fixture')
+        guardar(self.root/entry['pagina'],'<main>Previa</main>')
+        guardar(self.root/'datos/previas.json',json.dumps([entry]))
+        portada(self.root,hoy='2026-12-03')
+        home=(self.root/'index.html').read_text(encoding='utf-8')
+        self.assertIn('Hoy · 21:00',home)
+        self.assertIn('data-resultado-confirmado="false"',home)
+        self.assertNotIn('marcador-previa',home)
+        self.assertIn('calendario/previa-copa.ics',home)
 
     def test_alias_comparte_canonica_con_la_noticia_permanente(self):
         self.publish(10)
