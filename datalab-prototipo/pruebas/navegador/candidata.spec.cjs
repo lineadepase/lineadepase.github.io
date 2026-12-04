@@ -76,17 +76,18 @@ test('la navegación común explica y agrupa las áreas sin ocultar las rutas',a
  }
 });
 
-test('la previa de Copa conserva horario y fuentes sin anticipar marcador',async({page})=>{
+test('la ficha de Copa conserva la previa y presenta el resultado contrastado',async({page})=>{
  const path='/proyectos/real-zaragoza/previa-copa-burgos-20261203.html';
  const response=await page.goto(path);expect(response.status()).toBe(200);
- await expect(page.getByRole('heading',{level:1,name:'Real Zaragoza–Burgos CF: previa de Copa'})).toBeVisible();
+ await expect(page.getByRole('heading',{level:1,name:'Real Zaragoza 5–0 Burgos CF: noche de Copa en el Ibercaja Estadio'})).toBeVisible();
  const state=page.locator('.estado-partido-detalle');
- await expect(state).toHaveAttribute('data-resultado-confirmado','false');
- await expect(state).toHaveAttribute('data-marcador','');
- await expect(page.getByRole('link',{name:'designaciones oficiales de la RFEF'})).toBeVisible();
- await expect(page.getByRole('link',{name:'ficha del partido del Real Zaragoza'})).toBeVisible();
- await expect(page.locator('.resultado-confirmado')).toHaveCount(0);
- const image=page.locator('figure.imagen-editorial-previa img');
+ await expect(state).toHaveAttribute('data-resultado-confirmado','true');
+ await expect(state).toHaveAttribute('data-marcador','5–0');
+ await expect(page.getByRole('link',{name:'ficha oficial del partido',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'crónica oficial del Real Zaragoza',exact:true})).toBeVisible();
+ await expect(page.locator('.resultado-confirmado')).toContainText('5–0');
+ await expect(page.getByRole('link',{name:'Copa · Burgos'})).toBeVisible();
+ const image=page.locator('figure.imagen-editorial-previa img').first();
  await expect(image).toBeVisible();
  expect(await image.evaluate(node=>node.complete&&node.naturalWidth===1920)).toBe(true);
  await page.goto(process.env.LDP_CANDIDATE_DIR?'/zaragoza/':'/datalab-prototipo/zaragoza/');

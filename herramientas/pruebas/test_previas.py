@@ -118,6 +118,31 @@ class PublicacionPrevias(unittest.TestCase):
         self.assertIn('dateModified',second)
         self.assertEqual(first,second)
 
+    def test_titulo_y_descripcion_de_ficha_se_sincronizan_desde_el_registro(self):
+        entry={'imagen':'assets/j10.webp','ancho':1200,'alto':675,'alt':'Marcador final',
+               'pagina':'proyectos/real-zaragoza/previa-copa.html','titulo':'Real Zaragoza 5–0 Burgos CF',
+               'resumen':'Saidu y Pau Sans marcaron dos goles cada uno.',
+               'fecha_partido':'2026-12-03','fecha_publicacion':'2026-12-03',
+               'fecha_actualizacion':'2026-12-04','hora':'21:00','estadio':'Ibercaja Estadio',
+               'competicion':'Copa del Rey',
+               'resultado_confirmado':{'marcador':'5–0','fecha_verificacion':'2026-12-04T10:30:00+01:00',
+                   'fuentes':[{'nombre':'Club','url':'https://club.example/resultado'}]}}
+        raw='<head><title>Previa vieja</title><meta name="description" content="Pendiente">'
+        raw+='<meta property="og:title" content="Previa vieja"><meta property="og:description" content="Pendiente">'
+        raw+='<meta property="og:image:alt" content="Previa vieja"></head>'
+        raw+='<script type="application/ld+json">'+json.dumps({'@graph':[{'@type':'Article','headline':'Previa vieja'}, {'@type':'BreadcrumbList','itemListElement':[{'name':'Previa vieja','item':'https://example.com/old'}]}]})+'</script>'
+        raw+='<main><header class="cab-proyecto"><h1>Previa vieja</h1><p class="entradilla">Pendiente</p></header></main>'
+        first=con_imagen(raw,entry)
+        second=con_imagen(first,entry)
+        self.assertEqual(first,second)
+        self.assertIn('<title>Real Zaragoza 5–0 Burgos CF · Línea de pase</title>',first)
+        self.assertIn('<h1>Real Zaragoza 5–0 Burgos CF</h1>',first)
+        self.assertIn('content="Saidu y Pau Sans marcaron dos goles cada uno."',first)
+        self.assertIn('content="Marcador final"',first)
+        self.assertIn('Resultado final: 5–0',first)
+        self.assertIn('"name": "Real Zaragoza 5–0 Burgos CF"',first)
+        self.assertNotIn('Pendiente',first)
+
     def test_centro_partido_expone_solo_datos_registrados_y_fuentes(self):
         entry={'imagen':'assets/j10.webp','ancho':1200,'alto':675,'alt':'Previa',
                'pagina':'proyectos/real-zaragoza/previa-copa.html','titulo':'Tudelano – Zaragoza',

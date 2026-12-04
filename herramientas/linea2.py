@@ -161,6 +161,7 @@ def build():
   '../proyectos/liga-f-xt/graficos/02_superficie_xt_instagram.png':'../assets/linea2-previews/02_superficie_xt_instagram-card.webp',
   '../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp':'../assets/linea2-previews/jugador-mes-2026-11-web-card.webp',
   '../proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp':'../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',
+  '../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp':'../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-card.webp',
   '../proyectos/real-zaragoza/graficos/jornada-14/resultado-alcorcon-zaragoza.webp':'../assets/linea2-previews/resultado-alcorcon-zaragoza-card.webp',
  }
  for original,preview in previews.items():

@@ -220,7 +220,7 @@ test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta
  await expect(page.locator('#editorial-estado')).toContainText('no está disponible');
 });
 
-test('Studio distingue la previa de Copa del resultado de liga',async({page},info)=>{
+test('Studio conserva la previa y muestra el resultado final de Copa',async({page},info)=>{
  await page.goto(entry+'studio/');
  await expect(page.locator('#piezas-de-jornada')).toContainText('Antes se plantea la pregunta');
  await expect(page.locator('#piezas-de-jornada img')).toHaveCount(2);
@@ -229,8 +229,9 @@ test('Studio distingue la previa de Copa del resultado de liga',async({page},inf
   await expect(image).toHaveJSProperty('complete',true);
   expect(await image.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
  }
- await expect(page.getByRole('link',{name:'calendario oficial de la RFEF'})).toHaveAttribute('href',/rfef\.es/);
- await expect(page.locator('#piezas-de-jornada')).toContainText('J14');
+ await expect(page.locator('#piezas-de-jornada')).toContainText('Real Zaragoza 5–0 Burgos CF');
+ await expect(page.getByRole('link',{name:'Crónica oficial del Real Zaragoza'})).toHaveAttribute('href',/realzaragoza\.com/);
+ await expect(page.getByRole('link',{name:'Consultar la previa archivada →'})).toHaveAttribute('href',/#archivo-previa$/);
  await page.screenshot({path:info.outputPath('studio-plantillas.png'),fullPage:true,animations:'disabled'});
 });
 

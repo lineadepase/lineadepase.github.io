@@ -5,27 +5,60 @@
     "alias": [],
     "fecha_partido": "2026-12-03",
     "fecha_publicacion": "2026-12-03",
-    "fecha_actualizacion": "2026-12-03",
-    "titulo": "Real Zaragoza–Burgos CF: previa de Copa",
-    "etiqueta": "Copa del Rey · Segunda eliminatoria",
-    "resumen": "El Zaragoza recibe al Burgos CF en una eliminatoria a partido único. La previa reúne horario y contexto confirmados; el resultado y las estadísticas se incorporarán después de su comprobación.",
-    "pregunta_abierta": "¿Cómo resolverá el Zaragoza una eliminatoria que se decide en un solo encuentro?",
-    "fuera_de_plano": "Esta previa no predice el marcador ni compara el rendimiento individual: no hay una serie homogénea de eventos para evaluar por igual a atacantes, defensas y porteros.",
-    "imagen": "proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp",
+    "fecha_actualizacion": "2026-12-04",
+    "titulo": "Real Zaragoza 5–0 Burgos CF: noche de Copa en el Ibercaja Estadio",
+    "etiqueta": "Copa del Rey · Segunda eliminatoria · Resultado final",
+    "resumen": "Saidu y Pau Sans firmaron un doblete cada uno; Edu Espiau completó el 5–0. Tres goles llegaron antes del descanso y el Zaragoza selló su pase a dieciseisavos.",
+    "pregunta_abierta": "¿Qué secuencia de goles definió la eliminatoria?",
+    "fuera_de_plano": "La ficha oficial confirma marcador, goleadores y minutos. Esta pieza no compara el rendimiento individual ni añade métricas de evento que no estén disponibles con cobertura contrastable.",
+    "imagen": "proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp",
     "ancho": 1920,
     "alto": 1080,
-    "alt": "Previa ilustrada del Real Zaragoza–Burgos CF de Copa del Rey: jueves 3 de diciembre a las 21:00 en Ibercaja Estadio, con contexto de clasificación y del último enfrentamiento copero.",
-    "pie": "Gráfico editorial de Línea de pase; el contexto de forma corresponde a los datos disponibles antes del partido.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-copa-burgos\"><p class=\"etiqueta\">El cruce</p><h2 id=\"noticia-copa-burgos\">Una noche de Copa en el Ibercaja Estadio</h2><p>El Real Zaragoza y el Burgos CF se enfrentan en la segunda eliminatoria de la Copa del Rey, a partido único, el jueves 3 de diciembre a las 21:00. La designación de la RFEF fija ese horario; la ficha oficial del Zaragoza identifica el encuentro en el Ibercaja Estadio.</p><p>La Copa ofrece un contexto distinto al de la liga: el pase se decide en un solo encuentro. El análisis previo no anticipa un marcador; presenta la cita y deja las conclusiones de juego para después de revisar lo ocurrido y la cobertura estadística disponible.</p><p class=\"nota\">Fuentes de la fecha y el horario: <a href=\"https://rfef.es/sites/default/files/designaciones_copa_sm_el_rey_-_temp_2026-27_-_eliminatoria_2_jueves.pdf?cb=f8dbd433#page=1\" rel=\"noopener\">designaciones oficiales de la RFEF</a> y <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246\" rel=\"noopener\">ficha del partido del Real Zaragoza</a>.</p></section>",
+    "alt": "Marcador final Real Zaragoza 5–0 Burgos CF en la segunda eliminatoria de Copa del Rey, disputada en Ibercaja Estadio el 3 de diciembre de 2026. Goles de Saidu (26 y 54), Pau Sans (33 y 38) y Edu Espiau (75).",
+    "pie": "Gráfico original de Línea de pase. Marcador y goleadores contrastados con la ficha oficial del partido.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-copa-burgos\"><p class=\"etiqueta\">El partido, después del 5–0</p><h2 id=\"noticia-copa-burgos\">Tres goles antes del descanso encarrilaron la eliminatoria</h2><p>El Real Zaragoza venció al Burgos CF por 5–0 en la segunda eliminatoria de la Copa del Rey. Yussif Saidu abrió el marcador en el minuto 26; Pau Sans amplió la ventaja con dos goles (33 y 38). El descanso llegó con 3–0.</p><p>En la segunda parte, Saidu marcó el cuarto en el 54 y Edu Espiau cerró el resultado en el 75. Saidu y Pau Sans anotaron dos goles cada uno. El Real Zaragoza avanzó a dieciseisavos; el sorteo de esa ronda está previsto para el viernes 4 de diciembre a las 13:00.</p><figure id=\"archivo-previa\" class=\"foto imagen-editorial-previa\"><img src=\"graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp\" width=\"1920\" height=\"1080\" alt=\"Cartel de la previa del Real Zaragoza–Burgos CF, publicado antes del partido; clasificación y racha corresponden al corte del 28 de noviembre de 2026.\" style=\"width:100%;height:auto;border-radius:12px\"><figcaption>Previa publicada antes del encuentro. Sus datos reflejan el corte indicado y no el resultado posterior.</figcaption></figure><p class=\"nota\">Marcador, goleadores y minutos: <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246\" rel=\"noopener\">ficha oficial del partido</a>. Contexto de la clasificación: <a href=\"https://www.realzaragoza.com/noticias/la-copa-descubre-al-mejor-zaragoza-5-0\" rel=\"noopener\">crónica oficial del Real Zaragoza</a>.</p></section>",
     "rival": "Burgos CF",
     "hora": "21:00",
     "estadio": "Ibercaja Estadio",
     "competicion": "Copa del Rey · Segunda eliminatoria",
     "fuente_partido": "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246",
     "estados_previa": {
-      "confirmado": "La RFEF y la ficha oficial del club sitúan el partido el jueves 3 de diciembre a las 21:00 en el Ibercaja Estadio.",
-      "pendiente": "Las alineaciones y el marcador todavía no están confirmados en esta ficha.",
-      "despues": "El resultado y cualquier lectura estadística se añadirán tras contrastar el final y revisar qué datos individuales están disponibles."
+      "confirmado": "La ficha oficial registra el 5–0 final: Saidu (26 y 54), Pau Sans (33 y 38) y Edu Espiau (75).",
+      "pendiente": "Esta publicación no añade xG ni compara el rendimiento individual: no se dispone aquí de una cobertura de eventos homogénea para todos los puestos.",
+      "despues": "El Zaragoza llegó al descanso con 3–0 y amplió la ventaja tras la reanudación hasta cerrar la eliminatoria."
+    },
+    "postpartido_url": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
+    "resultado_confirmado": {
+      "marcador": "5–0",
+      "fecha_verificacion": "2026-12-04T10:30:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Real Zaragoza: ficha oficial del partido",
+          "url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246"
+        },
+        {
+          "nombre": "Real Zaragoza: crónica oficial del 5–0 al Burgos",
+          "url": "https://www.realzaragoza.com/noticias/la-copa-descubre-al-mejor-zaragoza-5-0"
+        }
+      ],
+      "respuesta_pregunta": "La ventaja se abrió antes del descanso: Saidu marcó el 1–0 en el 26 y Pau Sans hizo el 2–0 y el 3–0 en los minutos 33 y 38. Saidu anotó el cuarto en el 54 y Edu Espiau cerró el 5–0 en el 75.",
+      "momentos_clave": [
+        {
+          "minuto": "26",
+          "marcador": "1–0",
+          "hecho": "Yussif Saidu abrió el marcador."
+        },
+        {
+          "minuto": "38",
+          "marcador": "3–0",
+          "hecho": "Pau Sans completó su doblete y dejó tres goles de ventaja antes del descanso."
+        },
+        {
+          "minuto": "75",
+          "marcador": "5–0",
+          "hecho": "Edu Espiau cerró el marcador en la segunda parte."
+        }
+      ]
     }
   },
   {

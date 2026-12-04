@@ -1,6 +1,6 @@
 # Revisión de Línea de Pase 2.0
 
-Revisión editorial, de procedencia y de preparación para publicación. Actualizada el 3 de diciembre de 2026.
+Revisión editorial, de procedencia y de preparación para publicación. Actualizada el 4 de diciembre de 2026.
 
 ## Estructura acordada
 
@@ -63,6 +63,8 @@ Antes de añadir una imagen, guardar su URL de origen, autor, licencia, fecha de
 
 Estado de esta revisión: la separación de áreas y la candidata técnica están preparadas; el paso a producción sigue pendiente de revisión final de la candidata y aprobación del titular.
 
-## Comprobación de horario de Copa · 3 de diciembre de 2026
+## Resultado de Copa y estado del sorteo · 4 de diciembre de 2026
 
-La previa Real Zaragoza–Burgos conserva las 21:00 de los [horarios publicados por la RFEF](https://rfef.es/es/noticias/establecidos-los-dias-horarios-y-canales-de-la-segunda-eliminatoria-de-copa). La [ficha de partido del club](https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246) muestra las 20:00; ante la discrepancia, enlazar el horario de competición de la RFEF y no presentar el dato como si ambas páginas coincidieran.
+El Real Zaragoza venció al Burgos CF por 5–0 el 3 de diciembre: Saidu (26 y 54), Pau Sans (33 y 38) y Edu Espiau (75). Marcador, goleadores y minutos quedaron contrastados en la [ficha oficial del partido](https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246) y la [crónica oficial del club](https://www.realzaragoza.com/noticias/la-copa-descubre-al-mejor-zaragoza-5-0). La ficha editorial conserva la previa como pieza archivada y distingue sus datos de corte del resultado.
+
+La RFEF anunció el sorteo de dieciseisavos para el viernes 4 de diciembre a las 13:00 [hora peninsular](https://rfef.es/en/node/115308). A las 10:31 CET, el emparejamiento todavía no estaba publicado; no se atribuye rival ni horario a la siguiente eliminatoria hasta disponer de una fuente oficial posterior al sorteo.

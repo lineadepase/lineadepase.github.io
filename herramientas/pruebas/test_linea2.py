@@ -114,13 +114,15 @@ class CurrentEditorialTests(unittest.TestCase):
 
     def test_estudio_muestra_plantillas_distintas_y_fuentes_del_horario(self):
         from linea2_actualidad import match_templates
+        from linea2_paginas import IMAGE_PREVIEWS
         html=match_templates(module.R)
-        self.assertIn('resultado-alcorcon-zaragoza.webp',html)
         self.assertIn('real-zaragoza-burgos-copa-2026-12-03.webp',html)
-        self.assertIn('Horario: <a href="https://rfef.es/',html)
-        self.assertIn('ficha del partido del club',html)
-        self.assertIn('3 de diciembre de 2026 a las 21:00',html)
-        self.assertNotIn('aún muestran las 20:00',html)
+        self.assertEqual(IMAGE_PREVIEWS['../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp'],
+                         '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-card.webp')
+        self.assertIn('Marcador final Real Zaragoza 5\u20130 Burgos CF',html)
+        self.assertIn('RESULTADO \u00b7 COPA DEL REY \u00b7 5\u20130',html)
+        self.assertIn('#archivo-previa',html)
+        self.assertNotIn('Horario confirmado:',html)
         self.assertIn('El flujo editorial y el taller visual cumplen funciones distintas',html)
 
     def test_museo_recoge_historia_del_real_zaragoza_y_licencias_de_imagenes(self):

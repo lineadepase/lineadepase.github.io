@@ -42,6 +42,8 @@ PAGE_INDEXES = {
 }
 
 IMAGE_PREVIEWS = {
+    '../proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp': '../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',
+    '../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp': '../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-card.webp',
     '../../assets/fotos/historia-zaragoza/escudo-1932.webp': '../../assets/linea2-previews/escudo-1932-card.webp',
     '../../assets/fotos/historia-zaragoza/escudo-1951.webp': '../../assets/linea2-previews/escudo-1951-card.webp',
     '../../assets/fotos/historia-zaragoza/la-romareda-2016.webp': '../../assets/linea2-previews/la-romareda-2016-card.webp',
@@ -52,6 +54,7 @@ IMAGE_PREVIEWS = {
     '../../proyectos/liga-f-xt/graficos/02_superficie_xt_instagram.png': '../../assets/linea2-previews/02_superficie_xt_instagram-card.webp',
     '../../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp': '../../assets/linea2-previews/jugador-mes-2026-11-web-card.webp',
     '../../proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp': '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',
+    '../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp': '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-card.webp',
     '../../proyectos/real-zaragoza/graficos/jornada-14/resultado-alcorcon-zaragoza.webp': '../../assets/linea2-previews/resultado-alcorcon-zaragoza-card.webp',
 }
 

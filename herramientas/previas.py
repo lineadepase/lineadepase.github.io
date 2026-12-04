@@ -195,6 +195,30 @@ def centro_partido_html(entry):
 
 def con_imagen(html, entry):
     """Añade el recurso editorial sin alterar el análisis de datos existente."""
+    title = entry.get('titulo', '')
+    description = entry.get('resumen', '')
+    if title:
+        html = re.sub(r'<title>.*?</title>', '<title>'+escape(title)+' · Línea de pase</title>', html, count=1, flags=re.S)
+        html = re.sub(r'(<header class="cab-proyecto">.*?<h1>).*?(</h1>)',
+                      lambda m: m[1]+escape(title)+m[2], html, count=1, flags=re.S)
+        html = re.sub(r'(<a href="[^"]*previa-copa-[^"]*" aria-current="page">)Previa de Copa(</a>)',
+                      lambda m: m[1]+'Copa · Burgos'+m[2], html, count=1)
+        for key in ('og:title', 'twitter:title'):
+            html = re.sub(r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*',
+                          lambda m: m[1]+escape(title+' · Línea de pase', quote=True), html)
+    if description:
+        html = re.sub(r'(<meta name="description" content=")[^"]*',
+                      lambda m: m[1]+escape(description, quote=True), html, count=1)
+        for key in ('og:description', 'twitter:description'):
+            html = re.sub(r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*',
+                          lambda m: m[1]+escape(description, quote=True), html)
+        html = re.sub(r'(<header class="cab-proyecto">.*?<p class="entradilla">).*?(</p>)',
+                      lambda m: m[1]+escape(description)+m[2], html, count=1, flags=re.S)
+    image_alt = escape(entry.get('alt', ''), quote=True)
+    if image_alt:
+        for key in ('og:image:alt', 'twitter:image:alt'):
+            html = re.sub(r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*',
+                          lambda m: m[1]+image_alt, html)
     image = entry['imagen'].removeprefix('proyectos/real-zaragoza/')
     figure = ('<!-- imagen-previa --><figure class="foto imagen-editorial-previa">'
               f'<img src="{escape(image)}" width="{entry["ancho"]}" height="{entry["alto"]}" '
@@ -379,12 +403,16 @@ def con_imagen(html, entry):
         value = json.loads(match[1])
         for item in value.get('@graph', [value]):
             if item.get('@type') == 'Article':
+                if title: item['headline'] = title
+                if description: item['description'] = description
                 item['image'] = [BASE+social_image]
                 item['mainEntityOfPage'] = canonical
                 item['@id'] = canonical+'#analisis'
                 if published: item['datePublished'] = published
                 if modified: item['dateModified'] = modified
             if item.get('@type') == 'BreadcrumbList' and item.get('itemListElement'):
+                if title:
+                    item['itemListElement'][-1]['name'] = title
                 item['itemListElement'][-1]['item'] = canonical
         return '<script type="application/ld+json">'+json.dumps(value,ensure_ascii=False)+'</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', schema, html, flags=re.S)
