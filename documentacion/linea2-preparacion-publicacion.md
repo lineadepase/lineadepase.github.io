@@ -22,7 +22,7 @@ El generador incorpora esta navegación al preparar una candidata y verifica que
 
 ## Información legal
 
-La candidata incorpora condiciones de uso y enlaza las condiciones, el aviso legal y la política de privacidad/cookies desde el pie. El aviso legal continúa con `noindex` porque faltan datos del titular que no deben suponerse: nombre legal completo, NIF, domicilio o dirección profesional/de notificaciones, correo electrónico directo y confirmación de los datos registrales que procedan. La política de privacidad identifica canales de ejercicio de derechos y mantiene la explicación del consentimiento de Analytics y del almacenamiento local del pasaporte. La lista de comprobaciones y los textos legales están en `documentacion/revision-legal-pendientes.md`; no se presenta la candidata como legalmente validada.
+La candidata incorpora condiciones de uso y enlaza las condiciones, el aviso legal y la política de privacidad/cookies desde el pie. El aviso legal continúa con `noindex` porque faltan datos del titular que no deben suponerse: nombre legal completo, NIF, domicilio o dirección profesional/de notificaciones y confirmación de los datos registrales que procedan. El correo `contacto@lineadepase.com` ya está configurado como dirección entrante con reenvío al buzón privado del titular; no permite enviar respuestas desde el alias. La política de privacidad describe este flujo y los proveedores implicados. La lista de comprobaciones y los textos legales están en `documentacion/revision-legal-pendientes.md`; no se presenta la candidata como legalmente validada.
 
 ## Datos de FutPythonTrader
 
@@ -68,3 +68,13 @@ Estado de esta revisión: la separación de áreas y la candidata técnica está
 El Real Zaragoza venció al Burgos CF por 5–0 el 3 de diciembre: Saidu (26 y 54), Pau Sans (33 y 38) y Edu Espiau (75). Marcador, goleadores y minutos quedaron contrastados en la [ficha oficial del partido](https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246) y la [crónica oficial del club](https://www.realzaragoza.com/noticias/la-copa-descubre-al-mejor-zaragoza-5-0). La ficha editorial conserva la previa como pieza archivada y distingue sus datos de corte del resultado.
 
 La RFEF anunció el sorteo de dieciseisavos para el viernes 4 de diciembre a las 13:00 [hora peninsular](https://rfef.es/en/node/115308). A las 10:31 CET, el emparejamiento todavía no estaba publicado; no se atribuye rival ni horario a la siguiente eliminatoria hasta disponer de una fuente oficial posterior al sorteo.
+
+## Paquete de contacto y cierre de candidata · 4 de diciembre de 2026
+
+El aviso legal y la política de privacidad usan `contacto@lineadepase.com`, alias de recepción verificado y reenviado por Cloudflare al buzón privado del titular. No se publica la dirección de destino ni se promete envío saliente. El aviso legal continúa con `noindex,follow` hasta confirmar la identidad legal, NIF y domicilio de notificaciones.
+
+La candidata local `linea2-candidata-20261204-pro-v5` incorpora el alias y la explicación del reenvío. La prueba de navegador confirma que ambas páginas lo muestran y que la candidata no incluye una dirección `@hotmail.com`. La expectativa de carga de la previa de Copa se ajustó para aceptar la imagen responsive seleccionada por el navegador, comprobando que terminó de cargar y tiene dimensiones naturales válidas.
+
+Verificación local: `python -m unittest discover -s herramientas/pruebas` pasó 68 pruebas; `npx playwright test candidata.spec.cjs --workers=1 --reporter=dot` pasó 32 de 32 pruebas en escritorio, tablet simulada, móvil y móvil estrecho. Una ejecución paralela tuvo dos fallos intermitentes en el test de accesibilidad y de ancho; ambos pasaron aislados y la matriz serial completa terminó sin fallos. `git diff --check` no detectó errores de espacio. Las pruebas no sustituyen la comprobación en un dispositivo físico ni la confirmación de los datos legales pendientes.
+
+Estado: candidata preparada para revisión local; no se ha publicado ni fusionado `main`. La sustitución de la web continúa pendiente de aprobación explícita.

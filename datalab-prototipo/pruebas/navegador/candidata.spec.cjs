@@ -37,8 +37,8 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
  }
  const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(70);expect(sitemap).toContain('https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html');expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');expect(sitemap).not.toContain('https://lineadepase.com/aviso-legal/');
  await page.goto('/condiciones-de-uso/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/condiciones-de-uso/');
- await page.goto('/privacidad/');await expect(page.locator('main')).toContainText('datos de eventos durante 2 meses');await expect(page.locator('main')).toContainText('datos de usuario durante 14 meses');await expect(page.locator('main')).toContainText('interacciones con formularios');
- await page.goto('/aviso-legal/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/aviso-legal/');
+ await page.goto('/privacidad/');await expect(page.locator('main')).toContainText('datos de eventos durante 2 meses');await expect(page.locator('main')).toContainText('datos de usuario durante 14 meses');await expect(page.locator('main')).toContainText('interacciones con formularios');await expect(page.locator('main')).toContainText('contacto@lineadepase.com');await expect(page.locator('main')).toContainText('Cloudflare Email Routing');await expect(page.locator('main')).toContainText('Microsoft Outlook');await expect(page.locator('main')).not.toContainText(/@hotmail\.com/i);
+ await page.goto('/aviso-legal/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/aviso-legal/');await expect(page.locator('main')).toContainText('contacto@lineadepase.com');await expect(page.locator('main')).not.toContainText(/@hotmail\.com/i);
  await expect(page.getByText('Borrador pendiente de datos del titular.')).toBeVisible();
  for(const path of ['/','/sobre-mi/','/condiciones-de-uso/','/privacidad/','/aviso-legal/']){await page.goto(path);await expect(page.locator('footer').getByRole('link',{name:'Condiciones de uso'})).toHaveCount(1);await expect(page.locator('footer').getByRole('link',{name:'Aviso legal'})).toHaveCount(1);}
  await page.goto('/contacto/');await expect(page).toHaveURL(url=>url.pathname==='/sobre-mi/'&&url.hash==='#contacto');
@@ -91,7 +91,7 @@ test('la ficha de Copa conserva la previa y presenta el resultado contrastado',a
  await expect(page.getByRole('link',{name:'Copa · Burgos'})).toBeVisible();
  const image=page.locator('figure.imagen-editorial-previa img').first();
  await expect(image).toBeVisible();
- expect(await image.evaluate(node=>node.complete&&node.naturalWidth===1920)).toBe(true);
+ expect(await image.evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
  await page.goto(process.env.LDP_CANDIDATE_DIR?'/zaragoza/':'/datalab-prototipo/zaragoza/');
  await expect(page.getByRole('link',{name:'Copa · Burgos'})).toHaveCount(0);
  await expect(page.getByRole('link',{name:'Leer la previa del partido →'})).toHaveCount(0);

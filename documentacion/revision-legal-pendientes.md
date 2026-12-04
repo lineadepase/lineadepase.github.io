@@ -12,11 +12,18 @@ Estado: borradores incorporados a la candidata de Línea de Pase 2.0; **no equiv
 ## Datos que debe confirmar el titular
 
 1. Nombre legal completo. La política usa «Ángel G. Marqueta Alonso» y la página Sobre mí muestra «Ángel Marqueta Alonso».
-2. NIF, domicilio o dirección profesional/de notificaciones y un correo electrónico directo. No se han inventado ni publicado; el aviso legal permanece `noindex` hasta completarlos.
+2. NIF y domicilio o dirección profesional/de notificaciones. El correo público `contacto@lineadepase.com` ya está configurado en Cloudflare Email Routing y se reenvía al buzón privado del titular; solo recibe mensajes, no permite responder desde esa dirección. El aviso legal permanece `noindex` hasta confirmar los datos de identidad y domicilio que faltan.
 3. Si el servicio opera como persona física o entidad, y los datos registrales/profesionales que correspondan.
 4. Periodo exacto de conservación configurado en la propiedad de Google Analytics y proveedores que actualmente tratan registros técnicos del alojamiento y protección.
 5. Confirmar que siguen vigentes las condiciones de GitHub Pages, Cloudflare, Google Analytics, Google Fonts, YouTube y las plataformas de contacto/sociales. La política debe describir los tratamientos reales y sus transferencias, no asumirlos.
 6. Volver a consultar las condiciones de cada fuente de datos antes de ampliar su reutilización. Los términos compartidos de FootballData/FutPythonTrader permiten usos personales, académicos y analíticos y fijan límites de descarga, pero no especifican permiso general para republicar sus CSV.
+
+## Contacto electrónico configurado
+
+- Dirección pública para la web y los derechos: `contacto@lineadepase.com`.
+- Cloudflare Email Routing reenvía los mensajes al buzón privado confirmado por el titular. La dirección personal no se publica.
+- El alias no ofrece envío saliente: al responder desde el buzón privado, ese proveedor podría mostrar su dirección como remitente. El titular ha decidido no contratar un buzón o servicio de envío de pago.
+- La política describe el reenvío por Cloudflare y el destino Microsoft Outlook; revisar de nuevo si cambia el proveedor o la configuración.
 
 No incluir NIF o domicilio personal en producción sin que el titular confirme expresamente los datos que quiere publicar y la dirección que puede usar legalmente.
 

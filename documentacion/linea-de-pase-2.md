@@ -219,3 +219,9 @@ Se incorpora al recorrido de Zaragoza el artículo de noviembre de 2026: Jaume J
 Studio muestra dos plantillas reales con funciones separadas: la previa contextual de Copa y la pieza del resultado de liga. La previa de Zaragoza–Burgos usa el arte editorial recibido y enlaza las fuentes del horario. El usuario confirma el inicio a las 21:00; Studio ya no muestra la advertencia anterior sobre fichas que discrepaban. El resultado Alcorcón–Zaragoza lleva a su crónica; el dato de xG se atribuye al proveedor y no se trata como medición universal.
 
 Comprobaciones: 21 pruebas Python, 45 JavaScript y **360 de navegador en CI** (120 en Chromium, 120 en Firefox y 120 en WebKit; cuatro tamaños por motor). También pasaron 8 pruebas locales dirigidas a escritorio/tablet/móvil y las auditorías de rutas, canonicals, imágenes y accesibilidad. La [ejecución completa](https://github.com/lineadepase/lineadepase.github.io/actions/runs/46876908538) terminó correctamente. La copia de revisión queda en `outputs/Linea-de-Pase-2-actualidad-v3`: 81 páginas, 3.711 enlaces/recursos, 167 imágenes y 67 URLs indexables. La rama de desarrollo conserva las 60 URLs indexables previas. Esta candidata no se ha publicado ni fusionado con `main`.
+
+## Contacto web y cierre del paquete local · 4 de diciembre de 2026
+
+Se integra en aviso legal y privacidad el alias de recepción `contacto@lineadepase.com`, con reenvío Cloudflare al buzón privado; la candidata verifica que no se filtra una dirección personal. El aviso legal conserva `noindex,follow` hasta recibir los datos legales que faltan. Se corrige una expectativa rígida de ancho original para la imagen responsive de Copa.
+
+La candidata `linea2-candidata-20261204-pro-v5` superó 32 pruebas Playwright seriales, en escritorio, tablet simulada y dos formatos móviles; 68 pruebas Python habían pasado antes en esta misma revisión. No se publica ni se fusiona `main`; la aprobación de la candidata sigue pendiente.
