@@ -20,6 +20,8 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
 test('candidata conserva las rutas previas y prepara metadatos de las nuevas',async({page,request},info)=>{
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  const inventory=require('../../../documentacion/linea2-inventario.json');
+ const j15=await request.get('/proyectos/real-zaragoza/previa-jornada-15.html');expect(j15.status()).toBe(200);
+ expect(await j15.text()).toContain('Real Zaragoza–Águilas: el líder vuelve a casa');
  for(const item of inventory.rutas.filter(r=>r.en_sitemap)){
   const response=await request.get(item.ruta);expect(response.status(),item.ruta).toBe(200);
   expect(await response.text(),item.ruta).toContain('href="'+item.canonical+'"');
@@ -33,12 +35,12 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
   expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toContain('desarrollo');
   if(['','zaragoza','media'].includes(area))await page.screenshot({path:info.outputPath('candidata-'+(area||'inicio')+'.png'),fullPage:true,style:'nav{position:static!important;}',animations:'disabled'});
  }
- const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(69);expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');expect(sitemap).not.toContain('https://lineadepase.com/aviso-legal/');
+ const sitemap=await(await request.get('/sitemap.xml')).text();expect((sitemap.match(/<loc>/g)||[]).length).toBe(70);expect(sitemap).toContain('https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html');expect(sitemap).not.toContain('https://lineadepase.com/pasaporte/');expect(sitemap).not.toContain('https://lineadepase.com/aviso-legal/');
  await page.goto('/condiciones-de-uso/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','index,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/condiciones-de-uso/');
  await page.goto('/privacidad/');await expect(page.locator('main')).toContainText('datos de eventos durante 2 meses');await expect(page.locator('main')).toContainText('datos de usuario durante 14 meses');await expect(page.locator('main')).toContainText('interacciones con formularios');
  await page.goto('/aviso-legal/');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/aviso-legal/');
  await expect(page.getByText('Borrador pendiente de datos del titular.')).toBeVisible();
- for(const path of ['/','/sobre-mi/','/condiciones-de-uso/','/privacidad/']){await page.goto(path);await expect(page.locator('footer').getByRole('link',{name:'Condiciones de uso'})).toHaveCount(1);await expect(page.locator('footer').getByRole('link',{name:'Aviso legal'})).toHaveCount(1);}
+ for(const path of ['/','/sobre-mi/','/condiciones-de-uso/','/privacidad/','/aviso-legal/']){await page.goto(path);await expect(page.locator('footer').getByRole('link',{name:'Condiciones de uso'})).toHaveCount(1);await expect(page.locator('footer').getByRole('link',{name:'Aviso legal'})).toHaveCount(1);}
  await page.goto('/contacto/');await expect(page).toHaveURL(url=>url.pathname==='/sobre-mi/'&&url.hash==='#contacto');
  await page.goto('/play/');await page.locator('[data-resource="ciegas"]').getByRole('link').click();
  await expect(page.locator('[data-preferencias-cookies]')).toBeVisible();const panel=page.locator('section.consentimiento');if(await panel.isVisible())await panel.getByRole('button',{name:'Rechazar',exact:true}).click();

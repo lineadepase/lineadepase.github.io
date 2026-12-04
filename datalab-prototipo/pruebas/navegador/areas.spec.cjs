@@ -235,6 +235,25 @@ test('Studio conserva la previa y muestra el resultado final de Copa',async({pag
  await page.screenshot({path:info.outputPath('studio-plantillas.png'),fullPage:true,animations:'disabled'});
 });
 
+test('la previa J15 separa liga y Copa y ofrece horario, fuente y calendario',async({page,request},info)=>{
+ await page.goto('/proyectos/real-zaragoza/previa-jornada-15.html');
+ await expect(page.locator('h1')).toHaveText('Real Zaragoza–Águilas: el líder vuelve a casa');
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html');
+ await expect(page.locator('.ficha-previa')).toContainText('Lunes 07 de diciembre de 2026, 19:30 h');
+ await expect(page.locator('.ficha-previa')).toContainText('Ibercaja Estadio');
+ await expect(page.locator('table').first()).toContainText('31');
+ await expect(page.locator('table').first()).toContainText('17.º');
+ await expect(page.locator('#forma-zaragoza-j15').locator('..')).toContainText('Once puntos de quince');
+ await expect(page.locator('#forma-zaragoza-j15').locator('..')).toContainText('5–0 al Burgos');
+ await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',/previa-zaragoza-aguilas-j15\.webp$/);
+ const calendar=await request.get('/calendario/previa-jornada-15.ics');
+ expect(calendar.ok()).toBe(true);
+ const event=await calendar.text();expect(event).toContain('DTSTART:20261207T183000Z');expect(event).toContain('LOCATION:Ibercaja Estadio');
+ const dimensions=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth}));
+ expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport+1);
+ if(info.project.name==='escritorio')await page.screenshot({path:info.outputPath('previa-j15.png'),fullPage:true,animations:'disabled'});
+});
+
 test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas',async({page})=>{
  await page.goto(entry+'datalab/?n=2&p=50&mn=20&mk=4#datalab');
  await expect(page.locator('#resultado')).toHaveText('75 %');

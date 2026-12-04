@@ -1,5 +1,39 @@
 [
   {
+    "jornada": 15,
+    "pagina": "proyectos/real-zaragoza/previa-jornada-15.html",
+    "alias": [
+      "proyectos/real-zaragoza/previa.html"
+    ],
+    "fecha_partido": "2026-12-07",
+    "fecha_publicacion": "2026-12-04",
+    "fecha_actualizacion": "2026-12-04",
+    "titulo": "Real Zaragoza–Águilas: el líder vuelve a casa",
+    "etiqueta": "Primera Federación · Jornada 15 · Previa",
+    "resumen": "El Zaragoza llega líder con 31 puntos y recibe al Águilas, 17.º con 12. La comparación usa solo los resultados de liga hasta la jornada 14.",
+    "pregunta_abierta": "¿Mantendrá el Zaragoza su buen registro de liga en casa tras cambiar de competición?",
+    "fuera_de_plano": "La tabla y los marcadores no describen por sí solos el plan de juego. Esta previa no estima el resultado ni atribuye rendimiento a métricas que no tienen cobertura comparable para ambos equipos.",
+    "imagen": "proyectos/real-zaragoza/graficos/jornada-15/previa-zaragoza-aguilas-j15.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "alt": "Gráfico editorial de previa: el líder Real Zaragoza recibe al Águilas el lunes 7 de diciembre a las 19:30 en Ibercaja Estadio. La tabla tras 14 jornadas muestra al Zaragoza primero con 31 puntos y al Águilas decimoséptimo con 12.",
+    "pie": "Gráfico original de Línea de pase. Fecha, hora, sede y clasificación contrastadas con el Real Zaragoza.",
+    "imagen_social": "assets/linea2-previews/previa-zaragoza-aguilas-j15.webp",
+    "ancho_social": 1200,
+    "alto_social": 675,
+    "fuente_partido": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-15-real-zaragoza-vs-aguilas-4057",
+    "rival": "Águilas",
+    "hora": "19:30",
+    "estadio": "Ibercaja Estadio",
+    "competicion": "Primera Federación · Jornada 15",
+    "estados_previa": {
+      "confirmado": "El partido figura el lunes 7 de diciembre a las 19:30 en Ibercaja Estadio. Tras 14 jornadas, el Zaragoza es primero con 31 puntos y el Águilas ocupa el puesto 17 con 12.",
+      "pendiente": "Las alineaciones se publicarán cuando el club las confirme. No se asigna un resultado ni se mezclan las cifras de Copa con la clasificación liguera.",
+      "despues": "Se revisarán el marcador, los goleadores y las estadísticas que publiquen fuentes contrastables; las métricas ausentes seguirán identificadas como tales."
+    },
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j15\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j15\">El líder recibe al decimoséptimo</h2><p>El Real Zaragoza llega a la jornada 15 en la primera posición del Grupo 2, con 31 puntos tras 14 partidos. El Águilas suma 12 y ocupa el puesto 17. La clasificación describe el punto de partida; no convierte la diferencia de puntos en una predicción.</p><p>En los seis partidos de liga disputados en casa, el Zaragoza ha sumado 16 puntos: cinco victorias y un empate, con 10 goles a favor y 3 en contra. Es una muestra corta y solo describe sus resultados como local hasta la jornada 13.</p><p>En sus cinco últimas jornadas de liga (J10–J14), el Zaragoza consiguió 11 de 15 puntos y marcó 11 goles, con 3 encajados. El 5–0 copero ante el Burgos llegó entre jornadas, pero queda fuera de esta secuencia para no mezclar competiciones.</p><p class=\"nota\">Corte liguero: 28 de noviembre de 2026, jornada 14. Fecha, hora y sede: <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-15-real-zaragoza-vs-aguilas-4057\" rel=\"noopener\">ficha oficial del partido</a>; el horario también figura en la <a href=\"https://www.realzaragoza.com/agenda\" rel=\"noopener\">agenda del club</a>. La convocatoria y el once quedan pendientes.</p></section>"
+  },
+  {
     "jornada": "Copa-2",
     "pagina": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
     "alias": [],
@@ -64,9 +98,7 @@
   {
     "jornada": 14,
     "pagina": "proyectos/real-zaragoza/previa-jornada-14.html",
-    "alias": [
-      "proyectos/real-zaragoza/previa.html"
-    ],
+    "alias": [],
     "fecha_partido": "2026-11-28",
     "fecha_publicacion": "2026-11-26",
     "fecha_actualizacion": "2026-11-28",

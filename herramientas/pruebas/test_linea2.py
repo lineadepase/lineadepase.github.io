@@ -308,6 +308,9 @@ class CandidateTests(unittest.TestCase):
         output = google_analytics.incorporar_etiqueta(source)
         self.assertEqual(output.count('class="cookies-enlaces"'), 1)
         self.assertEqual(output.count('data-preferencias-cookies'), 1)
+        self.assertIn('href="/condiciones-de-uso/"', output)
+        self.assertIn('href="/aviso-legal/"', output)
+        self.assertEqual(google_analytics.incorporar_etiqueta(output), output)
 
     def test_rutas_y_metadatos_preparados_sin_activar_la_web(self):
         from linea2_candidata import public_html
