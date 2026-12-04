@@ -1,5 +1,59 @@
 [
   {
+    "pagina": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
+    "alias": [],
+    "fecha_partido": "2026-12-03",
+    "fecha_publicacion": "2026-12-04",
+    "fecha_actualizacion": "2026-12-04",
+    "titulo": "Real Zaragoza 5–0 Burgos: tres goles en doce minutos y una revancha cumplida",
+    "etiqueta": "Copa del Rey · Segunda eliminatoria · Resultado final",
+    "resumen": "Tres goles entre el minuto 26 y el 38 resolvieron la eliminatoria. Saidu y Pau Sans firmaron un doblete cada uno y Espiau cerró el 5–0 desde el banquillo.",
+    "pregunta_abierta": "¿Cuánto tardó el Zaragoza en resolver la eliminatoria?",
+    "fuera_de_plano": "La ficha del club muestra todas las estadísticas del partido a cero y ni ella ni las crónicas publican tiros, posesión o asistencia de público. La lectura se limita a la secuencia de goles y a lo que cuentan las crónicas; no permite atribuir el 5–0 a métricas avanzadas.",
+    "imagen": "proyectos/real-zaragoza/graficos/previa/resultado-copa-burgos-20261203.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "alt": "Resultado del Real Zaragoza 5–0 Burgos CF en la Copa del Rey, con los goleadores bajo cada escudo.",
+    "pie": "Imagen de resultado de Línea de pase.",
+    "rival": "Burgos CF",
+    "hora": "21:00",
+    "competicion": "Copa del Rey · Segunda eliminatoria",
+    "estadio": "Ibercaja Estadio",
+    "postpartido_url": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
+    "resultado_confirmado": {
+      "marcador": "5–0",
+      "fecha_verificacion": "2026-12-04T01:15:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Real Zaragoza: ficha del partido (5-0)",
+          "url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246"
+        },
+        {
+          "nombre": "Aragón Digital: El vendaval Real Zaragoza arrasa al Burgos (5-0)",
+          "url": "https://www.aragondigital.es/articulo/real-zaragoza/que-vendaval/202612032307541026341.html"
+        }
+      ],
+      "respuesta_pregunta": "Antes del descanso. Saidu abrió el marcador en el minuto 26, Pau Sans amplió en el 33 y volvió a marcar en el 38: tres goles en doce minutos que dejaron la eliminatoria vista para sentencia. En la segunda parte, Saidu y Espiau completaron el 5–0.",
+      "momentos_clave": [
+        {
+          "minuto": "26",
+          "marcador": "1–0",
+          "hecho": "Saidu abrió el marcador dentro del área tras una jugada de Pau Sans y Pereira."
+        },
+        {
+          "minuto": "38",
+          "marcador": "3–0",
+          "hecho": "Pau Sans firmó su segundo gol, tras el rechace de un centro de Tobajas, y dejó la eliminatoria encarrilada antes del descanso."
+        },
+        {
+          "minuto": "75",
+          "marcador": "5–0",
+          "hecho": "Edu Espiau, recién entrado desde el banquillo, cerró la cuenta tras un remate de Rubo que el portero no retuvo."
+        }
+      ]
+    }
+  },
+  {
     "jornada": 14,
     "pagina": "proyectos/real-zaragoza/previa-jornada-14.html",
     "alias": [

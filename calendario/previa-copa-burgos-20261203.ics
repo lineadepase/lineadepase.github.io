@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Linea de pase//Calendario de partidos//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:previa-copa-burgos-20261203@lineadepase.com
+DTSTAMP:20261204T110000Z
+DTSTART:20261203T200000Z
+DTEND:20261203T223000Z
+SUMMARY:Real Zaragoza 5–0 Burgos: tres goles en doce minutos y una revancha cumplida
+LOCATION:Ibercaja Estadio
+DESCRIPTION:Tres goles entre el minuto 26 y el 38 resolvieron la eliminatoria. Saidu y Pau Sans firmaron un doblete cada uno y Espiau cerró el 5–0 desde el banquillo.\nhttps://lineadepase.com/proyectos/real-zaragoza/previa-copa-burgos-20261203.html
+URL:https://lineadepase.com/proyectos/real-zaragoza/previa-copa-burgos-20261203.html
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

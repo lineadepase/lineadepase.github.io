@@ -634,9 +634,11 @@ def _goleadores_svg(p, navy):
         lineas += [(f"{_apellido(r['jugador'])} {r['minuto']}'", True) for r in p.get("rojas", []) if r.get("equipo") == lado]
         if len(lineas) > 3:
             lineas = lineas[:2] + [(f"+{len(lineas) - 2} más", False)]
+        # Con tres líneas hay menos altura hasta la franja inferior: letra y paso algo menores
+        tam, paso, y0 = (29, 32, 182) if len(lineas) <= 2 else (25, 26, 170)
         for i, (texto, roja) in enumerate(lineas):
             marca = '<tspan fill="#e02424" stroke="none">▮ </tspan>' if roja else ""
-            filas.append(f'<text x="{cx}" y="{182 + i * 32}" text-anchor="middle" font-size="29" font-weight="800" fill="#ffffff" '
+            filas.append(f'<text x="{cx}" y="{y0 + i * paso}" text-anchor="middle" font-size="{tam}" font-weight="800" fill="#ffffff" '
                          f'stroke="{navy}" stroke-width="6" paint-order="stroke">{marca}{escape(texto)}</text>')
     return f'<g id="goleadores">{"".join(filas)}</g>' if filas else ""
 
