@@ -1,42 +1,42 @@
 {
-  "jornada": 14,
-  "datos_hasta_jornada": 13,
-  "local": "Alcorcón",
-  "visitante": "Real Zaragoza",
-  "rival": "Alcorcón",
-  "sede_zaragoza": "Fuera",
-  "inicio_madrid": "2026-11-28T18:45:00+01:00",
-  "estadio": "Santo Domingo (Alcorcón)",
+  "jornada": 15,
+  "datos_hasta_jornada": 14,
+  "local": "Real Zaragoza",
+  "visitante": "CDA Águilas FC",
+  "rival": "CDA Águilas FC",
+  "sede_zaragoza": "Casa",
+  "inicio_madrid": "2026-12-07T20:30:00+01:00",
+  "estadio": "Ibercaja Estadio",
   "zaragoza": {
     "posicion": 1,
-    "puntos": 30,
-    "goles_favor": 27,
-    "goles_contra": 12,
+    "puntos": 31,
+    "goles_favor": 28,
+    "goles_contra": 13,
     "sede": {
-      "puntos": 14,
-      "posibles": 21,
-      "partidos": 7,
-      "goles_favor": 15,
-      "goles_contra": 9
+      "puntos": 16,
+      "posibles": 18,
+      "partidos": 6,
+      "goles_favor": 12,
+      "goles_contra": 3
     },
-    "forma": "VEVVV"
+    "forma": "EVVVE"
   },
   "rival_datos": {
-    "posicion": 3,
-    "puntos": 24,
-    "goles_favor": 25,
-    "goles_contra": 14,
+    "posicion": 17,
+    "puntos": 12,
+    "goles_favor": 13,
+    "goles_contra": 22,
     "sede": {
-      "puntos": 15,
+      "puntos": 6,
       "posibles": 21,
       "partidos": 7,
-      "goles_favor": 17,
-      "goles_contra": 7
+      "goles_favor": 6,
+      "goles_contra": 12
     },
-    "forma": "EEVVV"
+    "forma": "EEVDD"
   },
   "lider": {
     "equipo": "Real Zaragoza",
-    "puntos": 30
+    "puntos": 31
   }
 }

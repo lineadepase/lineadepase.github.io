@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Linea de pase//Calendario de partidos//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:previa-jornada-15@lineadepase.com
+DTSTAMP:20261204T110000Z
+DTSTART:20261207T193000Z
+DTEND:20261207T220000Z
+SUMMARY:Real Zaragoza – CDA Águilas FC
+LOCATION:Ibercaja Estadio
+DESCRIPTION:El líder\, con 31 puntos y 16 de 18 en casa\, recibe a un Águilas decimoséptimo con 12 que ha sumado 6 de 21 fuera.\nhttps://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html
+URL:https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

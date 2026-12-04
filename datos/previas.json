@@ -1,5 +1,39 @@
 [
   {
+    "jornada": 15,
+    "pagina": "proyectos/real-zaragoza/previa-jornada-15.html",
+    "alias": [
+      "proyectos/real-zaragoza/previa.html"
+    ],
+    "fecha_partido": "2026-12-07",
+    "fecha_publicacion": "2026-12-04",
+    "fecha_actualizacion": "2026-12-04",
+    "titulo": "Real Zaragoza – CDA Águilas FC",
+    "etiqueta": "Primera Federación · J15 · 7 de diciembre",
+    "resumen": "El líder, con 31 puntos y 16 de 18 en casa, recibe a un Águilas decimoséptimo con 12 que ha sumado 6 de 21 fuera.",
+    "pregunta_abierta": "¿Mantendrá el Zaragoza su fuerza en casa ante un Águilas que llega de dos derrotas?",
+    "fuera_de_plano": "El balance por sede reúne seis partidos del Zaragoza en casa y siete salidas del Águilas. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
+    "imagen": "proyectos/real-zaragoza/graficos/previa/previa-real-zaragoza-aguilas-j15.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "alt": "Cartel de la previa: fecha y hora del partido, los escudos del Real Zaragoza y del CDA Águilas FC frente a frente, los skylines de Zaragoza y Águilas y un panel con clasificación, últimos cinco resultados y goles de cada equipo.",
+    "pie": "Imagen de la previa de Línea de pase.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j15\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j15\">El líder recibe a un Águilas que suma poco fuera</h2><p>El Real Zaragoza llega a la jornada 15 como líder, con 31 puntos tras el 1-1 en Alcorcón y cuatro de ventaja sobre el Villarreal B. El CDA Águilas FC es decimoséptimo con 12 puntos: dos victorias, seis empates y seis derrotas, con 13 goles a favor y 22 en contra.</p><p>La sede marca el contraste. El Zaragoza ha sumado 16 de 18 puntos en casa, con 12 goles a favor y 3 en contra. El Águilas ha sumado 6 de 21 fuera, con 6 goles a favor y 12 en contra.</p><p>El Águilas llega tras dos derrotas seguidas, 0-2 ante el Europa y 2-4 en Jaén; el Zaragoza suma 11 puntos en los últimos cinco partidos de liga. Son catorce jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 14. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "rival": "CDA Águilas FC",
+    "hora": "20:30",
+    "estadio": "Ibercaja Estadio",
+    "competicion": "Primera Federación · Jornada 15",
+    "fuente_partido": "https://www.fotmob.com/es/matches/real-zaragoza-vs-cda-aguilas-fc/iy2gqey",
+    "estados_previa": {
+      "confirmado": "El partido se juega el lunes 7 de diciembre a las 20:30 en el Ibercaja Estadio.",
+      "pendiente": "Las convocatorias y los onces.",
+      "despues": "Se revisará si el Zaragoza mantuvo su racha en casa ante el Águilas."
+    },
+    "imagen_social": "assets/compartir/previa-real-zaragoza-aguilas-j15-social.jpg",
+    "ancho_social": 1200,
+    "alto_social": 675
+  },
+  {
     "pagina": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
     "alias": [],
     "fecha_partido": "2026-12-03",
@@ -56,9 +90,7 @@
   {
     "jornada": 14,
     "pagina": "proyectos/real-zaragoza/previa-jornada-14.html",
-    "alias": [
-      "proyectos/real-zaragoza/previa.html"
-    ],
+    "alias": [],
     "fecha_partido": "2026-11-28",
     "fecha_publicacion": "2026-11-26",
     "fecha_actualizacion": "2026-11-28",
