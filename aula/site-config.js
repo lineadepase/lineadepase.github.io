@@ -1,0 +1,1 @@
+(function(root){root.SITE_CONFIG={name:'Línea de Pase',owner:'Ángel Marqueta Alonso',email:'contacto@lineadepase.com',siteUrl:'https://lineadepase.com/aula/',version:'10.0.0',status:'beta pública de demostración'};})(window);
