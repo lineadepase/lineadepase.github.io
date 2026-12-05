@@ -148,3 +148,4 @@
 102;Estadísticas;La ficha del club muestra todas las estadísticas a cero y ni ella ni las crónicas dan tiros, posesión ni público;Sin estadísticas: se dejan vacías
 102;Tarjetas;"Solo amonestados del Burgos (Karrikaburu 24', Galdames 72-73'); ninguna al Zaragoza";Sin tarjetas del Zaragoza
 102;Portero;"La ficha del club dorsaliza a Anartz Peña (13) y a Tobajas (31) y el orden de la lista pone a Tobajas primero; las crónicas dan a Anartz de portero y a Tobajas en ataque";"Se apunta a Anartz Peña de titular (portero según las crónicas); la ficha no etiqueta posiciones"
+15;Grupo 2;J15 en curso: Villarreal B 0-0 Alcorcón (vie 4-12) según futbolme y la crónica de VAVEL (5-12). Sofascore responde 403 y no hay estadísticas ni descarga de FlashScore para la J15;"Añadido a grupo2_resultados.csv; grupo2_partidos.csv y la clasificación tras la J15 quedan pendientes de que termine la jornada (lunes 7-12)"
