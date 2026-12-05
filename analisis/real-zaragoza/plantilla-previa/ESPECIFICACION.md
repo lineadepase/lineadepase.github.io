@@ -51,6 +51,19 @@ python analisis/real-zaragoza/codigo/plantilla_previa.py analisis/real-zaragoza/
 python analisis/real-zaragoza/codigo/plantilla_previa.py ... --prueba
 ```
 
+## Publicar la página web (obligatorio)
+
+La imagen sola no basta: la página `proyectos/real-zaragoza/previa-jornada-N.html` tiene que pasar por los generadores del sitio antes de subirla a `main`:
+
+```bash
+python herramientas/previas.py
+python herramientas/actualizar_seo.py
+```
+
+Así recibe canonical, Open Graph y tarjeta de X con su imagen social (`assets/compartir/...-social.jpg`), las versiones de caché vigentes y el bloque de exploración. Antes de dar la previa por publicada, compara su estructura con la de la jornada anterior (`<meta property="og:image"` y `<!-- exploracion -->` presentes) y comprueba en lineadepase.com que la página carga con ellos. Las redes se programan después, cuando la web ya está publicada.
+
+Antecedente: la previa de la J15 (Águilas) se publicó sin este paso y salió sin imagen al compartir el enlace; se corrigió el 5/12/2026.
+
 ## Reglas añadidas (29/11/2026, prueba con el Castilla)
 
 - Cada skyline ocupa siempre **su mitad** (local a la izquierda, visitante a la derecha), aunque falte el del rival.
