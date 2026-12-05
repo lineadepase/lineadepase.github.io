@@ -1,10 +1,9 @@
-# Propuestas siguientes para Línea de Pase
+# Próximas mejoras propuestas
 
-Las mejoras solicitadas de ruta breve, calibración e historia de scouting están implementadas. Las propuestas siguientes se centran en validar y mantener lo construido:
+El registro de correcciones, el kit de piloto y el protocolo solicitados están preparados. Las próximas mejoras se apoyan en observaciones reales:
 
-1. **Piloto editorial con lectores.** Registrar qué ideas explican correctamente y qué palabras confunden. Publicar una nota metodológica con los cambios que surgieron del piloto, sin datos personales ni notas inventadas de comprensión.
-2. **Registro de correcciones y versiones.** Mostrar cuándo cambió una explicación o un ejemplo y por qué, distinguiendo correcciones conceptuales de cambios de diseño.
-3. **Primer protocolo de investigación real autorizado.** Elegir una pregunta pequeña, asegurar datos y derechos y fijar referencia y examen antes de mirar resultados. El cuaderno puede publicar también resultados negativos.
-4. **Sesión divulgativa a partir del guion.** Tras revisarlo con lectores, ensayar y producir una charla o pieza breve accesible, con transcripción/subtítulos y permisos del material añadido.
+1. Corregir las dos o tres ideas que peor entiendan los lectores y publicar qué cambió y por qué.
+2. Incorporar una prueba breve antes y después de leer, con preguntas equivalentes y revisión humana; informar el tamaño y sesgo de la muestra.
+3. Cuando existan datos autorizados y una evaluación ejecutada, publicar una ficha reproducible del estudio con resultados negativos y limitaciones incluidos.
 
-Estas propuestas no son funciones ya terminadas ni acreditan que se haya hecho una investigación real. La prioridad de lanzamiento está en LISTA_PUBLICACION.md.
+La prioridad inmediata es completar el piloto, revisar la rama y verificar la publicación real. No se presenta ninguna de estas propuestas como eficacia educativa o deportiva ya demostrada.

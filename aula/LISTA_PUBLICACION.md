@@ -1,45 +1,36 @@
-# Revisión y publicación de Línea de Pase
+# Estado de cierre — Línea de Pase
 
-Entrega 9.0.0 · 5 de diciembre de 2026 · Ángel Marqueta Alonso · contacto@lineadepase.com.
+Entrega 10.0.0 · 5 de diciembre de 2026.
 
-## Dictamen
+## Lo terminado
 
-**Publicable como divulgación:** preparada técnicamente como candidata a beta del aula. Contiene explicaciones con fuentes, ejercicios ficticios reproducibles y pruebas documentadas. La revisión de comprensión y la integración pública siguen pendientes.
+- Registro público de correcciones, con cambios de presentación y ampliaciones diferenciados.
+- Piloto preparado: guía de sesión, CSV sin participantes y resumen que separa revisión de autor y lectores ajenos. El titular se ha ofrecido a probarlo; las respuestas aún están pendientes de evaluación.
+- Protocolo real preparado como borrador: pregunta, población, ventanas futuras, referencia, modelo candidato, métricas, incertidumbre y criterio para afirmar mejora. No hay fuente autorizada incorporada ni resultados.
+- Repositorio y base identificados: lineadepase/lineadepase.github.io, main 4078b6b1e9ef50fb12729c67d9e1cfb004a653b4. Su portada coincide con la web publicada en la comprobación realizada.
+- Copia aislada y rama codex/aula-ml-20261205 con el aula, enlace de entrada, privacidad y sitemap. La copia de desarrollo con otros cambios se conserva intacta.
+- Auditores del repositorio ejecutados: enlaces/anclas/alt/IDs, canónicas/sitemap, imágenes y accesibilidad estática. Se corrigió el nombre accesible de un selector de sesión.
+- Navegación de la integración real comprobada en 1280/390 px; registro de correcciones con axe sin infracciones en las reglas seleccionadas. No es una certificación completa.
 
-**Estado profesional:** la implementación y la entrega tienen estructura editorial y técnica revisable. No se da por cerrado un lanzamiento profesional verificado hasta completar las revisiones humanas y del entorno final. No es un predictor profesional validado de rendimiento, táctica o fichajes.
+## ¿Ya es publicable y profesional?
 
-**Estado de Internet:** lineadepase.com ya está en línea. El nuevo módulo propuesto en /aula/ no está publicado; la comprobación de esa ruta devolvió 404. No se ha modificado la web, el repositorio de publicación, DNS, Cloudflare ni su aviso de privacidad.
+**Como beta divulgativa:** la implementación y la incorporación al sitio están preparadas para revisión y publicación controlada. **No está publicada en /aula/** y no se da por terminado un lanzamiento profesional verificado.
 
-## Completado en esta entrega
+**Como investigación o predictor deportivo profesional:** no. El protocolo no se ha ejecutado y los ejercicios no acreditan rendimiento real. Un resultado negativo del estudio futuro también podrá publicarse como tal, sin presentarlo como mejora.
 
-- Ruta breve de cinco ideas, con tiempo orientativo explícitamente no medido.
-- Calibración de probabilidades: mismos cien casos inventados, comparación gráfica/tabular y diferencia respecto al acierto binario.
-- Historia de scouting con contexto y observaciones narradas, cuatro decisiones y comentarios sin recomendación real de contratación.
-- Nueva ruta comprobada en Edge y Firefox, incluida lectura sin JavaScript, foco, reinicio, anchuras e impresión (desplegar/restaurar contenido).
-- Nuevas actividades comprobadas en tablet física TCL/Chrome, en orientación vertical, mediante selección programática y eventos táctiles. La prueba se pausó al detectar uso simultáneo y se repitió cuando el usuario liberó el dispositivo.
-- Revisión HTTP de la web real, ruta propuesta, canónicas y paquete de incorporación por carpeta.
-- Simulación local de /aula/ con las cuatro páginas y encabezados limitados a esa ruta, conservando una portada de prueba independiente. No equivale a integración en producción.
+## Lo que falta exactamente
 
-Las pruebas de las funciones conservadas y su alcance anterior siguen documentadas en la entrega 8.0.0. EVIDENCIAS identifica las ejecuciones realmente realizadas en esta entrega.
-
-## Qué falta y qué hay que hacer
-
-| Estado | Revisión | Acción concreta |
+| Pendiente | Qué hacer | Qué permite cerrarlo |
 |---|---|---|
-| Pendiente | Precisión y comprensión humanas | Revisión de un especialista y piloto con aficionados siguiendo evaluacion_usuarios.md. Registrar interpretaciones erróneas y corregirlas; no sustituirlo por el cuestionario automático. |
-| Parcial | Dispositivos y accesibilidad | Tablet vertical y navegadores de escritorio comprobados en los recorridos descritos. Completar Safari/iOS, lector de pantalla, zoom manual, impresión/PDF, selector nativo/descargas/vídeos de Android y orientación horizontal. |
-| Preparado, no aplicado | Integración en la web | Confirmar repositorio/rama/flujo de publicación actuales; revisar el ZIP de integración; incorporar aula/ y el enlace de navegación sin reemplazar la portada. |
-| Pendiente | Encabezados y caché del alojamiento | Confirmar configuración real detrás de Cloudflare. Aplicar una regla limitada a /aula/, comprobar MIME/HTTPS/encabezados y revisar caché. No asumir que GitHub Pages interprete `_headers`. |
-| Pendiente | Privacidad y contacto | Contrastar registros/servicios globales y el aviso existente. Comprobar recepción efectiva del correo, derechos de código/marca y materiales. La carpeta no aísla almacenamiento del mismo origen. |
-| Pendiente | Publicación y aceptación final | Decidir expresamente publicar la entrega concreta, desplegar por el flujo confirmado y probar las cuatro URL desde Internet. Guardar versión/hashes y ensayar la reversión del cambio de incorporación. |
+| Revisión del titular | Responder las preguntas de comprensión y anotar dudas/bloqueos reales. | Informe de respuestas y correcciones; se identifica como revisión de autor. |
+| Lectores externos y especialista | Ejecutar el piloto y revisar precisión con personas ajenas a la creación. | Observaciones reales y cambios documentados; no puntuaciones inventadas ni aprobación automática. |
+| QA manual restante | Safari/iOS, lector de pantalla, zoom manual, impresión/PDF, selector nativo/descargas/vídeos en Android y horizontal. | Recorridos, dispositivos y resultados registrados. Las pruebas previas de tablet vertical siguen con su alcance documentado. |
+| Encabezados y servicios de Cloudflare | Revisar/aplicar la regla limitada a /aula/, privacidad y caché en la configuración real; comprobar correo y derechos del material. | Respuestas HTTP y aviso que coincidan con el servicio real. No se ha accedido al panel ni cambiado reglas. |
+| Publicación | Revisar la rama/PR, decidir la fusión y publicar por el flujo real; volver a comprobar la base si main cambia. | /aula/ y sus cinco páginas accesibles desde Internet, controles/enlaces/descargas y reversión comprobados. |
+| Investigación real | Identificar fuente/versión, permisos, calidad y revisor; confirmar protocolo antes de abrir el examen. | Documentación y datos válidos. El comprobador actual marca cuatro campos pendientes y no ejecuta entrenamiento. |
 
-## Orden de cierre
+## Revisión de código e integración
 
-1. Revisar la entrega y los resultados con personas, y completar QA manual relevante.
-2. Confirmar el proyecto realmente publicado y revisar INTEGRACION.md del ZIP de integración. Las cabeceras públicas sugieren GitHub Pages detrás de Cloudflare, pero no identifican cuenta o repositorio ni acreditan acceso.
-3. Incorporar el contenido de aula/ y los ajustes revisados. Añadir canónicas al sitemap solo al publicar; los archivos suministrados son fragmentos, no reemplazos de la web existente.
-4. Después de la decisión expresa de publicación, desplegar y aceptar desde https://lineadepase.com/aula/. No dar por cerrado el lanzamiento por superar una prueba local.
+Revisa la comparación: https://github.com/lineadepase/lineadepase.github.io/compare/main...codex/aula-ml-20261205 . Comprueba que solo se incorporan aula/, navegación, apartado de privacidad y cinco URLs del sitemap. No se deben incluir otros cambios de la copia de desarrollo ni sustituirla.
 
-## Para investigar fútbol real
-
-Se necesitan datos autorizados, pregunta y población definidas, revisión de calidad, protocolo temporal previo, referencia sencilla, incertidumbre y revisión profesional. No se han ejecutado esos estudios. Ninguna de las simulaciones demuestra utilidad deportiva real ni sustituye permisos de fuentes ajenas.
+La decisión de publicar debe referirse a esta entrega concreta y a la configuración revisada. No basta con copiar `_headers` a GitHub Pages; el plan de Cloudflare y la aceptación en la URL real están en el documento de integración.

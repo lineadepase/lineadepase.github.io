@@ -1,6 +1,6 @@
 # Línea de Pase — aula de machine learning
 
-Entrega técnica 9.0.0, del 5 de diciembre de 2026. La marca pública es Línea de Pase. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.0.0, del 5 de diciembre de 2026. La marca pública es Línea de Pase. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
 ## Abrir e integrar
 
@@ -8,9 +8,16 @@ Abre index.html del ZIP autónomo para revisar la guía. recorrido.html contiene
 
 Destino propuesto confirmado con el usuario: https://lineadepase.com/aula/. La ruta no está publicada; devolvía 404 al revisarla. Las canónicas están preparadas para ese destino. El sitio principal sí está en línea y no se ha modificado.
 
-Para incorporarlo, usa Linea_de_Pase_Integracion_Aula.zip: contiene una carpeta aula/ y referencias separadas de configuración. No reemplaza la portada, CNAME ni sitemap existentes. Lee INTEGRACION.md del ZIP de integración y confirma el repositorio y flujo realmente publicados antes de aplicar cambios. Si eliges otra ruta, actualiza canónicas y siteUrl.
+Para incorporarlo, usa Linea_de_Pase_Integracion_Aula.zip: contiene una carpeta aula/ y referencias separadas de configuración. No reemplaza la portada, CNAME ni sitemap existentes. Lee INTEGRACION.md del ZIP de integración y revisa la rama codex/aula-ml-20261205 del repositorio lineadepase/lineadepase.github.io antes de fusionar. Si eliges otra ruta, actualiza canónicas y siteUrl.
 
 ## Novedades de esta entrega
+
+- Registro público de correcciones y versiones.
+- Kit de piloto con formulario vacío y resumen local que separa autor y lectores externos.
+- Protocolo de investigación preparado, sin datos ni estudio ejecutado.
+- Integración aplicada en una copia aislada de main y subida a codex/aula-ml-20261205; main y producción no se han modificado.
+
+## Contenido conservado
 
 - Ruta orientativa de cinco minutos con cinco ideas y enlaces de profundización. No se ha cronometrado con lectores.
 - Calibración visual sobre los mismos cien tiros inventados: ambas variantes tienen 74 aciertos al umbral 50 %, pero distinta coincidencia entre probabilidades y frecuencias. El ejemplo se diseñó para enseñar; no entrena ni valida un calibrador real.
