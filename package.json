@@ -1,0 +1,7 @@
+{
+  "name": "lineadepase-static-preview",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "cf:check": "wrangler deploy --dry-run" },
+  "devDependencies": { "wrangler": "4.171.0" }
+}
