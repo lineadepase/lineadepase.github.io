@@ -538,7 +538,7 @@ def generar(p, salida, prueba=False, registro=None, navegador=None, estilo="noch
         control.anotar("en-juego-al-dia", al_dia or prueba,
                        "" if al_dia else f"la clasificación es tras la J{tras}; «en juego» necesita la de la J{jornada - 1}: genera la previa la semana del partido")
         if al_dia:
-            datos["en_juego"] = dp.en_juego(tabla)
+            datos["en_juego"] = dp.en_juego(tabla, tras)
     dias = cuenta_atras(p)
     control.anotar("historia-a-tiempo", dias >= 0, "" if dias >= 0 else "el partido ya se jugó: no hay cuenta atrás")
     salida = Path(salida)
