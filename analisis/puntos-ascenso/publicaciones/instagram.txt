@@ -1,0 +1,11 @@
+¿Cuántos puntos cuesta subir desde Primera Federación?
+
+Cinco temporadas, 10 grupos y una pregunta. El campeón de grupo sumó entre 65 y 82 puntos (mediana, 73); el 5.º, entre 58 y 64. Tras la jornada 14, 3 de 10 líderes acabaron campeones.
+
+Desliza para ver los listones, cuántos grupos habría ganado cada total de puntos, qué pasa con los líderes a mitad de curso y qué pide eso al Real Zaragoza. Para igualar al campeón mediano, el Real Zaragoza necesitaría 1,75 puntos por partido en los 24 que le quedan; su ritmo actual es de 2,21.
+
+Estudio completo, código y datos: enlace en la bio.
+
+Datos: Wikipedia (CC BY-SA 4.0).
+
+#PrimeraFederacion #AnaliticaDeportiva #DatosYFutbol #LineaDePase
