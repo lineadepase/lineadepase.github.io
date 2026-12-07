@@ -1,33 +1,34 @@
 {
-  "partido_id": 14,
-  "estadio": "Estadio Santo Domingo",
+  "partido_id": 15,
+  "estadio": "Ibercaja Estadio",
   "verificacion": {
     "estado": "finalizado",
     "fuentes": [
-      {"url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038", "marcador": "1-1", "consultado": "2026-11-28"},
-      {"url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/empate-alcorcon-real-zaragoza/20261128205829163805.html", "marcador": "1-1", "consultado": "2026-11-28"}
+      {"url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/aqui-ahora-real-zaragoza-aguilas-lider/20261207222637164304.html", "marcador": "1-0", "consultado": "2026-12-07"},
+      {"url": "https://www.elperiodicodeceuta.es/resultados-primera-federacion-grupo-2-jornada-15-2026-27/", "marcador": "1-0", "consultado": "2026-12-07"},
+      {"url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/", "marcador": "1-0", "consultado": "2026-12-07"}
     ]
   },
-  "titular": "Un punto desde los once metros",
-  "subtitulo": "Aparicio y Pau Sans marcaron de penalti antes del descanso y Westerveld detuvo otro al inicio de la segunda parte",
+  "titular": "Un gol en el minuto 8 basta para el líder",
+  "subtitulo": "Diego González remató en el segundo palo un córner de Escudero y el Zaragoza amplió a seis puntos su ventaja sobre el Villarreal B y el Cartagena",
   "destacados": [
     {
-      "cifra": "31",
-      "texto": "puntos en catorce jornadas: nueve victorias, cuatro empates y una derrota"
+      "cifra": "34",
+      "texto": "puntos en quince jornadas: diez victorias, cuatro empates y una derrota"
     },
     {
-      "cifra": "15 de 24",
-      "texto": "puntos fuera de casa, con 16 goles a favor y 10 en contra"
+      "cifra": "19 de 21",
+      "texto": "puntos en casa, con 13 goles a favor, 3 en contra y cinco porterías a cero en el Ibercaja Estadio"
     },
     {
-      "cifra": "4-10",
-      "texto": "tiros según la ficha del club, con 4 a puerta por 3 del Alcorcón"
+      "cifra": "+6",
+      "texto": "puntos sobre el Villarreal B y el Cartagena, ambos con 28 tras la jornada"
     },
     {
-      "cifra": "3",
-      "texto": "goles de Pau Sans en liga; dos de ellos, de penalti"
+      "cifra": "9",
+      "texto": "porterías a cero en quince partidos de liga"
     }
   ],
-  "nota_estadisticas": "Tiros y posesión de la ficha del club, que no desglosa todos los tiros. Sin xG publicado para este partido.",
-  "fuentes": "Datos: ficha del club, FotMob, Aragón Digital y Sport Aragón"
+  "nota_estadisticas": "Sin posesión ni tiros publicados para este partido en las fuentes consultadas. Clasificación del grupo calculada con los diez resultados de la J15.",
+  "fuentes": "Datos: Sport Aragón, Eco de Zaragoza, Aragón Play, El Periódico de Ceuta y futbolme"
 }

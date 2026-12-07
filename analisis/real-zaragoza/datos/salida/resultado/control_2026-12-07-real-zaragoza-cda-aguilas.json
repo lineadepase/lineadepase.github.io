@@ -11,7 +11,7 @@
   "vertical": "/home/claude/lineadepase.github.io/analisis/real-zaragoza/datos/salida/resultado/resultado_1_portada.png",
   "textos": "/home/claude/lineadepase.github.io/analisis/real-zaragoza/datos/salida/resultado/textos_2026-12-07-real-zaragoza-cda-aguilas.json"
  },
- "generado": "2026-12-07T23:33+01:00",
+ "generado": "2026-12-08T00:10+01:00",
  "comprobaciones": [
   {
    "id": "datos-completos",
@@ -66,7 +66,7 @@
   {
    "id": "coincide-con-la-web",
    "ok": true,
-   "detalle": "sin ficha de liga para esta fecha (copa o partido aún no incorporado)"
+   "detalle": "marcador y goleadores coinciden con jornada-15.html"
   },
   {
    "id": "colores-local",
