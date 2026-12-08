@@ -1,0 +1,38 @@
+{
+ "fecha": "2026-12-07",
+ "competicion": "Primera Federación",
+ "fase": "Jornada 15",
+ "local": "Real Zaragoza",
+ "visitante": "CDA Águilas FC",
+ "goles_local": 1,
+ "goles_visitante": 0,
+ "estadio": "Ibercaja Estadio",
+ "estado": "finalizado",
+ "fuentes": [
+  {
+   "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/aqui-ahora-real-zaragoza-aguilas-lider/20261207222637164304.html",
+   "marcador": "1-0",
+   "consultado": "2026-12-07"
+  },
+  {
+   "url": "https://www.elperiodicodeceuta.es/resultados-primera-federacion-grupo-2-jornada-15-2026-27/",
+   "marcador": "1-0",
+   "consultado": "2026-12-07"
+  },
+  {
+   "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/",
+   "marcador": "1-0",
+   "consultado": "2026-12-07"
+  }
+ ],
+ "goles": [
+  {
+   "equipo": "local",
+   "jugador": "Diego González",
+   "minuto": "8",
+   "penalti": false,
+   "propia": false
+  }
+ ],
+ "rojas": []
+}
