@@ -58,10 +58,10 @@ jobs:
       - name: Instalar dependencias de navegador
         working-directory: aula/pruebas/navegador
         run: npm ci
-      - name: Instalar Chromium y dependencias del sistema
+      - name: Instalar Chromium, Firefox, WebKit y dependencias del sistema
         working-directory: aula/pruebas/navegador
-        run: npx playwright install --with-deps chromium
-      - name: Probar escritorio y móvil emulado
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Probar Chromium, Firefox y WebKit
         working-directory: aula/pruebas/navegador
         run: npm test
   produccion:

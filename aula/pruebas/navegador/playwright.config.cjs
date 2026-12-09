@@ -22,6 +22,14 @@ module.exports = defineConfig({
       name: "movil-pixel-chromium",
       use: { ...devices["Pixel 7"] },
     },
+    {
+      name: "escritorio-firefox",
+      use: { browserName: "firefox", viewport: { width: 1365, height: 900 } },
+    },
+    {
+      name: "escritorio-webkit",
+      use: { browserName: "webkit", viewport: { width: 1365, height: 900 } },
+    },
   ],
   webServer: {
     command: "node server.cjs",
