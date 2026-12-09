@@ -1,6 +1,6 @@
 # Revisión de publicación — Línea de Pase
 
-Entrega 10.14.0 · 9 de diciembre de 2026.
+Entrega 10.15.0 · 9 de diciembre de 2026.
 
 ## Incorporado
 
@@ -22,6 +22,8 @@ Entrega 10.14.0 · 9 de diciembre de 2026.
 - Se corrigieron cargas repetidas de los recursos de compartir y navegación en las ocho páginas del aula.
 - Ficha pública del modelo con procedencia sintética, método, división de la muestra, métricas reproducibles y límites de interpretación.
 - Los errores del laboratorio reciben una explicación directa y un enlace a la ficha metodológica.
+- Pruebas de regresión para equilibrio por posición, repetibilidad, métricas, predicciones finitas, cobertura y enlaces/documentos esenciales.
+- El flujo de integración continua cubre páginas y documentación del aula además del modelo y el laboratorio.
 
 ## Límites aún vigentes
 
