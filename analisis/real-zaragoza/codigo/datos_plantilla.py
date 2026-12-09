@@ -178,9 +178,11 @@ def jugador_a_seguir():
             "texto": f"{f['jugador']} · {g} gol{'es' if g != 1 else ''} y {a} asistencia{'s' if a != 1 else ''}"}
 
 
-def en_juego(tabla):
+def en_juego(tabla, tras=None):
     """Qué supone cada resultado para el Zaragoza, con la clasificación vigente.
-    Devuelve el texto «Si gana: X pts (+N sobre el 2.º)» o None."""
+    Devuelve el texto «Si gana: X pts (+N sobre el 2.º tras la JN)» o None.
+    Con `tras`, la referencia nombra la jornada de la clasificación: otros
+    partidos de la misma jornada pueden jugarse antes y dejar desfasado «actual»."""
     if not tabla:
         return None
     tabla = sorted(tabla, key=lambda f: int(f["posicion"]))
@@ -193,7 +195,8 @@ def en_juego(tabla):
     def ventaja(puntos):
         d = puntos - po
         return f"+{d}" if d > 0 else str(d)
-    rol = "sobre el 2.º actual" if tabla[0]["equipo"] == ZARAGOZA else "respecto al líder"
+    corte = f"tras la J{tras}" if tras else "actual"
+    rol = f"sobre el 2.º {corte}" if tabla[0]["equipo"] == ZARAGOZA else f"respecto al líder {corte}"
     return (f"Si gana: {pz + 3} pts ({ventaja(pz + 3)} {rol}) · "
             f"si empata: {pz + 1} ({ventaja(pz + 1)}) · si pierde: {pz} ({ventaja(pz)})")
 

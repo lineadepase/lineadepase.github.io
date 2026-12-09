@@ -7,17 +7,17 @@
     ],
     "fecha_partido": "2026-12-07",
     "fecha_publicacion": "2026-12-04",
-    "fecha_actualizacion": "2026-12-04",
-    "titulo": "Real Zaragoza – CDA Águilas FC",
-    "etiqueta": "Primera Federación · J15 · 7 de diciembre",
-    "resumen": "El líder, con 31 puntos y 16 de 18 en casa, recibe a un Águilas decimoséptimo con 12 que ha sumado 6 de 21 fuera.",
+    "fecha_actualizacion": "2026-12-08",
+    "titulo": "Real Zaragoza 1–0 CDA Águilas FC: un córner en el minuto 8 y seis puntos de ventaja",
+    "etiqueta": "Primera Federación · J15 · Resultado final",
+    "resumen": "Diego González empujó en el minuto 8 un córner raso de Escudero que tocó Terrer. El Zaragoza suma 34 puntos, 19 de 21 en casa, y saca seis al Villarreal B y al Cartagena.",
     "pregunta_abierta": "¿Mantendrá el Zaragoza su fuerza en casa ante un Águilas que llega de dos derrotas?",
     "fuera_de_plano": "El balance por sede reúne seis partidos del Zaragoza en casa y siete salidas del Águilas. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
-    "imagen": "proyectos/real-zaragoza/graficos/previa/previa-real-zaragoza-aguilas-j15.webp",
-    "ancho": 1920,
-    "alto": 1080,
-    "alt": "Cartel de la previa: fecha y hora del partido, los escudos del Real Zaragoza y del CDA Águilas FC frente a frente, los skylines de Zaragoza y Águilas y un panel con clasificación, últimos cinco resultados y goles de cada equipo.",
-    "pie": "Imagen de la previa de Línea de pase.",
+    "imagen": "proyectos/real-zaragoza/graficos/jornada-15/resultado-zaragoza-aguilas.webp",
+    "ancho": 1672,
+    "alto": 941,
+    "alt": "Imagen del resultado: medallón azul y blanco con los escudos del Real Zaragoza y del CDA Águilas FC a los lados de un balón, el marcador 1-0, el Ibercaja Estadio arriba, el gol de González en el minuto 8 y la franja «07/12/2026 · Primera Federación · Jornada 15».",
+    "pie": "Imagen del resultado de Línea de pase.",
     "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j15\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j15\">El líder recibe a un Águilas que suma poco fuera</h2><p>El Real Zaragoza llega a la jornada 15 como líder, con 31 puntos tras el 1-1 en Alcorcón y cuatro de ventaja sobre el Villarreal B. El CDA Águilas FC es decimoséptimo con 12 puntos: dos victorias, seis empates y seis derrotas, con 13 goles a favor y 22 en contra.</p><p>La sede marca el contraste. El Zaragoza ha sumado 16 de 18 puntos en casa, con 12 goles a favor y 3 en contra. El Águilas ha sumado 6 de 21 fuera, con 6 goles a favor y 12 en contra.</p><p>El Águilas llega tras dos derrotas seguidas, 0-2 ante el Europa y 2-4 en Jaén; el Zaragoza suma 11 puntos en los últimos cinco partidos de liga. Son catorce jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 14. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
     "rival": "CDA Águilas FC",
     "hora": "20:30",
@@ -25,13 +25,46 @@
     "competicion": "Primera Federación · Jornada 15",
     "fuente_partido": "https://www.fotmob.com/es/matches/real-zaragoza-vs-cda-aguilas-fc/iy2gqey",
     "estados_previa": {
-      "confirmado": "El partido se juega el lunes 7 de diciembre a las 20:30 en el Ibercaja Estadio.",
-      "pendiente": "Las convocatorias y los onces.",
-      "despues": "Se revisará si el Zaragoza mantuvo su racha en casa ante el Águilas."
+      "confirmado": "El Real Zaragoza ganó 1–0 al CDA Águilas FC en el Ibercaja Estadio.",
+      "pendiente": "No hay una fuente contrastada de posesión, tiros ni xG de este partido.",
+      "despues": "El Zaragoza suma 19 de 21 puntos en casa, con cinco porterías a cero en el Ibercaja Estadio."
     },
     "imagen_social": "assets/compartir/previa-real-zaragoza-aguilas-j15-social.jpg",
     "ancho_social": 1200,
-    "alto_social": 675
+    "alto_social": 675,
+    "postpartido_url": "proyectos/real-zaragoza/jornada-15.html",
+    "resultado_confirmado": {
+      "marcador": "1–0",
+      "fecha_verificacion": "2026-12-08T08:05:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Sport Aragón: Aquí y ahora: el Real Zaragoza gana al Águilas y sigue líder",
+          "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/aqui-ahora-real-zaragoza-aguilas-lider/20261207222637164304.html"
+        },
+        {
+          "nombre": "Aragón Digital: El Real Zaragoza sabe ganar en los días malos (1-0)",
+          "url": "https://www.aragondigital.es/articulo/real-zaragoza/victoria-mal-dia/202612072304231026774.html"
+        }
+      ],
+      "respuesta_pregunta": "Sí. El Zaragoza ganó 1–0 y suma 19 de 21 puntos en el Ibercaja Estadio, con cinco porterías a cero en casa. El gol llegó pronto, en el minuto 8, y el Águilas tuvo su ocasión más clara en un córner que Sangalli sacó bajo palos. No hay cifras contrastadas de tiros ni xG de este partido, y siete partidos en casa son una muestra corta.",
+      "momentos_clave": [
+        {
+          "minuto": "8",
+          "marcador": "1–0",
+          "hecho": "Diego González empujó un córner raso de Escudero que había tocado Lucas Terrer."
+        },
+        {
+          "minuto": "36",
+          "marcador": "1–0",
+          "hecho": "En un córner ensayado del Águilas, Westerveld repelió el cabezazo de Josema y Sangalli sacó bajo palos el remate de José Más."
+        },
+        {
+          "minuto": "46",
+          "marcador": "1–0",
+          "hecho": "Raúl Pereira entró por Escudero al descanso; después llegaron Saidu, Espiau, Pau Sans y Cuenca."
+        }
+      ]
+    }
   },
   {
     "pagina": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",

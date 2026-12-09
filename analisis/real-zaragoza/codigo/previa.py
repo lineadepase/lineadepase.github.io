@@ -101,7 +101,8 @@ def claves(nombre_rival, sede_zgz, zaragoza, rival, clasificacion):
     ]
     goleada = rival.loc[(rival["goles_contra"] - rival["goles_favor"]).idxmax()]
     if goleada["goles_contra"] - goleada["goles_favor"] >= 3:
-        frases.append(f"Su peor resultado: {goleada['goles_favor']}-{goleada['goles_contra']} "
+        frases.append(f"El peor resultado del {escape(nombre_rival)} esta temporada: "
+                      f"{goleada['goles_favor']}-{goleada['goles_contra']} "
                       f"ante el {escape(goleada['rival'])} en la jornada {goleada['jornada']}.")
     return "".join(f"<li>{f}</li>" for f in frases)
 

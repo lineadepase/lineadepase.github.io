@@ -85,7 +85,7 @@ La imagen principal resume; el detalle completo va en la web y en las imágenes 
 
 ## Datos primero (datos_plantilla.py)
 - **Jugador a seguir**: el del Zaragoza con más goles + asistencias en liga.
-- **En juego**: puntos y ventaja con el 2.º actual si gana, empata o pierde (solo liga; se calcula con la clasificación vigente).
+- **En juego**: puntos y ventaja con el 2.º si gana, empata o pierde (solo liga; se calcula con la clasificación vigente y nombra su jornada, «tras la JN», porque otros partidos de la misma jornada pueden jugarse antes).
 - **Coincide con el calendario**: fecha y rival deben figurar en `proximos.csv`; si no, bloquea.
 - **Textos**: `textos_previa_<fecha>.json` con texto alternativo y pie (modelo, jugador a seguir, en juego, pregunta).
 - Pendiente: historias 9:16 con cuenta atrás.
