@@ -8,9 +8,15 @@ const repo = path.resolve(__dirname, "../..");
 const aula = path.join(repo, "aula");
 const paginaBase = "https://lineadepase.com/aula/";
 const htmls = fs.readdirSync(aula).filter((archivo) => archivo.endsWith(".html"));
-const checkoutEsParcial = execFileSync("git", ["config", "--bool", "core.sparseCheckout"], {
-  encoding: "utf8",
-}).trim() === "true";
+let checkoutEsParcial = false;
+try {
+  checkoutEsParcial = execFileSync("git", ["config", "--bool", "core.sparseCheckout"], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+  }).trim() === "true";
+} catch {
+  // En un checkout completo esta opción puede no estar configurada.
+}
 
 function buscarDestino(referencia, pagina) {
   const normalizada = referencia.replaceAll("&amp;", "&");
