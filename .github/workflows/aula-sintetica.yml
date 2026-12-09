@@ -4,13 +4,23 @@ on:
   push:
     paths:
       - "aula/data.js"
+      - "aula/core.js"
       - "aula/app.js"
+      - "aula/*.html"
+      - "aula/*.md"
+      - "aula/site-config.js"
+      - "aula/MANIFIESTO.json"
       - "aula/pruebas/**"
       - ".github/workflows/aula-sintetica.yml"
   pull_request:
     paths:
       - "aula/data.js"
+      - "aula/core.js"
       - "aula/app.js"
+      - "aula/*.html"
+      - "aula/*.md"
+      - "aula/site-config.js"
+      - "aula/MANIFIESTO.json"
       - "aula/pruebas/**"
       - ".github/workflows/aula-sintetica.yml"
 

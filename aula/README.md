@@ -1,6 +1,12 @@
 # Línea de Pase — aula de machine learning
 
-Entrega técnica 10.14.0, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.15.0, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+
+## Novedades de 10.15.0
+
+- Las pruebas comprueban que cada rol futbolístico tenga la misma cantidad de perfiles en ajuste y examen.
+- Se verifica la repetibilidad del conjunto sintético, la validez de las predicciones, la cobertura declarada y el cableado de los recursos públicos.
+- La integración continua ejecuta estas comprobaciones al cambiar las páginas y documentos del aula, además del código del laboratorio.
 
 ## Novedades de 10.14.0
 

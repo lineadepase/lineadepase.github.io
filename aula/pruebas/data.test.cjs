@@ -22,6 +22,16 @@ test("el examen conserva 60 perfiles fuera del ajuste", () => {
   assert.ok(ajuste.every((p) => !examen.includes(p)));
 });
 
+test("la división del ajuste y el examen conserva cada rol", () => {
+  for (const role of ["Defensa", "Centrocampista", "Extremo", "Delantero"]) {
+    const sameRole = datos.catalogs[0].players.filter((p) => p.position === role);
+    const ajuste = sameRole.filter((p) => Number(p.id.slice(-3)) % 4 !== 1);
+    const examen = sameRole.filter((p) => Number(p.id.slice(-3)) % 4 === 1);
+    assert.equal(ajuste.length, 45, `${role}: perfiles de ajuste`);
+    assert.equal(examen.length, 15, `${role}: perfiles de examen`);
+  }
+});
+
 test("el predictor solo se aplica a los perfiles sintéticos", () => {
   const perfil = datos.catalogs[0].players[1];
   const resultado = global.SCOUT_CORE.predict(perfil, datos.model);
@@ -53,10 +63,38 @@ test("el informe reproduce las métricas y la huella del modelo", () => {
   const mae = (values) => values.reduce((sum, value) => sum + Math.abs(value), 0) / values.length;
   const rmse = (values) => Math.sqrt(values.reduce((sum, value) => sum + value ** 2, 0) / values.length);
   assert.equal(datos.report.test.n, 60);
+  assert.ok(Number.isFinite(datos.report.test.mae));
+  assert.ok(Number.isFinite(datos.report.test.rmse));
+  assert.ok(Number.isFinite(datos.report.baseline.mae));
+  assert.ok(Number.isFinite(datos.report.baseline.rmse));
   assert.ok(Math.abs(datos.report.test.mae - mae(errores(false))) < 1e-10);
   assert.ok(Math.abs(datos.report.baseline.mae - mae(errores(true))) < 1e-10);
   assert.ok(Math.abs(datos.report.test.rmse - rmse(errores(false))) < 1e-10);
+  assert.equal(datos.report.coverage, 0.75);
 
   const { sha256, ...modelo } = datos.model;
   assert.equal(sha256, crypto.createHash("sha256").update(JSON.stringify(modelo)).digest("hex"));
+});
+
+test("todos los perfiles reciben una predicción finita y el examen no modifica el ajuste", () => {
+  const players = datos.catalogs[0].players;
+  const modeloAntes = JSON.stringify(datos.model);
+  for (const profile of players) {
+    const result = global.SCOUT_CORE.predict(profile, datos.model);
+    assert.ok(Number.isFinite(result.score), `${profile.id}: predicción finita`);
+  }
+  assert.equal(JSON.stringify(datos.model), modeloAntes);
+});
+
+test("los perfiles y el modelo se generan igual en ejecuciones separadas", () => {
+  const vm = require("node:vm");
+  const source = require("node:fs").readFileSync(require.resolve("../data.js"), "utf8");
+  const sandbox = {};
+  vm.runInNewContext(source, sandbox);
+  const separateData = sandbox.SCOUT_PUBLIC_DATA;
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(separateData.catalogs[0].players)),
+    datos.catalogs[0].players,
+  );
+  assert.deepEqual(JSON.parse(JSON.stringify(separateData.model)), datos.model);
 });

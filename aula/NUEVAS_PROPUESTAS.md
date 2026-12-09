@@ -1,6 +1,6 @@
 # Próximas propuestas para Línea de Pase
 
-Entrega 10.14.0 · 9 de diciembre de 2026.
+Entrega 10.15.0 · 9 de diciembre de 2026.
 
 ## Aplicado en esta versión
 
@@ -8,6 +8,8 @@ Entrega 10.14.0 · 9 de diciembre de 2026.
 - Explicación junto a los errores de qué significa la cifra, cuál es la referencia y qué límites tiene el ejemplo.
 - Versión, configuración del aula, metadatos sociales y manifiesto de integridad sincronizados.
 - Sin cambios en los créditos públicos: el sitio identifica Línea de Pase y el titular editorial declarado.
+- Pruebas automáticas de equilibrio por rol, repetibilidad, predicciones, cobertura y enlaces críticos del aula.
+- La integración continua también se activa al modificar páginas y documentos; los cambios editoriales ya no pueden saltarse las pruebas del módulo.
 
 ## Próximas mejoras recomendadas
 
