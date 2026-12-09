@@ -2,6 +2,8 @@ name: Integridad del laboratorio didáctico
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "aula/data.js"
       - "aula/core.js"
