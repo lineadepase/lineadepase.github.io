@@ -19,10 +19,15 @@ assert.equal(m.calc(sample,'posesion',{modo:'totales'}).value,50);
 assert.equal(m.reference(sample,'puntos').value,4/3);
 assert.equal(m.reference(sample,'puntos',{modo:'totales'}).value,2);
 assert.equal(m.calc([],'xg').value,null);
-assert.equal(m.official({fuente_xg:'https://flashscore.com.evil.example'}),false);
+assert.equal(m.official({fuente_xg:'https://sofascore.com.evil.example'}),false);
+const extras=[{equipo:'A',entradas_completadas:3,duelos_ganados:8,intercepciones:4,despejes:7,tiros_bloqueados:1,pases_tercio_final_completados:42,pases_filtrados_precisos:2,xa:0.4,paradas:3}];
+assert.deepEqual(m.calc(extras,'entradas'),{value:3,count:1});
+assert.deepEqual(m.calc(extras,'duelos',{modo:'totales'}),{value:8,count:1});
+assert.deepEqual(m.calc(extras,'xa'),{value:0.4,count:1});
+assert.equal(m.definitions.despejes.description.includes('presión'),true);
 for(const id of Object.keys(m.definitions)){
  const valid=rows.filter(r=>Number.isFinite(r[m.definitions[id].key]));
- if(id!=='puntos'&&id!=='xg'&&id!=='xgc'){
+ if(id!=='puntos'&&id!=='xg'&&id!=='xgc'&&valid.length){
   assert.ok(Math.abs(m.calc(rows,id).value-valid.reduce((s,r)=>s+r[m.definitions[id].key],0)/valid.length)<1e-9,id);
  }
 }

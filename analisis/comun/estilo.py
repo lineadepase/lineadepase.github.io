@@ -11,7 +11,7 @@ Uso básico:
 
     from estilo import lienzo, guardar
     fig, area = lienzo("instagram", "Título", "Subtítulo",
-                       pie="Liga F 2023/24 · Fuente: StatsBomb Open Data")
+                       pie="Fuente y fecha de corte del análisis")
     ax = fig.add_axes(area)
     ...
     guardar(fig, carpeta, "nombre")      # escribe nombre.png y nombre.svg

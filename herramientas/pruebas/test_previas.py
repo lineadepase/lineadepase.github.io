@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from previas import guardar, publicar_liga, sincronizar, ordenar, con_imagen, partido_iniciado
+from previas import guardar, publicar_liga, sincronizar, ordenar, con_imagen, partido_iniciado, portada
 
 
 class PublicacionPrevias(unittest.TestCase):
@@ -31,6 +31,59 @@ class PublicacionPrevias(unittest.TestCase):
                              'alt':f'Rival {jornada}','titulo':f'Previa {jornada}','etiqueta':'Liga','resumen':'Contexto',
                              'hora':'21:00','estadio':'Estadio de prueba','fecha_publicacion':'2026-10-26','fecha_actualizacion':'2026-10-28'})
         guardar(self.root/'datos/previas.json', json.dumps(self.entries))
+
+    def test_previa_aguilas_sincroniza_versiones_sociales_y_modelo_actual(self):
+        from preparar_previa_aguilas_j15 import ENTRY
+        root = Path(__file__).resolve().parents[2]
+        article = (root / ENTRY['pagina']).read_text(encoding='utf-8')
+        cover = root / ENTRY['imagen']
+        share = root / ENTRY['imagen_social']
+        instagram = root / ENTRY['imagen_instagram']
+        story = root / ENTRY['imagen_historia']
+        from PIL import Image
+        with Image.open(cover) as image:
+            self.assertEqual(image.size, (1920, 1080))
+            bar_pixel = image.getpixel((1400, 465))
+            self.assertLess(sum(abs(a-b) for a,b in zip(bar_pixel, (236, 238, 243))), 8)
+        with Image.open(share) as image:
+            self.assertEqual(image.size, (1200, 675))
+        with Image.open(instagram) as image:
+            self.assertEqual(image.size, (1080, 1350))
+            self.assertNotEqual(image.getpixel((540, 700)), (0, 0, 0))
+        with Image.open(story) as image:
+            self.assertEqual(image.size, (1080, 1920))
+        self.assertLess(cover.stat().st_size, 600_000)
+        self.assertIn('70 %, 18 %, 12 %', ENTRY['alt'])
+        self.assertIn('69,6 %, 18,4 % y 12,0 %', ENTRY['pie'])
+        self.assertIn('A seguir:', ENTRY['pie_redes'])
+        self.assertIn('En juego:', ENTRY['pie_redes'])
+        self.assertNotIn('PRUEBA · NO PUBLICAR', article)
+        self.assertEqual(ENTRY['hora'], '20:30')
+        self.assertIn('indican las 20:30', ENTRY['noticia_html'])
+        self.assertIn('muestran las 19:30', ENTRY['noticia_html'])
+        self.assertIn('designaciones oficiales de la RFEF', ENTRY['noticia_html'])
+        self.assertIn('rfef.es/sites/default/files/designaciones_1a_rfef_masculina', ENTRY['noticia_html'])
+        self.assertIn('designaciones oficiales de la RFEF', ENTRY['noticia_html'])
+        self.assertIn('rfef.es/sites/default/files/designaciones_1a_rfef_masculina', ENTRY['noticia_html'])
+        self.assertIn('confirma el horario en los canales oficiales', ENTRY['noticia_html'])
+        self.assertIn('Final · 1–0', article)
+        self.assertIn('jornada-15/resultado-zaragoza-aguilas.webp', article)
+        self.assertIn('archivo-previa-congelada', article)
+        self.assertIn('corte de datos: jornada 14, 28/11/2026', article)
+
+    def test_resultado_copa_usa_plantilla_y_no_deja_pendiente_el_sorteo(self):
+        root = Path(__file__).resolve().parents[2]
+        entries = json.loads((root / 'datos/previas.json').read_text(encoding='utf-8'))
+        cup = next(item for item in entries if item.get('pagina', '').endswith('previa-copa-burgos-20261203.html'))
+        self.assertTrue(cup['imagen'].endswith('real-zaragoza-burgos-copa-2026-12-03-plantilla.webp'))
+        page = (root / cup['pagina']).read_text(encoding='utf-8')
+        self.assertIn('Resultado final', page)
+        self.assertIn('Real Zaragoza 5–0 Burgos', page)
+        from linea2_actualidad import upcoming_copa
+        upcoming = upcoming_copa(root)
+        self.assertIn('FC Barcelona', upcoming)
+        self.assertIn('martes 15 de diciembre', upcoming.casefold())
+        self.assertNotIn('sorteo de esa ronda está previsto', upcoming)
 
     def publish(self, jornada):
         html = f'<head><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/previa.html"></head><main><section class="cab-proyecto"><h1>Rival {jornada}</h1></section><p>Datos {jornada}</p></main>'
@@ -64,6 +117,24 @@ class PublicacionPrevias(unittest.TestCase):
         self.assertEqual(current.count('<!-- imagen-previa -->'),1)
         self.assertIn('Datos 10',current)
 
+    def test_sincronizar_elimina_urls_repetidas_del_sitemap(self):
+        import xml.etree.ElementTree as ET
+        self.publish(10)
+        ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+        root = ET.Element(f'{{{ns}}}urlset')
+        address = 'https://lineadepase.com/' + self.entries[0]['pagina']
+        for _ in range(2):
+            item = ET.SubElement(root, f'{{{ns}}}url')
+            ET.SubElement(item, f'{{{ns}}}loc').text = address
+        ET.register_namespace('', ns)
+        ET.ElementTree(root).write(self.root/'sitemap.xml', encoding='utf-8', xml_declaration=True)
+
+        sincronizar(self.root)
+
+        locations = [node.text for node in ET.parse(self.root/'sitemap.xml').getroot().iter(f'{{{ns}}}loc')]
+        self.assertEqual(len(locations), len(set(locations)))
+        self.assertIn(address, locations)
+
     def test_sin_imagen_no_publica(self):
         (self.root/'assets/j10.webp').unlink()
         before = (self.root/'index.html').read_bytes()
@@ -76,6 +147,22 @@ class PublicacionPrevias(unittest.TestCase):
         entries=[{'fecha_partido':'2026-10-31'},{'fecha_partido':'2026-10-27'},{'fecha_partido':'2026-10-23'}]
         self.assertEqual([x['fecha_partido'] for x in ordenar(entries,'2026-10-27')],['2026-10-27','2026-10-31','2026-10-23'])
         self.assertEqual([x['fecha_partido'] for x in ordenar(entries,'2026-10-28')],['2026-10-31','2026-10-27','2026-10-23'])
+
+    def test_partido_de_hoy_se_muestra_programado_y_sin_marcador_inventado(self):
+        entry={'jornada':'Copa-2','pagina':'proyectos/real-zaragoza/previa-copa.html',
+               'fecha_partido':'2026-12-03','fecha_publicacion':'2026-12-03','titulo':'Zaragoza – Burgos',
+               'etiqueta':'Copa del Rey','resumen':'Previa con horario confirmado.','hora':'21:00',
+               'estadio':'Ibercaja Estadio','competicion':'Copa del Rey','imagen':'assets/jcopa.webp',
+               'ancho':1200,'alto':675,'alt':'Previa ilustrada'}
+        (self.root/'assets/jcopa.webp').write_bytes(b'image-fixture')
+        guardar(self.root/entry['pagina'],'<main>Previa</main>')
+        guardar(self.root/'datos/previas.json',json.dumps([entry]))
+        portada(self.root,hoy='2026-12-03')
+        home=(self.root/'index.html').read_text(encoding='utf-8')
+        self.assertIn('Hoy · 21:00',home)
+        self.assertIn('data-resultado-confirmado="false"',home)
+        self.assertNotIn('marcador-previa',home)
+        self.assertIn('calendario/previa-copa.ics',home)
 
     def test_alias_comparte_canonica_con_la_noticia_permanente(self):
         self.publish(10)
@@ -101,6 +188,31 @@ class PublicacionPrevias(unittest.TestCase):
         self.assertIn('datePublished',second)
         self.assertIn('dateModified',second)
         self.assertEqual(first,second)
+
+    def test_titulo_y_descripcion_de_ficha_se_sincronizan_desde_el_registro(self):
+        entry={'imagen':'assets/j10.webp','ancho':1200,'alto':675,'alt':'Marcador final',
+               'pagina':'proyectos/real-zaragoza/previa-copa.html','titulo':'Real Zaragoza 5–0 Burgos CF',
+               'resumen':'Saidu y Pau Sans marcaron dos goles cada uno.',
+               'fecha_partido':'2026-12-03','fecha_publicacion':'2026-12-03',
+               'fecha_actualizacion':'2026-12-04','hora':'21:00','estadio':'Ibercaja Estadio',
+               'competicion':'Copa del Rey',
+               'resultado_confirmado':{'marcador':'5–0','fecha_verificacion':'2026-12-04T10:30:00+01:00',
+                   'fuentes':[{'nombre':'Club','url':'https://club.example/resultado'}]}}
+        raw='<head><title>Previa vieja</title><meta name="description" content="Pendiente">'
+        raw+='<meta property="og:title" content="Previa vieja"><meta property="og:description" content="Pendiente">'
+        raw+='<meta property="og:image:alt" content="Previa vieja"></head>'
+        raw+='<script type="application/ld+json">'+json.dumps({'@graph':[{'@type':'Article','headline':'Previa vieja'}, {'@type':'BreadcrumbList','itemListElement':[{'name':'Previa vieja','item':'https://example.com/old'}]}]})+'</script>'
+        raw+='<main><header class="cab-proyecto"><h1>Previa vieja</h1><p class="entradilla">Pendiente</p></header></main>'
+        first=con_imagen(raw,entry)
+        second=con_imagen(first,entry)
+        self.assertEqual(first,second)
+        self.assertIn('<title>Real Zaragoza 5–0 Burgos CF · Línea de pase</title>',first)
+        self.assertIn('<h1>Real Zaragoza 5–0 Burgos CF</h1>',first)
+        self.assertIn('content="Saidu y Pau Sans marcaron dos goles cada uno."',first)
+        self.assertIn('content="Marcador final"',first)
+        self.assertIn('Resultado final: 5–0',first)
+        self.assertIn('"name": "Real Zaragoza 5–0 Burgos CF"',first)
+        self.assertNotIn('Pendiente',first)
 
     def test_centro_partido_expone_solo_datos_registrados_y_fuentes(self):
         entry={'imagen':'assets/j10.webp','ancho':1200,'alto':675,'alt':'Previa',

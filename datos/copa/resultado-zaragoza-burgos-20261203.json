@@ -1,0 +1,30 @@
+{
+  "id": "real-zaragoza-burgos-2026-12-03",
+  "estado": "finalizado",
+  "fecha": "2026-12-03",
+  "competicion": "Copa del Rey",
+  "ronda": "Segunda eliminatoria",
+  "estadio": "Ibercaja Estadio",
+  "local": {
+    "nombre": "Real Zaragoza",
+    "escudo": "assets/real-zaragoza-escudo.png"
+  },
+  "visitante": {
+    "nombre": "Burgos CF"
+  },
+  "marcador": {
+    "local": 5,
+    "visitante": 0
+  },
+  "goles": [
+    {"equipo": "local", "autor": "Yussif Saidu", "minuto": 26},
+    {"equipo": "local", "autor": "Pau Sans", "minuto": 33},
+    {"equipo": "local", "autor": "Pau Sans", "minuto": 38},
+    {"equipo": "local", "autor": "Yussif Saidu", "minuto": 54},
+    {"equipo": "local", "autor": "Edu Espiau", "minuto": 75}
+  ],
+  "fuentes": [
+    "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246",
+    "https://www.burgoscf.es/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246"
+  ]
+}

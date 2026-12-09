@@ -1,0 +1,22 @@
+/* Site-wide keyboard entry point for retained public pages. */
+.skip {
+  position: fixed;
+  z-index: 10000;
+  top: .75rem;
+  left: .75rem;
+  padding: .8rem 1rem;
+  color: #fff;
+  background: #173847;
+  border: 2px solid #fff;
+  border-radius: .35rem;
+  font: 700 1rem/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 1rem));
+}
+.skip:focus,
+.skip:focus-visible {
+  outline: 3px solid #ef7c35;
+  outline-offset: 3px;
+  transform: translateY(0);
+}
+main[id] { scroll-margin-top: 6rem; }

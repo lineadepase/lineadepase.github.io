@@ -483,7 +483,7 @@ def fuente_nombre(url):
     """Nombre legible del medio a partir de su URL."""
     nombres = {"as.com": "AS", "realzaragoza.com": "la web del Real Zaragoza", "besoccer.com": "BeSoccer",
                "elperiodicodeceuta.es": "El Periódico de Ceuta", "aupazaragoza.com": "Aupa Zaragoza", "rfef.es": "la RFEF",
-               "futbolme.com": "futbolme"}
+               "futbolme.com": "futbolme", "futpythontrader.com.br": "FutPythonTrader"}
     return next((v for k, v in nombres.items() if k in str(url)), "la fuente")
 
 
@@ -494,6 +494,18 @@ def actualidad_html():
     c = c[c.tras_jornada == j].sort_values("posicion")
     resultados = pd.read_csv(ENTRADA / "grupo2_resultados.csv")
     resultados = resultados[resultados.jornada == j]
+    fecha = pd.to_datetime(resultados.fecha).max()
+    fecha_texto = fecha.strftime("%d/%m/%Y")
+    lider = c.iloc[0]
+    zaragoza = c[c.equipo == ZARAGOZA].iloc[0]
+    goles_jornada = int(resultados.goles_local.sum() + resultados.goles_visitante.sum())
+    victorias_locales = int((resultados.goles_local > resultados.goles_visitante).sum())
+    victorias_visitantes = int((resultados.goles_local < resultados.goles_visitante).sum())
+    empates = int((resultados.goles_local == resultados.goles_visitante).sum())
+    resumen = (f"{lider.equipo} encabeza la clasificación calculada con {lider.puntos} puntos. "
+               f"El Real Zaragoza suma {zaragoza.puntos} puntos y ocupa el puesto {zaragoza.posicion}. "
+               f"La jornada dejó {goles_jornada} goles: {victorias_locales} victorias locales, "
+               f"{victorias_visitantes} visitantes y {empates} empates.")
     filas = []
     for f in c.itertuples():
         clase = ' class="propio"' if f.equipo == ZARAGOZA else ""
@@ -512,9 +524,9 @@ def actualidad_html():
     partidos = ''.join(f'<li>{e(f.local)} <strong>{f.goles_local}–{f.goles_visitante}</strong> {e(f.visitante)}</li>'
                        for f in resultados.itertuples())
     return j, f"""<section class="seccion" aria-labelledby="t-actualidad">
-    {etiqueta}
+    <p class="etiqueta">Actualizado el {fecha_texto} · Jornada {j} completa</p>
     <h2 id="t-actualidad">Resultados y clasificación tras la jornada {j}</h2>
-    {resumen}
+    <p>{resumen}</p>
     <ul>{partidos}</ul>
     <div class="tarjeta tabla" tabindex="0" role="region" aria-label="Clasificación tras la jornada {j}, desplazable"><table>
     <thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>Pts</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead>

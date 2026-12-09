@@ -45,10 +45,6 @@ def summaries():
         ('La propuesta', 'Andalucía y la Comunidad Valenciana son el punto de partida propuesto para un programa piloto de iniciación.'),
         ('El dato', 'Reúnen el 28,6 % de las mujeres de España y el 23,4 % de las licencias femeninas de fútbol.'),
         ('La lectura', 'Las tasas ayudan a elegir dónde estudiar un piloto; la demanda debe contrastarse con clubes, municipios y participantes.')]
-    items['proyectos/liga-f-xt/index.html'] = [
-        ('La conclusión', 'Graham Hansen destaca al medir el peligro que añaden los pases y las conducciones antes del tiro.'),
-        ('El dato', '0,593 xT neto por 90 minutos, con un mínimo de 900 minutos; ocho de las diez primeras juegan en el Barcelona.'),
-        ('La lectura', 'El contexto del equipo influye: dividir por 90 minutos no ajusta por posesión, posición, rival o marcador.')]
     items['proyectos/xg/index.html'] = [
         ('La idea', 'Los goles esperados estiman la calidad de los tiros, no deciden el resultado de un partido.'),
         ('El ejemplo', 'Un tiro de 0,20 xG tiene una probabilidad estimada del 20 % de acabar en gol.'),
@@ -96,16 +92,6 @@ def enrich(raw, file):
     raw = re.sub(r'(assets/mejoras\.js\?v=)[^"\s]+', r'\g<1>20261104clsfix1', raw)
     raw = re.sub(r'<meta name="grafico-contexto"[^>]*>\s*', '', raw)
     raw = re.sub(r'<!-- lamina-anual-visual -->[\s\S]*?<!-- /lamina-anual-visual -->\s*', '', raw)
-    if relative == 'proyectos/index.html':
-        atlas = ('<!-- lamina-anual-visual --><section class="lamina-anual" aria-labelledby="titulo-lamina-anual">'
-                 '<div><p class="etiqueta">Línea de pase · Edición visual 2026</p><h2 id="titulo-lamina-anual">Cuatro proyectos, cuatro formas de mirar el juego</h2>'
-                 '<p>Cifras de trabajos ya publicados; cada temporada y su corte permanecen visibles en el análisis correspondiente.</p>'
-                 '<nav class="enlaces enlaces-lamina" aria-label="Abrir proyectos y formatos visuales"><a href="real-zaragoza/">Temporada</a><a href="real-zaragoza/simulacion.html">Simulación</a><a href="liga-f-xt/">Amenaza esperada</a><a href="futbol-femenino/">Territorio</a><a href="../assets/ilustraciones/anuario-visual-2026-cuadrado.png" download>PNG cuadrado</a><a href="../assets/ilustraciones/anuario-visual-2026-vertical.png" download>PNG vertical 4:5</a><a href="../assets/ilustraciones/anuario-visual-2026-apaisado.png" download>PNG apaisado 16:9</a><a href="../assets/ilustraciones/anuario-visual-2026-impresion.pdf" download>PDF para imprimir</a><a href="../galeria-visual/">Abrir galería visual</a></nav></div>'
-                 '<figure><a href="../assets/ilustraciones/anuario-visual-2026.svg" target="_blank" rel="noopener"><img src="../assets/ilustraciones/anuario-visual-2026.svg" width="600" height="870" loading="lazy" alt="Lámina editorial 2026 con cuatro proyectos: seguimiento del Zaragoza, simulación de liga, amenaza esperada de Liga F y fútbol femenino territorial."></a>'
-                 '<figcaption><a href="../assets/ilustraciones/anuario-visual-2026.svg" download>Descargar la lámina vectorial (SVG)</a></figcaption></figure></section><!-- /lamina-anual-visual -->')
-        marker = '<div class="filtros"'
-        if marker in raw:
-            raw = raw.replace(marker, atlas + marker, 1)
     context = None
     if relative == 'index.html':
         data = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
@@ -124,8 +110,6 @@ def enrich(raw, file):
             context = 'Datos hasta '+date+' · Estadísticas de FlashScore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
     elif relative == 'proyectos/futbol-femenino/index.html':
         context = 'Fuentes: CSD, licencias 2023 y 2025; INE, población a 1 de enero de 2025. Elaboración propia.'
-    elif relative == 'proyectos/liga-f-xt/index.html':
-        context = 'Fuente: StatsBomb Open Data · Liga F 2023/24 · Modelo propio de xT. Elaboración propia.'
     if context:
         raw = raw.replace('</head>','<meta name="grafico-contexto" content="'+e(context,quote=True)+'">\n</head>',1)
     raw = re.sub(r'<!-- tres-claves -->[\s\S]*?<!-- /tres-claves -->', '', raw)
@@ -170,7 +154,7 @@ def enrich(raw, file):
     raw = re.sub(r'<!-- acceso-herramienta -->[\s\S]*?<!-- /acceso-herramienta -->', '', raw)
     if relative in ['proyectos/real-zaragoza/grupo-2.html', 'proyectos/real-zaragoza/index.html']:
         href = os.path.relpath(ROOT/'comparador/index.html', file.parent).replace('\\', '/')
-        block = '<!-- acceso-herramienta --><section class="seccion llamada-comparador" id="compara-equipos"><h2>Dos equipos, frente a frente</h2><p>Compara resultados, ocasiones generadas y concedidas, con filtros de casa y fuera y cobertura visible.</p><a class="boton lleno" href="'+href+'">Abrir el comparador del Grupo 2</a></section><!-- /acceso-herramienta -->'
+        block = '<!-- acceso-herramienta --><section class="seccion llamada-comparador" id="compara-equipos"><h2>Dos equipos, frente a frente</h2><p>Compara resultados y ocasiones, y explora acciones defensivas y progresión colectiva, con filtros de sede, periodo y cobertura.</p><a class="boton lleno" href="'+href+'">Abrir el comparador del Grupo 2</a></section><!-- /acceso-herramienta -->'
         raw = raw.replace('<!-- /tres-claves -->', '<!-- /tres-claves -->'+block, 1) if '<!-- /tres-claves -->' in raw else raw.replace('</main>',block+'</main>',1)
     raw = re.sub(r'<!-- seleccion-profesional -->[\s\S]*?<!-- /seleccion-profesional -->', '', raw)
     if relative in ['proyectos/index.html', 'sobre-mi/index.html']:
@@ -191,11 +175,10 @@ def enrich(raw, file):
 
 def generate_comparator(page):
     rows = read_csv('analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv')
-    fields = ['jornada', 'fecha', 'equipo', 'rival', 'sede', 'goles_favor', 'goles_contra', 'xg', 'xg_rival', 'ocasiones_claras', 'ocasiones_claras_rival', 'tiros', 'posesion_pct', 'fuente_url', 'fuente_xg']
-    numeric = set(fields) - {'fecha', 'equipo', 'rival', 'sede', 'fuente_url', 'fuente_xg'}
-    records = [{key: (float(row[key]) if row[key] else None) if key in numeric else row[key] for key in fields} for row in rows]
-    assert len({(r['equipo'], r['jornada']) for r in records}) == len(records)
-    data = {'jornada': int(max(r['jornada'] for r in records)), 'fecha': max(r['fecha'] for r in records), 'partidos': records}
+    stored_path = ROOT/'datos/comparador-grupo2.json'
+    previous = json.loads(stored_path.read_text(encoding='utf-8')) if stored_path.exists() else None
+    data = comparator_payload(rows, previous)
+    records = data['partidos']
     from cortes import nota_corte_grupo
     seguimiento = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
     corte = nota_corte_grupo(data['jornada'], data['fecha'], seguimiento['jornada'], seguimiento['corte'])
@@ -204,13 +187,51 @@ def generate_comparator(page):
     controls = '<div class="archivo-controles" id="controles-comparador" hidden>'
     for key, label, selected in [('a', 'Primer equipo', 'Real Zaragoza'), ('b', 'Segundo equipo', 'Villarreal B')]:
         controls += '<label for="equipo-' + key + '">' + label + '<select id="equipo-' + key + '">' + ''.join('<option' + (' selected' if team == selected else '') + '>' + e(team) + '</option>' for team in teams) + '</select></label>'
-    controls += '<label for="sede-comparador">Dónde juega<select id="sede-comparador"><option value="">Casa y fuera</option><option>Casa</option><option>Fuera</option></select></label><label for="fuentes-comparador">Fuente de xG<select id="fuentes-comparador"><option value="principal">Solo FlashScore</option><option value="todas">Todas las fuentes documentadas</option></select></label><label for="modo-comparador">Mostrar<select id="modo-comparador"><option value="promedio">Por partido</option><option value="totales">Totales</option></select></label><label for="periodo-comparador">Periodo<select id="periodo-comparador"><option value="toda">Toda la temporada</option><option value="ultimas5">Últimas cinco jornadas</option></select></label></div>'
+    controls += '<label for="sede-comparador">Dónde juega<select id="sede-comparador"><option value="">Casa y fuera</option><option>Casa</option><option>Fuera</option></select></label><label for="area-comparador">Qué comparar<select id="area-comparador"><option value="resultados">Resultados y ocasiones</option><option value="defensa">Defensa y recuperación</option><option value="progresion">Progresión y creación</option></select></label><label for="fuentes-comparador">Fuente de xG<select id="fuentes-comparador"><option value="sofascore">Solo Sofascore</option><option value="todas">Todas las fuentes documentadas</option></select></label><label for="modo-comparador">Mostrar<select id="modo-comparador"><option value="promedio">Por partido</option><option value="totales">Totales</option></select></label><label for="periodo-comparador">Periodo<select id="periodo-comparador"><option value="toda">Toda la temporada</option><option value="ultimas5">Últimas cinco jornadas</option></select></label></div>'
     art = '<figure class="comparador-hero"><img src="../assets/ilustraciones/comparador-grupo2.webp" width="1672" height="941" fetchpriority="high" alt="Dos equipos enfrentados en un campo, con trayectorias y datos representados como líneas de juego"><figcaption>La vista reúne resultados, ocasiones y contexto para los dos equipos.</figcaption></figure>'
     body = art + '<p class="nota corte-datos">Primera Federación · Temporada 2026/27. ' + e(corte) + ' Los indicadores por partido se calculan solo con los encuentros que tienen ese dato. <a href="../proyectos/real-zaragoza/grupo-2.html#metodo-grupo">Cobertura y método</a>.</p>' + controls
-    body += '<div class="acciones-comparador"><button class="boton" id="intercambiar-equipos" type="button">Intercambiar equipos</button><button class="boton" id="copiar-comparacion" type="button">Copiar comparación</button><button class="boton" id="descargar-comparacion" type="button">Descargar comparativa (PNG)</button><a class="boton" id="ir-mapa" href="../mapa-grupo/index.html">Ver el mapa del grupo</a></div><p id="estado-compartir" role="status"></p><input id="enlace-comparacion" aria-label="Enlace de la comparación" readonly hidden>'
-    body += '<p id="estado-comparador" role="status" aria-live="polite">Cargando comparación…</p><p class="nota">Las barras utilizan una escala común para los veinte equipos del filtro. La marca vertical señala la media del grupo. En móvil, la tabla se puede desplazar horizontalmente.</p><div id="resultado-comparador"></div><p class="nota">Por partido, la referencia se calcula con todos los registros disponibles del grupo tras aplicar los filtros; en totales, se muestra la media de los equipos. La posesión siempre conserva su media porcentual. El selector de fuente afecta únicamente a xG. Las fuentes complementarias pueden utilizar modelos diferentes.</p><details class="desplegable"><summary>Consultar cobertura y procedencia de los xG</summary><div id="fuentes-comparadas"></div></details><noscript><p>La tabla del <a href="../proyectos/real-zaragoza/grupo-2.html">análisis del grupo</a> está disponible sin JavaScript.</p></noscript><p><a href="../datos/comparador-grupo2.json" download>Descargar los datos del comparador (JSON)</a> · <a href="../proyectos/real-zaragoza/grupo-2.html#metodo-grupo">Método y límites del análisis</a></p><script src="../assets/metricas-grupo.js?v=20261130fs" defer></script><script src="../assets/comparador.js?v=20261130fs" defer></script>'
+    body += '<div class="acciones-comparador"><button class="boton" id="intercambiar-equipos" type="button">Intercambiar equipos</button><button class="boton" id="restablecer-comparacion" type="button">Restablecer comparación</button><button class="boton" id="copiar-comparacion" type="button">Copiar comparación</button><button class="boton" id="descargar-comparacion" type="button">Descargar comparativa (PNG)</button><a class="boton" id="ir-mapa" href="../mapa-grupo/index.html">Ver el mapa del grupo</a></div><p id="estado-compartir" role="status"></p><input id="enlace-comparacion" aria-label="Enlace de la comparación" readonly hidden>'
+    body += '<p id="estado-comparador" role="status" aria-live="polite">Cargando comparación…</p><p class="nota">Las barras utilizan una escala común para los veinte equipos del filtro. La marca vertical señala la media del grupo. En móvil, la tabla se puede desplazar horizontalmente.</p><div id="resultado-comparador"></div><p class="nota">La media del grupo pondera por equipo. Los totales suman las métricas de volumen; las tasas no se suman. Las acciones defensivas describen volumen y contexto, no calidad individual. xG usa el proveedor seleccionado; xA procede del modelo de FutPythonTrader.</p><details class="desplegable"><summary>Procedencia y cobertura de métricas</summary><p id="nota-metricas-complementarias">Las métricas colectivas complementarias se muestran como resúmenes por equipo, sede y periodo, no como registros partido a partido.</p><p><a href="https://futpythontrader.com.br/datasets" target="_blank" rel="noopener">Dataset de FutPythonTrader</a> · <a href="https://futpythontrader.com.br/terms" target="_blank" rel="noopener">Términos de uso</a></p></details><details class="desplegable"><summary>Consultar cobertura y procedencia de los xG</summary><div id="fuentes-comparadas"></div></details><noscript><p>La tabla del <a href="../proyectos/real-zaragoza/grupo-2.html">análisis del grupo</a> está disponible sin JavaScript.</p></noscript><p><a href="../datos/comparador-grupo2.json" download>Descargar los datos del comparador (JSON)</a> · <a href="../proyectos/real-zaragoza/grupo-2.html#metodo-grupo">Método y límites del análisis</a></p><script src="../assets/metricas-grupo.js?v=20261202fp1" defer></script><script src="../assets/comparador.js?v=20261202fp1" defer></script>'
     (ROOT/'comparador').mkdir(exist_ok=True)
-    (ROOT/'comparador/index.html').write_text(page('Compara dos equipos del Grupo 2', 'Elige dos equipos y explora sus resultados, la producción ofensiva y las ocasiones que conceden.', body), encoding='utf-8')
+    (ROOT/'comparador/index.html').write_text(page('Compara dos equipos del Grupo 2', 'Contrasta resultados, ocasiones, acciones defensivas y progresión de balón en Primera Federación.', body), encoding='utf-8')
+
+
+def comparator_payload(rows, previous=None):
+    """No rebaja un corte publicado más reciente al regenerar la web."""
+    fields = ['jornada', 'fecha', 'equipo', 'rival', 'sede', 'goles_favor', 'goles_contra',
+              'xg', 'xg_rival', 'ocasiones_claras', 'ocasiones_claras_rival', 'tiros',
+              'posesion_pct', 'fuente_url', 'fuente_xg']
+    numeric = set(fields) - {'fecha', 'equipo', 'rival', 'sede', 'fuente_url', 'fuente_xg'}
+    records = [{key: (float(row[key]) if row[key] else None) if key in numeric else row[key]
+                for key in fields} for row in rows]
+    if not records:
+        raise ValueError('El comparador necesita partidos del grupo')
+    csv_round = int(max(record['jornada'] for record in records))
+    fresh = {'jornada': csv_round, 'fecha': max(record['fecha'] for record in records), 'partidos': records}
+
+    if not isinstance(previous, dict) or not isinstance(previous.get('partidos'), list):
+        return fresh
+    previous_rows = previous['partidos']
+    try:
+        previous_round = int(previous['jornada'])
+        previous_latest = max(int(row['jornada']) for row in previous_rows)
+        teams = {row['equipo'] for row in previous_rows}
+        keys = [(int(row['jornada']), row['equipo']) for row in previous_rows]
+        complete_shape = all(
+            all(field in row for field in fields) and
+            row['fecha'] <= previous['fecha'] and
+            row['sede'] in {'Casa', 'Fuera'} and
+            row['fuente_url'].startswith('https://')
+            for row in previous_rows
+        )
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return fresh
+
+    if (previous_round > csv_round and previous_latest == previous_round and
+            len(teams) >= 20 and len(keys) == len(set(keys)) and
+            len(previous_rows) >= 20 * previous_round and complete_shape):
+        return previous
+    return fresh
 
 
 def generate_selection(page):
@@ -222,13 +243,13 @@ def generate_selection(page):
          'Panel de temporada, fichas de partido, comparación del grupo y materiales descargables.',
          'El registro de incidencias documenta decisiones; el método identifica las fuentes de xG y los límites de la muestra.',
          '../proyectos/real-zaragoza/index.html', '../analisis/real-zaragoza/datos/entrada/incidencias.csv', 'Registro de decisiones (CSV)'),
-        ('modelo', 'Amenaza esperada en la Liga F', 'Un modelo propio para estudiar lo que ocurre antes del último pase.',
-         'Medir qué jugadoras acercan el balón a las zonas desde las que se marca mediante pases y conducciones.',
-         'Separar los partidos de entrenamiento y valoración para no evaluar una jugadora con un modelo que ya ha visto ese encuentro.',
-         'Modelo de xT con Python, pandas y NumPy; visualizaciones con Matplotlib y documentación del procedimiento.',
-         'Investigación de la Liga F 2023/24, clasificación de jugadoras con mínimo de minutos y resultados descargables.',
-         'Validación fuera de muestra y límites explícitos: el valor por 90 minutos no ajusta el contexto del equipo.',
-         '../proyectos/liga-f-xt/index.html', '../proyectos/liga-f-xt/jugadoras_xt.csv', 'Resultados por jugadora (CSV)'),
+        ('modelo', 'Simulación de temporada', 'Escenarios de clasificación con el Real Zaragoza en Primera Federación.',
+         'Entender cómo cambian las probabilidades cuando varían los marcadores y las hipótesis del modelo.',
+         'Separar probabilidades de resultados observados y comprobar el corte de datos utilizado.',
+         'Preparación de datos, simulación Monte Carlo y comprobaciones reproducibles.',
+         'Distribución de puestos y escenarios de competición para los veinte equipos del grupo.',
+         'La simulación no predice un resultado concreto; sus estimaciones dependen de la muestra y los supuestos.',
+         '../proyectos/real-zaragoza/simulacion.html', '../proyectos/real-zaragoza/graficos/simulacion/probabilidades.csv', 'Probabilidades por puesto (CSV)'),
         ('territorio', 'Dónde ampliar la base del fútbol femenino', 'Datos públicos para orientar una decisión territorial.',
          'Elegir dónde estudiar un programa piloto de iniciación con criterios comparables y explícitos.',
          'Relacionar licencias del CSD y población del INE, evitando confundir el tamaño de una comunidad con su tasa de participación.',

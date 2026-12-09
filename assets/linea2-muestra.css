@@ -1,0 +1,62 @@
+/* Herramientas editoriales para el archivo y la muestra de datos observados. */
+.history-navigation{margin:28px 0;padding:20px 22px;background:#efe2c8;border:1px solid #bca987;border-top:4px solid #8c391e;color:#38271f}
+.history-navigation h3{margin:6px 0 16px;font:700 clamp(1.35rem,2.4vw,1.8rem)/1.15 var(--serif)}
+.history-route-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.history-route-buttons button{min-height:44px;padding:8px 12px;border:1px solid #8c391e;background:#f8f1e4;color:#38271f;font:600 .85rem/1.3 var(--mono);cursor:pointer}
+.history-route-buttons button:hover,.history-route-buttons button:focus-visible{background:#8c391e;color:#fff;outline:2px solid #38271f;outline-offset:2px}
+.history-decade-control{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.history-decade-control label{font-weight:700}
+.history-decade-control select{min-height:44px;padding:7px 34px 7px 10px;border:1px solid #8c391e;background:#fff9ed;color:#38271f;font:inherit}
+.history-filter-status{min-height:1.4em;margin:10px 0 0;font-size:.86rem;color:#59432e}
+.history-timeline article[hidden]{display:none}
+body[data-section="museo"] .history-navigation{scroll-margin-top:24px}
+body[data-section="datalab"] .observed-sample{border-top-color:#17648a;background:#f8fbfc}
+.observed-sample>p:not(.eyebrow){max-width:85ch;line-height:1.6}
+.observed-sample-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end;gap:16px;margin:22px 0;padding:18px;background:#e8f1f5;border:1px solid #adc6d3}
+.observed-sample-controls>label{font-weight:700}
+.observed-sample-controls>select{min-height:44px;padding:8px 12px;border:1px solid #6f9aad;background:#fff;color:#12344a;font:inherit}
+.observed-sample-result{grid-column:1/-1;padding-top:12px;border-top:1px solid #adc6d3}
+.observed-sample-result p{margin:4px 0}
+.observed-average{font:700 clamp(1.6rem,3.8vw,2.4rem)/1.15 system-ui;color:#145d80}
+.observed-sample-chart{list-style:none;padding:0;margin:20px 0}
+.observed-sample-chart li{padding:14px 0;border-top:1px solid #b9ccd5}
+.sample-row-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sample-row-heading strong{color:#145d80;white-space:nowrap}
+.sample-bar{height:9px;margin:9px 0 7px;background:#e0e9ed;border:1px solid #bdd0d9}
+.sample-bar span{display:block;height:100%;background:#167296}
+.observed-sample-chart li p{margin:0;font-size:.84rem;line-height:1.5}
+.observed-sample-chart a,.observed-sample-table a{color:#145d80}
+.observed-sample-table{margin:22px 0;border-top:1px solid #b9ccd5;border-bottom:1px solid #b9ccd5}
+.observed-sample-table summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.observed-sample-table table{min-width:720px}
+.observed-sample-note{padding:12px 15px;border-left:3px solid #8e6034;background:#f3eee3;font-size:.88rem}
+.history-chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:18px 0 8px;padding:14px;background:#e8f1f5;border:1px solid #adc6d3}
+.history-chart-controls label{font-weight:700}
+.history-chart-controls select{min-height:44px;max-width:100%;padding:8px 12px;border:1px solid #6f9aad;background:#fff;color:#12344a;font:inherit}
+.history-chart-controls p{flex-basis:100%;margin:0;line-height:1.5}
+.history-chart{display:block;width:100%;height:auto;overflow:visible;margin:10px 0 18px;background:#fff;border:1px solid #d5e0e5}
+.history-chart-grid{stroke:#dbe5e9;stroke-width:1}
+.history-chart-axis,.history-chart-value{fill:#385466;font:12px system-ui,sans-serif}
+.history-chart-bar{fill:#17648a}
+.history-chart-bar.is-negative{fill:#a15b3b}
+.history-chart-value{font-size:10px;font-weight:700}
+.team-context-freshness{display:flex;flex-wrap:wrap;gap:4px 14px;margin:18px 0;padding:12px 15px;border-left:4px solid #47705d;background:#edf4ef;color:#263e34;line-height:1.45}
+.team-context-freshness strong{font-family:Georgia,serif}
+.team-context-freshness span:last-child{flex-basis:100%}
+.team-context-freshness.freshness-revisar{border-left-color:#a66a1e;background:#fff5e3;color:#4b371f}
+.team-context-freshness.freshness-desactualizado,.team-context-freshness.freshness-fecha_futura{border-left-color:#a5483e;background:#fff0ee;color:#512922}
+.team-form{margin:22px 0;padding-top:18px;border-top:1px solid #b9ccd5}
+.team-form h4{margin:6px 0;font-size:1.2rem}
+.team-form>p:not(.eyebrow){max-width:85ch;line-height:1.6}
+.team-form-recent{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:18px 0}
+.team-form-recent li{display:flex;flex-direction:column;gap:7px;padding:12px;background:#f8fbfc;border-top:3px solid #17648a}
+.team-form-recent li span{font-size:.82rem}
+.team-form-recent li strong{font-size:1.15rem}
+.team-form details{margin-top:16px;border-top:1px solid #b9ccd5;border-bottom:1px solid #b9ccd5}
+.team-form details>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.team-form table{min-width:800px}
+body[data-section="datalab"] .observed-sample .game-actions{margin-top:16px}
+@media(max-width:700px){.history-navigation{padding:18px 14px}.history-route-buttons{display:grid;grid-template-columns:1fr 1fr}.history-route-buttons button{font-size:.77rem}.history-decade-control{align-items:stretch;flex-direction:column}.observed-sample-controls{grid-template-columns:1fr;padding:16px 13px}.observed-sample-result{grid-column:1}.sample-row-heading{align-items:flex-start;flex-direction:column;gap:2px}.history-chart{min-height:140px}.history-chart-controls{align-items:stretch;flex-direction:column}.history-chart-controls select{width:100%}.team-form-recent{grid-template-columns:1fr 1fr}.team-form-recent li:last-child{grid-column:1/-1}}
+@media(max-width:390px){.history-route-buttons{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.history-timeline article{transition:opacity .15s ease}}
+@media print{.history-navigation,.observed-sample .game-actions{display:none!important}.observed-sample-controls{background:#fff}.observed-sample-chart{break-inside:avoid}}

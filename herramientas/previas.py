@@ -195,6 +195,30 @@ def centro_partido_html(entry):
 
 def con_imagen(html, entry):
     """Añade el recurso editorial sin alterar el análisis de datos existente."""
+    title = entry.get('titulo', '')
+    description = entry.get('resumen', '')
+    if title:
+        html = re.sub(r'<title>.*?</title>', '<title>'+escape(title)+' · Línea de pase</title>', html, count=1, flags=re.S)
+        html = re.sub(r'(<(?:header|section) class="cab-proyecto">.*?<h1>).*?(</h1>)',
+                      lambda m: m[1]+escape(title)+m[2], html, count=1, flags=re.S)
+        html = re.sub(r'(<a href="[^"]*previa-copa-[^"]*" aria-current="page">)Previa de Copa(</a>)',
+                      lambda m: m[1]+'Copa · Burgos'+m[2], html, count=1)
+        for key in ('og:title', 'twitter:title'):
+            html = re.sub(r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*',
+                          lambda m: m[1]+escape(title+' · Línea de pase', quote=True), html)
+    if description:
+        html = re.sub(r'(<meta name="description" content=")[^"]*',
+                      lambda m: m[1]+escape(description, quote=True), html, count=1)
+        for key in ('og:description', 'twitter:description'):
+            html = re.sub(r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*',
+                          lambda m: m[1]+escape(description, quote=True), html)
+        html = re.sub(r'(<(?:header|section) class="cab-proyecto">.*?<p class="entradilla">).*?(</p>)',
+                      lambda m: m[1]+escape(description)+m[2], html, count=1, flags=re.S)
+    image_alt = escape(entry.get('alt', ''), quote=True)
+    if image_alt:
+        for key in ('og:image:alt', 'twitter:image:alt'):
+            html = re.sub(r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*',
+                          lambda m: m[1]+image_alt, html)
     image = entry['imagen'].removeprefix('proyectos/real-zaragoza/')
     figure = ('<!-- imagen-previa --><figure class="foto imagen-editorial-previa">'
               f'<img src="{escape(image)}" width="{entry["ancho"]}" height="{entry["alto"]}" '
@@ -213,6 +237,14 @@ def con_imagen(html, entry):
             html = re.sub(r'<!-- noticia-previa -->.*?<!-- /noticia-previa -->', lambda _: news, html, flags=re.S)
         else:
             html = html.replace('<!-- /imagen-previa -->', '<!-- /imagen-previa -->'+news, 1)
+    # A completed match can retain its original preview, but its old table must
+    # be clearly separated from the post-match reading and its current figures.
+    if entry.get('resultado_confirmado') and '<!-- /noticia-previa -->' in html and '<!-- exploracion -->' in html and 'class="archivo-previa-congelada"' not in html:
+        archived_note = ('<details class="archivo-previa-congelada"><summary>Consulta la previa publicada antes del partido · '
+                         'corte de datos: jornada 14, 28/11/2026</summary><p>Este bloque conserva la comparación previa al encuentro. '
+                         'Sus cifras describen la situación anterior al partido; el resultado y el análisis posterior aparecen arriba.</p>')
+        html = html.replace('<!-- /noticia-previa -->', '<!-- /noticia-previa -->'+archived_note, 1)
+        html = html.replace('<!-- exploracion -->', '</details><!-- exploracion -->', 1)
     html = re.sub(r'<section class="seccion lectura" aria-labelledby="ficha-copa">[\s\S]*?</section>\s*', '', html)
     # Ficha práctica homogénea: solo muestra los datos confirmados disponibles.
     details = []
@@ -379,12 +411,16 @@ def con_imagen(html, entry):
         value = json.loads(match[1])
         for item in value.get('@graph', [value]):
             if item.get('@type') == 'Article':
+                if title: item['headline'] = title
+                if description: item['description'] = description
                 item['image'] = [BASE+social_image]
                 item['mainEntityOfPage'] = canonical
                 item['@id'] = canonical+'#analisis'
                 if published: item['datePublished'] = published
                 if modified: item['dateModified'] = modified
             if item.get('@type') == 'BreadcrumbList' and item.get('itemListElement'):
+                if title:
+                    item['itemListElement'][-1]['name'] = title
                 item['itemListElement'][-1]['item'] = canonical
         return '<script type="application/ld+json">'+json.dumps(value,ensure_ascii=False)+'</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', schema, html, flags=re.S)
@@ -397,6 +433,10 @@ def ordenar(entries, hoy):
 
 
 def portada(root=ROOT, hoy=None):
+    if (root / '.linea2-publicada.json').exists():
+        if 'data-release="2"' not in (root / 'index.html').read_text(encoding='utf-8'):
+            raise ValueError('La portada 2.0 debe regenerarse antes de sincronizar las previas')
+        return  # El inicio orienta hacia Zaragoza; las fichas y calendarios siguen sincronizándose.
     entries = registro(root)
     hoy = hoy or datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
     cards = []
@@ -499,10 +539,14 @@ def sincronizar(root=ROOT):
     primary_urls = {BASE + entry['pagina'] for entry in entries}
     alias_urls = {BASE + alias for entry in entries
                   for alias in entry.get('alias', [])} - primary_urls
+    urls_vistas = set()
     for url in list(tree.getroot().findall(ns+'url')):
         location = url.find(ns+'loc')
-        if location is not None and location.text in alias_urls:
+        value = location.text if location is not None else None
+        if value in alias_urls or (value and value in urls_vistas):
             tree.getroot().remove(url)
+        elif value:
+            urls_vistas.add(value)
     existing = {x.text for x in tree.getroot().iter(ns+'loc')}
     for entry in entries:
         if BASE+entry['pagina'] not in existing:

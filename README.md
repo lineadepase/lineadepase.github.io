@@ -8,7 +8,6 @@ Web: https://lineadepase.com/
 
 | Proyecto | Pregunta | Técnicas | Código |
 | --- | --- | --- | --- |
-| [El peligro empieza antes del último pase](https://lineadepase.com/proyectos/liga-f-xt/) | ¿Qué jugadoras de la Liga F 2023/24 acercan el balón a las zonas de gol con pases y conducciones? | Modelo propio de amenaza esperada (xT), validación fuera de muestra por grupos de partidos, intervalos por remuestreo, pruebas con soluciones conocidas | [analisis/liga-f-xt](analisis/liga-f-xt/README.md) |
 | [Real Zaragoza 2026/27, jornada a jornada](https://lineadepase.com/proyectos/real-zaragoza/) | ¿Cómo evoluciona el equipo y qué explica sus resultados? | Recogida y contraste de fuentes, tablas reproducibles, comprobaciones en R, panel web, comparador del grupo y datos para Tableau | [analisis/real-zaragoza](analisis/real-zaragoza/README.md) |
 | [Fútbol femenino: dónde empezar a ampliar la base](https://lineadepase.com/proyectos/futbol-femenino/) | ¿En qué comunidades tendría más sentido un programa de iniciación? | Tasas por población con datos del CSD y del INE, criterios de selección explícitos, mapa | [analisis/futbol-femenino](analisis/futbol-femenino/README.md) |
 | [xG, sin líos](https://lineadepase.com/proyectos/xg/) | ¿Qué miden los goles esperados y cómo se interpretan? | Divulgación: vídeo subtitulado y explicación escrita | — |
@@ -18,11 +17,6 @@ Web: https://lineadepase.com/
 Cada carpeta de `analisis/` tiene su `README.md`, su `requirements.txt` y sus pruebas. Desde la raíz del repositorio:
 
 ```
-# Liga F 2023/24 (xT). La primera ejecución descarga unos 600 MB de StatsBomb Open Data
-pip install -r analisis/liga-f-xt/requirements.txt
-python analisis/liga-f-xt/codigo/ejecutar.py --cache <carpeta para los datos>
-python -m pytest analisis/liga-f-xt/pruebas
-
 # Real Zaragoza 2026/27
 pip install -r analisis/real-zaragoza/requirements.txt
 python analisis/real-zaragoza/codigo/actualizar.py
@@ -33,7 +27,11 @@ pip install -r analisis/futbol-femenino/requirements.txt
 python analisis/futbol-femenino/codigo/analisis.py
 ```
 
-Los datos de StatsBomb no se redistribuyen, como pide su acuerdo de uso: el código los descarga en una carpeta local.
+### CSV de Primera RFEF Grupo 2 (FutPythonTrader)
+
+Para descargar y regenerar el análisis completo en un paso, ejecuta `python herramientas/actualizar_futpythontrader.py`. Si `FUTPYTHONTRADER_API_KEY` no está definida, la clave se pide de forma oculta. La copia de trabajo queda en `analisis/real-zaragoza/datos/externos/futpythontrader/`, excluida de Git. `--skip-download` reutiliza el CSV local ya validado. La rutina comprueba la competición, temporada, estructura, partidos duplicados y coincidencia con resultados, xG, ocasiones, tiros y posesión archivados; ante discrepancias se detiene antes de integrar.
+
+El sitio solo recibe resúmenes colectivos agregados por equipo, sede y periodo, con atribución y enlace a la fuente; no se publica el CSV ni las cuotas. Los términos permiten uso personal, académico y de análisis, pero no especifican una licencia de redistribución. El contenido debe mantenerse como análisis atribuido y revisarse si cambia el alcance del uso.
 
 ## Forma de trabajo
 
@@ -122,3 +120,8 @@ Analytics (`G-N6J2L7P4LP`) solo se carga tras aceptar la analítica. `assets/con
 `herramientas/google_analytics.py` integra el cargador local, estilos y enlaces del pie al ejecutar `python herramientas/actualizar_seo.py`, sin duplicados. Las páginas de redirección y los fragmentos de análisis quedan excluidos. No añadir fragmentos de gtag directos a páginas o plantillas. Antes de publicar se comprueban: primera visita, rechazo, aceptación, persistencia, retirada y sincronización entre pestañas. Cloudflare, vídeos y fuentes externos son independientes de esta elección.
 
 La ampliación de gráficos se comprueba con `node herramientas/pruebas/ampliacion.test.cjs`: conserva el `viewBox` de los SVG responsivos y las dimensiones de los gráficos antiguos, permite aumentar el zoom y evita presentar puntos sin acción como botones en la copia ampliada.
+
+
+## Desarrollo de Línea de Pase 2.0
+
+La versión en desarrollo está en `desarrollo/linea-de-pase-2`, con entrada en `/datalab-prototipo/` y sin indexación. No sustituye todavía la portada pública. El [plan de cierre](documentacion/linea2-cierre-estreno.md) define alcance, estructura y paquetes pendientes; el [estado funcional](documentacion/linea-de-pase-2.md) registra las implementaciones y verificaciones. El [inventario de rutas](documentacion/linea2-inventario.md) se regenera con `python herramientas/inventario_linea2.py`, sin modificar las páginas. Publicar o fusionar main requiere aprobación del usuario.

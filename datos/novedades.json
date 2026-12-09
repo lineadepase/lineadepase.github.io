@@ -1,9 +1,30 @@
 [
   {
+    "fecha": "2026-12-08",
+    "tipo": "Actualización",
+    "titulo": "J15: Real Zaragoza 1–0 CDA Águilas FC",
+    "texto": "Diego González decidió el partido en un córner al minuto 8. El equipo alcanza 34 puntos y suma 19 de 21 en casa. La ficha separa el marcador confirmado de las métricas avanzadas que no tienen cobertura validada.",
+    "url": "proyectos/real-zaragoza/jornada-15.html"
+  },
+  {
+    "fecha": "2026-12-04",
+    "tipo": "Actualización",
+    "titulo": "Copa del Rey: Real Zaragoza 5–0 Burgos CF",
+    "texto": "Saidu y Pau Sans marcaron dos goles cada uno y Edu Espiau cerró el 5–0. En dieciseisavos, el Zaragoza recibirá al FC Barcelona el martes 15 de diciembre a las 21:00, según el anuncio actualizado del club.",
+    "url": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html"
+  },
+  {
+    "fecha": "2026-11-30",
+    "tipo": "Publicación",
+    "titulo": "Jaume Jardí lidera el índice ofensivo observable de noviembre",
+    "texto": "Jaume Jardí encabeza el índice descriptivo de goles, asistencias, minutos y tarjetas. No equivale al mejor jugador global: faltan métricas individuales comparables de defensa, creación, presión y portería.",
+    "url": "proyectos/real-zaragoza/jugador-del-mes.html"
+  },
+  {
     "fecha": "2026-11-28",
     "tipo": "Actualización",
-    "titulo": "Jornada 14: Alcorcón 1–1 Real Zaragoza",
-    "texto": "Dos penaltis antes del descanso, de Aparicio y Pau Sans, y otro detenido por Westerveld. La ficha recoge goles, cambios, tarjetas, las cifras del club y sus límites.",
+    "titulo": "J14: Alcorcón 1–1 Real Zaragoza",
+    "texto": "La ficha incorpora el marcador, los dos penaltis y la crónica del partido. Las métricas sin cobertura validada no se presentan como completas.",
     "url": "proyectos/real-zaragoza/jornada-14.html"
   },
   {
@@ -110,13 +131,6 @@
     "titulo": "Más formas de leer y explorar los análisis",
     "texto": "Resúmenes con tres claves, comparador de equipos del Grupo 2, selección de trabajos, menú móvil y descarga de gráficos con contexto.",
     "url": "comparador/index.html"
-  },
-  {
-    "fecha": "2026-10-21",
-    "tipo": "Publicación",
-    "titulo": "El peligro empieza antes del último pase",
-    "texto": "Investigación sobre la Liga F 2023/24 con un modelo propio de amenaza esperada (xT) para pases y conducciones.",
-    "url": "proyectos/liga-f-xt/index.html"
   },
   {
     "fecha": "2026-10-21",

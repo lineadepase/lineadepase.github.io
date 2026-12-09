@@ -9,37 +9,29 @@
   "partidos_con_xg": 140,
   "fuente_xg": "FlashScore (analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv)",
   "validacion_cruzada_log_verosimilitud": {
-    "0.5": -2.8720128053385428,
-    "1": -2.869984236416917,
-    "2": -2.86694755734677,
-    "4": -2.863595550056372,
-    "8": -2.862399538170187,
-    "16": -2.867092350837189,
-    "32": -2.878950020512418,
-    "64": -2.8942100059792493
+    "0.5": -2.9675099695628897,
+    "1": -2.959352337317418,
+    "2": -2.946327781526302,
+    "4": -2.9285528217662256,
+    "8": -2.909846959955302,
+    "16": -2.8976380563387574,
+    "32": -2.8973374398763094,
+    "64": -2.906355120191408
   },
-  "validacion_cruzada_por_peso": {
-    "0.0": -2.862399538170187,
-    "0.25": -2.8663242540544234,
-    "0.5": -2.875658700042964,
-    "0.75": -2.885283108194602,
-    "1.0": -2.8973374398763094
-  },
-  "log_verosimilitud_solo_goles": -2.8973374398763094,
-  "referencia_sin_fuerzas_de_equipo": -2.938064699340951,
-  "mejora_sobre_referencia": 0.07566516117076416,
-  "ventaja_local_multiplicativa": 1.310190099501158,
+  "referencia_sin_fuerzas_de_equipo": -2.9380646993409423,
+  "mejora_sobre_referencia": 0.04072725946463285,
+  "ventaja_local_multiplicativa": 1.3690557313944056,
   "suma_probabilidades_por_puesto": 1.0,
   "error_muestreo_maximo_pp": 0.98,
   "zaragoza": {
-    "ascenso_directo": 0.6231,
-    "playoff": 0.3441,
-    "descenso": 0.0,
-    "puntos_medios": 76.0211
+    "ascenso_directo": 0.5344,
+    "playoff": 0.4145,
+    "descenso": 0.0001,
+    "puntos_medios": 72.6101
   },
-  "python": "3.13.18",
+  "python": "3.14.7",
   "dependencias": {
-    "pandas": "3.0.5",
+    "pandas": "3.0.6",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "matplotlib": "3.11.2"

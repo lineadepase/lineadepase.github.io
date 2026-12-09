@@ -90,14 +90,24 @@ def main():
     lector.add_argument("--fondo", default="", help="Imagen de fondo vertical (por defecto, recursos/portada_previa.jpg)")
     args = lector.parse_args()
     c = json.loads((CARPETA_SALIDA / "previa_redes.json").read_text(encoding="utf-8"))
+    fondo = Path(args.fondo) if args.fondo else RECURSOS / "portada_previa.jpg"
+    if not fondo.exists():
+        raise SystemExit("Falta la imagen de fondo en codigo/recursos/portada_previa.jpg: no se genera la portada")
+    salida = CARPETA_SALIDA / "previa_portada.png"
+    render_cover(c, fondo, salida)
+    print(f"Portada guardada en {salida}")
+
+
+def render_cover(data, fondo, salida):
+    c = data
     if not c["inicio_madrid"]:
         raise SystemExit("La hora del partido no está confirmada: no se genera la portada")
     inicio = datetime.fromisoformat(c["inicio_madrid"])
     cuando = f"{DIAS[inicio.weekday()].capitalize()} {inicio.day} de {MESES[inicio.month - 1]} · {inicio:%H:%M}"
 
-    fondo = Path(args.fondo) if args.fondo else RECURSOS / "portada_previa.jpg"
-    if not fondo.exists():
-        raise SystemExit("Falta la imagen de fondo en codigo/recursos/portada_previa.jpg: no se genera la portada")
+    fondo = Path(fondo)
+    salida = Path(salida)
+    salida.parent.mkdir(parents=True, exist_ok=True)
     fondo_uri = "data:image/jpeg;base64," + base64.b64encode(fondo.read_bytes()).decode("ascii")
     html = (PLANTILLA.replace("__JORNADA__", str(c["jornada"]))
             .replace("__FONDO__", fondo_uri)
@@ -106,10 +116,8 @@ def main():
             .replace("__CUANDO__", escape(cuando))
             .replace("__DONDE__", escape(c["estadio"] or "")))
 
-    CARPETA_SALIDA.mkdir(parents=True, exist_ok=True)
-    pagina = CARPETA_SALIDA / "previa_portada.html"
+    pagina = salida.with_suffix(".html")
     pagina.write_text(html, encoding="utf-8")
-    salida = CARPETA_SALIDA / "previa_portada.png"
     with sync_playwright() as p:
         navegador = p.chromium.launch()
         hoja = navegador.new_page(viewport={"width": 1080, "height": 1350})
@@ -118,7 +126,7 @@ def main():
         hoja.screenshot(path=str(salida))
         navegador.close()
     pagina.unlink()
-    print(f"Portada guardada en {salida}")
+    return salida
 
 
 if __name__ == "__main__":

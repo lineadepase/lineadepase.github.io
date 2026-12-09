@@ -1,0 +1,15 @@
+{
+  "name": "linea-de-pase-browser-tests",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "playwright test candidata.spec.cjs --workers=1",
+    "test:candidate": "playwright test candidata.spec.cjs --workers=1",
+    "test:prototype": "playwright test areas.spec.cjs catalogo.spec.cjs comparador.spec.cjs experiencia.spec.cjs --workers=2",
+    "test:all": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1"
+  }
+}

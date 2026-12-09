@@ -53,7 +53,10 @@ def incorporar_cronologia(raw, file):
 
 def page(title, description, body, extra_head='', canonical=None):
     template = (ROOT / 'proyectos/index.html').read_text(encoding='utf-8')
-    head = template[:template.index('<body>')]
+    body_start = re.search(r'<body\b[^>]*>', template, re.I)
+    if not body_start:
+        raise ValueError('La plantilla de proyectos no contiene la etiqueta <body>.')
+    head = template[:body_start.start()]
     head = re.sub(r'<!-- SEO:[\s\S]*?<!-- /SEO -->', '', head)
     head = re.sub(r'<title>.*?</title>', '<title>' + escape(title) + ' · Línea de pase</title>', head)
     head = re.sub(r'<meta name="description"[^>]+>', '<meta name="description" content="' + escape(description, quote=True) + '">', head)
@@ -371,6 +374,8 @@ def generate_esquemas_juego():
 
 
 def generate_galeria_visual(page):
+    if (ROOT/'.linea2-publicada.json').exists():
+        return
     from segunda_edicion import match_statistics, percentage_text, fixture_for
     season=json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
     latest=max(season['partidos'],key=lambda row:int(row['jornada']))
@@ -384,11 +389,9 @@ def generate_galeria_visual(page):
         ('temporada','Temporada · Real Zaragoza','Jornada a jornada','Resultados y evolución del equipo en Primera Federación.','../assets/compartir/proyectos-real-zaragoza-index.png','../proyectos/real-zaragoza/',['png']),
         ('jornada',f"Jornada {int(latest['jornada']):02d} · {date_label}",match_title+' · '+score,'Marcador final del último partido registrado. La ficha enlaza al análisis y a sus fuentes.','../assets/ilustraciones/resultado-real-zaragoza-ultima-jornada.png','../proyectos/real-zaragoza/ultimo-partido.html',['png','svg']),
         ('modelo','Simulación · Grupo 2','10.000 temporadas','Probabilidades de ascenso, playoff y descenso con método y corte publicados.','../assets/compartir/proyectos-real-zaragoza-simulacion.png','../proyectos/real-zaragoza/simulacion.html',['png']),
-        ('modelo','Investigación · Liga F','El peligro empieza antes del último pase','Modelo propio de amenaza esperada con datos de 2023/24.','../assets/compartir/proyectos-liga-f-xt-index.png','../proyectos/liga-f-xt/',['png']),
         ('territorio','Fútbol femenino · Territorio','Una base más amplia','Mapa y tasas de licencias por comunidad autónoma.','../assets/compartir/proyectos-futbol-femenino-index.png','../proyectos/futbol-femenino/',['png']),
         ('concepto','Divulgación · xG','xG, sin líos','Una guía visual para interpretar la calidad de las ocasiones.','../assets/compartir/proyectos-xg-index.png','../proyectos/xg/',['png']),
         ('esquema','Esquemas de juego','Cambia de fase','Amplitud, presión y transición en un campo didáctico.','../assets/compartir/esquemas-del-juego-index.png','../esquemas-del-juego/',['png']),
-        ('edicion','Edición visual 2026','Cuatro proyectos, una lámina','Resumen vectorial anual con formatos para redes y una copia lista para imprimir.','../assets/ilustraciones/anuario-visual-2026-cuadrado.png','../assets/ilustraciones/anuario-visual-2026.svg',['png','svg','pdf']),
     ]
     fixture=fixture_for(season,latest)
     stats=match_statistics(latest,fixture)
@@ -401,16 +404,12 @@ def generate_galeria_visual(page):
     category_buttons='<div class="filtros-galeria-visual" data-filtros-galeria="coleccion" role="group" aria-label="Filtrar por colección" hidden>'+''.join('<button type="button" data-filtro-coleccion="'+key+'" aria-pressed="'+('true' if i==0 else 'false')+'">'+label+' <span>'+str(count)+'</span></button>' for i,(key,label,count) in enumerate(categories))+'</div>'
     format_buttons='<div class="filtros-galeria-visual filtros-formato-galeria" data-filtros-galeria="formato" role="group" aria-label="Filtrar por formato" hidden>'+''.join('<button type="button" data-filtro-formato="'+key.lower()+'" aria-pressed="'+('true' if i==0 else 'false')+'">'+label+' <span>'+str(count)+'</span></button>' for i,(key,label,count) in enumerate(formats))+'</div>'
     def downloads(item):
-        key,_,_,_,_,_,available=item
-        if key!='edicion':
-            path=item[4]
-            if key=='jornada':
-                return '<a href="'+path+'" download>Descargar PNG</a><a href="../assets/ilustraciones/resultado-real-zaragoza-ultima-jornada.svg" download>Descargar SVG</a>'
-            if key=='estadistica':
-                return '<a href="'+path+'" download>Descargar PNG</a><a href="../assets/ilustraciones/estadisticas-real-zaragoza-ultima-jornada.svg" download>Descargar SVG</a>'
-            return '<a href="'+path+'" download>Descargar PNG</a>'
-        links=[('PNG','../assets/ilustraciones/anuario-visual-2026-cuadrado.png'),('PNG vertical','../assets/ilustraciones/anuario-visual-2026-vertical.png'),('PNG apaisado','../assets/ilustraciones/anuario-visual-2026-apaisado.png'),('SVG','../assets/ilustraciones/anuario-visual-2026.svg'),('SVG vertical','../assets/ilustraciones/anuario-visual-2026-vertical.svg'),('SVG apaisado','../assets/ilustraciones/anuario-visual-2026-apaisado.svg'),('PDF A4','../assets/ilustraciones/anuario-visual-2026-impresion.pdf')]
-        return ''.join('<a href="'+path+'" download>'+label+'</a>' for label,path in links)
+        key,_,_,_,path,_,available=item
+        if key=='jornada':
+            return '<a href="'+path+'" download>Descargar PNG</a><a href="../assets/ilustraciones/resultado-real-zaragoza-ultima-jornada.svg" download>Descargar SVG</a>'
+        if key=='estadistica':
+            return '<a href="'+path+'" download>Descargar PNG</a><a href="../assets/ilustraciones/estadisticas-real-zaragoza-ultima-jornada.svg" download>Descargar SVG</a>'
+        return '<a href="'+path+'" download>Descargar PNG</a>'
     def update_metadata(item):
         return ' data-jornada="'+str(latest['jornada'])+'" data-fecha-partido="'+latest['fecha']+'"' if item[0] in ('jornada','estadistica') else ''
     cards='<div class="rejilla-galeria-visual" data-galeria-visual>'+''.join('<article class="tarjeta-galeria-visual" data-coleccion-visual="'+item[0]+'"'+update_metadata(item)+' data-formatos-visual="'+' '.join(item[6])+'"><a class="imagen-galeria-visual" href="'+item[4]+'"><img src="'+item[4]+'" width="'+('1080' if item[0]=='edicion' else '1200')+'" height="'+('1080' if item[0]=='edicion' else '630')+'" alt="Gráfico de '+escape(item[2].lower())+'" loading="lazy"></a><div><p class="etiqueta">'+escape(item[1])+'</p><h2>'+escape(item[2])+'</h2><p>'+escape(item[3])+'</p><a class="enlace-editorial" href="'+item[5]+'">Abrir análisis →</a><details class="descargas-galeria-visual"><summary>Ver formatos y descargas</summary><div>'+downloads(item)+'</div></details></div></article>' for item in items)+'</div>'
@@ -465,7 +464,7 @@ def generate_archivo_visual(page):
         coverage=('<span class="estado-cobertura completa"><span aria-hidden="true">✓</span> Ficha estadística validada</span>' if stats else '<span class="estado-cobertura incompleta">Ficha estadística sin validar</span>')
         image_links=('<a href="../assets/ilustraciones/archivo-jornadas/'+round_name+'.png" download aria-label="Descargar gráfico PNG de J'+f'{round_num:02d}'+' ante '+escape(match['rival'],quote=True)+'">PNG</a> · <a href="../assets/ilustraciones/archivo-jornadas/'+round_name+'.svg" download aria-label="Descargar gráfico SVG de J'+f'{round_num:02d}'+' ante '+escape(match['rival'],quote=True)+'">SVG</a>')
         if stats:
-            image_links+=' · <a href="../assets/ilustraciones/estadisticas-jornadas/'+round_name+'.png" download aria-label="Descargar gráfico estadístico PNG de J'+f'{round_num:02d}'+' ante '+escape(match['rival'],quote=True)+'">Datos PNG</a> · <a href="../assets/ilustraciones/estadisticas-jornadas/'+round_name+'.svg" download aria-label="Descargar gráfico estadístico SVG de J'+f'{round_num:02d}'+' ante '+escape(match['rival'],quote=True)+'">Datos SVG</a>'
+            image_links+=' · <a href="../assets/ilustraciones/estadisticas-jornadas/'+round_name+'.png" download aria-label="Datos PNG: descargar gráfico estadístico de J'+f'{round_num:02d}'+' ante '+escape(match['rival'],quote=True)+'">Datos PNG</a> · <a href="../assets/ilustraciones/estadisticas-jornadas/'+round_name+'.svg" download aria-label="Datos SVG: descargar gráfico estadístico de J'+f'{round_num:02d}'+' ante '+escape(match['rival'],quote=True)+'">Datos SVG</a>'
         if stats:
             possession_value=str(stats['posesion_pct']); zaragoza_shots=str(stats['tiros_zaragoza']); rival_shots=str(stats['tiros_rival'])
             on_target_z=str(stats.get('a_puerta_zaragoza','')); on_target_r=str(stats.get('a_puerta_rival',''))
@@ -512,7 +511,7 @@ def generate_archivo_visual(page):
     controls=('<div class="archivo-filtros" data-filtros-archivo hidden><label for="archivo-temporada">Temporada<select id="archivo-temporada"><option value="">Todas las temporadas</option>'+season_options+'</select></label><label for="archivo-rival">Rival<select id="archivo-rival"><option value="">Todos los rivales</option>'+rival_options+'</select></label><button type="button" class="boton" data-limpiar-archivo>Limpiar filtros</button><p data-recuento-archivo role="status" aria-live="polite">'+str(len(rows))+' jornadas</p></div>')
     body=('<p>Consulta los resultados, filtra por temporada o rival y compara dos jornadas sin cambiar el marcador vigente de portada.</p>'+summary+compare_controls+controls+'<p class="aviso-ficha-estadistica pendiente">El marcador puede estar confirmado aunque la ficha estadística siga pendiente. Las fichas sin validar no se incluyen en las medias ni en las comparaciones de métricas.</p><div class="tabla-comparador"><table><caption>Real Zaragoza · Primera Federación</caption><thead><tr><th scope="col">Jornada</th><th scope="col">Fecha</th><th scope="col">Rival</th><th scope="col">Sede</th><th scope="col">Resultado</th><th scope="col">Posesión</th><th scope="col">Tiros · Zaragoza–rival</th><th scope="col">A puerta</th><th scope="col">Cobertura</th><th scope="col">Gráficos</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div><p class="nota">Las métricas se muestran solo para fichas completas y validadas; el marcador puede estar confirmado aunque las estadísticas sigan pendientes. Los tiros a puerta aparecen cuando están disponibles para ambos equipos y cuadran con los tiros totales y los goles. Los filtros y la comparación requieren JavaScript; toda la tabla permanece visible sin él.</p><p><a class="enlace-editorial" href="../">Volver a la portada →</a></p><script type="application/json" id="datos-forma-rivales">'+rival_form_json+'</script>')
     folder=ROOT/'archivo-visual'; folder.mkdir(exist_ok=True)
-    head='<script src="../assets/vendor/qrcodegen.js" defer></script><link rel="stylesheet" href="../assets/archivo-visual.css?v=20261028ae"><script src="../assets/archivo-visual.js?v=20261028af" defer></script>'
+    head='<script src="../assets/vendor/qrcodegen.js" defer></script><link rel="stylesheet" href="../assets/archivo-visual.css?v=20261128estable1"><script src="../assets/archivo-visual.js?v=20261128estable1" defer></script>'
     archive_page=page('Archivo visual por jornada','Marcadores y estadísticas del Real Zaragoza, con comparación de jornadas y filtros por temporada y rival.',body,head,'archivo-visual/')
     archive_page=archive_page.replace('../assets/estilo.css?v=20261027visual03','../assets/estilo.css?v=20261104clsmobile2')
     (folder/'index.html').write_text(archive_page,encoding='utf-8')
@@ -544,8 +543,8 @@ def generate():
     generate_home()
     generate_archive()
     concepts = [
-        ('xt', 'Amenaza esperada (xT)', 'Asigna un valor a cada zona del campo y mide cómo cambia ese valor cuando un pase o una conducción mueve el balón entre zonas.', 'Si una acción completada pasa de una zona con valor 0,02 a otra con 0,08, añade 0,06 xT en ese modelo. Es un ejemplo ilustrativo, no un dato de partido. La investigación de Liga F valora acciones completadas; no mide por sí sola la calidad global de una jugadora ni ajusta el contexto de su equipo.', '../proyectos/liga-f-xt/index.html#metodo', 'Ver el modelo aplicado a la Liga F', 'https://karun.in/blog/expected-threat.html', 'Karun Singh'),
-        ('xg', 'Goles esperados (xG)', 'Estiman la probabilidad de que un tiro acabe en gol a partir de sus características. La suma describe la calidad de las ocasiones rematadas.', 'Un tiro de 0,20 xG equivale a una probabilidad estimada del 20 %. No garantiza un gol ni determina quién mereció ganar. Los modelos de distintos proveedores pueden dar valores diferentes.', '../proyectos/xg/index.html', 'Ver xG, sin líos', 'https://www.hudl.com/blog/expected-goals-xg-explained', 'Hudl Statsbomb'),
+        ('xt', 'Amenaza esperada (xT)', 'Asigna un valor a cada zona del campo y mide cómo cambia ese valor cuando un pase o una conducción mueve el balón entre zonas.', 'Si una acción completada pasa de una zona con valor 0,02 a otra con 0,08, añade 0,06 xT en ese modelo. Es un ejemplo ilustrativo, no un dato de partido. Las implementaciones pueden diferir en la definición de las acciones, el área del campo y la validación del modelo.', '#xt', 'Volver a la definición', 'https://karun.in/blog/expected-threat.html', 'Karun Singh'),
+        ('xg', 'Goles esperados (xG)', 'Estiman la probabilidad de que un tiro acabe en gol a partir de sus características. La suma describe la calidad de las ocasiones rematadas.', 'Un tiro de 0,20 xG equivale a una probabilidad estimada del 20 %. No garantiza un gol ni determina quién mereció ganar. Los modelos de distintos proveedores pueden dar valores diferentes.', '../proyectos/xg/index.html', 'Ver xG, sin líos', 'https://theanalyst.com/articles/what-is-expected-goals-xg', 'Opta Analyst'),
         ('posesion', 'Posesión y peligro', 'La posesión describe cuánto balón tiene un equipo según el método del proveedor. Para entender su ataque conviene acompañarla de tiros y calidad de las ocasiones.', 'Tener más balón no asegura generar mejores oportunidades. La página del grupo permite comparar estas dimensiones por separado.', '../proyectos/real-zaragoza/grupo-2.html', 'Comparar los equipos del grupo', '', ''),
         ('presion', 'Presión y PPDA', 'El PPDA relaciona los pases del rival con las acciones defensivas en una zona definida del campo. Un valor menor suele asociarse con una presión más intensa.', 'No mide por sí solo la eficacia de la presión. La zona y las acciones que cuentan dependen del proveedor. El seguimiento actual no publica PPDA: el vídeo aporta contexto visual, no una medición de esta métrica.', '../proyectos/real-zaragoza/jornadas.html', 'Consultar las fichas de partido', 'https://dataglossary.wyscout.com/ppda/', 'Wyscout'),
         ('pases-progresivos', 'Pases progresivos', 'Son pases que acercan de forma relevante el balón a la portería rival. Los umbrales y las zonas de inicio y destino cambian según la definición utilizada.', 'Un pase hacia delante no es necesariamente progresivo. Para comparar jugadores hay que usar el mismo criterio y proveedor. No se publica todavía esta métrica en el panel del Zaragoza.', '../videos/index.html#modelo-xg', 'Ver cómo se construye un modelo con datos', 'https://dataglossary.wyscout.com/progressive_pass/', 'Wyscout'),
@@ -566,14 +565,6 @@ def enrich(raw, file):
     from experiencia import enrich as experiencia
     raw = experiencia(raw, file)
     raw = incorporar_cronologia(raw, file)
-    if file == ROOT / 'proyectos/index.html':
-        def complete_xt(match):
-            card=match[0]
-            if 'ficha-proyecto' in card:
-                return card
-            facts='<dl class="ficha-proyecto"><dt>Pregunta</dt><dd>¿Qué jugadoras acercan el balón a las zonas de gol antes del tiro?</dd><dt>Método</dt><dd>Modelo propio de xT sobre pases y conducciones, con validación fuera de muestra.</dd><dt>Resultado</dt><dd>Clasificación por 90 minutos, intervalos y resultados descargables de la Liga F 2023/24.</dd><dt>Aportación</dt><dd>Preparación de datos, implementación del modelo, comprobaciones y comunicación del análisis.</dd></dl>'
-            return card.replace('<span class="ver">',facts+'<span class="ver">',1)
-        raw=re.sub(r'<a class="tarjeta-proyecto" href="liga-f-xt/index.html">[\s\S]*?</a>',complete_xt,raw,count=1)
     raw = re.sub(r'<!-- exploracion -->[\s\S]*?<!-- /exploracion -->', '', raw)
     def nav(match):
         links = ''

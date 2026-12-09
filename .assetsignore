@@ -1,0 +1,10 @@
+.git/
+.wrangler/
+node_modules/
+test-results/
+playwright-report/
+.pytest_cache/
+__pycache__/
+.venv/
+venv/
+*.pyc
