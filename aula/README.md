@@ -1,12 +1,12 @@
 # Línea de Pase — aula de machine learning
 
-Entrega técnica 10.16.0, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.16.1, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
-## Novedades de 10.16.0
+## Novedades de 10.16.1
 
 - Pruebas de interacción con Chromium en escritorio y en una vista móvil emulada: búsqueda, filtros, pestañas con teclado, guardado local y listas.
 - Las pruebas observan que las acciones del laboratorio no hacen solicitudes a otros dominios.
-- Tras integrar en `main`, se contrasta la versión activa del sitio, el acceso a las páginas y los SHA-256 publicados con el manifiesto del commit.
+- Tras integrar en `main`, se contrasta la versión y los SHA-256 del Worker de producción. Si el firewall limita la consulta de GitHub Actions al dominio principal, lo informa como aviso y valida directamente el Worker.
 - El control de publicación espera a que Cloudflare sirva la nueva versión para evitar confundir un despliegue en curso con un fallo.
 - Las huellas se calculan sobre los bytes preparados en Git para evitar diferencias de finales de línea entre sistemas operativos.
 

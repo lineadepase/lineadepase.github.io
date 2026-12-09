@@ -1,6 +1,6 @@
 # Revisión de publicación — Línea de Pase
 
-Entrega 10.16.0 · 9 de diciembre de 2026.
+Entrega 10.16.1 · 9 de diciembre de 2026.
 
 ## Incorporado
 
@@ -25,7 +25,7 @@ Entrega 10.16.0 · 9 de diciembre de 2026.
 - Pruebas de regresión para equilibrio por posición, repetibilidad, métricas, predicciones finitas, cobertura y enlaces/documentos esenciales.
 - El flujo de integración continua cubre páginas y documentación del aula además del modelo y el laboratorio.
 - Pruebas de interacción en navegador para escritorio y móvil emulado: filtros, teclado, listas y persistencia local.
-- Comprobación postpublicación de páginas, versión y huellas SHA-256 del manifiesto.
+- Comprobación postpublicación de páginas, versión y huellas SHA-256 del manifiesto en el Worker de producción. Si Cloudflare bloquea las solicitudes automatizadas al dominio público, el flujo lo informa como aviso.
 - Generación y prueba de hashes desde los bytes preparados en Git, para evitar falsos hashes debidos a finales de línea del equipo local.
 
 ## Límites aún vigentes
