@@ -8,6 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://lineadepase.com/'
+IGNORAR = {'.git', 'analisis', 'node_modules', '.codex', 'work'}
 NO_CANONICAL = {'404.html'}
 SPECIAL = {
     'contacto/index.html': BASE + 'sobre-mi/#contacto',
@@ -85,8 +86,7 @@ def revisar_sitemap(indexables):
 
 def revisar():
     paginas = [p for p in ROOT.rglob('*.html')
-               if '.git' not in p.relative_to(ROOT).parts
-               and 'analisis' not in p.relative_to(ROOT).parts]
+               if not any(part in IGNORAR for part in p.relative_to(ROOT).parts)]
     errores = []
     comprobadas = 0
     indexables = []

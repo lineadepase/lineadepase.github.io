@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
+IGNORE_DIRS = {'.git', 'analisis', 'node_modules', '.codex', 'work'}
 TARGETS = (
     ("assets/experiencia.css", ".boton-menu"),
     ("assets/estilo.css", ".selector-tema select"),
@@ -206,7 +207,8 @@ def audit_control_names() -> int:
 
     page_count = 0
     problems = []
-    for path in sorted(ROOT.rglob("*.html")):
+    for path in sorted(path for path in ROOT.rglob("*.html")
+                       if not any(part in IGNORE_DIRS for part in path.relative_to(ROOT).parts)):
         parser = ControlNameParser()
         parser.feed(path.read_text(encoding="utf-8"))
         page_count += 1
@@ -246,7 +248,8 @@ def audit_link_names() -> tuple[int, int]:
         raise RuntimeError("La autocomprobación cuenta texto oculto a tecnologías de asistencia.")
 
     page_count, link_count, problems = 0, 0, []
-    for path in sorted(ROOT.rglob("*.html")):
+    for path in sorted(path for path in ROOT.rglob("*.html")
+                       if not any(part in IGNORE_DIRS for part in path.relative_to(ROOT).parts)):
         parser = LinkNameParser()
         parser.feed(path.read_text(encoding="utf-8"))
         page_count += 1

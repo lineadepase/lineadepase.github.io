@@ -1,0 +1,13 @@
+{
+  "notApplied": true,
+  "expression": "http.host eq \"lineadepase.com\" and starts_with(http.request.uri.path, \"/aula/\")",
+  "responseHeaders": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Cache-Control": "no-cache"
+  },
+  "note": "Referencia para revisar en Cloudflare; no es un despliegue ni un payload API."
+}
