@@ -58,6 +58,7 @@ img{max-width:100%;height:auto}
 .marca{font-family:var(--f-display);font-weight:800;font-size:1.7rem;letter-spacing:.01em;line-height:1;color:var(--cal);text-decoration:none;display:flex;align-items:center;gap:.65rem}
 .marca:hover{color:var(--cal)}
 .marca svg{width:44px;height:33px;flex:none}
+.marca img.marca-simbolo{width:44px;height:44px;flex:none;object-fit:contain}
 .nav{margin-left:auto;display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.95rem;font-weight:500}
 .nav a{color:var(--cal);opacity:.82;text-decoration:none}
 .nav a:hover{opacity:1;color:var(--cal);text-decoration:underline;text-decoration-color:var(--senal);text-decoration-thickness:2px}
@@ -259,6 +260,7 @@ tr.propio td,tr.propio th{font-weight:700;color:var(--senal-texto)}
  html{scroll-padding-top:6rem}
  .marca{font-size:1.4rem;gap:.5rem}
  .marca svg{width:36px;height:27px}
+ .marca img.marca-simbolo{width:36px;height:36px}
  .selector-tema{order:2;margin-left:auto}
  .selector-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .selector-tema select{min-height:44px;padding:.25rem .4rem}

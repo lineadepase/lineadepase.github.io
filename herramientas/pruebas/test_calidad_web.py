@@ -2,9 +2,15 @@ from pathlib import Path
 import sys,tempfile,unittest
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from calidad_web import metadata,imagenes
+from calidad_web import metadata,imagenes,PAGE_IMAGE_MIN_BYTES,PAGE_IMAGE_SIZES
 
 class CalidadWeb(unittest.TestCase):
+    def test_no_registra_recursos_de_proyectos_retirados_por_licencia(self):
+        retired=('proyectos/espana-eurocopa-redes','proyectos/liga-f-perfiles','proyectos/liga-f-xt')
+        configured=' '.join(PAGE_IMAGE_MIN_BYTES)+ ' ' + ' '.join(PAGE_IMAGE_SIZES)
+        for route in retired:
+            self.assertNotIn(route,configured)
+
     def test_conserva_imagen_editorial_y_elimina_tarjetas_contradictorias(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);Image.new('RGB',(1200,675)).save(root/'editorial.webp')

@@ -271,3 +271,4 @@ body.aula-page a.ldp-share-link svg.share-icon {
   height: 19px !important;
   max-width: 19px !important;
 }
+.aula-page footer .site-contact-email>span{color:var(--ink,#172e2a)}

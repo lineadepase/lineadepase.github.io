@@ -14,8 +14,17 @@ import xml.etree.ElementTree as ET
 BASE = 'https://lineadepase.com'
 AREAS = ['datalab', 'museo', 'play', 'zaragoza', 'pro', 'studio', 'media', 'pasaporte']
 MARKER = '.linea2-publicada.json'
+# Materiales de fútbol femenino cuya fuente de eventos todavía no tiene
+# autorización de uso. Se excluyen del paquete estático de forma explícita:
+# GitHub Pages expone también los archivos fuera del sitemap.
+UNLICENSED_PROJECT_ROUTES = (
+    '/proyectos/espana-eurocopa-redes/',
+    '/proyectos/liga-f-perfiles/',
+    '/proyectos/liga-f-xt/',
+)
 SUPPLEMENTAL_RELEASE_FILES = (
     'herramientas/linea2_compartir.py',
+    'assets/marca/linea-de-pase-simbolo.png',
     'assets/linea2-navigation.js',
     'assets/linea2-accesibilidad.css',
     'assets/linea2-compartir.js',
@@ -44,12 +53,12 @@ SUPPLEMENTAL_RELEASE_FILES = (
 SUPPLEMENTAL_RELEASE_DIRS = ('assets/adaptadas', 'assets/compartir')
 AREA_ART = {
     'datalab': [
-        ('proyectos/real-zaragoza/graficos/grupo2/tiros_calidad.png', 'Distribución de remates por calidad en el análisis del grupo.', 'Un gráfico del laboratorio de análisis del Real Zaragoza.'),
-        ('proyectos/real-zaragoza/graficos/grupo2/posesion_peligro.png', 'Relación entre posesión y peligro creado en una muestra de partidos.', 'Una visualización para explorar el contexto detrás de la posesión.'),
+        ('proyectos/real-zaragoza/graficos/grupo2/tiros_calidad.png', 'Cada punto representa un equipo: tiros por partido en horizontal y xG medio por tiro en vertical.', 'Cada punto es un equipo. El eje horizontal compara tiros por partido; el vertical, xG medio por remate. Las líneas discontinuas marcan las medias del grupo.'),
+        ('proyectos/real-zaragoza/graficos/grupo2/posesion_peligro.png', 'Posesión media y xG a favor por partido para cada equipo del grupo.', 'En esta muestra, posesión y xG a favor muestran una correlación de 0,47. La relación describe una asociación; no demuestra que tener más balón cause más ocasiones.'),
     ],
     'pro': [
-        ('proyectos/real-zaragoza/graficos/simulacion/04_veinte_equipos_web.png', 'Simulación de la competición con veinte equipos.', 'Un modelo de temporada con hipótesis y límites explicados.'),
-        ('proyectos/real-zaragoza/graficos/simulacion/05_puesto_zaragoza_web.png', 'Distribución de puestos del Real Zaragoza en la simulación.', 'Una visualización probabilística con corte y método documentados.'),
+        ('proyectos/real-zaragoza/graficos/simulacion/04_veinte_equipos_web.png', 'Probabilidades de ascenso directo, playoff, zona media y descenso para los veinte equipos después de la jornada 15.', 'Cada barra reparte la probabilidad estimada entre ascenso directo, playoff, zona media y descenso; 10.000 simulaciones del modelo de Poisson tras la jornada 15.'),
+        ('proyectos/real-zaragoza/graficos/simulacion/05_puesto_zaragoza_web.png', 'Probabilidad de cada puesto final del Real Zaragoza en 10.000 simulaciones; el primer puesto aparece en el 53 % de ellas.', 'El modelo sitúa al Real Zaragoza primero en el 53 % de las simulaciones y entre los cinco primeros en el 93 %. La estimación depende de los resultados observados, los supuestos y la jornada de corte.'),
     ],
     'play': [
         ('assets/linea2-previews/escudo-1932-card.webp', 'Escudo histórico del Real Zaragoza, imagen que acompaña el trivial de historia.', 'Trivial histórico: reconocer etapas del club a partir de sus fuentes.'),
@@ -86,6 +95,73 @@ def copy_supplemental_resources(root, destination):
     copy_supplemental_directories(root, destination)
 
 
+def apply_unlicensed_project_quarantine(destination):
+    """Remove unlicensed project trees, retain noindex notices, and guard links."""
+    destination = Path(destination)
+    if not (destination / MARKER).is_file():
+        raise ValueError('La cuarentena solo puede aplicarse a una candidata marcada')
+    for route in UNLICENSED_PROJECT_ROUTES:
+        project_dir = destination / route.strip('/')
+        if project_dir.exists():
+            shutil.rmtree(project_dir)
+        project_dir.mkdir(parents=True, exist_ok=True)
+        canonical = BASE + route
+        navigation = navigation_html(route)
+        (project_dir / 'index.html').write_text(
+            '<!doctype html><html lang="es"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex,nofollow">'
+            '<meta name="theme-color" content="#102344">'
+            '<title>Contenido en revisión · Línea de Pase</title>'
+            '<link rel="stylesheet" href="/assets/consentimiento.css?v=20261205contrast1">'
+            '<script src="/assets/consentimiento.js?v=20261029keyboard2" defer></script>'
+            f'<link rel="canonical" href="{escape(canonical, quote=True)}">'
+            '<link rel="stylesheet" href="/assets/linea2.css">'
+            '<link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1">'
+            '</head><body id="top"><a class="skip" href="#contenido">Saltar al contenido</a>'
+            '<header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>'
+            + navigation + '</header>'
+            '<main id="contenido" class="envoltorio" tabindex="-1"><section class="page-intro">'
+            '<p class="eyebrow">CONTENIDO EN REVISIÓN</p>'
+            '<h1>Proyecto temporalmente no disponible</h1>'
+            '<p>Esta página se ha retirado temporalmente mientras se revisan las fuentes y las condiciones de uso del material. El resto del sitio sigue disponible.</p>'
+            '<p><a class="cta" href="/proyectos/">Ver proyectos disponibles</a> · '
+            '<a href="/">Volver al inicio</a></p></section></main>'
+            '<footer><p class="site-contact-email"><span>Correo de contacto:</span> '
+            '<a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a></p>'
+            '<div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a> · '
+            '<a href="/condiciones-de-uso/">Condiciones de uso</a> · '
+            '<a href="/aviso-legal/">Aviso legal</a> '
+            '<button type="button" data-preferencias-cookies hidden>Preferencias de cookies</button></div></footer>'
+            '<script src="/assets/linea2-navigation.js?v=20261209single-open" defer></script>'
+            '<a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a></body></html>',
+            encoding='utf-8')
+
+    # Keep private/retired routes out of discovery. Direct internal links are
+    # treated as a release error so a future card cannot silently reappear.
+    sitemap = destination / 'sitemap.xml'
+    if sitemap.is_file():
+        tree = ET.parse(sitemap)
+        namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+        for parent in tree.getroot().iter():
+            for child in list(parent):
+                if child.tag == namespace + 'url':
+                    loc = child.find(namespace + 'loc')
+                    if loc is not None and any(urlsplit(loc.text or '').path == route for route in UNLICENSED_PROJECT_ROUTES):
+                        parent.remove(child)
+        ET.register_namespace('', namespace[1:-1])
+        ET.indent(tree)
+        tree.write(sitemap, encoding='utf-8', xml_declaration=True)
+
+    restricted_paths = set(UNLICENSED_PROJECT_ROUTES)
+    for page in destination.rglob('*.html'):
+        source = page.read_text(encoding='utf-8', errors='replace')
+        for match in re.finditer(r'\b(?:href|src)=["\']([^"\']+)["\']', source, re.I):
+            target = urlsplit(urljoin(BASE, unescape(match.group(1)))).path
+            if target in restricted_paths and not any(page.resolve() == (destination / route.strip('/') / 'index.html').resolve() for route in UNLICENSED_PROJECT_ROUTES):
+                raise ValueError(f'La candidata enlaza contenido sin autorización: {page.relative_to(destination)} → {target}')
+
+
 def navigation_html(path):
     """Return the shared, task-oriented navigation for every public page."""
     current = None
@@ -118,7 +194,6 @@ def navigation_html(path):
         link('Inicio', '/', current == 'Inicio'),
         link('DataLab', '/datalab/', current == 'DataLab'),
         link('Real Zaragoza', '/zaragoza/', current == 'Real Zaragoza'),
-        link('Sobre mí', '/sobre-mi/', current == 'Sobre mí'),
         menu('Descubrir', discover, [
             link('Museo', '/museo/', current == 'Museo', 'Historia y archivo del fútbol'),
             link('Juegos', '/play/', current == 'Juegos', 'Retos y trivial interactivos'),
@@ -129,6 +204,7 @@ def navigation_html(path):
             link('Studio', '/studio/', current == 'Studio', 'Crear láminas y publicaciones'),
             link('Aula de datos', '/aula/', current == 'Aula de datos', 'Machine learning para aficionados'),
         ]),
+        link('Sobre mí', '/sobre-mi/', current == 'Sobre mí'),
     ]
     return '<nav class="nav site-nav" aria-label="Navegación principal">' + ''.join(items) + '</nav>'
 
@@ -138,6 +214,8 @@ def normalize_global_navigation(html):
     html = re.sub(
         r'<script\b[^>]*src=["\']/assets/linea2-navigation\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>',
         '', html, flags=re.I)
+    html = re.sub(r'<div\b[^>]*class=["\'][^"\']*\bcookies-enlaces\b[^"\']*["\'][^>]*>.*?</div>',
+                  '', html, flags=re.I | re.S)
     html = re.sub(
         r'\s*(?:·\s*)?<a href="/condiciones-de-uso/">Condiciones de uso</a>'
         r'\s*·\s*<a href="/aviso-legal/">Aviso legal</a>\s*',
@@ -364,21 +442,52 @@ def add_legal_footer_links(html):
     return footer.sub(legal_row + '</footer>', html, count=1)
 
 
+def add_public_contact_email(html):
+    """Expose the public project mailbox once in the shared site footer."""
+    footer = re.search(r'<footer\b.*?</footer\s*>', html, re.I | re.S)
+    if not footer or re.search(r'mailto:contacto@lineadepase\.com', footer.group(), re.I):
+        return html
+    link = ('<p class="site-contact-email"><span>Correo de contacto:</span> '
+            '<a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a></p>')
+    updated = re.sub(r'</footer\s*>', link + '</footer>', footer.group(), count=1, flags=re.I)
+    return html[:footer.start()] + updated + html[footer.end():]
+
+
 def apply_real_zaragoza_naming(destination):
     """Use the club's full name in visible copy while preserving historical names and place names."""
     historical = re.compile(r'(?i)\b(?:el\s+|del\s+|al\s+)?Zaragoza\s+Foot[- ]?Ball\s+Club\b')
     direct = re.compile(r'(?i)\b(el|del|al)\s+Zaragoza\b')
     subject = re.compile(
-        r'(?i)(?<!Real )(?<![\w/])Zaragoza(?=\s+(?:gan[óo]s?|perdi[óo]|venci[óo]|empat[óa]?|'
-        r'sum[óo]|marc[óo]|cay[óo]|visit[óo]|recibe|visita|mantiene|sell[óo]|jug[óo]|'
-        r'avanz[óo]|se impuso|en Segunda)\b)')
-    for file in destination.rglob('*.html'):
+        r'(?i)(?<!Real )(?<![\w/])Zaragoza(?=\s+(?:(?:ha|habia)\s+)?'
+        r'(?:gan|perd|venc|empat|sum|marc|cay|visit|recib|mant|sell|jug|avanz|lleg|alcanz|'
+        r'rescat|evit|encontr|pud|termin|acab|gestion|tuv|sig|ampli|cerr|decid|logr|qued|viaj|'
+        r'\d+\s*(?:-|–|—))\w*)')
+    files = list(destination.rglob('*.html'))
+    files.extend(path for path in (
+        destination / 'datos/previas.json',
+        destination / 'analisis/real-zaragoza/textos/resultado_jornada.json',
+    ) if path.is_file())
+    for file in files:
         source = file.read_text(encoding='utf-8')
         saved = []
         def keep(match):
             saved.append(match.group(0))
             return f'__LDP_HISTORICAL_CLUB_{len(saved)-1}__'
         updated = historical.sub(keep, source)
+        updated = re.sub(r'(?i)(<title>\s*)Zaragoza(?=\s*[·|—])', r'\1Real Zaragoza', updated)
+        updated = re.sub(r'(?i)(<h[1-3]\b[^>]*>\s*)Zaragoza(\s*</h[1-3]>)', r'\1Real Zaragoza\2', updated)
+        updated = re.sub(r'(?i)(<meta\b[^>]*name=["\']description["\'][^>]*content=["\'])Zaragoza(?=[:\s])',
+                         r'\1Real Zaragoza', updated)
+        updated = re.sub(r'(?i)(aria-label=["\'])Zaragoza(["\'])', r'\1Real Zaragoza\2', updated)
+        def relabel_social_meta(match):
+            tag = match.group(0)
+            if re.search(r'(?i)(?:property|name)=["\'](?:og:title|twitter:title|og:image:alt|twitter:image:alt)["\']', tag):
+                tag = re.sub(r'(?i)(content=["\'])Zaragoza(?=\s*[·|—])', r'\1Real Zaragoza', tag)
+            return tag
+        updated = re.sub(r'<meta\b[^>]*>', relabel_social_meta, updated, flags=re.I)
+        updated = re.sub(r'(?i)(\b\d+\s*/\s*)ZARAGOZA\b', r'\1REAL ZARAGOZA', updated)
+        updated = re.sub(r'(?i)(Marcador(?:es)?(?: de liga)? en orden )Zaragoza(?=[–—-]rival)', r'\1Real Zaragoza', updated)
+        updated = re.sub(r'(?i)(Guardar )Zaragoza( en mi pasaporte)', r'\1Real Zaragoza\2', updated)
         updated = re.sub(r'(?i)\bSeguir hacia Zaragoza\b', 'Seguir hacia el Real Zaragoza', updated)
         updated = re.sub(r'(?i)\bSigo al Zaragoza\b', 'Sigo al Real Zaragoza', updated)
         # A card or navigation link whose destination is the club area names the
@@ -391,11 +500,16 @@ def apply_real_zaragoza_naming(destination):
             r'(?is)(<div\b[^>]*>\s*<h3\b[^>]*>)Zaragoza(</h3>\s*<ul>\s*<li>\s*<a\b'
             r'(?=[^>]*\bhref=["\'][^"\']*(?:/zaragoza/|#titulo-explorador)))',
             r'\1Real Zaragoza\2', updated)
-        updated = re.sub(r'(?i)(?<!Real )\bZaragoza(?=\s+(?:\d+\s*[–-]|[–—-](?:Águilas|Burgos|rival)))', 'Real Zaragoza', updated)
+        # Match editorial copy only. A plain word boundary also matches the
+        # ``zaragoza-burgos`` portion of asset filenames and URL slugs.
+        updated = re.sub(r'(?i)(?<!Real )(?<![\w/-])Zaragoza(?=\s*(?:[–—-](?:Águilas|Burgos|rival)|\d+\s*[–-]))', 'Real Zaragoza', updated)
         updated = direct.sub(lambda m: f'{m.group(1)} Real Zaragoza', updated)
         updated = subject.sub('Real Zaragoza', updated)
         for index, phrase in enumerate(saved):
             updated = updated.replace(f'__LDP_HISTORICAL_CLUB_{index}__', phrase)
+        # Older candidate builds may already have expanded “el Zaragoza” once.
+        # Keep the normalizer idempotent when a page passes through the build twice.
+        updated = re.sub(r'(?i)\bReal\s+Real\s+Zaragoza\b', 'Real Zaragoza', updated)
         if updated != source:
             file.write_text(updated, encoding='utf-8')
 def apply_shared_navigation(destination):
@@ -420,8 +534,13 @@ def apply_shared_navigation(destination):
             return tag
         result, count = pattern.subn(update, source)
         if count:
-            if not re.search(r'<script\b[^>]*src=["\'][^"\']*linea2-navigation\.js', result, re.I):
-                script = '<script src="/assets/linea2-navigation.js?v=20261207exclusive" defer></script>'
+            script_pattern = re.compile(
+                r'(<script\b[^>]*\bsrc=["\'][^"\']*linea2-navigation\.js)'
+                r'(?:\?[^"\']*)?(["\'][^>]*>\s*</script>)', re.I)
+            if script_pattern.search(result):
+                result = script_pattern.sub(r'\1?v=20261209single-open\2', result, count=1)
+            else:
+                script = '<script src="/assets/linea2-navigation.js?v=20261209single-open" defer></script>'
                 result, inserted = re.subn(
                     r'</body\s*>',
                     script + '</body>',
@@ -486,6 +605,31 @@ def apply_skip_navigation(destination):
         result = re.sub(
             r'(src=["\'][^"\']*mejoras\.js)(?:\?[^"\']*)?(["\'])',
             r'\1?v=20261208a11y1\2', result, flags=re.I)
+        if result != source:
+            file.write_text(result, encoding='utf-8')
+            changed += 1
+    return changed
+
+
+def deduplicate_shared_runtime_scripts(destination):
+    """Keep one copy of each site navigation/sharing runtime per document."""
+    changed = 0
+    managed = {'linea2-navigation.js', 'linea2-compartir.js'}
+    tag = re.compile(r'<script\b(?=[^>]*\bsrc=["\']([^"\']+)["\'])[^>]*>\s*</script>', re.I | re.S)
+    for file in destination.rglob('*.html'):
+        source = file.read_text(encoding='utf-8')
+        seen = set()
+
+        def keep_once(match):
+            asset = Path(urlsplit(match.group(1)).path).name.lower()
+            if asset not in managed:
+                return match.group(0)
+            if asset in seen:
+                return ''
+            seen.add(asset)
+            return match.group(0)
+
+        result = tag.sub(keep_once, source)
         if result != source:
             file.write_text(result, encoding='utf-8')
             changed += 1
@@ -753,6 +897,10 @@ def render_release(root, destination):
         # Generated release pages must expose the same opt-in analytics
         # controls as retained routes, including the homepage and all areas.
         rendered = incorporar_etiqueta(rendered)
+        rendered = re.sub(r'(/assets/linea2-identidad\.css)(?:\?[^"\']*)?(?=["\'])',
+                          r'\1?v=20261209titles2', rendered)
+        rendered = re.sub(r'(/assets/linea2-areas\.css)(?:\?[^"\']*)?(?=["\'])',
+                          r'\1?v=20261209match1', rendered)
         target.write_text(rendered, encoding='utf-8')
     tree = ET.parse(destination / 'sitemap.xml')
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
@@ -774,6 +922,7 @@ def render_release(root, destination):
         # 404 is a hand-authored route and must expose cookie preferences too.
         updated = incorporar_etiqueta(source) if file.relative_to(destination).as_posix() == '404.html' else source
         updated = add_legal_footer_links(updated)
+        updated = add_public_contact_email(updated)
         if updated != source:
             file.write_text(updated, encoding='utf-8')
     if root.resolve() == destination.resolve() and (root / MARKER).exists():
@@ -801,8 +950,12 @@ def prepare(root, destination):
     copy_tracked_tree(root, destination)
     copy_supplemental_resources(root, destination)
     baseline = json.loads((root / 'documentacion/linea2-inventario.json').read_text(encoding='utf-8'))
+    # Las áreas de la edición 2.0 se regeneran desde sus prototipos; el resto
+    # de las rutas indexables sí debe conservar su contenido editorial.
+    generated_area_routes = {f'/{area}/' for area in AREAS}
     historical = {item['archivo']: (root / item['archivo']).read_text(encoding='utf-8')
-              for item in baseline['rutas'] if item['en_sitemap'] and item['ruta'] != '/'}
+              for item in baseline['rutas']
+              if item['en_sitemap'] and item['ruta'] != '/' and item['ruta'] not in generated_area_routes}
     render_release(root, destination)
     for name, original in historical.items():
         updated = (destination / name).read_text(encoding='utf-8')
@@ -831,12 +984,22 @@ def prepare(root, destination):
         source = file.read_text(encoding='utf-8')
         updated = incorporar_etiqueta(source)
         updated = add_legal_footer_links(updated)
+        updated = add_public_contact_email(updated)
         if updated != source:
             file.write_text(updated, encoding='utf-8')
     apply_real_zaragoza_naming(destination)
     apply_social_sharing(destination)
     apply_back_to_top(destination)
     apply_skip_navigation(destination)
+    deduplicate_shared_runtime_scripts(destination)
+    apply_unlicensed_project_quarantine(destination)
+    for file in destination.rglob('*.html'):
+        if 'datalab-prototipo' in file.parts:
+            continue
+        source = file.read_text(encoding='utf-8')
+        updated = add_public_contact_email(source)
+        if updated != source:
+            file.write_text(updated, encoding='utf-8')
     prepared_sitemap = ET.parse(destination / 'sitemap.xml')
     prepared_count = sum(1 for node in prepared_sitemap.getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))
     shared_navigation_pages = sum(
@@ -846,6 +1009,7 @@ def prepare(root, destination):
               'paginas_con_navegacion_compartida': shared_navigation_pages,
               'paginas_historicas_conservadas': len(historical), 'indexables_previas': baseline['urls_sitemap'],
               'sitemap_preparado': prepared_count,
+              'rutas_retiradas_por_revision_de_licencia': list(UNLICENSED_PROJECT_ROUTES),
               'pasaporte': 'noindex,follow', 'aprobacion_publicacion': 'Pendiente'}
     (destination / 'candidata-linea2.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return report

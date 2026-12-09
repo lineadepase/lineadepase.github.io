@@ -1,6 +1,6 @@
 {
   "_doc": "Configuración de la plantilla oficial de resultados del Real Zaragoza. La especificación está en ESPECIFICACION.md; el generador, en ../codigo/plantilla_resultado.py.",
-  "version": "1.0",
+  "version": "1.1",
   "referencia": "referencia/referencia-resultado-j14.png",
   "formatos": {
     "web": {
@@ -22,6 +22,16 @@
         668
       ],
       "uso": "Primera imagen del carrusel de Instagram"
+    },
+    "historia": {
+      "ancho": 1080,
+      "alto": 1920,
+      "escala": 1.0,
+      "centro": [
+        540,
+        790
+      ],
+      "uso": "Historia 9:16 para Instagram y WhatsApp"
     }
   },
   "semilla_fondo": 2026,

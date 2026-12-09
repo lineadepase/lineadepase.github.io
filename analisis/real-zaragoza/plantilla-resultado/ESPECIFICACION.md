@@ -19,8 +19,9 @@ La referencia fija el **estilo y la distribución**. No es una fuente de recurso
 |---|---|---|
 | `resultado_web.png` y `.webp` | 1920 × 1080 (16:9) | Web, LinkedIn y Facebook (primera imagen) |
 | `resultado_1_portada.png` | 1080 × 1350 (4:5) | Primera imagen del carrusel de Instagram, que obliga a que todas compartan proporción |
+| `resultado_historia.png` | 1080 × 1920 (9:16) | Historia de Instagram y WhatsApp |
 
-El medallón es idéntico en los dos; solo cambia el lienzo de césped que lo rodea.
+El medallón mantiene su composición en los tres formatos. La historia amplía el lienzo de césped arriba y abajo y sitúa el jugador del partido y el acceso al análisis bajo el medallón.
 
 ## 2. Composición
 
@@ -153,10 +154,10 @@ Requisitos: Python con `pillow`, `numpy`, `pandas` y `playwright` (Chromium; `CH
 
 ## 8. Coste y límites
 
-- Coste por imagen: **0 €**. Césped, balón y composición se hacen en local; no se llama a ningún servicio de IA. Los dos formatos tardan unos segundos.
+- Coste por imagen: **0 €**. Césped, balón y composición se hacen en local; no se llama a ningún servicio de IA. Los tres formatos tardan unos segundos.
 - Cada rival nuevo necesita antes escudo, colores, uno o dos monumentos y su estadio. Conviene prepararlos en la semana previa.
 - El césped y el balón son sintéticos: más sobrios que los de la referencia.
-- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (cuerpo 40, unos 8 px); la 4:5 se lee mejor. Más tamaño ya no cabe en la banda.
+- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (cuerpo 40, unos 8 px); la 4:5 y la historia se leen mejor. Más tamaño ya no cabe en la banda.
 - Cuando una silueta va en blanco sobre el color del equipo, se engrosa ligeramente para que no se pierdan los trazos finos.
 - La verificación de fuentes depende de que quien las anota las haya abierto: el programa comprueba coherencia, no visita las páginas.
 
