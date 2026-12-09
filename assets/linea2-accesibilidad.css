@@ -20,3 +20,8 @@
   transform: translateY(0);
 }
 main[id] { scroll-margin-top: 6rem; }
+.ldp-chart-figure { display: block; min-width: 0; max-width: 100%; margin: 1.15rem 0 1.6rem; }
+.ldp-chart-figure > svg,
+.ldp-chart-figure > canvas { display: block; max-width: 100%; }
+.ldp-chart-caption { margin: .55rem 0 0; padding: .65rem .85rem; border-left: 3px solid #a83526; background: rgba(255,250,240,.7); color: #514d43; font-size: .88rem; line-height: 1.55; }
+body[data-section="zaragoza"] .ldp-chart-caption { border-color: #0758a6; }

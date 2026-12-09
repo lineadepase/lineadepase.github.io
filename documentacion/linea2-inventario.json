@@ -1,7 +1,7 @@
 {
   "descripcion": "Inventario local; clasificación editorial para 2.0, no auditoría de contenidos ni de producción.",
-  "paginas": 78,
-  "urls_sitemap": 64,
+  "paginas": 94,
+  "urls_sitemap": 76,
   "por_area": {
     "DataLab": 5,
     "Media": 3,
@@ -10,7 +10,7 @@
     "Pro": 3,
     "Prototipo": 10,
     "Studio": 2,
-    "Transversal": 7,
+    "Transversal": 23,
     "Zaragoza": 39
   },
   "rutas": [
@@ -22,7 +22,11 @@
       "canonical": "",
       "robots": "noindex,follow",
       "en_sitemap": false,
-      "scripts": []
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
     },
     {
       "archivo": "archivo/index.html",
@@ -35,9 +39,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/archivo.js?v=20261027b"
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "../assets/archivo.js?v=20261027b",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -51,10 +57,136 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
         "../assets/vendor/qrcodegen.js",
-        "../assets/archivo-visual.js?v=20261128estable1"
+        "../assets/archivo-visual.js?v=20261128estable1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "aula/correcciones.html",
+      "ruta": "/aula/correcciones.html",
+      "area_principal": "Transversal",
+      "titulo": "Correcciones y versiones · Línea de Pase",
+      "canonical": "https://lineadepase.com/aula/correcciones.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/linea2-scrolltop.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
+      ]
+    },
+    {
+      "archivo": "aula/glosario.html",
+      "ruta": "/aula/glosario.html",
+      "area_principal": "Transversal",
+      "titulo": "Glosario de datos y fútbol · Línea de Pase",
+      "canonical": "https://lineadepase.com/aula/glosario.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/linea2-scrolltop.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
+      ]
+    },
+    {
+      "archivo": "aula/index.html",
+      "ruta": "/aula/",
+      "area_principal": "Transversal",
+      "titulo": "Machine learning para entender el fútbol · Línea de Pase",
+      "canonical": "https://lineadepase.com/aula/",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "aula-core.js",
+        "aula.js",
+        "/assets/linea2-scrolltop.js",
+        "club-example.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
+      ]
+    },
+    {
+      "archivo": "aula/laboratorio.html",
+      "ruta": "/aula/laboratorio.html",
+      "area_principal": "Transversal",
+      "titulo": "Línea de Pase · laboratorio público",
+      "canonical": "https://lineadepase.com/aula/laboratorio.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "site-config.js",
+        "data.js",
+        "core.js",
+        "app.js",
+        "/assets/linea2-scrolltop.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
+      ]
+    },
+    {
+      "archivo": "aula/practicas.html",
+      "ruta": "/aula/practicas.html",
+      "area_principal": "Transversal",
+      "titulo": "Prueba las ideas · Línea de Pase",
+      "canonical": "https://lineadepase.com/aula/practicas.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "practicas-core.js",
+        "practicas.js",
+        "/assets/linea2-scrolltop.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
+      ]
+    },
+    {
+      "archivo": "aula/privacidad.html",
+      "ruta": "/aula/privacidad.html",
+      "area_principal": "Transversal",
+      "titulo": "Privacidad y datos del aula · Línea de Pase",
+      "canonical": "https://lineadepase.com/aula/privacidad.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/linea2-scrolltop.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
+      ]
+    },
+    {
+      "archivo": "aula/recorrido-completo.html",
+      "ruta": "/aula/recorrido-completo.html",
+      "area_principal": "Transversal",
+      "titulo": "Recorrido completo · Línea de Pase",
+      "canonical": "https://lineadepase.com/aula/recorrido-completo.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "recorrido-core.js",
+        "recorrido.js",
+        "/assets/linea2-scrolltop.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
+      ]
+    },
+    {
+      "archivo": "aula/recorrido.html",
+      "ruta": "/aula/recorrido.html",
+      "area_principal": "Transversal",
+      "titulo": "Machine learning en el fútbol · Línea de Pase",
+      "canonical": "https://lineadepase.com/aula/recorrido.html",
+      "robots": "",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/linea2-scrolltop.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js"
       ]
     },
     {
@@ -67,7 +199,9 @@
       "en_sitemap": false,
       "scripts": [
         "../assets/tema.js",
-        "../assets/consentimiento.js"
+        "../assets/consentimiento.js",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -81,8 +215,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -90,16 +227,19 @@
       "ruta": "/comparador/",
       "area_principal": "Zaragoza",
       "titulo": "Compara dos equipos del Grupo 2 · Línea de pase",
-      "canonical": "",
+      "canonical": "https://lineadepase.com/comparador/",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
         "../assets/metricas-grupo.js?v=20261202fp1",
-        "../assets/comparador.js?v=20261202fp1"
+        "../assets/comparador.js?v=20261202fp1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -107,14 +247,17 @@
       "ruta": "/conceptos/",
       "area_principal": "DataLab",
       "titulo": "Conceptos para leer el fútbol con datos · Línea de pase",
-      "canonical": "",
+      "canonical": "https://lineadepase.com/conceptos/",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -128,7 +271,9 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js",
-        "../assets/consentimiento.js"
+        "../assets/consentimiento.js",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -139,7 +284,34 @@
       "canonical": "https://lineadepase.com/sobre-mi/#contacto",
       "robots": "noindex",
       "en_sitemap": false,
-      "scripts": []
+      "scripts": [
+        "/assets/linea2-scrolltop.js?v=20261207top1"
+      ]
+    },
+    {
+      "archivo": "datalab/index.html",
+      "ruta": "/datalab/",
+      "area_principal": "Transversal",
+      "titulo": "DataLab · Línea de Pase",
+      "canonical": "https://lineadepase.com/datalab/",
+      "robots": "index,follow",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-lab.js",
+        "/assets/linea2-laboratorios.js",
+        "/assets/linea2-escenarios.js",
+        "/assets/linea2-secuencia.js",
+        "/assets/linea2-datalab-fichas.js",
+        "/assets/linea2-muestra-zaragoza.js",
+        "/assets/linea2-datalab-historico.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
     },
     {
       "archivo": "datalab-prototipo/datalab/index.html",
@@ -271,8 +443,7 @@
         "../../assets/linea2-cronologia-juego.js",
         "../../assets/linea2-compartir.js",
         "../../assets/linea2-pasaporte.js",
-        "../../assets/linea2-acceso.js",
-        "../../assets/linea2-compartir.js"
+        "../../assets/linea2-acceso.js"
       ]
     },
     {
@@ -312,7 +483,7 @@
       "archivo": "datalab-prototipo/zaragoza/index.html",
       "ruta": "/datalab-prototipo/zaragoza/",
       "area_principal": "Prototipo",
-      "titulo": "Zaragoza · Línea de Pase 2.0 · Prototipo",
+      "titulo": "Real Zaragoza · Línea de Pase 2.0 · Prototipo",
       "canonical": "https://lineadepase.com/datalab-prototipo/zaragoza/",
       "robots": "noindex,nofollow",
       "en_sitemap": false,
@@ -336,8 +507,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -351,9 +525,12 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/campo-fases.js?v=20261027a"
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "../assets/campo-fases.js?v=20261027a",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -367,9 +544,12 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/galeria-visual.js?v=20261027b"
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "../assets/galeria-visual.js?v=20261027b",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -377,31 +557,35 @@
       "ruta": "/herramientas/",
       "area_principal": "Pro",
       "titulo": "Herramientas para explorar el Grupo 2 · Línea de pase",
-      "canonical": "",
+      "canonical": "https://lineadepase.com/herramientas/",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
       "archivo": "index.html",
       "ruta": "/",
       "area_principal": "Transversal",
-      "titulo": "Análisis de datos de fútbol y Real Zaragoza · Línea de pase",
+      "titulo": "Análisis de fútbol con datos y Real Zaragoza | Línea de Pase",
       "canonical": "https://lineadepase.com/",
-      "robots": "",
+      "robots": "index,follow",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
-        "assets/tema.js?v=20261105mapcls1",
-        "assets/mejoras.js?v=20261104clsfix1",
-        "assets/experiencia.js?v=20261104clsmobile1",
-        "assets/previas.js?v=20261027",
-        "assets/estado-partido.js?v=20261027b"
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -415,8 +599,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -424,16 +611,19 @@
       "ruta": "/mapa-grupo/",
       "area_principal": "Zaragoza",
       "titulo": "El mapa del Grupo 2 · Línea de pase",
-      "canonical": "",
+      "canonical": "https://lineadepase.com/mapa-grupo/",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
         "../assets/metricas-grupo.js?v=20261021d",
-        "../assets/mapa-grupo.js?v=20261105mapcls1"
+        "../assets/mapa-grupo.js?v=20261105mapcls1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -447,9 +637,50 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/marcador-a-ciegas.js?v=20261027a"
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "../assets/marcador-a-ciegas.js?v=20261027a",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "media/index.html",
+      "ruta": "/media/",
+      "area_principal": "Transversal",
+      "titulo": "Media · Línea de Pase",
+      "canonical": "https://lineadepase.com/media/",
+      "robots": "index,follow",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "museo/index.html",
+      "ruta": "/museo/",
+      "area_principal": "Transversal",
+      "titulo": "Museo · Línea de Pase",
+      "canonical": "https://lineadepase.com/museo/",
+      "robots": "index,follow",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-museo.js",
+        "/assets/linea2-museo-cronologia.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -457,14 +688,17 @@
       "ruta": "/novedades/",
       "area_principal": "Media",
       "titulo": "Qué hay de nuevo · Línea de pase",
-      "canonical": "",
+      "canonical": "https://lineadepase.com/novedades/",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -478,9 +712,30 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/partidos-espejo.js?v=20261027b"
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "../assets/partidos-espejo.js?v=20261027b",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "pasaporte/index.html",
+      "ruta": "/pasaporte/",
+      "area_principal": "Transversal",
+      "titulo": "Mi recorrido · Línea de Pase",
+      "canonical": "https://lineadepase.com/pasaporte/",
+      "robots": "noindex,follow",
+      "en_sitemap": false,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -494,9 +749,35 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/jugada-hacia-atras.js?v=20261027d"
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "../assets/jugada-hacia-atras.js?v=20261027d",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "play/index.html",
+      "ruta": "/play/",
+      "area_principal": "Transversal",
+      "titulo": "Juegos · Línea de Pase",
+      "canonical": "https://lineadepase.com/play/",
+      "robots": "index,follow",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-reto.js",
+        "/assets/linea2-reto-semanal.js",
+        "/assets/linea2-historia-quiz-banco.js",
+        "/assets/linea2-historia-quiz.js",
+        "/assets/linea2-cronologia-juego.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -510,8 +791,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -525,24 +809,40 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261021fotos",
-        "../assets/experiencia.js?v=20261021fotos"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261021fotos",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "pro/index.html",
+      "ruta": "/pro/",
+      "area_principal": "Transversal",
+      "titulo": "Pro · Línea de Pase",
+      "canonical": "https://lineadepase.com/pro/",
+      "robots": "index,follow",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-investigacion.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
       "archivo": "proyectos/espana-eurocopa-redes/index.html",
       "ruta": "/proyectos/espana-eurocopa-redes/",
       "area_principal": "Museo",
-      "titulo": "Por dónde pasaba el juego de España · Línea de pase",
+      "titulo": "Contenido en revisión · Línea de Pase",
       "canonical": "https://lineadepase.com/proyectos/espana-eurocopa-redes/",
-      "robots": "",
-      "en_sitemap": true,
-      "scripts": [
-        "/assets/consentimiento.js?v=20261029keyboard2",
-        "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
-      ]
+      "robots": "noindex,nofollow",
+      "en_sitemap": false,
+      "scripts": []
     },
     {
       "archivo": "proyectos/futbol-femenino/index.html",
@@ -555,8 +855,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -570,39 +873,32 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
       "archivo": "proyectos/liga-f-perfiles/index.html",
       "ruta": "/proyectos/liga-f-perfiles/",
       "area_principal": "DataLab",
-      "titulo": "¿En qué perfil está tu jugadora favorita? · Línea de pase",
+      "titulo": "Contenido en revisión · Línea de Pase",
       "canonical": "https://lineadepase.com/proyectos/liga-f-perfiles/",
-      "robots": "",
-      "en_sitemap": true,
-      "scripts": [
-        "/assets/consentimiento.js?v=20261029keyboard2",
-        "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
-      ]
+      "robots": "noindex,nofollow",
+      "en_sitemap": false,
+      "scripts": []
     },
     {
       "archivo": "proyectos/liga-f-xt/index.html",
       "ruta": "/proyectos/liga-f-xt/",
       "area_principal": "DataLab",
-      "titulo": "El peligro empieza antes del último pase · Línea de pase",
+      "titulo": "Contenido en revisión · Línea de Pase",
       "canonical": "https://lineadepase.com/proyectos/liga-f-xt/",
-      "robots": "",
-      "en_sitemap": true,
-      "scripts": [
-        "/assets/consentimiento.js?v=20261029keyboard2",
-        "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
-      ]
+      "robots": "noindex,nofollow",
+      "en_sitemap": false,
+      "scripts": []
     },
     {
       "archivo": "proyectos/real-zaragoza/evolucion.html",
@@ -615,10 +911,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
         "../../assets/d3.v7.8.5.min.js",
-        "../../assets/zaragoza-panel.js?v=20261027a11"
+        "../../assets/zaragoza-panel.js?v=20261027a11",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -632,8 +931,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -647,8 +949,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -662,10 +967,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
         "../../assets/d3.v7.8.5.min.js",
-        "../../assets/zaragoza-panel.js?v=20261024j9"
+        "../../assets/zaragoza-panel.js?v=20261024j9",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -679,8 +987,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261104clsmobile1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -694,8 +1005,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -709,8 +1023,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -724,8 +1041,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -739,8 +1059,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -754,8 +1077,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -769,8 +1095,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -784,8 +1113,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -799,8 +1131,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -814,8 +1149,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -829,8 +1167,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -844,8 +1185,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -859,8 +1203,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -874,8 +1221,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -889,8 +1239,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -904,8 +1257,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -919,8 +1275,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -934,10 +1293,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -951,27 +1313,33 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
         "../../assets/d3.v7.8.5.min.js",
-        "../../assets/zaragoza-panel.js?v=20261024j9"
+        "../../assets/zaragoza-panel.js?v=20261024j9",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
       "archivo": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
       "ruta": "/proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
       "area_principal": "Zaragoza",
-      "titulo": "Real Zaragoza 5–0 Burgos: análisis de la Copa · Línea de pase",
+      "titulo": "Real Zaragoza 5–0 Burgos: tres goles en doce minutos y una revancha cumplida · Línea de pase",
       "canonical": "https://lineadepase.com/proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/experiencia.js?v=20261104clsmobile1",
         "../../assets/compartir-previa.js?v=20261027",
-        "../../assets/estado-partido.js?v=20261101a"
+        "../../assets/estado-partido.js?v=20261101a",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -985,10 +1353,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/experiencia.js?v=20261104clsmobile1",
         "../../assets/compartir-previa.js?v=20261027",
-        "../../assets/estado-partido.js?v=20261101a"
+        "../../assets/estado-partido.js?v=20261101a",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1002,10 +1373,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1019,10 +1393,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1036,10 +1413,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1053,10 +1433,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1070,44 +1453,53 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
       "archivo": "proyectos/real-zaragoza/previa-jornada-15.html",
       "ruta": "/proyectos/real-zaragoza/previa-jornada-15.html",
       "area_principal": "Zaragoza",
-      "titulo": "Previa: Real Zaragoza – CDA Águilas FC · Línea de pase",
+      "titulo": "Real Zaragoza 1–0 CDA Águilas FC: un córner en el minuto 8 y seis puntos de ventaja · Línea de pase",
       "canonical": "https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261104clsmobile1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
       "archivo": "proyectos/real-zaragoza/previa.html",
       "ruta": "/proyectos/real-zaragoza/previa.html",
       "area_principal": "Zaragoza",
-      "titulo": "Real Zaragoza–Águilas: el líder vuelve a casa · Línea de pase",
+      "titulo": "Real Zaragoza 1–0 CDA Águilas FC: un córner en el minuto 8 y seis puntos de ventaja · Línea de pase",
       "canonical": "https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html",
       "robots": "",
       "en_sitemap": false,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
-        "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/tema.js?v=20261104clsmobile1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1121,10 +1513,13 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
+        "../../assets/mejoras.js?v=20261208a11y1",
         "../../assets/compartir-previa.js?v=20261027",
         "../../assets/estado-partido.js?v=20261101a",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1138,8 +1533,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1153,8 +1551,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1168,8 +1569,11 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../../assets/tema.js?v=20261105mapcls1",
-        "../../assets/mejoras.js?v=20261104clsfix1",
-        "../../assets/experiencia.js?v=20261104clsmobile1"
+        "../../assets/mejoras.js?v=20261208a11y1",
+        "../../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1183,9 +1587,12 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
+        "../assets/mejoras.js?v=20261208a11y1",
         "../assets/experiencia.js?v=20261104clsmobile1",
-        "../assets/reloj-del-marcador.js?v=20261027c"
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "../assets/reloj-del-marcador.js?v=20261027c",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1193,14 +1600,17 @@
       "ruta": "/seleccion/",
       "area_principal": "Pro",
       "titulo": "Una selección de trabajos · Línea de pase",
-      "canonical": "",
+      "canonical": "https://lineadepase.com/seleccion/",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1213,9 +1623,30 @@
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
-        "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "studio/index.html",
+      "ruta": "/studio/",
+      "area_principal": "Transversal",
+      "titulo": "Studio · Línea de Pase",
+      "canonical": "https://lineadepase.com/studio/",
+      "robots": "index,follow",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-studio.js",
+        "/assets/linea2-editorial.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1223,14 +1654,17 @@
       "ruta": "/tras-la-jornada/",
       "area_principal": "Zaragoza",
       "titulo": "Tras la jornada · Línea de pase",
-      "canonical": "",
+      "canonical": "https://lineadepase.com/tras-la-jornada/",
       "robots": "",
       "en_sitemap": true,
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-compartir.js?v=20261207social4",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     },
     {
@@ -1244,8 +1678,30 @@
       "scripts": [
         "/assets/consentimiento.js?v=20261029keyboard2",
         "../assets/tema.js?v=20261105mapcls1",
-        "../assets/mejoras.js?v=20261104clsfix1",
-        "../assets/experiencia.js?v=20261104clsmobile1"
+        "../assets/mejoras.js?v=20261208a11y1",
+        "../assets/experiencia.js?v=20261104clsmobile1",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
+      ]
+    },
+    {
+      "archivo": "zaragoza/index.html",
+      "ruta": "/zaragoza/",
+      "area_principal": "Transversal",
+      "titulo": "Real Zaragoza · Línea de Pase",
+      "canonical": "https://lineadepase.com/zaragoza/",
+      "robots": "index,follow",
+      "en_sitemap": true,
+      "scripts": [
+        "/assets/consentimiento.js?v=20261029keyboard2",
+        "/assets/linea2-scrolltop.js?v=20261207top1",
+        "/assets/linea2-core.js",
+        "/assets/linea2-temporada.js",
+        "/assets/linea2-forma-zaragoza.js",
+        "/assets/linea2-pasaporte.js",
+        "/assets/linea2-acceso.js",
+        "/assets/linea2-compartir.js",
+        "/assets/linea2-navigation.js?v=20261207exclusive"
       ]
     }
   ]

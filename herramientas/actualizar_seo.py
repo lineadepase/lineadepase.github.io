@@ -72,25 +72,45 @@ def wrap(draw, text, face, width):
 def card(title, category, output):
     im = Image.new('RGB', (1200, 630), '#10231e')
     d = ImageDraw.Draw(im)
-    # Campo y recorrido de pase: elementos vectoriales de la identidad de la web.
-    for x in range(900, 1200, 45):
-        d.rectangle((x, 0, x + 22, 630), fill='#17362c')
-    ink = '#36594a'
-    d.rectangle((931, 54, 1250, 574), outline=ink, width=3)
-    d.line((931, 314, 1200, 314), fill=ink, width=3)
-    d.ellipse((1030, 233, 1192, 395), outline=ink, width=3)
-    d.rectangle((1010, 54, 1200, 131), outline=ink, width=3)
-    d.rectangle((1010, 497, 1200, 574), outline=ink, width=3)
-    for i in range(11):
-        x, y = 975 + i * 14, 458 - i * 21
-        d.ellipse((x-3, y-3, x+3, y+3), fill='#83ad8f')
-    d.ellipse((1118, 222, 1140, 244), fill='#ff7a2f')
+    # Landscape pitch: each alternating turf band crosses from touchline to
+    # touchline (top to bottom here), perpendicular to the goal-to-goal axis.
+    pitch = Image.new('RGB', (640, 360), '#163e32')
+    pd = ImageDraw.Draw(pitch)
+    for x in range(60, 620, 80):
+        pd.rectangle((x, 20, min(x + 40, 620), 340), fill='#1c493a')
+    line = '#e2e8d9'
+    pd.rectangle((20, 20, 620, 340), outline=line, width=3)
+    pd.line((320, 20, 320, 340), fill=line, width=3)
+    pd.ellipse((275, 135, 365, 225), outline=line, width=3)
+    pd.ellipse((316, 176, 324, 184), fill=line)
+    # Penalty areas and goal areas have four continuous sides at both ends.
+    pd.rectangle((20, 85, 120, 275), outline=line, width=3)
+    pd.rectangle((20, 137, 55, 223), outline=line, width=3)
+    pd.rectangle((520, 85, 620, 275), outline=line, width=3)
+    pd.rectangle((585, 137, 620, 223), outline=line, width=3)
+    pd.ellipse((79, 176, 87, 184), fill=line)
+    pd.ellipse((553, 176, 561, 184), fill=line)
+    pd.arc((28, 125, 138, 235), 317, 403, fill=line, width=3)
+    pd.arc((502, 125, 612, 235), 137, 223, fill=line, width=3)
+    pd.arc((20, 20, 44, 44), 270, 360, fill=line, width=3)
+    pd.arc((596, 20, 620, 44), 180, 270, fill=line, width=3)
+    pd.arc((20, 316, 44, 340), 0, 90, fill=line, width=3)
+    pd.arc((596, 316, 620, 340), 90, 180, fill=line, width=3)
+    pd.rectangle((7, 163, 20, 197), outline=line, width=3)
+    pd.rectangle((620, 163, 633, 197), outline=line, width=3)
+    im.paste(pitch.resize((440, 248), Image.Resampling.LANCZOS), (730, 200))
+    # The author-derived mark sits in its own plaque above the pitch.
+    with Image.open(ROOT / 'assets' / 'marca' / 'linea-de-pase-simbolo.png') as source:
+        mark = source.convert('RGB')
+    mark = mark.resize((124, 124), Image.Resampling.LANCZOS)
+    im.paste(mark, (1032, 34))
+    d.rectangle((1030, 32, 1158, 160), outline='#83ad8f', width=2)
     d.text((66, 45), 'LÍNEA DE PASE', font=font(27, True), fill='#f4f7f1')
     d.text((66, 111), category.upper(), font=font(22, True), fill='#b0d6b4')
     size = 58
     while True:
         face = font(size, True)
-        lines = wrap(d, title, face, 800)
+        lines = wrap(d, title, face, 620)
         if len(lines) <= 4 or size <= 38:
             break
         size -= 2
@@ -103,6 +123,18 @@ def card(title, category, output):
     d.text((66, 551), 'lineadepase.com', font=font(27, True), fill='#f4f7f1')
     d.text((488, 554), 'Fútbol · Datos · Contexto', font=font(23), fill='#b0c3b6')
     im.save(output, optimize=True)
+
+
+def brand_icons(raw):
+    """Use the compact crop from the author's logo across generated pages."""
+    raw = re.sub(r'<link\b(?=[^>]*\brel=["\'](?:shortcut\s+)?icon["\'])[^>]*>\s*', '', raw, flags=re.I)
+    raw = re.sub(r'<link\b(?=[^>]*\brel=["\']apple-touch-icon["\'])[^>]*>\s*', '', raw, flags=re.I)
+    icons = ('<link rel="icon" type="image/png" sizes="32x32" href="/assets/marca/linea-de-pase-icon-32.png">\n'
+             '<link rel="icon" type="image/png" sizes="512x512" href="/assets/marca/linea-de-pase-icon-512.png">\n'
+             '<link rel="apple-touch-icon" sizes="180x180" href="/assets/marca/linea-de-pase-apple.png">\n')
+    if re.search(r'</head\s*>', raw, flags=re.I):
+        return re.sub(r'</head\s*>', icons + '</head>', raw, count=1, flags=re.I)
+    return raw
 
 
 def build():
@@ -245,6 +277,7 @@ def build():
                                'url': BASE + '/sobre-mi/'}})
             tags.insert(-1, '<script type="application/ld+json">' + json.dumps(
                 {'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>')
+        raw = brand_icons(raw)
         raw = raw.replace('</head>', nl.join(tags) + nl + '</head>', 1)
         if not ((ROOT / '.linea2-publicada.json').exists() and (path=='index.html' or path.split('/')[0] in AREAS)):
             raw = incorporar_etiqueta(raw)

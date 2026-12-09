@@ -3,7 +3,7 @@ body[data-section]{background:var(--bg)}
 body[data-section=inicio]{--bg:#123d35;--paper:#f5f1e7;--ink:#fff8e9;--muted:#c6d9cf;--accent:#ffd172;--line:#78978a;--wash:#214c41;background-image:linear-gradient(115deg,#0a2c27,#174b3d)}
 /* La cabecera prolonga el verde real del logotipo y funciona como firma común de las ocho áreas. */
 body[data-section] header{position:relative;isolation:isolate;color:#f5f1e7}
-body[data-section]>header::before{content:"";position:absolute;z-index:-1;left:50%;top:0;bottom:0;width:100vw;transform:translateX(-50%);background:linear-gradient(112deg,#0a3528 0%,#0d4938 62%,#165a43 100%)}
+body[data-section]>header::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:100%;background:linear-gradient(112deg,#0a3528 0%,#0d4938 62%,#165a43 100%)}
 body[data-section] header .edition{color:#f0c77c}
 body[data-section] header>a:last-child{padding:7px 12px;border:1px solid #a7b6a4;border-radius:2px;color:#fff8e9;text-decoration:none}
 body[data-section] header>a:last-child:hover{background:#ffffff18;color:#fff8e9}
@@ -16,7 +16,7 @@ body[data-section=inicio] .page-intro{display:none}
 body[data-section=inicio] .orientation{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:center;padding:64px 0;border-bottom:1px solid var(--line)}
 .home-statement h1{font:700 clamp(3.1rem,5.7vw,5rem)/.98 var(--serif);letter-spacing:-.055em;max-width:900px;margin:24px 0;color:var(--ink)}
 .home-statement>p:not(.eyebrow){max-width:44ch;font-size:1.1rem;line-height:1.7}.home-statement .cta{color:#17382d;background:#ffd172;border-color:#ffd172;margin:14px 20px 10px 0}.home-secondary{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
-.home-field{position:relative;border:1px solid #88a697;padding:24px;background:#0b3029;transform:rotate(2deg)}.field-label{font:11px var(--mono);letter-spacing:.18em;color:#c6d9cf}.field-pitch{height:220px;border:1px solid #88a697;margin:24px 0;position:relative;background:repeating-linear-gradient(0deg,#163e32 0 35px,#1c4738 35px 70px)}.field-pitch:before{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #88a697}.field-pitch i{position:absolute;top:50%;left:50%;width:86px;height:86px;border:1px solid #88a697;border-radius:50%;transform:translate(-50%,-50%)}.field-pitch b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 100px/1 Georgia;color:#ffd172}.home-field ol{list-style:none;padding:0;margin:0;font-size:.9rem}.home-field li{border-bottom:1px solid #53776a;padding:10px 0;margin:0}.home-field li span{font:12px var(--mono);color:#ffd172;margin-right:14px}
+.home-field{position:relative;border:1px solid #88a697;padding:24px;background:#0b3029;transform:rotate(2deg)}.field-label{font:11px var(--mono);letter-spacing:.18em;color:#c6d9cf}.field-pitch{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:24px 0}.home-field ol{list-style:none;padding:0;margin:0;font-size:.9rem}.home-field li{border-bottom:1px solid #53776a;padding:10px 0;margin:0}.home-field li span{font:12px var(--mono);color:#ffd172;margin-right:14px}
 body[data-section=inicio] .routes{padding:32px 0}.directory-heading{margin:54px 0 24px}.directory-heading h2{font-size:2.5rem}.area-directory{gap:14px!important}.area-directory .card,.area-directory .card:first-child{padding:26px!important;border:1px solid var(--line)!important;min-height:180px;display:block}.area-directory h3{margin:0 0 18px}.area-directory h3 a{font:700 1.6rem var(--serif)}.area-directory .directory-datalab{background:#deedf1;color:#143f60;--line:#8baec0}.area-directory .directory-museo{background:#e5c99c;color:#3c2b20}.area-directory .directory-play{background:#f5d25f;color:#192c22}.area-directory .directory-zaragoza{background:#fff;color:#154b89}.area-directory .directory-pro{background:#dce5ee;color:#243c53}.area-directory .directory-studio{background:#eec9b4;color:#4c2c23}.area-directory .directory-media{background:#262b35;color:#f8f4e8}.area-directory .directory-pasaporte{background:#d5dfbd;color:#28382a}
 body[data-section=datalab]{--bg:#e5edf1;--paper:#fff;--ink:#14364f;--muted:#466073;--accent:#0c527a;--line:#a8bbc8;--wash:#dbe7ee;background-image:linear-gradient(#537c9110 1px,transparent 1px),linear-gradient(90deg,#537c9110 1px,transparent 1px);background-size:24px 24px}
 body[data-section=datalab] .page-intro{border-bottom:3px solid #175a84}body[data-section=datalab] .area-page-title{font:700 clamp(2.7rem,7vw,5rem)/1 system-ui;letter-spacing:-.07em}
@@ -138,3 +138,47 @@ body[data-section=inicio] .home-updates{padding:36px 0 42px;border-bottom:1px so
 #play .game-danger .game-console #danger-question{color:#fff9e7}
 #play .game-danger .game-disclaimer{color:#48453f}
 #play .danger-team,#play .danger-team h5,#play .danger-team .danger-shots,#play .danger-team .danger-score{color:#292a27}
+
+/* La portada usa la pieza oficial completa, incluida su leyenda editorial; nunca se recorta. */
+.home-update-image--featured{display:flex;flex-direction:column;justify-content:center;min-width:0;background:#111f43}
+.home-update-image--featured>a{display:block;min-width:0}
+.home-update-image--featured img{width:100%;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;object-fit:contain!important}
+.home-update-image--featured figcaption{padding:10px 14px 13px;color:#fff;background:#111f43;font-size:.88rem;line-height:1.5}
+@media(max-width:700px){.home-update--featured .home-update-image--featured{grid-column:1;grid-row:1;height:auto;min-height:0}.home-update--featured .home-update-image--featured img{height:auto;min-height:0;aspect-ratio:16/9;object-fit:contain}.home-update-image--featured figcaption{font-size:.8rem;padding:9px 11px 12px}}
+/* Las páginas 2.0 comparten exactamente la navegación, también en Sobre mí. */
+body[data-section] .site-nav{order:0;margin-left:0}
+
+/* Sobre mí conserva su contenido y usa el mismo marco de la web 2.0. */
+body[data-section="sobre-mi"]{--bg:#f5f1e7;--paper:#fffaf0;--ink:#27251f;--muted:#666156;--accent:#ad4b35;--line:#aaa18e;--wash:#eee7d8;display:block;min-height:100vh}
+body[data-section="sobre-mi"] .site-nav{background:var(--bg);color:var(--ink);border-bottom-color:var(--line)}
+body[data-section="sobre-mi"] .site-nav>a,body[data-section="sobre-mi"] .site-nav>details>summary{color:var(--ink);background-color:color-mix(in srgb,var(--ink) 4%,var(--bg))}
+body[data-section="sobre-mi"] .site-nav>a:hover,body[data-section="sobre-mi"] .site-nav>details>summary:hover{color:var(--accent);border-color:var(--accent);background-color:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+body[data-section="sobre-mi"] .site-nav>a[aria-current="page"]{color:var(--accent);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);text-decoration:none}
+body[data-section="sobre-mi"] .selector-tema{display:none!important}
+body[data-section="sobre-mi"]>main#contenido{width:100%;max-width:1360px;min-width:0;flex:1 0 auto;padding:24px clamp(20px,4vw,48px)}
+body[data-section="sobre-mi"]>main#contenido>.about-page-intro{display:block;width:100%;max-width:none;min-width:0;margin:0;padding:24px 0 30px;background:transparent;color:#27251f;border-bottom:1px solid #aaa18e}
+body[data-section="sobre-mi"] .about-page-intro>.envoltorio{width:100%;max-width:100%;margin:0;padding:0}
+body[data-section="sobre-mi"]>main#contenido>.seccion{width:100%;min-width:0;padding-inline:0}
+body[data-section="sobre-mi"] .perfil,body[data-section="sobre-mi"] .perfil-texto{min-width:0;max-width:100%}
+body[data-section="sobre-mi"] .contactos{width:100%;min-width:0}
+
+/* Portada: la marca abre una cabecera editorial, sin recortar ni alterar el logo fuente. */
+body[data-section="inicio"]>header .brand{padding:4px;border:1px solid rgba(255,209,114,.62);border-left:3px solid #ff7a2f;background:#0c392e;box-shadow:3px 3px 0 rgba(4,26,20,.3)}
+body[data-section="inicio"]>header .brand-original{width:340px;height:auto;max-width:100%}
+body[data-section="inicio"]>header::after{content:"";position:absolute;z-index:1;left:0;bottom:0;width:100%;height:3px;background:#ff7a2f;pointer-events:none}
+body[data-section="inicio"] nav{border-top-color:transparent}
+@media(max-width:900px){body[data-section="inicio"]>header .brand-original{width:290px}}
+@media(max-width:700px){body[data-section="inicio"]>header{gap:12px;padding-block:16px}body[data-section="inicio"]>header .brand-original{width:min(222px,calc(100vw - 168px))}}
+@media(max-width:360px){body[data-section="inicio"]>header{gap:8px;padding-inline:12px}body[data-section="inicio"]>header .brand-original{width:min(188px,calc(100vw - 152px))}}
+
+body[data-section="inicio"]>header>a:last-child{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+@media(max-width:700px){body[data-section="inicio"] .field-pitch{height:auto}}
+@media(max-width:360px){body[data-section="inicio"] .home-statement h1{font-size:2rem;line-height:1.06}}
+@media(min-width:701px) and (max-width:900px){body[data-section="inicio"] .orientation{grid-template-columns:1fr;gap:30px;padding:48px 0}.home-perspective{transform:none;max-width:720px;margin-left:auto}}
+
+/* Títulos de área: comparten la tipografía de Inicio; cada sección conserva su paleta. */
+body[data-section] .area-page-title,body[data-section="sobre-mi"] .about-page-intro h1{font:700 clamp(3.1rem,5.7vw,5rem)/.98 var(--serif);letter-spacing:-.055em;max-width:900px;margin:24px 0;color:var(--ink)}
+@media(max-width:700px){body[data-section] .area-page-title,body[data-section="sobre-mi"] .about-page-intro h1{font-size:clamp(2.7rem,11vw,4.2rem)}}
+@media(max-width:360px){body[data-section] .area-page-title,body[data-section="sobre-mi"] .about-page-intro h1{font-size:2rem;line-height:1.06}}
+
+@media(max-width:600px){body[data-section=zaragoza] .page-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0;max-width:100%;padding:10px}body[data-section=zaragoza] .page-index-label{grid-column:1/-1;margin:0 0 2px}body[data-section=zaragoza] .page-index a{justify-content:center;min-width:0;min-height:44px;padding:7px 6px;border:1px solid var(--line);text-align:center;line-height:1.25;overflow-wrap:anywhere}}

@@ -27,7 +27,7 @@
     "estados_previa": {
       "confirmado": "El Real Zaragoza ganó 1–0 al CDA Águilas FC en el Ibercaja Estadio.",
       "pendiente": "No hay una fuente contrastada de posesión, tiros ni xG de este partido.",
-      "despues": "El Zaragoza suma 19 de 21 puntos en casa, con cinco porterías a cero en el Ibercaja Estadio."
+      "despues": "El Real Zaragoza suma 19 de 21 puntos en casa, con cinco porterías a cero en el Ibercaja Estadio."
     },
     "imagen_social": "assets/compartir/previa-real-zaragoza-aguilas-j15-social.jpg",
     "ancho_social": 1200,
@@ -75,7 +75,7 @@
     "titulo": "Real Zaragoza 5–0 Burgos: tres goles en doce minutos y una revancha cumplida",
     "etiqueta": "Copa del Rey · Segunda eliminatoria · Resultado final",
     "resumen": "Tres goles entre el minuto 26 y el 38 resolvieron la eliminatoria. Saidu y Pau Sans firmaron un doblete cada uno y Espiau cerró el 5–0 desde el banquillo.",
-    "pregunta_abierta": "¿Cuánto tardó el Zaragoza en resolver la eliminatoria?",
+    "pregunta_abierta": "¿Cuánto tardó el Real Zaragoza en resolver la eliminatoria?",
     "fuera_de_plano": "La ficha del club muestra todas las estadísticas del partido a cero y ni ella ni las crónicas publican tiros, posesión o asistencia de público. La lectura se limita a la secuencia de goles y a lo que cuentan las crónicas; no permite atribuir el 5–0 a métricas avanzadas.",
     "imagen": "proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp",
     "ancho": 1920,
@@ -130,15 +130,15 @@
     "fecha_actualizacion": "2026-11-28",
     "titulo": "Alcorcón 1–1 Real Zaragoza: un punto desde los once metros",
     "etiqueta": "Primera Federación · J14 · Resultado final",
-    "resumen": "Aparicio y Pau Sans marcaron de penalti antes del descanso y Westerveld detuvo otro al inicio de la segunda parte. El Zaragoza suma 31 puntos y 15 de 24 fuera de casa.",
+    "resumen": "Aparicio y Pau Sans marcaron de penalti antes del descanso y Westerveld detuvo otro al inicio de la segunda parte. El Real Zaragoza suma 31 puntos y 15 de 24 fuera de casa.",
     "pregunta_abierta": "¿Seguirá el Alcorcón sin perder en Santo Domingo ante el líder?",
-    "fuera_de_plano": "El balance por sede reúne siete partidos del Alcorcón en casa y siete salidas del Zaragoza. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
+    "fuera_de_plano": "El balance por sede reúne siete partidos del Alcorcón en casa y siete salidas del Real Zaragoza. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
     "imagen": "proyectos/real-zaragoza/graficos/jornada-14/resultado-alcorcon-zaragoza.webp",
     "ancho": 1672,
     "alto": 941,
     "alt": "Imagen del resultado: medallón amarillo y blanco con los escudos del AD Alcorcón y del Real Zaragoza a los lados de un balón, el marcador 1-1, el Estadio Santo Domingo arriba y la franja «28/11/2026 · Primera Federación · Jornada 14».",
     "pie": "Imagen del resultado de Línea de pase.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j14\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j14\">El líder visita un campo sin derrotas</h2><p>El Real Zaragoza llega a la jornada 14 como líder, con 30 puntos y seis de ventaja sobre el Villarreal B y el Alcorcón, después de ganar 2-0 al Rayo Majadahonda. El Alcorcón es tercero con 24 puntos y una sola derrota en trece jornadas, la misma cifra que el Zaragoza.</p><p>La sede marca el contraste. El Alcorcón no ha perdido en Santo Domingo: cuatro victorias y tres empates, 15 puntos de 21 con 17 goles a favor y 7 en contra. El Zaragoza ha sumado 14 de 21 fuera, con 15 goles marcados y 9 recibidos.</p><p>Los dos llegan en buena racha: 13 puntos en los últimos cinco partidos para el Zaragoza y 11 para el Alcorcón, que encadena tres victorias. Son trece jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 13. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j14\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j14\">El líder visita un campo sin derrotas</h2><p>El Real Zaragoza llega a la jornada 14 como líder, con 30 puntos y seis de ventaja sobre el Villarreal B y el Alcorcón, después de ganar 2-0 al Rayo Majadahonda. El Alcorcón es tercero con 24 puntos y una sola derrota en trece jornadas, la misma cifra que el Real Zaragoza.</p><p>La sede marca el contraste. El Alcorcón no ha perdido en Santo Domingo: cuatro victorias y tres empates, 15 puntos de 21 con 17 goles a favor y 7 en contra. El Real Zaragoza ha sumado 14 de 21 fuera, con 15 goles marcados y 9 recibidos.</p><p>Los dos llegan en buena racha: 13 puntos en los últimos cinco partidos para el Real Zaragoza y 11 para el Alcorcón, que encadena tres victorias. Son trece jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 13. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
     "rival": "Alcorcón",
     "hora": "18:45",
     "estadio": "Estadio Municipal de Santo Domingo",
@@ -166,7 +166,7 @@
           "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/el-real-zaragoza/20261128205829163805.html"
         }
       ],
-      "respuesta_pregunta": "Sí. El Alcorcón empató 1–1 y sigue sin perder en Santo Domingo: cuatro victorias y cuatro empates en ocho partidos. Los dos goles llegaron de penalti y Westerveld detuvo un tercero. FlashScore da 10 tiros y 1,98 en xG al Alcorcón, por 4 tiros y 1,08 del Zaragoza, con los penaltis incluidos. Son ocho partidos en casa: una muestra corta.",
+      "respuesta_pregunta": "Sí. El Alcorcón empató 1–1 y sigue sin perder en Santo Domingo: cuatro victorias y cuatro empates en ocho partidos. Los dos goles llegaron de penalti y Westerveld detuvo un tercero. FlashScore da 10 tiros y 1,98 en xG al Alcorcón, por 4 tiros y 1,08 del Real Zaragoza, con los penaltis incluidos. Son ocho partidos en casa: una muestra corta.",
       "momentos_clave": [
         {
           "minuto": "41",
@@ -195,15 +195,15 @@
     "fecha_actualizacion": "2026-11-22",
     "titulo": "Real Zaragoza 2–0 Rayo Majadahonda: un gol por banda y otro desde el banquillo",
     "etiqueta": "Primera Federación · J13 · Resultado final",
-    "resumen": "Sangalli marcó en el 37' y Espiau, que había entrado en el 62', cerró el 2-0 en el 68'. El Zaragoza suma 30 puntos y 16 de 18 en casa.",
+    "resumen": "Sangalli marcó en el 37' y Espiau, que había entrado en el 62', cerró el 2-0 en el 68'. El Real Zaragoza suma 30 puntos y 16 de 18 en casa.",
     "pregunta_abierta": "¿Sumará el Rayo Majadahonda su primer punto lejos de casa ante el líder?",
-    "fuera_de_plano": "El balance por sede reúne cinco partidos del Zaragoza en casa y seis salidas del Rayo Majadahonda. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
+    "fuera_de_plano": "El balance por sede reúne cinco partidos del Real Zaragoza en casa y seis salidas del Rayo Majadahonda. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
     "imagen": "proyectos/real-zaragoza/graficos/jornada-13/resultado-zaragoza-rayo-majadahonda.webp",
     "ancho": 1920,
     "alto": 1080,
     "alt": "Imagen del resultado: medallón blanco y rojo con los escudos del Real Zaragoza y del Rayo Majadahonda a los lados de un balón, el marcador 2-0, el Ibercaja Estadio arriba, los skylines de Zaragoza y de Majadahonda sobre los nombres de los equipos y la franja «21/11/2026 · Primera Federación · Jornada 13».",
     "pie": "Imagen del resultado de Línea de pase.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j13\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j13\">El líder recibe al penúltimo</h2><p>El Real Zaragoza llega a la jornada 13 como líder, con 27 puntos y cuatro de ventaja sobre el Villarreal B, después de ganar 0-4 en Jaén. El Rayo Majadahonda es penúltimo con 7 puntos, 20 menos, tras perder 0-1 en casa ante el Águilas.</p><p>La sede marca la mayor diferencia. El Zaragoza ha sumado 13 de 15 puntos en el Ibercaja Estadio, con 10 goles a favor y 3 en contra. El Rayo no ha puntuado fuera: seis derrotas, con 2 goles marcados y 10 recibidos.</p><p>La forma reciente va en la misma línea: 11 puntos en los últimos cinco partidos para el Zaragoza y 3 para el Rayo. Son doce jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 12. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j13\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j13\">El líder recibe al penúltimo</h2><p>El Real Zaragoza llega a la jornada 13 como líder, con 27 puntos y cuatro de ventaja sobre el Villarreal B, después de ganar 0-4 en Jaén. El Rayo Majadahonda es penúltimo con 7 puntos, 20 menos, tras perder 0-1 en casa ante el Águilas.</p><p>La sede marca la mayor diferencia. El Real Zaragoza ha sumado 13 de 15 puntos en el Ibercaja Estadio, con 10 goles a favor y 3 en contra. El Rayo no ha puntuado fuera: seis derrotas, con 2 goles marcados y 10 recibidos.</p><p>La forma reciente va en la misma línea: 11 puntos en los últimos cinco partidos para el Real Zaragoza y 3 para el Rayo. Son doce jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 12. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
     "rival": "Rayo Majadahonda",
     "hora": "16:30",
     "estadio": "Ibercaja Estadio",
@@ -231,7 +231,7 @@
           "url": "https://www.aragondigital.es/articulo/real-zaragoza/comodo-triunfo-afianzarse-liderato/202611211855421023451.html"
         }
       ],
-      "respuesta_pregunta": "No. El Rayo Majadahonda perdió 2–0 y sigue sin puntuar fuera de casa: siete salidas, siete derrotas. El Zaragoza tuvo más balón (64 % según la ficha del club) y remató más (16 tiros por 5), aunque sin xG publicado esas cifras miden volumen y no calidad. Es una muestra corta y no permite sacar conclusiones sobre el resto de la temporada del Rayo.",
+      "respuesta_pregunta": "No. El Rayo Majadahonda perdió 2–0 y sigue sin puntuar fuera de casa: siete salidas, siete derrotas. El Real Zaragoza tuvo más balón (64 % según la ficha del club) y remató más (16 tiros por 5), aunque sin xG publicado esas cifras miden volumen y no calidad. Es una muestra corta y no permite sacar conclusiones sobre el resto de la temporada del Rayo.",
       "momentos_clave": [
         {
           "minuto": "37",
@@ -262,13 +262,13 @@
     "etiqueta": "Primera Federación · J12 · Resultado final",
     "resumen": "Jardí abrió el marcador de penalti en el 45+3' y Cuenca, Pau Sans y Ureña, que habían salido desde el banquillo, firmaron los otros tres goles. Primera derrota del Jaén en casa.",
     "pregunta_abierta": "¿Seguirá el Real Jaén sin perder en La Victoria ante el líder?",
-    "fuera_de_plano": "El balance por sede reúne cinco partidos del Jaén en casa y seis salidas del Zaragoza. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
+    "fuera_de_plano": "El balance por sede reúne cinco partidos del Jaén en casa y seis salidas del Real Zaragoza. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
     "imagen": "proyectos/real-zaragoza/graficos/jornada-12/resultado-jaen-zaragoza.webp",
     "ancho": 1672,
     "alto": 941,
     "alt": "Marcador final Real Jaén 0–4 Real Zaragoza en la jornada 12, con el titular «Tres goles desde el banquillo en Jaén» y cuatro luces en un camino entre olivos con los minutos de los goles (45+3', 54', 78' y 80') bajo el castillo de Santa Catalina. Sábado 14 de noviembre, Estadio de La Victoria.",
     "pie": "Imagen de Línea de pase con el marcador final, dibujada por código.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j12\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j12\">El líder visita a un Jaén invicto en casa</h2><p>El Real Zaragoza llega a La Victoria como líder, con 24 puntos y dos de ventaja sobre el Villarreal B. El Real Jaén es cuarto con 19, a cinco puntos, después de perder 4-3 en Alcorcón en la última jornada.</p><p>La sede marca el contraste. El Jaén no ha perdido en casa: tres victorias y dos empates, 11 puntos de 15 con 11 goles a favor y 8 en contra. El Zaragoza ha sumado 11 de 18 fuera, con 11 goles marcados y 9 recibidos.</p><p>Las rachas recientes son parecidas: nueve puntos en los últimos cinco partidos para el Zaragoza y ocho para el Jaén. La muestra es corta: describe el inicio de temporada, pero no anticipa el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 11. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j12\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j12\">El líder visita a un Jaén invicto en casa</h2><p>El Real Zaragoza llega a La Victoria como líder, con 24 puntos y dos de ventaja sobre el Villarreal B. El Real Jaén es cuarto con 19, a cinco puntos, después de perder 4-3 en Alcorcón en la última jornada.</p><p>La sede marca el contraste. El Jaén no ha perdido en casa: tres victorias y dos empates, 11 puntos de 15 con 11 goles a favor y 8 en contra. El Real Zaragoza ha sumado 11 de 18 fuera, con 11 goles marcados y 9 recibidos.</p><p>Las rachas recientes son parecidas: nueve puntos en los últimos cinco partidos para el Real Zaragoza y ocho para el Jaén. La muestra es corta: describe el inicio de temporada, pero no anticipa el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 11. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
     "rival": "Real Jaén",
     "hora": "21:00",
     "estadio": "Estadio de La Victoria",
@@ -327,13 +327,13 @@
     "etiqueta": "Primera Federación · J11 · Resultado final",
     "resumen": "Joaquín, en el 23', y Vadillo, en el 50', marcaron tras dos pérdidas del Huesca en la salida de balón. El equipo oscense terminó con un solo remate y con diez desde el 67'.",
     "pregunta_abierta": "¿Romperá el Huesca su serie de cuatro empates fuera de casa?",
-    "fuera_de_plano": "El balance por sede reúne cuatro partidos del Zaragoza en casa y cuatro salidas del Huesca. Es una muestra corta y no permite anticipar cómo se desarrollará el derbi.",
+    "fuera_de_plano": "El balance por sede reúne cuatro partidos del Real Zaragoza en casa y cuatro salidas del Huesca. Es una muestra corta y no permite anticipar cómo se desarrollará el derbi.",
     "imagen": "proyectos/real-zaragoza/graficos/jornada-11/resultado-zaragoza-huesca.webp",
     "ancho": 1672,
     "alto": 941,
     "alt": "Marcador final Real Zaragoza 2–0 SD Huesca en la jornada 11, con el titular «El derbi aragonés se queda en Zaragoza», sobre una ilustración de un estadio lleno con un tifo de la bandera de Aragón, la basílica del Pilar y el Pirineo al fondo.",
     "pie": "Ilustración creada con IA para Línea de pase.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j11\"><p class=\"etiqueta\">La crónica</p><h2 id=\"noticia-previa-j11\">El Zaragoza gana el derbi con dos robos</h2><p>El Real Zaragoza ganó 2–0 a la SD Huesca en el Ibercaja Estadio. Joaquín abrió el marcador en el 23, después de que Jardí recuperara un balón perdido por Kembo en la salida, y Vadillo hizo el segundo en el 50 tras otro robo en campo rival. Diego Gómez fue expulsado por doble amarilla en el 67.</p><p>La ficha del club da 18 remates del Zaragoza, ocho a puerta, por uno del Huesca, que no llegó a tirar entre los palos. La posesión fue más repartida, 54 % a 46 %. No hay xG de Sofascore para este partido y el desglose de tiros está incompleto, de modo que las cifras describen el volumen, no la calidad de las ocasiones.</p><p>El Huesca, que llegaba con cuatro empates en sus cuatro salidas, perdió por primera vez fuera de casa. El Zaragoza suma 24 puntos en once jornadas y visita al Real Jaén el sábado 14 de noviembre.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j11\"><p class=\"etiqueta\">La crónica</p><h2 id=\"noticia-previa-j11\">El Real Zaragoza gana el derbi con dos robos</h2><p>El Real Zaragoza ganó 2–0 a la SD Huesca en el Ibercaja Estadio. Joaquín abrió el marcador en el 23, después de que Jardí recuperara un balón perdido por Kembo en la salida, y Vadillo hizo el segundo en el 50 tras otro robo en campo rival. Diego Gómez fue expulsado por doble amarilla en el 67.</p><p>La ficha del club da 18 remates del Real Zaragoza, ocho a puerta, por uno del Huesca, que no llegó a tirar entre los palos. La posesión fue más repartida, 54 % a 46 %. No hay xG de Sofascore para este partido y el desglose de tiros está incompleto, de modo que las cifras describen el volumen, no la calidad de las ocasiones.</p><p>El Huesca, que llegaba con cuatro empates en sus cuatro salidas, perdió por primera vez fuera de casa. El Real Zaragoza suma 24 puntos en once jornadas y visita al Real Jaén el sábado 14 de noviembre.</p></section>",
     "rival": "SD Huesca",
     "hora": "21:00",
     "estadio": "Ibercaja Estadio",
@@ -391,13 +391,13 @@
     "titulo": "Real Zaragoza 2–2 Villarreal B: del 0-2 al empate en siete minutos",
     "etiqueta": "Primera Federación · J10 · Resultado final",
     "resumen": "El Villarreal B marcó en el 64' y el 70'; Jardí, en el rechace de su penalti, y Diego González, en el 90+3', igualaron el duelo entre los dos primeros.",
-    "pregunta_abierta": "¿Quién terminó con más remates: el Zaragoza o el Villarreal B?",
+    "pregunta_abierta": "¿Quién terminó con más remates: el Real Zaragoza o el Villarreal B?",
     "fuera_de_plano": "La ficha recoge los remates, pero no las llegadas ni los toques dentro del área. El recuento sirve para comparar el volumen de tiro; por sí solo no describe el dominio territorial.",
     "imagen": "proyectos/real-zaragoza/graficos/jornada-10/resultado-zaragoza-villarreal-b.webp",
     "ancho": 1672,
     "alto": 941,
     "alt": "Marcador final Real Zaragoza 2–2 Villarreal B en la jornada 10. Los goles de Jardí y Diego González completan la remontada en los últimos minutos, sobre una ilustración de un reloj de arena en el césped.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j10\"><p class=\"etiqueta\">La crónica</p><h2 id=\"noticia-previa-j10\">El Zaragoza rescata un punto con dos goles al final</h2><p>El Villarreal B se puso 0–2 con tantos de Albert García y Álvaro García. El Zaragoza evitó la derrota en el tramo final: Jaume Jardí marcó en el rechace de un penalti en el 86 y Diego González empató de cabeza en el 90+3.</p><p>El equipo aragonés terminó con más remates, 16 por 10, y más tiros a puerta, 8 por 3. La ficha también registra un 63 % de posesión. Son cifras que explican el volumen ofensivo, aunque no permiten medir por sí solas cuántas veces llegó cada equipo al área.</p><p>El empate mantiene la lectura abierta: el Zaragoza encontró dos goles cuando el partido parecía escaparse, pero el Villarreal B había construido una ventaja de dos tantos. La remontada llegó en siete minutos.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j10\"><p class=\"etiqueta\">La crónica</p><h2 id=\"noticia-previa-j10\">El Real Zaragoza rescata un punto con dos goles al final</h2><p>El Villarreal B se puso 0–2 con tantos de Albert García y Álvaro García. El Real Zaragoza evitó la derrota en el tramo final: Jaume Jardí marcó en el rechace de un penalti en el 86 y Diego González empató de cabeza en el 90+3.</p><p>El equipo aragonés terminó con más remates, 16 por 10, y más tiros a puerta, 8 por 3. La ficha también registra un 63 % de posesión. Son cifras que explican el volumen ofensivo, aunque no permiten medir por sí solas cuántas veces llegó cada equipo al área.</p><p>El empate mantiene la lectura abierta: el Real Zaragoza encontró dos goles cuando el partido parecía escaparse, pero el Villarreal B había construido una ventaja de dos tantos. La remontada llegó en siete minutos.</p></section>",
     "rival": "Villarreal B",
     "hora": "21:00",
     "estadio": "Ibercaja Estadio",
@@ -406,7 +406,7 @@
     "estados_previa": {
       "confirmado": "El Real Zaragoza y el Villarreal B empataron 2–2 en el Ibercaja Estadio.",
       "pendiente": "La ficha no ofrece un recuento de llegadas ni de toques en el área.",
-      "despues": "El Zaragoza acabó con más remates (16–10) y tiros a puerta (8–3); esas cifras no equivalen a un registro de llegadas."
+      "despues": "El Real Zaragoza acabó con más remates (16–10) y tiros a puerta (8–3); esas cifras no equivalen a un registro de llegadas."
     },
     "imagen_social": "assets/compartir/previa-real-zaragoza-villarreal-b-j10-social.jpg",
     "ancho_social": 1200,
@@ -425,7 +425,7 @@
           "url": "https://www.aragondigital.es/articulo/real-zaragoza/vibrantes-tablas-lideres/202610312339161019099.html"
         }
       ],
-      "respuesta_pregunta": "El Zaragoza terminó con más remates: 16 por 10, con ocho tiros a puerta frente a tres y un 63 % de posesión. Las cifras comparan el volumen de tiro, aunque no permiten saber cuántas veces llegó cada equipo al área. El Villarreal B marcó primero dos veces y el Zaragoza empató con goles en el 86' y el 90+3'.",
+      "respuesta_pregunta": "El Real Zaragoza terminó con más remates: 16 por 10, con ocho tiros a puerta frente a tres y un 63 % de posesión. Las cifras comparan el volumen de tiro, aunque no permiten saber cuántas veces llegó cada equipo al área. El Villarreal B marcó primero dos veces y el Real Zaragoza empató con goles en el 86' y el 90+3'.",
       "momentos_clave": [
         {
           "minuto": "70",
@@ -453,9 +453,9 @@
     "fecha_actualizacion": "2026-10-28",
     "titulo": "Tudelano 0–4 Real Zaragoza: una eliminatoria resuelta antes del descanso",
     "etiqueta": "Copa del Rey · Primera eliminatoria · Resultado final",
-    "resumen": "Cuatro goles en la primera parte encarrilaron el pase. La eficacia temprana permitió al Zaragoza gestionar la segunda mitad y repartir minutos.",
+    "resumen": "Cuatro goles en la primera parte encarrilaron el pase. La eficacia temprana permitió al Real Zaragoza gestionar la segunda mitad y repartir minutos.",
     "pregunta_abierta": "¿En qué tramo quedó encarrilada la eliminatoria?",
-    "fuera_de_plano": "No hay una serie homogénea de posesión, ocasiones o goles esperados para este partido. La lectura se limita a la secuencia de tantos y a cómo el Zaragoza gestionó la segunda parte; no permite atribuir el 0–4 a métricas avanzadas.",
+    "fuera_de_plano": "No hay una serie homogénea de posesión, ocasiones o goles esperados para este partido. La lectura se limita a la secuencia de tantos y a cómo el Real Zaragoza gestionó la segunda parte; no permite atribuir el 0–4 a métricas avanzadas.",
     "imagen": "proyectos/real-zaragoza/graficos/previa/noche-copa-tudela-20261027.webp",
     "ancho": 1672,
     "alto": 941,
@@ -478,12 +478,12 @@
           "url": "https://cadenaser.com/aragon/2026/10/27/el-real-zaragoza-arrolla-al-tudelano-0-4-y-disputara-la-segunda-ronda-de-la-copa-del-rey-radio-zaragoza/"
         }
       ],
-      "respuesta_pregunta": "La secuencia decisiva se concentró antes del descanso: Joaquín Delgado abrió el marcador en el minuto 11, Pau Sans amplió de penalti en el 21 y volvió a marcar en el 37, y Pinilla cerró el 0–4 en el 40. Con cuatro tantos de ventaja, el Zaragoza pudo afrontar la segunda mitad desde la gestión del resultado.",
+      "respuesta_pregunta": "La secuencia decisiva se concentró antes del descanso: Joaquín Delgado abrió el marcador en el minuto 11, Pau Sans amplió de penalti en el 21 y volvió a marcar en el 37, y Pinilla cerró el 0–4 en el 40. Con cuatro tantos de ventaja, el Real Zaragoza pudo afrontar la segunda mitad desde la gestión del resultado.",
       "momentos_clave": [
         {
           "minuto": "11",
           "marcador": "0–1",
-          "hecho": "Joaquín Delgado abrió el marcador y dio al Zaragoza una ventaja temprana."
+          "hecho": "Joaquín Delgado abrió el marcador y dio al Real Zaragoza una ventaja temprana."
         },
         {
           "minuto": "21",

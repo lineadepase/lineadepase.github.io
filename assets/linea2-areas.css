@@ -32,3 +32,8 @@
 #datalab .area-art{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
 #pro .area-art figcaption,#studio .area-art figcaption{font-size:.9rem}
 @media(max-width:620px){.area-art{grid-template-columns:minmax(0,1fr);gap:14px;margin:22px 0 30px}.area-art figcaption{padding:11px 12px}}
+
+/* Imagen de resultado oficial, con proporción original completa. */
+.match-template-feature{max-width:1180px;margin:0 auto 2rem;padding:0 1rem}
+.match-template-feature img{display:block;width:100%;height:auto;object-fit:contain}
+.match-template-feature figcaption{max-width:74ch;margin:.65rem auto 0;color:var(--ink-muted,#555);font-size:.9rem;line-height:1.55}

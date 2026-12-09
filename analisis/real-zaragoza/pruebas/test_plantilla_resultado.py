@@ -106,7 +106,8 @@ class Publicable(Base):
     def test_caso_de_referencia_completo(self):
         r = self.generar()
         self.assertTrue(r["publicable"], r["motivos"])
-        for formato, tamano in (("web", (1920, 1080)), ("vertical", (1080, 1350))):
+        for formato, tamano in (("web", (1920, 1080)), ("vertical", (1080, 1350)),
+                                ("historia", (1080, 1920))):
             with Image.open(r["archivos"][formato]) as imagen:
                 self.assertEqual(imagen.size, tamano)
         self.assertTrue(Path(r["archivos"]["web_webp"]).is_file())
@@ -225,9 +226,12 @@ class Escenarios(Base):
             with self.subTest(nombre):
                 r = self.generar(p, prueba=True, registro=pr.cargar_equipos())
                 self.assertFalse(r["publicable"])
-                diseno = [c for c in r["comprobaciones"] if c["id"].startswith(("web-", "vertical-", "encaje-"))]
+                diseno = [c for c in r["comprobaciones"] if c["id"].startswith(("web-", "vertical-", "historia-", "encaje-"))]
                 self.assertEqual([c for c in diseno if not c["ok"]], [])
-                self.assertEqual(len(r["archivos"]), 4)  # web png, webp, portada y textos
+                self.assertEqual(len(r["archivos"]), 5)  # web png, webp, portada, historia y textos
+                with Image.open(r["archivos"]["historia"]) as imagen:
+                    imagen.load()
+                    self.assertEqual(imagen.size, (1080, 1920))
                 self.assertTrue(all("PRUEBA_" in a for a in r["archivos"].values()))
 
 

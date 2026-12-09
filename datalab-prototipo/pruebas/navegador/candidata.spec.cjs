@@ -4,6 +4,38 @@ const fs=require('node:fs/promises');
 // El WebKit de Windows no recorre enlaces con Tab en esta configuración; CI sí prueba la secuencia real.
 const avanzarFoco=(page,destino)=>process.env.LDP_ENGINE==='webkit'&&process.platform==='win32'?destino.focus():page.keyboard.press('Tab');
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());});
+test('títulos comunes, accesos de Real Zaragoza e imagen de resultado sincronizada con Inicio',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ await page.goto('/');
+ const homeTitle=page.locator('main h1');
+ const homeStyle=await homeTitle.evaluate(el=>({font:getComputedStyle(el).fontFamily,size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing}));
+ const homeImage=await page.locator('.home-update--featured img').getAttribute('src');
+ await expect(page.locator('link[rel="stylesheet"][href*="linea2-identidad.css"]')).toHaveAttribute('href',/20261209titles2/);
+ for(const path of ['/datalab/','/museo/','/play/','/zaragoza/','/pro/','/studio/','/media/','/pasaporte/','/sobre-mi/']){
+  await page.goto(path);
+  const title=page.locator(path==='/sobre-mi/'?'.about-page-intro h1':'main h1');
+  await expect(title,`un título principal en ${path}`).toHaveCount(1);
+  const style=await title.evaluate(el=>({font:getComputedStyle(el).fontFamily,size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing}));
+  expect(style,`tipografía común en ${path}`).toEqual(homeStyle);
+ }
+ await page.goto('/zaragoza/');
+ const shortcuts=page.locator('nav.page-index a[href^="/zaragoza/#"]');
+ await expect(shortcuts.nth(0)).toHaveAttribute('href','/zaragoza/#zaragoza-forma');
+ await expect(shortcuts.nth(0)).toHaveText('Rendimiento por jornada');
+ await expect(shortcuts.nth(1)).toHaveAttribute('href','/zaragoza/#jugador-mes');
+ await expect(shortcuts.nth(1)).toHaveText('Jugador del mes');
+ if((await page.evaluate(()=>innerWidth))<=600){
+  await expect(page.locator('nav.page-index')).toHaveCSS('display','grid');
+  const first=await shortcuts.nth(0).boundingBox(),second=await shortcuts.nth(1).boundingBox();
+  expect(Math.abs(first.y-second.y)).toBeLessThan(3);
+ }
+ await expect(page.locator('#zaragoza-forma')).toContainText('EVOLUCIÓN JORNADA A JORNADA');
+ const resultImage=page.locator('.match-template-feature img');
+ await expect(resultImage).toBeVisible();
+ await expect(resultImage).toHaveAttribute('src',/resultado-zaragoza-aguilas\.webp$/);
+ expect(await resultImage.evaluate(el=>el.complete&&el.naturalWidth>0)).toBeTruthy();
+ expect(await resultImage.getAttribute('src')).toBe(homeImage);
+});
 test('accesibilidad automática de inicio y áreas con sus controles activos',async({page},info)=>{
  const paths=['inicio','datalab','museo','play','zaragoza','pro','studio','media','pasaporte'];
  if(info.project.use.viewport.width>=1000)paths.push('historico-videos','historico-jornada','historico-archivo','historico-perfiles');
@@ -264,6 +296,16 @@ test('DataLab, Pro, Juegos y Studio muestran piezas visuales propias',async({pag
   const gallery=page.locator('.area-art');
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('figure')).toHaveCount(count);
+  const captions=await gallery.locator('figcaption').allTextContents();
+  expect(captions.every(text=>!/^\s*(?:un\s+)?gr[aá]fico\s+del\b/i.test(text))).toBeTruthy();
+  if(route==='/datalab/') {
+   expect(captions[0]).toContain('El eje horizontal compara tiros por partido');
+   expect(captions[1]).toContain('no demuestra que tener más balón cause más ocasiones');
+  }
+  if(route==='/pro/') {
+   expect(captions[0]).toContain('ascenso directo, playoff, zona media y descenso');
+   expect(captions[1]).toContain('93 %');
+  }
   if(await page.locator('.page-index').count()) {
    const galleryBox=await gallery.boundingBox();
    const indexBox=await page.locator('.page-index').first().boundingBox();

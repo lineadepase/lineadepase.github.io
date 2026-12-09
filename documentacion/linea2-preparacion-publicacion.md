@@ -295,4 +295,63 @@ Se incorpora como imagen principal de J15 el archivo de resultado que Ángel ha 
 
 Verificación v101: **92 pruebas Python, 45 de JavaScript y 48 pruebas Playwright aprobadas** en escritorio, tablet simulada, móvil y móvil estrecho. Tras ampliar la prueba de consistencia a ambas páginas de resultado, sus cuatro comprobaciones —una por tamaño— también pasan. La auditoría estática revisó 94 páginas, 5.670 enlaces y recursos locales y 186 imágenes; no detectó rutas, anclas, textos alternativos ni IDs problemáticos. Canonicals y sitemap correctos: 93 páginas y 76 URLs indexables. Se abrió la candidata local en la tablet física y se revisaron Inicio y el resultado J15 en pantalla; la imagen se muestra completa, conserva sus proporciones y la noticia principal usa la misma pieza.
 
-La especificación recibida cita `analisis/real-zaragoza/codigo/plantilla_previa.py`, `plantilla_resultado.py`, `plantilla_arte.py` y `plantilla-resultado/equipos.json`; esos archivos no están en esta rama. Por ello, la imagen J15 existente se conserva y se integra sin recortarla ni recomprimirla. Para automatizar las próximas publicaciones con todos los controles de la plantilla oficial habrá que incorporar esos generadores, registros de recursos y referencias verificadas. Esta candidata sigue sin publicarse ni fusionarse con `main`.
+Corrección de inventario: los generadores sí están en esta rama (`codigo/plantilla_previa.py`, `plantilla_resultado.py` y `plantilla_arte.py`), junto con `plantilla-previa/ESPECIFICACION.md`, `plantilla-resultado/ESPECIFICACION.md` y el registro `plantilla-resultado/equipos.json`. La frase anterior que afirmaba que faltaban fue un error de revisión. Desde este paquete, las nuevas previas deben salir de `plantilla_previa.py` y todos los carteles principales de resultado de `resultado_redes.py` → `plantilla_resultado.py`; las piezas analíticas adicionales no los sustituyen. Se mantienen archivadas las publicaciones anteriores y la imagen J15 facilitada por Ángel. Esta candidata sigue sin publicarse ni fusionarse con `main`.
+
+## Paquete de exclusión de fuentes y verificación responsive · candidata v102 · 9 de diciembre de 2026
+
+Se incorporó al generador una regla de publicación para `proyectos/espana-eurocopa-redes/`, `proyectos/liga-f-perfiles/` y `proyectos/liga-f-xt/`, mientras StatsBomb no autorice su uso. En cada regeneración elimina el contenido y recursos de esas tres carpetas, deja una página temporal con `noindex,nofollow`, canonical correcto, navegación común, preferencias de cookies y contacto, y quita las rutas del sitemap. Si otra página vuelve a enlazar o cargar esos recursos, la preparación de la candidata falla con un mensaje explícito. También se retiraron del optimizador de imágenes las rutas residuales a esos proyectos.
+
+La regeneración completa de la candidata se ejecutó en una carpeta temporal: conservó las 68 páginas históricas, preparó 76 URLs y aplicó la exclusión en las tres rutas. La candidata v101 recibió la misma regla y las tres carpetas quedaron reducidas a una página de aviso cada una. No se modificaron las previas ni los resultados archivados. El cambio no toca ni publica `main`.
+
+Verificación de este paquete: **83 pruebas Python aprobadas** y **48 pruebas Playwright aprobadas** en escritorio (1440 px), tablet simulada (820 px), móvil (390 px) y móvil estrecho (320 px). La auditoría de las **99 páginas HTML** resolvió **5.446 enlaces y recursos locales**, sin rutas ni anclas rotas; corrigió tres referencias rotas en borradores antiguos de análisis. El sitemap conserva sus **76 rutas** indexables. Se revisaron capturas responsive del inicio: la noticia J15 mantiene la imagen de resultado facilitada y su resumen; la navegación conserva «Sobre mí» al final. No se simuló la prueba en tablet física en esta pasada.
+
+La candidata sigue local en `linea2-candidata-20261209-publicacion-v101`, disponible mediante el servidor local de revisión. Continúan pendientes la revisión final de Ángel y su aprobación expresa antes de cualquier publicación o fusión.
+
+## Paquete de nombre del club y plantillas de partido · candidata v103 · 9 de diciembre de 2026
+
+La sección, navegación, título de pestaña, metadatos sociales, tarjeta de portada y marcadores identifican ahora al equipo como **Real Zaragoza**. Se conservan las referencias a la ciudad y al nombre histórico Zaragoza Foot-Ball Club. La normalización es idempotente: limpia los dobles «Real Real Zaragoza» que habían aparecido al aplicar dos veces el proceso, y una prueba de regresión verifica que una segunda pasada no cambia el contenido. También se corrigió el resumen del último resultado para que nombre al Real Zaragoza. El menú común cierra los grupos hermanos en el mismo clic; la prueba había revelado una carrera intermitente en escritorio que podía dejar dos secciones desplegadas.
+
+Se actualizó el flujo editorial: cartel de previa con `plantilla_previa.py`; cartel principal del resultado con `resultado_redes.py` y su generador `plantilla_resultado.py`. Los carruseles de datos quedan como piezas de apoyo. Esta instrucción rige las publicaciones nuevas; no rehace las imágenes antiguas archivadas.
+
+Verificación de este paquete: **83 pruebas Python de web, 24 pruebas de la plantilla de resultado y 48 pruebas Playwright aprobadas** en escritorio, tablet simulada (820 px), móvil (390 px) y móvil estrecho (320 px). La regeneración aislada confirmó las etiquetas «Real Zaragoza», el activo nuevo del menú y las tres rutas de StatsBomb en cuarentena; comprobó 100 páginas HTML. El menú se probó también de forma puntual en escritorio tras el arreglo. No se publica ni se fusiona con `main`.
+
+## Paquete de auditoría editorial y preparación de partidos · candidata v104 · 9 de diciembre de 2026
+
+Se añadió `herramientas/auditar_publicacion.py` como puerta previa a revisión: comprueba enlaces y anclas locales, texto alternativo, presupuesto de imágenes, nombre visible del Real Zaragoza, registro y huellas SHA-256 de recursos gráficos, exclusión de StatsBomb y consistencia entre las imágenes editoriales y las páginas de partido. También verifica que los generadores oficiales sigan conectados. La herramienta es de solo lectura sobre la candidata y puede guardar un informe JSON.
+
+Para preparar las siguientes piezas con la plantilla aprobada se incorporó `herramientas/preparar_partido.py`: `previa` llama a `plantilla_previa.py`; `resultado` a `plantilla_resultado.py`; y `resultado-liga` a `resultado_redes.py`, que integra la plantilla de resultado. El paquete deja manifiesto de entrega y tareas de sincronización, pero no cambia páginas, sitemap ni publicación. Las imágenes históricas ya colgadas se conservan.
+
+Comandos: `python herramientas/auditar_publicacion.py RUTA_CANDIDATA --fuentes RUTA_REPO --json informe.json`; `python herramientas/preparar_partido.py previa --datos partido.json --salida carpeta-vacia`; `python herramientas/preparar_partido.py resultado-liga --salida carpeta-vacia`.
+
+La auditoría local de esta candidata revisó 99 páginas, 5.772 referencias y 249 imágenes; los 20 recursos registrados de plantillas tienen procedencia, licencia, fecha y hash. No detectó errores de nombres, enlaces, recursos o cuarentena de StatsBomb; el archivo más pesado quedó en 706 KiB, por debajo del umbral estático de 1.200 KiB. Es una comprobación estática, no sustituye medición real de Web Vitals ni revisión con lector de pantalla físico.
+
+No se publica ni se fusiona con `main`. La aprobación visual final de Ángel y la verificación manual con TalkBack/NVDA siguen siendo tareas humanas antes del lanzamiento. La autorización StatsBomb sigue sin constar; por ello sus análisis permanecen excluidos del paquete público.
+
+
+Verificación v104 de la puerta y los generadores: **91 pruebas Python aprobadas**; `py_compile` y `git diff --check` limpios. La regresión incluye una ruta de imagen con `real-zaragoza-burgos` y confirma que se conserva al normalizar los rótulos. La auditoría completa terminó con `ok: true` y cero incidencias. Las **48 pruebas Playwright** registradas en v102 siguen cubriendo el diseño de escritorio, tablet simulada y móvil; este paquete no modificó interfaz ni scripts del navegador, por eso no las repetí.
+
+
+## Paquete de coherencia visual y Real Zaragoza · candidata v105 · 9 de diciembre de 2026
+
+Se unificó la tipografía, escala, peso e interletraje de los H1 de las pestañas con el titular de Inicio. Cada área mantiene sus colores y recursos gráficos propios. Se añadió versión de caché a las hojas CSS actualizadas.
+
+En Real Zaragoza, los accesos internos empiezan por **Rendimiento por jornada** y **Jugador del mes**. En móvil se muestran en una cuadrícula compacta de dos columnas con las seis opciones visibles. Se cambió el rótulo impreciso «Forma jornada a jornada» por «Rendimiento por jornada»; la explicación ahora indica que se comparan puntos, acumulados y diferencia de goles.
+
+La ficha principal de Real Zaragoza muestra el mismo cartel oficial del último resultado que aparece en Inicio. Se obtiene del registro editorial y enlaza a la publicación con análisis y fuentes. Las previas y resultados nuevos deben prepararse con `plantilla_previa.py` y `plantilla_resultado.py`; las piezas antiguas quedan archivadas sin rehacerse. DataLab y Pro conservan sus gráficos; Studio muestra las plantillas aprobadas.
+
+La auditoría incluye controles para el orden de accesos y la coincidencia entre el cartel del área Real Zaragoza y la imagen destacada de Inicio. Se revisó el desbordamiento horizontal después de añadir la imagen y se actualizó el CSS responsive en la candidata. La página de prueba local es `http://127.0.0.1:4195/`.
+
+No se publica ni se fusiona con `main`. La aprobación visual de Ángel y la prueba manual con TalkBack/NVDA siguen pendientes. Los proyectos sin autorización de StatsBomb continúan en cuarentena.
+
+
+Pruebas v105: **94 pruebas Python aprobadas** y **52 pruebas Playwright aprobadas** (escritorio, tablet simulada 820 px, móvil 390 px y estrecho 320 px). La nueva prueba compara el estilo del H1 entre Inicio y todas las pestañas, verifica el orden de accesos y la imagen compartida entre Inicio y Real Zaragoza; las pruebas de desbordamiento horizontal pasan en los cuatro tamaños.
+
+## Pies de gráfica con lectura directa · candidata v106 · 9 de diciembre de 2026
+
+Se retiraron los rótulos genéricos «Gráfico del…» y «Gráfico original…» de las piezas destacadas. DataLab identifica ahora los dos ejes de tiros y xG y explica que la correlación entre posesión y xG no prueba causalidad. Pro describe qué representa cada tramo de las probabilidades, el número de simulaciones y la jornada de corte. El pie del jugador del mes expresa el hallazgo en una frase y remite a la ficha para consultar variables y límites. El gráfico interactivo de jornadas también tiene un nombre accesible que explica las tres métricas disponibles.
+
+Revisé los pies gráficos de toda la candidata: **55 figuras con imágenes de gráficos** (53 en páginas públicas y 2 en el prototipo), todas con pie explicativo y ninguna con la fórmula «Gráfico del…». Las fotografías y piezas de archivo conservan sus pies de contexto, atribución y licencia; no se les aplica una plantilla mecánica. Añadí la comprobación a `auditar_publicacion.py`, para fallar si una gráfica queda sin pie o reaparece la fórmula genérica.
+
+Verificación v106: **113 pruebas Python aprobadas**; las pruebas visuales de galerías pasan en cuatro vistas (escritorio 1440 px, tablet simulada 820 px, móvil 390 px y móvil estrecho 320 px). La batería completa de candidata —52/52— había pasado antes de este ajuste editorial; tras actualizar las leyendas, volví a ejecutar el recorrido responsive específico y pasó 4/4. La auditoría de publicación mantiene `ok: true`, sin incidencias, y ahora incluye la regla de pies explicativos.
+
+La candidata sigue en revisión local y no se publica ni se fusiona con `main`. La comprobación de accesibilidad automatizada no reemplaza la revisión manual con TalkBack/NVDA; esa sigue pendiente, igual que la confirmación final del titular. Los proyectos que requieren autorización de StatsBomb continúan en cuarentena.
