@@ -1,6 +1,6 @@
 # Revisión de publicación — Línea de Pase
 
-Entrega 10.13.0 · 9 de diciembre de 2026.
+Entrega 10.14.0 · 9 de diciembre de 2026.
 
 ## Incorporado
 
@@ -20,6 +20,8 @@ Entrega 10.13.0 · 9 de diciembre de 2026.
 - Catálogo del laboratorio regenerado con 240 perfiles ficticios. El modelo lineal se ajusta con 180 y se evalúa con 60 reservados; la fuente generadora permite repetir el ejemplo sin datos de terceros.
 - Resultado de la simulación explicado junto a sus límites: 3,80 frente a 5,62 pases/90 de MAE para esta demostración artificial; no constituye un hallazgo sobre fútbol real.
 - Se corrigieron cargas repetidas de los recursos de compartir y navegación en las ocho páginas del aula.
+- Ficha pública del modelo con procedencia sintética, método, división de la muestra, métricas reproducibles y límites de interpretación.
+- Los errores del laboratorio reciben una explicación directa y un enlace a la ficha metodológica.
 
 ## Límites aún vigentes
 
