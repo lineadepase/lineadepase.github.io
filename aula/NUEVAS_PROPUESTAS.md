@@ -1,6 +1,6 @@
 # Próximas propuestas para Línea de Pase
 
-Entrega 10.16.0 · 9 de diciembre de 2026.
+Entrega 10.16.1 · 9 de diciembre de 2026.
 
 ## Aplicado en esta versión
 
@@ -12,7 +12,7 @@ Entrega 10.16.0 · 9 de diciembre de 2026.
 - La integración continua también se activa al modificar páginas y documentos; los cambios editoriales ya no pueden saltarse las pruebas del módulo.
 - Pruebas de uso reales del navegador en escritorio y móvil emulado, incluida la navegación por teclado, los filtros, el guardado local y las listas.
 - Control de solicitudes externas durante las pruebas del laboratorio.
-- Comprobación tras publicar: compara con el manifiesto las huellas SHA-256 de los recursos públicos, además de las canónicas y la versión de la imagen social.
+- Comprobación tras publicar: compara con el manifiesto las huellas SHA-256 de los recursos del Worker, además de las canónicas y la versión de la imagen social. Si Cloudflare limita el acceso del runner al dominio principal, lo registra como aviso.
 - Se detectó y corrigió la diferencia de finales de línea entre la copia de Windows y los bytes desplegados; el manifiesto se genera desde el índice de Git y el test compara esos mismos bytes.
 
 ## Próximas mejoras recomendadas

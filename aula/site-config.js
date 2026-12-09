@@ -5,7 +5,7 @@
     owner: "Ángel Marqueta Alonso",
     email: "contacto@lineadepase.com",
     siteUrl: "https://lineadepase.com/aula/",
-    version: "10.16.0",
+    version: "10.16.1",
     status: "beta pública de demostración",
   };
 })(window);
