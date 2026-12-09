@@ -1,6 +1,6 @@
 # Ficha del modelo de demostración
 
-**Línea de Pase · versión 10.17.0 · 9 de diciembre de 2026**
+**Línea de Pase · versión 10.18.0 · 9 de diciembre de 2026**
 
 ## Para qué sirve
 
