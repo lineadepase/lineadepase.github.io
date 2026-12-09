@@ -17,18 +17,21 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
  const menuTitle=await page.locator('.area-directory h3').first().boundingBox();expect(menuTitle.width).toBeGreaterThan(100);
  await page.screenshot({path:info.outputPath('inicio.png'),fullPage:true,animations:'disabled'});
  for(const area of ['datalab','museo','play','zaragoza','pro','studio','media','pasaporte']){
-  await page.getByRole('navigation',{name:'Áreas de Línea de Pase'}).getByRole('link',{name:new RegExp('^'+(area==='play'?'Juegos':area)+'$','i')}).click();
+  await page.getByRole('navigation',{name:'Áreas de Línea de Pase'}).getByRole('link',{name:new RegExp('^'+(area==='play'?'Juegos':area==='pasaporte'?'Mi recorrido':area)+'$','i')}).click();
   await expect(page).toHaveURL(new RegExp('/'+area+'/$'));
   await expect(page.locator('nav [aria-current="page"]')).toHaveCount(1);
-  await expect(page.locator('main .area-page-title')).toHaveText(area==='play'?'Juegos':new RegExp('^'+area+'$','i'));
+  await expect(page.locator('main .area-page-title')).toHaveText(area==='play'?'Juegos':area==='pasaporte'?'Mi recorrido':new RegExp('^'+area+'$','i'));
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');
   const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,elements:[...document.querySelectorAll('body *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(({el,rect})=>rect.width>0&&(rect.right>innerWidth+1||rect.left< -1)).map(({el,rect})=>`${el.tagName.toLowerCase()}${el.id?'#'+el.id:''}.${String(el.className?.baseVal||el.className||'').trim().replace(/\s+/g,'.')} [${Math.round(rect.left)},${Math.round(rect.right)}]`).slice(0,12)}));
   expect(overflow.width<=overflow.viewport+1,`${area} overflow ${JSON.stringify(overflow)}`).toBe(true);
   if(area==='play'){
    await expect(page.locator('#tiros')).toHaveCount(0);
-   await expect(page.locator('#probability-question')).toBeVisible();
-   await page.locator('[data-answer]').nth(1).click();
-   await expect(page.locator('#respuesta')).toContainText('Correcto');
+   await expect(page.locator('#probability-question')).toHaveCount(0);
+   await expect(page.locator('#detective-pregunta')).toBeVisible();
+   await expect(page.locator('#detective-pregunta')).toContainText('más posesión, pero menos xG');
+   await expect(page.locator('#detective-opciones button')).toHaveCount(3);
+   await page.locator('#detective-opciones button').first().click();
+   await expect(page.locator('#detective-respuesta')).toContainText('La posesión describe quién tuvo más balón');
   }
   if(area==='museo'){
    await expect(page.locator('#historia-recorridos')).toBeVisible();
@@ -69,17 +72,17 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
  expect(errors).toEqual([]);
 });
 
-test('pasaporte y borrador de Pro continúan entre páginas',async({page})=>{
+test('Mi recorrido y el borrador de Pro continúan entre páginas',async({page})=>{
  await page.goto(entry+'datalab/');
  await page.locator('#sello-datalab').click();
- await page.getByRole('navigation').getByRole('link',{name:'Pasaporte',exact:true}).click();
+ await page.getByRole('navigation').getByRole('link',{name:'Mi recorrido',exact:true}).click();
  await expect(page.locator('#progreso')).toHaveText('1 de 7 áreas exploradas');
  await page.locator('#nota').fill('Mi nota permanece entre áreas.');
  await expect(page.locator('#pasaporte-retomar')).toHaveAttribute('href','../museo/');
  await page.locator('#pasaporte-retomar').click();await page.locator('#sello-museo').click();
  await page.getByRole('navigation').getByRole('link',{name:'Pro',exact:true}).click();
  await page.locator('#pro-pregunta').fill('Mi investigación');await page.locator('#pro-guardar').click();
- await page.getByRole('navigation').getByRole('link',{name:'Pasaporte',exact:true}).click();
+ await page.getByRole('navigation').getByRole('link',{name:'Mi recorrido',exact:true}).click();
  await expect(page.locator('#progreso')).toHaveText('2 de 7 áreas exploradas');
  await expect(page.locator('#nota')).toHaveValue('Mi nota permanece entre áreas.');
  await page.getByRole('navigation').getByRole('link',{name:'Pro',exact:true}).click();
@@ -123,7 +126,7 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  await expect(page.locator('#museo-quiz-feedback')).toContainText('Correcto.');
  await expect(page.locator('#museo-quiz-feedback a')).toHaveAttribute('href',/final-copera-el-titulo-de-2001/);
  await page.locator('#museo-quiz-epoca').selectOption('fundacion');
- await expect(page.locator('#museo-quiz-pregunta')).toContainText('¿En qué año nació');
+ await expect(page.locator('#museo-quiz-pregunta')).toContainText('¿En qué año se fundó el Real Zaragoza actual?');
  await page.locator('#museo-quiz-nivel').selectOption('medio');
  await expect(page.locator('#museo-quiz-progreso')).toContainText('Nivel Medio');
  await expect(page.locator('#museo-quiz-pregunta')).toContainText('apodos identificaban');
@@ -133,11 +136,13 @@ test('reto semanal y trivial histórico permiten jugar y compartir un resultado 
  await expect(page.locator('#museo-quiz-pregunta')).toContainText('Campo de Torrero');
 });
 
-test('reto de cronología guarda su mejor puntuación de forma local',async({page})=>{
+test('reto de cronología oculta las fechas hasta responder y guarda la mejor marca',async({page})=>{
  await page.goto(entry+'play/');
  await expect(page.locator('#cronologia-opciones button')).toHaveCount(2);
+ await expect(page.locator('#cronologia-opciones')).not.toContainText(/19[0-9]{2}|20[0-9]{2}/);
  for(let i=0;i<5;i++){
   await page.locator('#cronologia-opciones button').first().click();
+  if(i===0){await expect(page.locator('#cronologia-feedback')).toContainText('1932');await expect(page.locator('#cronologia-feedback')).toContainText('1941');await expect(page.locator('#cronologia-fuente')).toBeVisible();}
   await page.locator('#cronologia-siguiente').click();
  }
  await expect(page.locator('#cronologia-record')).toContainText('Mejor puntuación en este navegador:');
@@ -231,7 +236,7 @@ test('Studio conserva la previa y muestra el resultado final de Copa',async({pag
  }
  await expect(page.locator('#piezas-de-jornada')).toContainText('Real Zaragoza 5–0 Burgos CF');
  await expect(page.getByRole('link',{name:'Crónica oficial del Real Zaragoza'})).toHaveAttribute('href',/realzaragoza\.com/);
- await expect(page.getByRole('link',{name:'Consultar la previa archivada →'})).toHaveAttribute('href',/#archivo-previa$/);
+ await expect(page.getByRole('link',{name:'Consultar la imagen de la previa archivada →'})).toHaveAttribute('href',/real-zaragoza-burgos-copa-2026-12-03-card\.webp$/);
  await page.screenshot({path:info.outputPath('studio-plantillas.png'),fullPage:true,animations:'disabled'});
 });
 
@@ -280,8 +285,8 @@ test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas'
 test('inicio por recorridos y entradas siguen navegables sin JavaScript',async({browser,baseURL},info)=>{
  const context=await browser.newContext({javaScriptEnabled:false,baseURL,viewport:info.project.use.viewport});
  const page=await context.newPage();await page.goto(entry+'inicio/');
- await page.getByRole('link',{name:'Entrar en Studio →',exact:true}).click();
- await expect(page).toHaveURL(/studio\/#studio$/);
+ await page.getByRole('navigation',{name:'Áreas de Línea de Pase'}).getByRole('link',{name:'Studio',exact:true}).click();
+ await expect(page).toHaveURL(/studio\/$/);
  await expect(page.locator('#studio-form')).toHaveAttribute('action','../../archivo-visual/#titulo-comparar');
  await page.getByRole('link',{name:'← Inicio por recorridos',exact:true}).click();
  await page.locator('#indice-experiencias summary').click();

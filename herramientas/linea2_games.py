@@ -5,7 +5,7 @@ def historical_trivia():
     return '''
   <section class="game-module game-historical-trivia" id="trivial-historico" aria-labelledby="titulo-trivial-historico">
     <header class="game-module-head">
-      <p class="eyebrow">JUEGO 05 · 60 PREGUNTAS / TRES NIVELES</p>
+      <p class="eyebrow">JUEGO 04 · 60 PREGUNTAS / TRES NIVELES</p>
       <h3 id="titulo-trivial-historico">Trivial histórico del Real Zaragoza</h3>
       <p>Elige época y nivel. Cada ronda plantea cinco preguntas, explica la respuesta y enlaza su fuente oficial.</p>
     </header>
@@ -90,34 +90,9 @@ def game_content():
       <noscript><p>Activa JavaScript para resolver los casos. En el primero, compara las ocasiones y su calidad: la posesión por sí sola no mide el peligro.</p></noscript>
     </div>
   </section>
-  <section class="game-module game-probability" aria-labelledby="titulo-probabilidad">
-    <header class="game-module-head">
-      <p class="eyebrow">JUEGO 03 · CINCO OCASIONES</p>
-      <h3 id="titulo-probabilidad">¿Gol o no gol?</h3>
-      <p>Lee la probabilidad, elige un desenlace y comprueba cuánto puede variar una tanda corta.</p>
-      <p class="game-disclaimer">Probabilidades y resultados simulados con fines didácticos. No son datos de un partido ni valores de un proveedor.</p>
-    </header>
-    <div class="game-console">
-      <p id="probability-progress" class="game-progress" role="status" tabindex="-1">Ocasión 1 de 5</p>
-      <h4 id="probability-question" tabindex="-1">Remate lejano · ¿Habrá gol?</h4>
-      <p class="probability-readout">Probabilidad ilustrativa: <strong id="probability-value">12 %</strong></p>
-      <div id="probability-answers" class="answers" role="group" aria-label="Elige el desenlace">
-        <button id="probability-yes" type="button">Habrá gol</button>
-        <button id="probability-no" type="button">No habrá gol</button>
-      </div>
-      <p id="probability-feedback" class="game-feedback" aria-live="polite"></p>
-      <ol id="probability-history" class="game-score-list" aria-label="Resultados de tus predicciones"></ol>
-      <div class="game-actions">
-        <button id="probability-next" class="cta" type="button" disabled>Siguiente ocasión</button>
-        <button id="probability-reset" class="quiet-button" type="button">Reiniciar tanda</button>
-      </div>
-      <div id="probability-summary" class="game-result" hidden></div>
-      <noscript><p>Activa JavaScript para jugar. La probabilidad indica una frecuencia esperada en muchos remates comparables; no garantiza el desenlace de uno concreto.</p></noscript>
-    </div>
-  </section>
   <section class="game-module game-weekly" aria-labelledby="titulo-reto-semanal">
     <header class="game-module-head">
-      <p class="eyebrow">JUEGO 04 · RETO SEMANAL</p>
+      <p class="eyebrow">JUEGO 03 · RETO SEMANAL</p>
       <h3 id="titulo-reto-semanal">Una pregunta, una semana</h3>
       <p>Un reto breve de lectura del juego y cultura de datos. Cambia cada semana; la respuesta se queda en esta página.</p>
     </header>
@@ -132,7 +107,7 @@ def game_content():
   </section>''' + historical_trivia() + '''
 </div>
 <section class="game-module game-timeline" id="cronologia-a-ciegas" aria-labelledby="titulo-cronologia-a-ciegas">
-  <header class="game-module-head"><p class="eyebrow">JUEGO 06 · ARCHIVO EN ORDEN</p><h3 id="titulo-cronologia-a-ciegas">¿Qué ocurrió antes?</h3><p>Elige cuál de dos hitos del Real Zaragoza sucedió primero. Son cinco duelos tomados de la cronología del Museo; la mejor puntuación se guarda solo en este navegador.</p></header>
+  <header class="game-module-head"><p class="eyebrow">JUEGO 05 · ARCHIVO EN ORDEN</p><h3 id="titulo-cronologia-a-ciegas">¿Qué ocurrió antes?</h3><p>Elige cuál de dos hitos del Real Zaragoza sucedió primero. Son cinco duelos tomados de la cronología del Museo; la mejor puntuación se guarda solo en este navegador.</p></header>
   <div class="game-console"><p id="cronologia-record" class="game-progress" role="status" aria-live="polite"></p><p id="cronologia-duelo" class="game-progress"></p><div id="cronologia-opciones" class="answers" role="group" aria-label="Elige el acontecimiento anterior"></div><p id="cronologia-feedback" class="game-feedback" aria-live="polite"></p><button id="cronologia-siguiente" class="cta" type="button" disabled>Siguiente duelo</button><button id="cronologia-reiniciar" class="quiet-button" type="button">Volver a empezar</button></div>
 </section>
 <section class="game-library" aria-labelledby="titulo-mas-juegos">

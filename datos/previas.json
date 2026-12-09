@@ -7,93 +7,119 @@
     ],
     "fecha_partido": "2026-12-07",
     "fecha_publicacion": "2026-12-04",
-    "fecha_actualizacion": "2026-12-04",
-    "titulo": "Real Zaragoza–Águilas: el líder vuelve a casa",
-    "etiqueta": "Primera Federación · Jornada 15 · Previa",
-    "resumen": "El Zaragoza llega líder con 31 puntos y recibe al Águilas, 17.º con 12. La comparación usa solo los resultados de liga hasta la jornada 14.",
-    "pregunta_abierta": "¿Mantendrá el Zaragoza su buen registro de liga en casa tras cambiar de competición?",
-    "fuera_de_plano": "La tabla y los marcadores no describen por sí solos el plan de juego. Esta previa no estima el resultado ni atribuye rendimiento a métricas que no tienen cobertura comparable para ambos equipos.",
-    "imagen": "proyectos/real-zaragoza/graficos/jornada-15/previa-zaragoza-aguilas-j15.webp",
-    "ancho": 1920,
-    "alto": 1080,
-    "alt": "Gráfico editorial de previa: el líder Real Zaragoza recibe al Águilas el lunes 7 de diciembre a las 19:30 en Ibercaja Estadio. La tabla tras 14 jornadas muestra al Zaragoza primero con 31 puntos y al Águilas decimoséptimo con 12.",
-    "pie": "Gráfico original de Línea de pase. Fecha, hora, sede y clasificación contrastadas con el Real Zaragoza.",
-    "imagen_social": "assets/linea2-previews/previa-zaragoza-aguilas-j15.webp",
-    "ancho_social": 1200,
-    "alto_social": 675,
-    "fuente_partido": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-15-real-zaragoza-vs-aguilas-4057",
-    "rival": "Águilas",
-    "hora": "19:30",
+    "fecha_actualizacion": "2026-12-08",
+    "titulo": "Real Zaragoza 1–0 CDA Águilas FC: un córner en el minuto 8 y seis puntos de ventaja",
+    "etiqueta": "Primera Federación · J15 · Resultado final",
+    "resumen": "Diego González decidió el partido en el minuto 8. El Real Zaragoza suma 34 puntos y 19 de 21 en casa; el análisis separa el resultado confirmado de las métricas que no tienen cobertura validada.",
+    "pregunta_abierta": "¿Mantuvo el Real Zaragoza su fuerza en casa ante el CDA Águilas FC?",
+    "fuera_de_plano": "El balance por sede reúne siete partidos del Real Zaragoza en casa y ocho salidas del Águilas FC. Es una muestra corta y no permite anticipar cómo se desarrolló el partido.",
+    "imagen": "proyectos/real-zaragoza/graficos/jornada-15/resultado-zaragoza-aguilas.webp",
+    "ancho": 1672,
+    "alto": 941,
+    "alt": "Imagen del resultado: medallón azul y blanco con los escudos del Real Zaragoza y del CDA Águilas FC a los lados de un balón, el marcador 1-0, el Ibercaja Estadio arriba, el gol de González en el minuto 8 y la franja «07/12/2026 · Primera Federación · Jornada 15».",
+    "pie": "Imagen del resultado de Línea de pase.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j15\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j15\">Un córner en el minuto 8 decidió el encuentro</h2><p>El Real Zaragoza ganó 1–0 al CDA Águilas FC en el Ibercaja Estadio con un gol de Diego González en el minuto 8. Con la jornada 15 completa, suma 34 puntos y mantiene seis de ventaja sobre Villarreal B y Cartagena.</p><p>El gol nació de un córner raso de S. Escudero al primer palo, prolongado por Lucas Terrer. La ocasión más clara del Águilas llegó también a balón parado: Westerveld repelió un cabezazo de Josema y Sangalli despejó bajo palos el remate de José Más.</p><p>El Real Zaragoza alcanza 19 de 21 puntos en casa, con 13 goles a favor, 3 en contra y cinco porterías a cero. La muestra local sigue siendo corta.</p><p class=\"nota\">Corte liguero: jornada 15, 7 de diciembre de 2026. La ficha no dispone de una fuente contrastada de tiros, posesión ni xG para este encuentro; esas variables no se estiman.</p></section>",
+    "rival": "CDA Águilas FC",
+    "hora": "20:30",
     "estadio": "Ibercaja Estadio",
     "competicion": "Primera Federación · Jornada 15",
+    "fuente_partido": "https://www.fotmob.com/es/matches/real-zaragoza-vs-cda-aguilas-fc/iy2gqey",
     "estados_previa": {
-      "confirmado": "El partido figura el lunes 7 de diciembre a las 19:30 en Ibercaja Estadio. Tras 14 jornadas, el Zaragoza es primero con 31 puntos y el Águilas ocupa el puesto 17 con 12.",
-      "pendiente": "Las alineaciones se publicarán cuando el club las confirme. No se asigna un resultado ni se mezclan las cifras de Copa con la clasificación liguera.",
-      "despues": "Se revisarán el marcador, los goleadores y las estadísticas que publiquen fuentes contrastables; las métricas ausentes seguirán identificadas como tales."
+      "confirmado": "El Real Zaragoza ganó 1–0 al CDA Águilas FC en el Ibercaja Estadio.",
+      "pendiente": "No hay una fuente contrastada de posesión, tiros ni xG de este partido.",
+      "despues": "El Zaragoza suma 19 de 21 puntos en casa, con cinco porterías a cero en el Ibercaja Estadio."
     },
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j15\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j15\">El líder recibe al decimoséptimo</h2><p>El Real Zaragoza llega a la jornada 15 en la primera posición del Grupo 2, con 31 puntos tras 14 partidos. El Águilas suma 12 y ocupa el puesto 17. La clasificación describe el punto de partida; no convierte la diferencia de puntos en una predicción.</p><p>En los seis partidos de liga disputados en casa, el Zaragoza ha sumado 16 puntos: cinco victorias y un empate, con 10 goles a favor y 3 en contra. Es una muestra corta y solo describe sus resultados como local hasta la jornada 13.</p><p>En sus cinco últimas jornadas de liga (J10–J14), el Zaragoza consiguió 11 de 15 puntos y marcó 11 goles, con 3 encajados. El 5–0 copero ante el Burgos llegó entre jornadas, pero queda fuera de esta secuencia para no mezclar competiciones.</p><p class=\"nota\">Corte liguero: 28 de noviembre de 2026, jornada 14. Fecha, hora y sede: <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-15-real-zaragoza-vs-aguilas-4057\" rel=\"noopener\">ficha oficial del partido</a>; el horario también figura en la <a href=\"https://www.realzaragoza.com/agenda\" rel=\"noopener\">agenda del club</a>. La convocatoria y el once quedan pendientes.</p></section>"
+    "imagen_social": "assets/compartir/previa-real-zaragoza-aguilas-j15-social.jpg",
+    "ancho_social": 1200,
+    "alto_social": 675,
+    "postpartido_url": "proyectos/real-zaragoza/jornada-15.html",
+    "resultado_confirmado": {
+      "marcador": "1–0",
+      "fecha_verificacion": "2026-12-08T08:05:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Sport Aragón: Aquí y ahora: el Real Zaragoza gana al Águilas y sigue líder",
+          "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/aqui-ahora-real-zaragoza-aguilas-lider/20261207222637164304.html"
+        },
+        {
+          "nombre": "Aragón Digital: El Real Zaragoza sabe ganar en los días malos (1-0)",
+          "url": "https://www.aragondigital.es/articulo/real-zaragoza/victoria-mal-dia/202612072304231026774.html"
+        }
+      ],
+      "respuesta_pregunta": "Sí. El Real Zaragoza ganó 1–0 y suma 19 de 21 puntos en el Ibercaja Estadio, con cinco porterías a cero en casa. El gol llegó pronto, en el minuto 8, y el Águilas tuvo su ocasión más clara en un córner que Sangalli sacó bajo palos. No hay cifras contrastadas de tiros ni xG de este partido, y siete partidos en casa son una muestra corta.",
+      "momentos_clave": [
+        {
+          "minuto": "8",
+          "marcador": "1–0",
+          "hecho": "Diego González empujó un córner raso de Escudero que había tocado Lucas Terrer."
+        },
+        {
+          "minuto": "36",
+          "marcador": "1–0",
+          "hecho": "En un córner ensayado del Águilas, Westerveld repelió el cabezazo de Josema y Sangalli sacó bajo palos el remate de José Más."
+        },
+        {
+          "minuto": "46",
+          "marcador": "1–0",
+          "hecho": "Raúl Pereira entró por Escudero al descanso; después llegaron Saidu, Espiau, Pau Sans y Cuenca."
+        }
+      ]
+    }
   },
   {
-    "jornada": "Copa-2",
     "pagina": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
     "alias": [],
     "fecha_partido": "2026-12-03",
-    "fecha_publicacion": "2026-12-03",
+    "fecha_publicacion": "2026-12-04",
     "fecha_actualizacion": "2026-12-04",
-    "titulo": "Real Zaragoza 5–0 Burgos CF: noche de Copa en el Ibercaja Estadio",
+    "titulo": "Real Zaragoza 5–0 Burgos: tres goles en doce minutos y una revancha cumplida",
     "etiqueta": "Copa del Rey · Segunda eliminatoria · Resultado final",
-    "resumen": "Saidu y Pau Sans firmaron un doblete cada uno; Edu Espiau completó el 5–0. Tres goles llegaron antes del descanso y el Zaragoza selló su pase a dieciseisavos.",
-    "pregunta_abierta": "¿Qué secuencia de goles definió la eliminatoria?",
-    "fuera_de_plano": "La ficha oficial confirma marcador, goleadores y minutos. Esta pieza no compara el rendimiento individual ni añade métricas de evento que no estén disponibles con cobertura contrastable.",
-    "imagen": "proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp",
+    "resumen": "Tres goles entre el minuto 26 y el 38 resolvieron la eliminatoria. Saidu y Pau Sans firmaron un doblete cada uno y Espiau cerró el 5–0 desde el banquillo.",
+    "pregunta_abierta": "¿Cuánto tardó el Zaragoza en resolver la eliminatoria?",
+    "fuera_de_plano": "La ficha del club muestra todas las estadísticas del partido a cero y ni ella ni las crónicas publican tiros, posesión o asistencia de público. La lectura se limita a la secuencia de goles y a lo que cuentan las crónicas; no permite atribuir el 5–0 a métricas avanzadas.",
+    "imagen": "proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp",
     "ancho": 1920,
     "alto": 1080,
-    "alt": "Marcador final Real Zaragoza 5–0 Burgos CF en la segunda eliminatoria de Copa del Rey, disputada en Ibercaja Estadio el 3 de diciembre de 2026. Goles de Saidu (26 y 54), Pau Sans (33 y 38) y Edu Espiau (75).",
-    "pie": "Gráfico original de Línea de pase. Marcador y goleadores contrastados con la ficha oficial del partido.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-copa-burgos\"><p class=\"etiqueta\">El partido, después del 5–0</p><h2 id=\"noticia-copa-burgos\">Tres goles antes del descanso encarrilaron la eliminatoria</h2><p>El Real Zaragoza venció al Burgos CF por 5–0 en la segunda eliminatoria de la Copa del Rey. Yussif Saidu abrió el marcador en el minuto 26; Pau Sans amplió la ventaja con dos goles (33 y 38). El descanso llegó con 3–0.</p><p>En la segunda parte, Saidu marcó el cuarto en el 54 y Edu Espiau cerró el resultado en el 75. Saidu y Pau Sans anotaron dos goles cada uno. El Real Zaragoza avanzó a dieciseisavos; el sorteo de esa ronda está previsto para el viernes 4 de diciembre a las 13:00.</p><figure id=\"archivo-previa\" class=\"foto imagen-editorial-previa\"><img src=\"graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp\" width=\"1920\" height=\"1080\" alt=\"Cartel de la previa del Real Zaragoza–Burgos CF, publicado antes del partido; clasificación y racha corresponden al corte del 28 de noviembre de 2026.\" style=\"width:100%;height:auto;border-radius:12px\"><figcaption>Previa publicada antes del encuentro. Sus datos reflejan el corte indicado y no el resultado posterior.</figcaption></figure><p class=\"nota\">Marcador, goleadores y minutos: <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246\" rel=\"noopener\">ficha oficial del partido</a>. Contexto de la clasificación: <a href=\"https://www.realzaragoza.com/noticias/la-copa-descubre-al-mejor-zaragoza-5-0\" rel=\"noopener\">crónica oficial del Real Zaragoza</a>.</p></section>",
+    "alt": "Plantilla de resultado de Línea de pase: Real Zaragoza 5–0 Burgos CF en la Copa del Rey, con los escudos, goleadores y fecha del partido.",
+    "pie": "Imagen de resultado de Línea de pase.",
     "rival": "Burgos CF",
     "hora": "21:00",
-    "estadio": "Ibercaja Estadio",
     "competicion": "Copa del Rey · Segunda eliminatoria",
-    "fuente_partido": "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246",
-    "estados_previa": {
-      "confirmado": "La ficha oficial registra el 5–0 final: Saidu (26 y 54), Pau Sans (33 y 38) y Edu Espiau (75).",
-      "pendiente": "Esta publicación no añade xG ni compara el rendimiento individual: no se dispone aquí de una cobertura de eventos homogénea para todos los puestos.",
-      "despues": "El Zaragoza llegó al descanso con 3–0 y amplió la ventaja tras la reanudación hasta cerrar la eliminatoria."
-    },
+    "estadio": "Ibercaja Estadio",
     "postpartido_url": "proyectos/real-zaragoza/previa-copa-burgos-20261203.html",
     "resultado_confirmado": {
       "marcador": "5–0",
-      "fecha_verificacion": "2026-12-04T10:30:00+01:00",
+      "fecha_verificacion": "2026-12-04T01:15:00+01:00",
       "fuentes": [
         {
-          "nombre": "Real Zaragoza: ficha oficial del partido",
+          "nombre": "Real Zaragoza: ficha del partido (5-0)",
           "url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246"
         },
         {
-          "nombre": "Real Zaragoza: crónica oficial del 5–0 al Burgos",
-          "url": "https://www.realzaragoza.com/noticias/la-copa-descubre-al-mejor-zaragoza-5-0"
+          "nombre": "Aragón Digital: El vendaval Real Zaragoza arrasa al Burgos (5-0)",
+          "url": "https://www.aragondigital.es/articulo/real-zaragoza/que-vendaval/202612032307541026341.html"
         }
       ],
-      "respuesta_pregunta": "La ventaja se abrió antes del descanso: Saidu marcó el 1–0 en el 26 y Pau Sans hizo el 2–0 y el 3–0 en los minutos 33 y 38. Saidu anotó el cuarto en el 54 y Edu Espiau cerró el 5–0 en el 75.",
+      "respuesta_pregunta": "Antes del descanso. Saidu abrió el marcador en el minuto 26, Pau Sans amplió en el 33 y volvió a marcar en el 38: tres goles en doce minutos que dejaron la eliminatoria vista para sentencia. En la segunda parte, Saidu y Espiau completaron el 5–0.",
       "momentos_clave": [
         {
           "minuto": "26",
           "marcador": "1–0",
-          "hecho": "Yussif Saidu abrió el marcador."
+          "hecho": "Saidu abrió el marcador dentro del área tras una jugada de Pau Sans y Pereira."
         },
         {
           "minuto": "38",
           "marcador": "3–0",
-          "hecho": "Pau Sans completó su doblete y dejó tres goles de ventaja antes del descanso."
+          "hecho": "Pau Sans firmó su segundo gol, tras el rechace de un centro de Tobajas, y dejó la eliminatoria encarrilada antes del descanso."
         },
         {
           "minuto": "75",
           "marcador": "5–0",
-          "hecho": "Edu Espiau cerró el marcador en la segunda parte."
+          "hecho": "Edu Espiau, recién entrado desde el banquillo, cerró la cuenta tras un remate de Rubo que el portero no retuvo."
         }
       ]
-    }
+    },
+    "jornada": "Copa-2"
   },
   {
     "jornada": 14,
@@ -112,7 +138,7 @@
     "alto": 941,
     "alt": "Imagen del resultado: medallón amarillo y blanco con los escudos del AD Alcorcón y del Real Zaragoza a los lados de un balón, el marcador 1-1, el Estadio Santo Domingo arriba y la franja «28/11/2026 · Primera Federación · Jornada 14».",
     "pie": "Imagen del resultado de Línea de pase.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j14\"><p class=\"etiqueta\">El partido, después del 1–1</p><h2 id=\"noticia-previa-j14\">Dos penaltis, un punto y una pregunta abierta</h2><p>Esteban Aparicio adelantó al Alcorcón desde el punto de penalti en el minuto 41. Pau Sans empató, también de penalti, en el 45+5. Westerveld detuvo un segundo lanzamiento de Aparicio tras el descanso. El marcador final fue 1–1.</p><p>Con el empate, el Zaragoza cerró la jornada 14 con 31 puntos; el Villarreal B quedó con 27 y el Alcorcón con 25. El equipo local prolongó su racha sin perder en Santo Domingo: cuatro victorias y cuatro empates en ocho partidos.</p><p>FlashScore registró 10 tiros y 1,98 xG para el Alcorcón frente a 4 tiros y 1,08 xG para el Zaragoza, incluidos los penaltis. El xG depende del modelo del proveedor y describe ocasiones: no cambia el resultado ni basta para concluir qué equipo controló el partido.</p><p class=\"nota\">Marcador contrastado en la <a href=\"https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038\" rel=\"noopener\">ficha oficial del Real Zaragoza</a> y en la <a href=\"https://www.sportaragon.com/futbol-aragon/real-zaragoza/el-real-zaragoza/20261128205829163805.html\" rel=\"noopener\">crónica de Sport Aragón</a>. Las estadísticas de FlashScore son una fuente separada.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j14\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j14\">El líder visita un campo sin derrotas</h2><p>El Real Zaragoza llega a la jornada 14 como líder, con 30 puntos y seis de ventaja sobre el Villarreal B y el Alcorcón, después de ganar 2-0 al Rayo Majadahonda. El Alcorcón es tercero con 24 puntos y una sola derrota en trece jornadas, la misma cifra que el Zaragoza.</p><p>La sede marca el contraste. El Alcorcón no ha perdido en Santo Domingo: cuatro victorias y tres empates, 15 puntos de 21 con 17 goles a favor y 7 en contra. El Zaragoza ha sumado 14 de 21 fuera, con 15 goles marcados y 9 recibidos.</p><p>Los dos llegan en buena racha: 13 puntos en los últimos cinco partidos para el Zaragoza y 11 para el Alcorcón, que encadena tres victorias. Son trece jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 13. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
     "rival": "Alcorcón",
     "hora": "18:45",
     "estadio": "Estadio Municipal de Santo Domingo",

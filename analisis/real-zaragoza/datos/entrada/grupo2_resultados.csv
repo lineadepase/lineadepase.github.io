@@ -1,4 +1,4 @@
-﻿jornada,fecha,local,visitante,goles_local,goles_visitante,fuente_url
+jornada,fecha,local,visitante,goles_local,goles_visitante,fuente_url
 8,2026-10-16,Cartagena,CE Europa,3,0,https://as.com/resultados/futbol/primera_rfef/2026_2027/jornada/grupos_ii/
 8,2026-10-16,Alcorcón,SD Huesca,1,1,https://as.com/resultados/futbol/primera_rfef/2026_2027/jornada/grupos_ii/
 8,2026-10-17,CDA Águilas FC,UD Ibiza,1,2,https://as.com/resultados/futbol/primera_rfef/2026_2027/jornada/grupos_ii/
@@ -59,13 +59,23 @@
 13,2026-11-22,Alcorcón,Algeciras,1,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
 13,2026-11-22,SD Huesca,UD Ibiza,0,4,https://futboltotal.futbol/partido/huesca-vs-ibiza-primera-division-rfef-grupo-2-2026-11-22
 13,2026-11-22,Cartagena,Real Jaén,4,2,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
-14,2026-11-27,Hércules,Antequera,0,1,https://futpythontrader.com.br/datasets
-14,2026-11-28,Algeciras,SD Huesca,0,2,https://futpythontrader.com.br/datasets
-14,2026-11-28,Real Jaén,CDA Águilas FC,4,2,https://futpythontrader.com.br/datasets
-14,2026-11-28,UD Ibiza,Atlético Madrileño,3,0,https://futpythontrader.com.br/datasets
-14,2026-11-28,Alcorcón,Real Zaragoza,1,1,https://futpythontrader.com.br/datasets
-14,2026-11-28,Juventud Torremolinos CF,Cartagena,1,3,https://futpythontrader.com.br/datasets
-14,2026-11-28,CE Europa,Villarreal B,1,4,https://futpythontrader.com.br/datasets
-14,2026-11-29,Gimnàstic,CD Teruel,0,0,https://futpythontrader.com.br/datasets
-14,2026-11-29,Rayo Majadahonda,Real Madrid Castilla,0,0,https://futpythontrader.com.br/datasets
-14,2026-11-29,Real Murcia,Sant Andreu,0,2,https://futpythontrader.com.br/datasets
+14,2026-11-27,Hércules,Antequera,0,1,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-28,Algeciras,SD Huesca,0,2,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-28,UD Ibiza,Atlético Madrileño,3,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-28,Real Jaén,CDA Águilas FC,4,2,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-28,Alcorcón,Real Zaragoza,1,1,https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038
+14,2026-11-28,Juventud Torremolinos CF,Cartagena,1,3,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-28,CE Europa,Villarreal B,1,4,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-29,Rayo Majadahonda,Real Madrid Castilla,0,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-29,Gimnàstic,CD Teruel,0,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+14,2026-11-29,Real Murcia,Sant Andreu,0,2,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-04,Villarreal B,Alcorcón,0,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-05,CD Teruel,Juventud Torremolinos CF,1,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-05,Sant Andreu,Algeciras,4,1,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-05,Cartagena,Hércules,3,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-06,Real Madrid Castilla,Real Jaén,0,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-06,Antequera,CE Europa,1,2,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-06,SD Huesca,Real Murcia,3,1,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-06,UD Ibiza,Gimnàstic,2,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-07,Atlético Madrileño,Rayo Majadahonda,2,1,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/
+15,2026-12-07,Real Zaragoza,CDA Águilas FC,1,0,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/

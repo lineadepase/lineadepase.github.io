@@ -1,0 +1,83 @@
+.ldp-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  min-width: 0;
+  margin: .85rem 0 1.15rem;
+}
+
+.ldp-share[hidden],
+.ldp-share-link[hidden] { display: none; }
+
+.ldp-share-link {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  color: #fff;
+  background: #33423b;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+
+.ldp-share-link:hover { transform: translateY(-2px); box-shadow: 0 4px 12px #11251b22; }
+.ldp-share-link:active { transform: scale(.96); }
+.ldp-share-link:focus-visible { outline: 3px solid #ff7a2f; outline-offset: 3px; }
+.ldp-share-link svg { display: block; width: 19px; height: 19px; fill: currentColor; }
+.ldp-share-whatsapp { color: #fff; background: #087c45; border-color: #087c45; }
+.ldp-share-whatsapp:hover { background: #066a3b; border-color: #066a3b; }
+.ldp-share-telegram { color: #fff; background: #007fb5; }
+.ldp-share-telegram:hover { background: #006d9c; }
+.ldp-share-x { color: #fff; background: #111; }
+.ldp-share-x:hover { background: #333; }
+.ldp-share-linkedin { color: #fff; background: #0a66c2; }
+.ldp-share-linkedin:hover { background: #084f99; }
+.ldp-share-facebook { color: #fff; background: #075ee6; }
+.ldp-share-facebook:hover { background: #064ebd; }
+.ldp-share-instagram { color: #fff; background: linear-gradient(135deg, #713bb1 0%, #a92c9f 48%, #d83566 100%); }
+.ldp-share-instagram:hover { background: linear-gradient(135deg, #603095 0%, #922484 48%, #bc2d58 100%); }
+.ldp-share-native,
+.ldp-share-copy { color: #fff; background: #33423b; }
+.ldp-share-native:hover,
+.ldp-share-copy:hover { background: #1d3129; }
+
+.ldp-share-link[data-label]::after {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: .3rem .5rem;
+  color: #fff;
+  background: #17241f;
+  border-radius: 4px;
+  content: attr(data-label);
+  font: 600 .75rem/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 3px);
+  transition: opacity .12s ease, transform .12s ease;
+}
+
+.ldp-share-link:hover::after,
+.ldp-share-link:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.ldp-share-status { flex: 1 1 100%; min-height: 1.3em; color: #52635a; font-size: .88rem; }
+.ldp-share-status:empty { display: none; }
+.game-result-share { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-top: .75rem; }
+.game-result-share-note { flex: 1 1 100%; margin: 0; color: #52635a; font-size: .88rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ldp-share-link, .ldp-share-link[data-label]::after { transition: none; }
+  .ldp-share-link:hover { transform: none; }
+}
+
+@media (hover: none) {
+  .ldp-share-link:hover { transform: none; box-shadow: none; }
+}

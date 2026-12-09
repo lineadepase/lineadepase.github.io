@@ -199,7 +199,7 @@ def con_imagen(html, entry):
     description = entry.get('resumen', '')
     if title:
         html = re.sub(r'<title>.*?</title>', '<title>'+escape(title)+' · Línea de pase</title>', html, count=1, flags=re.S)
-        html = re.sub(r'(<header class="cab-proyecto">.*?<h1>).*?(</h1>)',
+        html = re.sub(r'(<(?:header|section) class="cab-proyecto">.*?<h1>).*?(</h1>)',
                       lambda m: m[1]+escape(title)+m[2], html, count=1, flags=re.S)
         html = re.sub(r'(<a href="[^"]*previa-copa-[^"]*" aria-current="page">)Previa de Copa(</a>)',
                       lambda m: m[1]+'Copa · Burgos'+m[2], html, count=1)
@@ -212,7 +212,7 @@ def con_imagen(html, entry):
         for key in ('og:description', 'twitter:description'):
             html = re.sub(r'(<meta (?:property|name)="'+re.escape(key)+r'" content=")[^"]*',
                           lambda m: m[1]+escape(description, quote=True), html)
-        html = re.sub(r'(<header class="cab-proyecto">.*?<p class="entradilla">).*?(</p>)',
+        html = re.sub(r'(<(?:header|section) class="cab-proyecto">.*?<p class="entradilla">).*?(</p>)',
                       lambda m: m[1]+escape(description)+m[2], html, count=1, flags=re.S)
     image_alt = escape(entry.get('alt', ''), quote=True)
     if image_alt:
@@ -237,6 +237,14 @@ def con_imagen(html, entry):
             html = re.sub(r'<!-- noticia-previa -->.*?<!-- /noticia-previa -->', lambda _: news, html, flags=re.S)
         else:
             html = html.replace('<!-- /imagen-previa -->', '<!-- /imagen-previa -->'+news, 1)
+    # A completed match can retain its original preview, but its old table must
+    # be clearly separated from the post-match reading and its current figures.
+    if entry.get('resultado_confirmado') and '<!-- /noticia-previa -->' in html and '<!-- exploracion -->' in html and 'class="archivo-previa-congelada"' not in html:
+        archived_note = ('<details class="archivo-previa-congelada"><summary>Consulta la previa publicada antes del partido · '
+                         'corte de datos: jornada 14, 28/11/2026</summary><p>Este bloque conserva la comparación previa al encuentro. '
+                         'Sus cifras describen la situación anterior al partido; el resultado y el análisis posterior aparecen arriba.</p>')
+        html = html.replace('<!-- /noticia-previa -->', '<!-- /noticia-previa -->'+archived_note, 1)
+        html = html.replace('<!-- exploracion -->', '</details><!-- exploracion -->', 1)
     html = re.sub(r'<section class="seccion lectura" aria-labelledby="ficha-copa">[\s\S]*?</section>\s*', '', html)
     # Ficha práctica homogénea: solo muestra los datos confirmados disponibles.
     details = []

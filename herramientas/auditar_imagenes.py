@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORE = {'.git', 'analisis', 'node_modules', '.codex', 'work'}
+IGNORE = {'.git', 'analisis', 'node_modules', '.codex', 'work', 'test-results', 'playwright-report'}
 PAGE_BUDGET_BYTES = 1_200 * 1024
 WARNING_BUDGET_BYTES = int(PAGE_BUDGET_BYTES * .8)
 FOCUS_PAGES = {

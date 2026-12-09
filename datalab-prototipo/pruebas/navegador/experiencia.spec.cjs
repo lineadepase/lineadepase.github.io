@@ -193,20 +193,21 @@ test('trivial cambia de tema, explica respuestas y enlaza al pasaporte',async({p
  await expect(page.locator('#detective-historial li')).toHaveCount(0);
 });
 
-test('¿Gol o no gol? separa la estimación del resultado simulado',async({page})=>{
- await page.goto(entry+'#play');
- await expect(page.locator('#probability-value')).toHaveText('12 %');
- for(let i=0;i<5;i++){
-  await page.locator(i%2===0?'#probability-yes':'#probability-no').click();
-  await expect(page.locator('#probability-feedback')).toContainText(/Hubo gol\.|No hubo gol\./);
-  await page.locator('#probability-next').click();
+test('el reto de peligro comprueba una comparación explicable sin azar',async({page})=>{
+ await page.goto(entry+'play/');
+ await expect(page.locator('#danger-question')).toBeVisible();
+ for(let i=0;i<3;i++){
+  await expect(page.locator('#danger-matchup')).toBeVisible();
+  await page.locator('#danger-answers button').nth(i===1?1:0).click();
+  await expect(page.locator('#danger-feedback')).toContainText('xG');
+  await expect(page.locator('#danger-feedback')).toContainText('Marcador:');
+  await page.locator('#danger-next').click();
  }
- await expect(page.locator('#probability-summary')).toContainText(/En esta simulación hubo \d+ goles/);
- await expect(page.locator('#probability-summary')).toContainText('2,11 goles esperados');
- await expect(page.locator('#probability-summary')).toContainText('No evalúa a jugadores');
- await page.locator('#probability-reset').click();
- await expect(page.locator('#probability-progress')).toContainText('Ocasión 1 de 5');
- await expect(page.locator('#probability-history li')).toHaveCount(0);
+ await expect(page.locator('#danger-summary')).toContainText('ficticias, fijas y didácticas');
+ await expect(page.locator('#danger-summary')).toContainText('no evalúa conocimiento táctico');
+ await page.locator('#danger-reset').click();
+ await expect(page.locator('#danger-progress')).toContainText('Comparación 1');
+ await expect(page.locator('#danger-answers button')).toHaveCount(2);
 });
 
 

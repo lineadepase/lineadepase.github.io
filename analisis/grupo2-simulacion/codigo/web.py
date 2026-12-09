@@ -171,8 +171,8 @@ def main():
     <h2>Datos, código y comprobaciones</h2>
     <p>Siete pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="{CODIGO_GITHUB}">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
-    <p>Resultados: Sofascore hasta la J8; marcadores de la J9 y la J10 publicados por <a href="https://www.elperiodicodeceuta.es/resultados-primera-federacion-grupo-2-jornada-10-2026-27/">El Periódico de Ceuta</a>, que atribuye los resultados oficiales a la RFEF. La clasificación calculada a partir de ellos coincide con la publicada. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
-    <p>La simulación utiliza solo marcadores. Las métricas avanzadas comparables del grupo siguen completas hasta la J8; no se estiman para las jornadas posteriores.</p>
+    <p>Resultados: estadísticas de partido de Sofascore hasta la J8 y marcadores de liga hasta la J15, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J15. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
+    <p>La simulación utiliza solo marcadores. Las métricas avanzadas comparables del grupo tienen un corte independiente en la J14; no se imputan a las jornadas posteriores.</p>
   </section>"""
     destino = escribir_pagina_zaragoza(
         "simulacion.html",

@@ -12,14 +12,14 @@ import experiencia
 class ReconocimientoTests(unittest.TestCase):
     def test_balance_de_liga_separa_casa_y_fuera(self):
         html = linea2_actualidad.team_context(ROOT)
-        self.assertIn('31 de 42 puntos', html)
-        self.assertIn('2.21 por partido', html)
-        self.assertIn('28 goles a favor y 13 en contra (+15)', html)
-        self.assertIn('16 puntos', html)
-        self.assertIn('12–3 goles · 5V 1E 0D', html)
+        self.assertIn('34 de 45 puntos', html)
+        self.assertIn('2.27 por partido', html)
+        self.assertIn('29 goles a favor y 13 en contra (+16)', html)
+        self.assertIn('19 puntos', html)
+        self.assertIn('13–3 goles · 6V 1E 0D', html)
         self.assertIn('15 puntos', html)
         self.assertIn('16–10 goles · 4V 3E 1D', html)
-        self.assertIn('Solo 6 de las 14 fichas', html)
+        self.assertIn('Solo 6 de las 15 fichas', html)
 
     def test_edicion_historica_no_se_presenta_como_mvp_global(self):
         html = linea2_actualidad.player_of_month(ROOT)

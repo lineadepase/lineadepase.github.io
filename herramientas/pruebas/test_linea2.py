@@ -116,12 +116,12 @@ class CurrentEditorialTests(unittest.TestCase):
         from linea2_actualidad import match_templates
         from linea2_paginas import IMAGE_PREVIEWS
         html=match_templates(module.R)
-        self.assertIn('real-zaragoza-burgos-copa-2026-12-03.webp',html)
-        self.assertEqual(IMAGE_PREVIEWS['../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp'],
-                         '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-card.webp')
-        self.assertIn('Marcador final Real Zaragoza 5\u20130 Burgos CF',html)
+        self.assertIn('real-zaragoza-burgos-copa-2026-12-03-plantilla.webp',html)
+        self.assertEqual(IMAGE_PREVIEWS['../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp'],
+                         '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-plantilla-card.webp')
+        self.assertIn('Gr\u00e1fico de resultado de L\u00ednea de Pase: Real Zaragoza 5\u20130 Burgos CF',html)
         self.assertIn('RESULTADO \u00b7 COPA DEL REY \u00b7 5\u20130',html)
-        self.assertIn('#archivo-previa',html)
+        self.assertIn('assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',html)
         self.assertNotIn('Horario confirmado:',html)
         self.assertIn('El flujo editorial y el taller visual cumplen funciones distintas',html)
 
@@ -171,8 +171,9 @@ class CurrentEditorialTests(unittest.TestCase):
                 self.assertEqual((result['estado'],result['dias']),(state,age))
         from linea2_actualidad import team_context
         html=team_context(module.R)
-        self.assertIn('class="team-context-freshness freshness-revisar"',html)
-        self.assertIn('Último corte: 2026-11-28',html)
+        expected=linea2_datos.freshness('2026-12-07',date(2026,12,9))['estado']
+        self.assertIn(f'class="team-context-freshness freshness-{expected}"',html)
+        self.assertIn('Último corte: 2026-12-07',html)
         self.assertIn('Los encuentros posteriores no están incluidos.',html)
 
 class PackageTests(unittest.TestCase):
@@ -199,6 +200,13 @@ class PackageTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             root=Path(temp)
             (root/'datos').mkdir()
+            copa=root/'datos/copa';copa.mkdir()
+            (copa/'real-zaragoza-barcelona-20261215.json').write_text(json.dumps({
+                'fecha':'2026-12-15','hora':'21:00','competicion':'Copa del Rey',
+                'ronda':'Dieciseisavos de final','sede':'Ibercaja Estadio',
+                'local':'Real Zaragoza','visitante':'FC Barcelona',
+                'fuente_horario':'https://www.realzaragoza.com/noticias/fixture'
+            }),encoding='utf-8')
             player=root/'proyectos/real-zaragoza/graficos/jugador-del-mes'
             player.mkdir(parents=True)
             (player/'textos_jugador_mes_2026-11.json').write_text(json.dumps({
@@ -280,14 +288,22 @@ class CandidateTests(unittest.TestCase):
                                       normalize_global_navigation)
         nav = navigation_html('/pro/')
         self.assertIn('aria-label="Navegación principal"', nav)
-        self.assertIn('<summary aria-current="page">Recursos</summary>', nav)
+        self.assertIn('<details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary>', nav)
+        self.assertIn('href="/zaragoza/">Real Zaragoza', nav)
+        self.assertIn('href="/sobre-mi/">Sobre mí', nav)
+        self.assertEqual(nav.count('name="site-navigation"'), 2)
+        self.assertNotIn('>Zaragoza<', nav)
+        self.assertNotRegex(nav, r'<details class="nav-group[^>]*\bopen\b')
         self.assertIn('Método y proyectos de análisis', nav)
         self.assertIn('Crear láminas y publicaciones', nav)
         self.assertIn('Historia y archivo del fútbol', nav)
+        self.assertNotIn('href="/pasaporte/"', nav)
         self.assertIn('aria-current="page">Pro<span>', nav)
         old = '<main>Texto</main><nav class="nav" aria-label="Principal">Viejo</nav><footer>Pie</footer>'
         new = '<main>Texto</main>' + nav + '<footer>Pie</footer>'
         self.assertEqual(normalize_global_navigation(old), normalize_global_navigation(new))
+        new_with_fallback = new.replace('</footer>', '<script src="/assets/linea2-navigation.js?v=20261207exclusive" defer></script></footer>')
+        self.assertEqual(normalize_global_navigation(old), normalize_global_navigation(new_with_fallback))
         footer = '<div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a><button data-preferencias-cookies>Preferencias</button></div>'
         updated = add_legal_footer_links(footer)
         self.assertIn('href="/condiciones-de-uso/"', updated)
@@ -302,6 +318,186 @@ class CandidateTests(unittest.TestCase):
         existing_privacy = add_legal_footer_links('<footer><a href="/privacidad/">Privacidad</a></footer>')
         self.assertEqual(existing_privacy.count('/privacidad/'), 1)
 
+    def test_inyecta_fallback_de_navegacion_en_cada_pagina_compartida(self):
+        from tempfile import TemporaryDirectory
+        from linea2_candidata import apply_shared_navigation, navigation_html
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            page = root / 'museo' / 'index.html'
+            page.parent.mkdir()
+            page.write_text('<!doctype html><body><nav aria-label="Navegación principal">Anterior</nav></body>',encoding='utf-8')
+            same_nav = root / 'studio' / 'index.html'
+            same_nav.parent.mkdir()
+            same_nav.write_text('<!doctype html><html><body>' + navigation_html('/studio/') + '</body></html>',encoding='utf-8')
+            apply_shared_navigation(root)
+            html = page.read_text(encoding='utf-8')
+            self.assertIn('src="/assets/linea2-navigation.js?v=20261207exclusive"', html)
+            self.assertIn('linea2-navigation.js', same_nav.read_text(encoding='utf-8'))
+            apply_shared_navigation(root)
+            self.assertEqual(page.read_text(encoding='utf-8').count('linea2-navigation.js'), 1)
+            self.assertEqual(same_nav.read_text(encoding='utf-8').count('linea2-navigation.js'), 1)
+
+    def test_inyecta_compartir_social_en_articulos_museo_y_retos_sin_duplicar(self):
+        from tempfile import TemporaryDirectory
+        from linea2_candidata import apply_social_sharing
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            article = root / 'proyectos/real-zaragoza/analisis.html'
+            article.parent.mkdir(parents=True)
+            article.write_text('<html><head><title>Análisis · Línea de Pase</title><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/analisis.html"><meta name="description" content="Lectura del partido"><meta property="og:image" content="https://lineadepase.com/assets/compartir/inicio.png"></head><body><main><nav class="acciones-articulo"><button data-compartir-pagina>Compartir</button><button data-imprimir-pagina>Imprimir</button></nav><article><h1>Análisis</h1></article></main></body></html>', encoding='utf-8')
+            preview = root / 'proyectos/real-zaragoza/previa-test.html'
+            preview.write_text('<html><head><title>Previa · Línea de Pase</title><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/previa-test.html"><meta name="description" content="Previa"><meta property="og:image" content="https://lineadepase.com/assets/compartir/inicio.png"></head><body><main><div><!-- compartir-previa --><button data-compartir-previa>Compartir</button><!-- /compartir-previa --></div><article><h1>Previa</h1></article></main></body></html>', encoding='utf-8')
+            museum = root / 'museo/index.html'
+            museum.parent.mkdir()
+            museum.write_text('<html><head><title>Museo</title></head><body><main><h1>Historia</h1><p>Archivo</p></main></body></html>', encoding='utf-8')
+            play = root / 'play/index.html'
+            play.parent.mkdir()
+            play.write_text('<html><head><title>Juegos</title></head><body><main><h1>Retos</h1><p>Ronda</p></main></body></html>', encoding='utf-8')
+            datalab = root / 'datalab/index.html'
+            datalab.parent.mkdir()
+            datalab.write_text('<html><head><title>DataLab</title></head><body><main><div id="laboratorios-compartir" hidden><input id="laboratorios-url"></div></main></body></html>', encoding='utf-8')
+            self.assertEqual(apply_social_sharing(root), 5)
+            article_html = article.read_text(encoding='utf-8')
+            self.assertEqual(article_html.count('data-ldp-share'), 1)
+            self.assertNotIn('data-compartir-pagina', article_html)
+            self.assertIn('data-imprimir-pagina', article_html)
+            self.assertIn('twitter:image', article_html)
+            self.assertIn('data-ldp-share', preview.read_text(encoding='utf-8'))
+            self.assertIn('linea2-compartir.css?v=20261207social4', article_html)
+            self.assertIn('data-ldp-share', museum.read_text(encoding='utf-8'))
+            self.assertIn('%2Fplay%2F%23trivial-historico', play.read_text(encoding='utf-8'))
+            datalab_html = datalab.read_text(encoding='utf-8')
+            self.assertIn('data-share-field="#laboratorios-url"', datalab_html)
+            panel_html = datalab_html.split('id="laboratorios-compartir" hidden>', 1)[1]
+            self.assertTrue(panel_html.startswith('<div class="ldp-share"'))
+            self.assertNotIn('data-share-field="#laboratorios-url" data-share-title="DataLab · Comparte este experimento" data-share-url="https://lineadepase.com/" hidden', panel_html)
+            self.assertEqual(apply_social_sharing(root), 0)
+
+    def test_icono_instagram_es_fallback_para_menu_nativo_y_tiene_nombre(self):
+        from linea2_compartir import ICONS, share_markup
+        markup = share_markup('/proyectos/lectura.html', 'Lectura del partido')
+        self.assertIn('data-share-network="instagram"', markup)
+        self.assertIn('aria-label="Compartir en Instagram"', markup)
+        self.assertIn('href="https://www.instagram.com/"', markup)
+        self.assertIn('fill-rule="evenodd"', ICONS['instagram'])
+        self.assertNotIn('stroke=', ICONS['instagram'])
+
+    def test_volver_arriba_progresivo_es_idempotente_y_tiene_fallback_sin_javascript(self):
+        from tempfile import TemporaryDirectory
+        from linea2_candidata import apply_back_to_top
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            page = root / 'index.html'
+            page.write_text('<html><head><title>Inicio</title></head><body class="home"><main></main><footer>Pie</footer></body></html>', encoding='utf-8')
+            self.assertEqual(apply_back_to_top(root), 1)
+            html = page.read_text(encoding='utf-8')
+            self.assertIn('<body class="home" id="top">', html)
+            self.assertIn('href="#top">↑ Volver arriba</a>', html)
+            self.assertIn('data-back-to-top href="#top"', html)
+            self.assertIn('aria-label="Volver arriba"', html)
+            self.assertEqual(apply_back_to_top(root), 0)
+
+    def test_public_html_usa_tarjeta_social_especifica_para_cada_area(self):
+        from linea2_candidata import public_html
+        source = (module.R / 'datalab-prototipo/museo/index.html').read_text(encoding='utf-8')
+        output = public_html(source, 'museo', 'Historia del Real Zaragoza con procedencia y contexto.')
+        self.assertIn('https://lineadepase.com/assets/compartir/museo-index.png', output)
+        self.assertIn('og:image:width" content="1200', output)
+        self.assertIn('twitter:image:alt', output)
+
+    def test_iconos_sociales_tienen_enlaces_estaticos_y_nombre_accesible(self):
+        from html.parser import HTMLParser
+        from linea2_compartir import share_markup
+        class Anchors(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.items=[]
+            def handle_starttag(self, tag, attrs):
+                attrs=dict(attrs)
+                if tag=='a' and attrs.get('data-share-network'):
+                    self.items.append(attrs)
+        markup=share_markup('/proyectos/lectura.html','La lectura del partido')
+        parser=Anchors(); parser.feed(markup)
+        self.assertEqual({item['data-share-network'] for item in parser.items}, {'whatsapp','telegram','x','linkedin','facebook','instagram'})
+        for item in parser.items:
+            with self.subTest(network=item['data-share-network']):
+                self.assertTrue(item.get('aria-label'))
+                self.assertIn('noopener',item.get('rel',''))
+                self.assertEqual(item.get('target'),'_blank')
+        self.assertIn('data-share-copy',markup)
+        self.assertIn('data-share-native',markup)
+        self.assertIn('aria-label="Compartir este contenido"',markup)
+
+    def test_redes_sociales_comparten_silueta_solida_y_area_tactil_ampliada(self):
+        css = (module.R / 'assets/linea2-compartir.css').read_text(encoding='utf-8')
+        self.assertIn('width: 44px;', css)
+        self.assertIn('height: 44px;', css)
+        self.assertIn('flex: 0 0 44px;', css)
+        self.assertIn('width: 19px; height: 19px;', css)
+        for network in ('whatsapp', 'telegram', 'x', 'linkedin', 'facebook', 'instagram'):
+            with self.subTest(network=network):
+                self.assertIn(f'.ldp-share-{network}', css)
+        self.assertIn('color: #fff;', css)
+        self.assertIn('linear-gradient(135deg, #713bb1', css)
+        self.assertIn('@media (hover: none)', css)
+
+    def test_nombre_del_club_se_normaliza_sin_alterar_lugares_ni_nombre_historico(self):
+        from tempfile import TemporaryDirectory
+        from linea2_candidata import apply_real_zaragoza_naming
+        with TemporaryDirectory() as temp:
+            root=Path(temp); page=root/'index.html'
+            page.write_text('<p>El Zaragoza ganó en Zaragoza.</p><p>El Zaragoza Foot-Ball Club compitió.</p><p>Seguir hacia Zaragoza</p><p>Real Zaragoza 5–0 Burgos CF</p><nav><a href="/zaragoza/">Zaragoza</a></nav><article class="directory-zaragoza"><h3><a href="/zaragoza/">Zaragoza →</a></h3></article><div><h3>Zaragoza</h3><ul><li><a href="/zaragoza/#titulo-explorador">Filtrar</a></li></ul></div><h2>Sigo al Zaragoza</h2>',encoding='utf-8')
+            apply_real_zaragoza_naming(root)
+            html=page.read_text(encoding='utf-8')
+            self.assertIn('El Real Zaragoza ganó en Zaragoza.',html)
+            self.assertIn('El Zaragoza Foot-Ball Club compitió.',html)
+            self.assertIn('Seguir hacia el Real Zaragoza',html)
+            self.assertIn('Real Zaragoza 5–0 Burgos CF',html)
+            self.assertNotIn('Real Real Zaragoza',html)
+            self.assertIn('href="/zaragoza/">Real Zaragoza</a>',html)
+            self.assertIn('href="/zaragoza/">Real Zaragoza →</a>',html)
+            self.assertIn('<h3>Real Zaragoza</h3>',html)
+            self.assertIn('Sigo al Real Zaragoza',html)
+
+    def test_portada_publica_conserva_titulo_seo_descriptivo(self):
+        from linea2_candidata import public_html
+        source = ('<html><head><title>Elige tu recorrido · Línea de Pase 2.0 · Prototipo</title>'
+                  '<link rel="canonical" href="https://lineadepase.com/datalab-prototipo/inicio/">'
+                  '</head><body data-area-root="../" data-site-root="../../">'
+                  'Prototipo de desarrollo · sin publicar</body></html>')
+        result = public_html(source, 'inicio', 'Análisis de fútbol y Real Zaragoza.')
+        self.assertIn('<title>Análisis de fútbol con datos y Real Zaragoza | Línea de Pase</title>', result)
+        self.assertIn('content="Análisis de fútbol y Real Zaragoza."', result)
+
+    def test_actualidad_de_portada_se_genera_desde_la_lista_editorial_vigente(self):
+        from linea2_candidata import latest_updates_html
+        feed = latest_updates_html(module.R)
+        self.assertEqual(feed.count('<article class="home-update '), 3)
+        self.assertEqual(feed.count('home-update--featured'), 1)
+        self.assertEqual(feed.count('home-update--secondary'), 2)
+        self.assertIn('loading="eager" fetchpriority="high"', feed)
+        self.assertLess(feed.index('home-update--featured'), feed.index('home-update--secondary'))
+        self.assertIn('/proyectos/real-zaragoza/jornada-15.html', feed)
+        self.assertIn('/proyectos/real-zaragoza/previa-copa-burgos-20261203.html', feed)
+        self.assertIn('/proyectos/real-zaragoza/jugador-del-mes.html', feed)
+        self.assertIn('/assets/compartir/proyectos-real-zaragoza-jornada-15.png', feed)
+        self.assertIn('/assets/compartir/jugador-mes-2026-11-social.jpg', feed)
+        self.assertIn('04/12/2026', feed)
+        self.assertIn('30/11/2026', feed)
+
+    def test_portada_reemplaza_el_campo_decorativo_por_accesos_reales_y_marca_actualidad(self):
+        from linea2_candidata import prepare_home_orientation
+        source = (module.R / 'datalab-prototipo/inicio/index.html').read_text(encoding='utf-8')
+        result = prepare_home_orientation(source)
+        self.assertIn('¿Por dónde quieres empezar?', result)
+        self.assertIn('href="/datalab/"', result)
+        self.assertIn('href="/museo/"', result)
+        self.assertIn('href="/play/"', result)
+        self.assertIn('<a class="cta" href="#areas">Explorar las áreas ↓</a>', result)
+        self.assertIn('<div id="areas" class="directory-heading">', result)
+        self.assertEqual(result.count('<!-- HOME_UPDATES -->'), 1)
+        self.assertNotIn('class="home-field"', result)
+        self.assertNotIn('id="recorridos"', result)
+
     def test_integracion_analytics_no_duplica_el_pie_de_preferencias(self):
         import google_analytics
         source = '<html><head></head><body><footer><div class="cookies-enlaces"><a href="/privacidad/">Privacidad</a><button data-preferencias-cookies>Preferencias</button></div></footer></body></html>'
@@ -310,6 +506,15 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(output.count('data-preferencias-cookies'), 1)
         self.assertIn('href="/condiciones-de-uso/"', output)
         self.assertIn('href="/aviso-legal/"', output)
+        self.assertEqual(google_analytics.incorporar_etiqueta(output), output)
+
+    def test_integracion_analytics_completa_el_boton_en_un_pie_existente(self):
+        import google_analytics
+        source = '<html><head></head><body><footer><div class="cookies-enlaces"><a href="/privacidad/">Privacidad</a> · <a href="/condiciones-de-uso/">Condiciones</a> · <a href="/aviso-legal/">Aviso</a></div></footer></body></html>'
+        output = google_analytics.incorporar_etiqueta(source)
+        self.assertEqual(output.count('class="cookies-enlaces"'), 1)
+        self.assertEqual(output.count('data-preferencias-cookies'), 1)
+        self.assertIn('hidden>Preferencias de cookies</button>', output)
         self.assertEqual(google_analytics.incorporar_etiqueta(output), output)
 
     def test_rutas_y_metadatos_preparados_sin_activar_la_web(self):
@@ -348,13 +553,37 @@ class CandidateTests(unittest.TestCase):
             with self.assertRaises(ValueError):prepare(module.R,destination)
             self.assertEqual((destination/'conservar.txt').read_text(encoding='utf-8'),'Conservar')
 
+    def test_skip_global_añade_objetivo_y_estilo_sin_duplicarlos(self):
+        from linea2_candidata import apply_skip_navigation
+        with TemporaryDirectory() as temp:
+            root=Path(temp);page=root/'videos/index.html';page.parent.mkdir()
+            page.write_text('<html><head><script src="/assets/mejoras.js?v=old"></script></head><body><a href="#contenido" class="saltar">Saltar al contenido</a><header></header><main><h1>Vídeos</h1></main></body></html>',encoding='utf-8')
+            self.assertEqual(apply_skip_navigation(root),1)
+            html=page.read_text(encoding='utf-8')
+            self.assertIn('href="#contenido" class="skip">Saltar al contenido</a>',html)
+            self.assertEqual(html.count('Saltar al contenido'),1)
+            self.assertIn('<main id="contenido" tabindex="-1">',html)
+            self.assertIn('linea2-accesibilidad.css?v=20261208a11y1',html)
+            self.assertIn('mejoras.js?v=20261208a11y1',html)
+            self.assertEqual(apply_skip_navigation(root),0)
+
+    def test_copia_recursos_editoriales_no_versionados_a_la_candidata(self):
+        from linea2_candidata import copy_supplemental_directories
+        with TemporaryDirectory() as temp:
+            root=Path(temp)/'origen';destination=Path(temp)/'candidata'
+            source=root/'assets/adaptadas/grafico.webp';source.parent.mkdir(parents=True,exist_ok=True)
+            source.write_bytes(b'webp-test')
+            destination.mkdir()
+            copy_supplemental_directories(root,destination)
+            self.assertEqual((destination/'assets/adaptadas/grafico.webp').read_bytes(),b'webp-test')
+
     def test_datos_coinciden_con_su_origen_y_los_cortes_se_explican(self):
         import linea2_datos
         report=linea2_datos.audit(module.R)
         self.assertEqual(report['errores'],[])
-        self.assertEqual(report['resultados'],14)
+        self.assertEqual(report['resultados'],15)
         self.assertEqual(report['fichas_completas'],6)
-        self.assertEqual(report['fichas_pendientes'],[1,3,9,10,11,12,13,14])
+        self.assertEqual(report['fichas_pendientes'],[1,3,9,10,11,12,13,14,15])
         data=json.loads((module.R/'datos/zaragoza.json').read_text(encoding='utf-8'))
         group=json.loads((module.R/'datos/comparador-grupo2.json').read_text(encoding='utf-8'))
         note=linea2_datos.coverage_note(data,group)

@@ -18,7 +18,7 @@ class Identifiers(HTMLParser):
 SCRIPTS = {
     'datalab': ['lab', 'laboratorios', 'escenarios', 'secuencia', 'datalab-fichas', 'muestra-zaragoza', 'datalab-historico'],
     'museo': ['museo', 'museo-cronologia'],
-    'play': ['reto', 'juego-probabilidad', 'reto-semanal', 'historia-quiz-banco', 'historia-quiz', 'cronologia-juego', 'compartir'],
+    'play': ['reto', 'reto-semanal', 'historia-quiz-banco', 'historia-quiz', 'cronologia-juego', 'compartir'],
     'zaragoza': ['temporada', 'forma-zaragoza'],
     'pro': ['investigacion'],
     'studio': ['studio', 'editorial'],
@@ -30,7 +30,7 @@ PAGE_INDEXES = {
     'museo': [('Cronología del club', 'historia-cronologia'), ('Trivial histórico en Juegos', '../play/#trivial-historico'), ('Palmarés', 'historia-palmares'),
               ('Archivo visual', 'archivo-visual-titulo'), ('Investigaciones y archivo', 'catalogo-museo')],
     'play': [('Trivial de fútbol y datos', 'reto-tema'), ('Detective de datos', 'detective-pregunta'),
-             ('¿Gol o no gol?', 'probability-question'), ('Reto semanal', 'titulo-reto-semanal'),
+             ('Reto semanal', 'titulo-reto-semanal'),
              ('Trivial histórico del Zaragoza', 'trivial-historico'), ('¿Qué ocurrió antes?', 'cronologia-a-ciegas'), ('Más actividades', 'titulo-mas-juegos')],
     'zaragoza': [('Jugador del mes', 'jugador-mes'), ('Forma jornada a jornada', 'zaragoza-forma'), ('Explorador de temporada', 'titulo-explorador'),
                  ('Comparar jornadas', 'temporada-controles'), ('Seguimiento completo', 'catalogo-zaragoza')],
@@ -43,7 +43,7 @@ PAGE_INDEXES = {
 
 IMAGE_PREVIEWS = {
     '../proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp': '../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',
-    '../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp': '../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-card.webp',
+    '../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp': '../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-plantilla-card.webp',
     '../../assets/fotos/historia-zaragoza/escudo-1932.webp': '../../assets/linea2-previews/escudo-1932-card.webp',
     '../../assets/fotos/historia-zaragoza/escudo-1951.webp': '../../assets/linea2-previews/escudo-1951-card.webp',
     '../../assets/fotos/historia-zaragoza/la-romareda-2016.webp': '../../assets/linea2-previews/la-romareda-2016-card.webp',
@@ -54,7 +54,7 @@ IMAGE_PREVIEWS = {
     '../../proyectos/liga-f-xt/graficos/02_superficie_xt_instagram.png': '../../assets/linea2-previews/02_superficie_xt_instagram-card.webp',
     '../../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp': '../../assets/linea2-previews/jugador-mes-2026-11-web-card.webp',
     '../../proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp': '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',
-    '../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03.webp': '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-card.webp',
+    '../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp': '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-plantilla-card.webp',
     '../../proyectos/real-zaragoza/graficos/jornada-14/resultado-alcorcon-zaragoza.webp': '../../assets/linea2-previews/resultado-alcorcon-zaragoza-card.webp',
 }
 
@@ -93,13 +93,13 @@ def build_pages(destination, sections, fragments):
         navigation += ''.join(f'<a href="../{area}/"' + (' aria-current="page"' if key == area else '') +
                               f'>{escape(values[0])}</a>' for area, values in sections.items())
         js = ''.join(f'<script src="../../assets/linea2-{name}.js" defer></script>'
-                     for name in ['core', *scripts, 'pasaporte', 'acceso'])
+                     for name in ['core', *scripts, 'pasaporte', 'acceso', 'compartir'])
         intro = '' if key == 'inicio' else f'''<div class="page-intro"><a href="../inicio/">← Inicio por recorridos</a><p class="prototype">Prototipo de desarrollo · sin publicar</p><h1 class="area-page-title">{escape(title)}</h1></div>'''
         page_index = ''
         if key in PAGE_INDEXES:
             links = ''.join('<a href="{}">{}</a>'.format(escape(anchor if anchor.startswith('../') else '#'+anchor), escape(label)) for label, anchor in PAGE_INDEXES[key])
             page_index = f'<nav class="page-index" aria-label="Índice de secciones"><p class="page-index-label">En esta página</p>{links}<a href="#contenido">↑ Volver arriba</a></nav>'
-        return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://lineadepase.com/datalab-prototipo/{key}/"><title>{escape(title)} · Línea de Pase 2.0 · Prototipo</title><meta name="description" content="{escape(title)}: entrada de desarrollo de Línea de Pase 2.0."><link rel="icon" href="../../assets/icono.svg"><link rel="stylesheet" href="../../assets/linea2.css"><link rel="stylesheet" href="../../assets/linea2-areas.css"><link rel="stylesheet" href="../../assets/linea2-identidad.css"><link rel="stylesheet" href="../../assets/linea2-muestra.css"></head><body data-section="{key}" data-area-root="../" data-site-root="../../"><a class="skip" href="#contenido">Saltar al contenido</a><header><a class="brand" href="../inicio/"><img class="brand-original" src="../../assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio del prototipo"></a><span class="edition">Del campo al dato.</span><a href="../pasaporte/">Mi pasaporte ↗</a></header><nav aria-label="Áreas de Línea de Pase">{navigation}</nav><main id="contenido" tabindex="-1">{intro}{page_index}{body}</main><footer><a href="../inicio/#indice-experiencias">Todas las experiencias</a> · <a href="../">Vista continua anterior</a> · <a href="../../">Web actual</a><p>Ángel Marqueta Alonso · Línea de Pase. Las páginas y datos históricos conservan sus direcciones.</p><a href="../../privacidad/">Privacidad</a></footer>{js}</body></html>'''
+        return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://lineadepase.com/datalab-prototipo/{key}/"><title>{escape(title)} · Línea de Pase 2.0 · Prototipo</title><meta name="description" content="{escape(title)}: entrada de desarrollo de Línea de Pase 2.0."><link rel="icon" href="../../assets/icono.svg"><link rel="stylesheet" href="../../assets/linea2.css"><link rel="stylesheet" href="../../assets/linea2-areas.css"><link rel="stylesheet" href="../../assets/linea2-identidad.css"><link rel="stylesheet" href="../../assets/linea2-muestra.css"><link rel="stylesheet" href="../../assets/linea2-compartir.css"></head><body data-section="{key}" data-area-root="../" data-site-root="../../"><a class="skip" href="#contenido">Saltar al contenido</a><header><a class="brand" href="../inicio/"><img class="brand-original" src="../../assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio del prototipo"></a><span class="edition">Del campo al dato.</span><a href="../pasaporte/">Mi recorrido ↗</a></header><nav aria-label="Áreas de Línea de Pase">{navigation}</nav><main id="contenido" tabindex="-1">{intro}{page_index}{body}</main><footer><a href="../inicio/#indice-experiencias">Todas las experiencias</a> · <a href="../">Vista continua anterior</a> · <a href="../../">Web actual</a><p>Ángel Marqueta Alonso · Línea de Pase. Las páginas y datos históricos conservan sus direcciones.</p><a href="../../privacidad/">Privacidad</a></footer>{js}</body></html>'''
 
     for key, fragment in fragments.items():
         content = adapt(fragment, key)

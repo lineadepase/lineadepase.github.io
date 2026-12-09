@@ -31,7 +31,7 @@ $('muestra-tiros').addEventListener('input',uncertainty);$('muestra-goles').addE
 function share(kind){
  const button=$(kind+'-enlace');if(!button)return;button.hidden=false;
  button.addEventListener('click',()=>{const state={shots:$('tiros')?Number($('tiros').value):undefined,probability:$('prob')?Number($('prob').value):undefined,sampleShots:$('muestra-tiros')?Number($('muestra-tiros').value):undefined,sampleGoals:$('muestra-goles')?Number($('muestra-goles').value):undefined,venue:$('temporada-sede')?.value,result:$('temporada-resultado')?.value,coverage:$('temporada-cobertura')?.value};
- const field=$(kind+'-url');field.value=core.viewUrl(globalThis.location?.href||'https://lineadepase.com/datalab-prototipo/',state,kind==='temporada'?'season':'labs');$(kind+'-compartir').hidden=false;field.focus();field.select();});
+ const field=$(kind+'-url');field.value=core.viewUrl(globalThis.location?.href||'https://lineadepase.com/datalab-prototipo/',state,kind==='temporada'?'season':'labs');field.dispatchEvent(new Event('input',{bubbles:true}));$(kind+'-compartir').hidden=false;field.focus();field.select();});
 }
 share('laboratorios');
 })();

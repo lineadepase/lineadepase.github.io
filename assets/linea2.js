@@ -42,7 +42,7 @@ function review(){
  if($('reto-historial'))$('reto-historial').replaceChildren(...history.map((correct,i)=>{const item=document.createElement('li');item.textContent='Pregunta '+(i+1)+' · '+(correct?'Acierto':'Para repasar');return item;}));
 }
 function summary(){
- const panel=$('reto-resumen');if(!panel)return;panel.replaceChildren();panel.hidden=false;const title=document.createElement('h3');title.textContent=score===questions.length?'Has completado el reto':'Ahora, a revisar la jugada';const text=document.createElement('p');text.textContent='Has acertado '+score+' de '+questions.length+'. Puedes repetir o profundizar en los conceptos.';panel.append(title,text);const passportLink=document.createElement('a');passportLink.href='#sello-play';passportLink.textContent='Guardar Juegos en mi pasaporte →';panel.append(passportLink);const sources=[['Experimentar con la probabilidad',globalThis.LDP2.areaLink('datalab',document.body?.dataset.areaRoot)],['Comprender los goles esperados',(document.body?.dataset.siteRoot||'../')+'proyectos/xg/'],['Leer los conceptos y sus límites',(document.body?.dataset.siteRoot||'../')+'conceptos/']];sources.forEach(([label,href])=>{const p=document.createElement('p'),link=document.createElement('a');link.textContent=label;link.href=href;p.append(link);panel.append(p);});if(globalThis.LDP2Share)globalThis.LDP2Share.attach(panel,'Trivial de fútbol y datos',score,questions.length);
+ const panel=$('reto-resumen');if(!panel)return;panel.replaceChildren();panel.hidden=false;const title=document.createElement('h3');title.textContent=score===questions.length?'Has completado el reto':'Ahora, a revisar la jugada';const text=document.createElement('p');text.textContent='Has acertado '+score+' de '+questions.length+'. Puedes repetir o profundizar en los conceptos.';panel.append(title,text);const passportLink=document.createElement('a');passportLink.href='#sello-play';passportLink.textContent='Guardar Juegos en mi recorrido →';panel.append(passportLink);const sources=[['Experimentar con la probabilidad',globalThis.LDP2.areaLink('datalab',document.body?.dataset.areaRoot)],['Comprender los goles esperados',(document.body?.dataset.siteRoot||'../')+'proyectos/xg/'],['Leer los conceptos y sus límites',(document.body?.dataset.siteRoot||'../')+'conceptos/']];sources.forEach(([label,href])=>{const p=document.createElement('p'),link=document.createElement('a');link.textContent=label;link.href=href;p.append(link);panel.append(p);});if(globalThis.LDP2Share)globalThis.LDP2Share.attach(panel,'Trivial de fútbol y datos',score,questions.length);
 }
 answerButtons.forEach((b,i)=>b.addEventListener('click',()=>{if(answered)return;answered=true;const q=questions[round],correct=i===q.correct;if(correct)score++;history.push(correct);answerButtons.forEach((button,index)=>{button.dataset.state=index===q.correct?'correct':index===i?'incorrect':'neutral';if(index===q.correct)button.textContent='✓ '+q.options[index];else if(index===i)button.textContent='× '+q.options[index];});review();$('respuesta').textContent=(correct?'Correcto. ':'La respuesta es «'+q.options[q.correct]+'». ')+q.why;answerButtons.forEach(button=>button.disabled=true);$('reto-siguiente').disabled=false;$('reto-progreso').textContent='Pregunta '+(round+1)+' de '+questions.length+' · Aciertos: '+score;}));
 $('reto-siguiente').addEventListener('click',()=>{if(!answered)return;if(round<questions.length-1){round++;showQuestion();$('reto-pregunta').focus();}else{$('reto-progreso').textContent='Recorrido completado: '+score+' de '+questions.length+' aciertos.';$('reto-siguiente').disabled=true;summary();$('reto-progreso').focus();}});
@@ -73,7 +73,7 @@ if(caseTitle){
   $('detective-historial').replaceChildren(...caseHistory.map((hit,i)=>{const li=document.createElement('li');li.textContent='Caso '+(i+1)+' · '+(hit?'Acertado':'Para revisar');return li;}));
  }
  function resetCases(){index=0;caseScore=0;caseHistory=[];$('detective-historial').replaceChildren();drawCase();caseTitle.focus();}
- next.addEventListener('click',()=>{if(!caseAnswered)return;if(index<cases.length-1){index++;drawCase();caseTitle.focus();return;}status.textContent='Casos completados: '+caseScore+' de '+cases.length+' aciertos.';next.disabled=true;const panel=$('detective-resumen');panel.replaceChildren();panel.hidden=false;const heading=document.createElement('h4');heading.textContent=caseScore===cases.length?'¡Buen ojo para los datos!':'Buen entrenamiento: revisa las explicaciones';const p=document.createElement('p');p.textContent='Has acertado '+caseScore+' de '+cases.length+'. En análisis de fútbol, la calidad de la evidencia importa tanto como el marcador.';const link=document.createElement('a');link.href='#sello-play';link.textContent='Guardar Juegos en mi pasaporte →';panel.append(heading,p,link);if(globalThis.LDP2Share)globalThis.LDP2Share.attach(panel,'Detective de datos',caseScore,cases.length);status.focus();});
+ next.addEventListener('click',()=>{if(!caseAnswered)return;if(index<cases.length-1){index++;drawCase();caseTitle.focus();return;}status.textContent='Casos completados: '+caseScore+' de '+cases.length+' aciertos.';next.disabled=true;const panel=$('detective-resumen');panel.replaceChildren();panel.hidden=false;const heading=document.createElement('h4');heading.textContent=caseScore===cases.length?'¡Buen ojo para los datos!':'Buen entrenamiento: revisa las explicaciones';const p=document.createElement('p');p.textContent='Has acertado '+caseScore+' de '+cases.length+'. En análisis de fútbol, la calidad de la evidencia importa tanto como el marcador.';const link=document.createElement('a');link.href='#sello-play';link.textContent='Guardar Juegos en mi recorrido →';panel.append(heading,p,link);if(globalThis.LDP2Share)globalThis.LDP2Share.attach(panel,'Detective de datos',caseScore,cases.length);status.focus();});
  $('detective-reiniciar').addEventListener('click',resetCases);drawCase();
 }
 
@@ -82,67 +82,27 @@ if(caseTitle){
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const title=$('probability-question');
-if(!title)return;
-const chances=[
- {name:'Remate lejano',probability:.12},
- {name:'Cabezazo escorado',probability:.22},
- {name:'Disparo frontal',probability:.38},
- {name:'Mano a mano',probability:.61},
- {name:'Ocasión muy clara',probability:.78}
+const root=$('danger-matchup');if(!root)return;
+const rounds=[
+ {label:'Comparación 1',score:'Equipo A 1–2 Equipo B',teams:[{name:'Equipo A',shots:[.30,.18,.14,.10],goals:1},{name:'Equipo B',shots:[.25,.12,.08,.06],goals:2}]},
+ {label:'Comparación 2',score:'Equipo A 0–1 Equipo B',teams:[{name:'Equipo A',shots:[.13,.11,.07,.09],goals:0},{name:'Equipo B',shots:[.24,.20,.14,.12],goals:1}]},
+ {label:'Comparación 3',score:'Equipo A 2–0 Equipo B',teams:[{name:'Equipo A',shots:[.29,.21,.16,.09],goals:2},{name:'Equipo B',shots:[.30,.22,.13,.08],goals:0}]}
 ];
-const status=$('probability-progress'),value=$('probability-value'),feedback=$('probability-feedback');
-const yes=$('probability-yes'),no=$('probability-no'),next=$('probability-next');
-let index=0,guesses=0,goals=0,expected=0,answered=false,history=[];
-const percent=n=>new Intl.NumberFormat('es-ES',{style:'percent',maximumFractionDigits:0}).format(n);
-function render(){
- const chance=chances[index];
- title.textContent=chance.name+' · ¿Habrá gol?';
- value.textContent=percent(chance.probability);
- status.textContent='Ocasión '+(index+1)+' de '+chances.length+' · Aciertos: '+guesses;
- feedback.textContent='';
- yes.disabled=false;no.disabled=false;next.disabled=true;
- next.textContent=index===chances.length-1?'Ver resultado':'Siguiente ocasión';
- $('probability-summary').hidden=true;answered=false;
+const progress=$('danger-progress'),answers=$('danger-answers'),feedback=$('danger-feedback'),next=$('danger-next'),summary=$('danger-summary'),question=$('danger-question');
+const fmt=n=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+let index=0,score=0,answered=false;
+const total=team=>team.shots.reduce((a,b)=>a+b,0);
+function render(){const round=rounds[index];answered=false;progress.textContent=round.label+' · Aciertos: '+score+' de '+rounds.length;feedback.textContent='';summary.hidden=true;next.disabled=true;next.textContent=index===rounds.length-1?'Ver resultado':'Siguiente comparación';
+ root.replaceChildren(...round.teams.map(team=>{const card=document.createElement('article');card.className='danger-team';const h=document.createElement('h5');h.textContent=team.name;const shots=document.createElement('p');shots.className='danger-shots';shots.textContent='xG de los remates: '+team.shots.map(fmt).join(' + ');const goals=document.createElement('p');goals.className='danger-score';goals.textContent='Goles en el marcador: '+team.goals;card.append(h,shots,goals);return card;}));
+ answers.replaceChildren(...round.teams.map((team,i)=>{const button=document.createElement('button');button.type='button';button.textContent='El equipo '+team.name.slice(-1)+' sumó más xG';button.addEventListener('click',()=>choose(i));return button;}));question.textContent='¿Qué equipo acumuló más goles esperados (xG)?';
 }
-function choose(prediction){
- if(answered)return;
- answered=true;
- const chance=chances[index],goal=Math.random()<chance.probability,correct=prediction===goal;
- if(correct)guesses++;
- if(goal)goals++;
- expected+=chance.probability;
- history.push({goal,correct});
- yes.disabled=true;no.disabled=true;next.disabled=false;
- feedback.textContent=(goal?'Hubo gol. ':'No hubo gol. ')+(correct?'Acertaste. ':'Esta vez no coincidió tu elección. ')+
-  'La probabilidad era '+percent(chance.probability)+'. Es una estimación para ocasiones comparables; no asegura el resultado de esta jugada.';
- $('probability-history').replaceChildren(...history.map((item,i)=>{
-  const li=document.createElement('li');
-  li.textContent='Ocasión '+(i+1)+' · '+(item.goal?'Gol':'Sin gol')+' · '+(item.correct?'Acierto':'Para repasar');
-  return li;
- }));
- status.textContent='Ocasión '+(index+1)+' de '+chances.length+' · Aciertos: '+guesses;
+function choose(choice){if(answered)return;answered=true;const round=rounds[index],sums=round.teams.map(total),correct=sums[0]===sums[1]?-1:(sums[0]>sums[1]?0:1);if(choice===correct)score++;
+ [...answers.children].forEach((button,i)=>{button.disabled=true;if(i===correct)button.dataset.state='correct';else if(i===choice)button.dataset.state='incorrect';});
+ const a=round.teams[0],b=round.teams[1];feedback.textContent=(choice===correct?'Bien leído. ':'La suma mayor era del '+round.teams[correct].name+'. ')+a.name+': '+a.shots.map(fmt).join(' + ')+' = '+fmt(sums[0])+' xG; '+b.name+': '+b.shots.map(fmt).join(' + ')+' = '+fmt(sums[1])+' xG. Marcador: '+round.score+'. El xG resume la calidad de las ocasiones; no explica por sí solo el partido.';
+ progress.textContent=round.label+' · Aciertos: '+score+' de '+rounds.length;next.disabled=false;
 }
-function reset(){index=0;guesses=0;goals=0;expected=0;history=[];$('probability-history').replaceChildren();render();title.focus();}
-yes.addEventListener('click',()=>choose(true));
-no.addEventListener('click',()=>choose(false));
-next.addEventListener('click',()=>{
- if(!answered)return;
- if(index<chances.length-1){index++;render();title.focus();return;}
- status.textContent='Tanda completada · '+guesses+' aciertos de '+chances.length+'.';
- next.disabled=true;
- const panel=$('probability-summary');panel.replaceChildren();panel.hidden=false;
- const heading=document.createElement('h4');heading.textContent='La probabilidad no escribe el marcador';
- const result=document.createElement('p');
- const expectedText=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}).format(expected);
- result.textContent='En esta simulación hubo '+goals+' goles. La suma de probabilidades era '+expectedText+' goles esperados. Con cinco ocasiones, ambos recuentos pueden diferir.';
- const note=document.createElement('p');note.textContent='La tanda usa situaciones y probabilidades ficticias para enseñar la idea. No evalúa a jugadores ni predice partidos.';
- const link=document.createElement('a');link.href='#sello-play';link.textContent='Guardar Juegos en mi pasaporte →';
- panel.append(heading,result,note,link);status.focus();
- if(window.LDP2Share)window.LDP2Share.attach(panel,'¿Gol o no gol?',guesses,chances.length);
-});
-$('probability-reset').addEventListener('click',reset);
-render();
+next.addEventListener('click',()=>{if(!answered)return;if(index<rounds.length-1){index++;render();question.focus();return;}progress.textContent='Reto completado · '+score+' de '+rounds.length+' comparaciones correctas.';next.disabled=true;summary.hidden=false;summary.replaceChildren();const h=document.createElement('h4');h.textContent='¿Qué estabas poniendo a prueba?';const p=document.createElement('p');p.textContent='Has sumado valores xG y comparado la calidad estimada de las ocasiones con los goles. Un equipo puede acumular más xG y marcar menos en una muestra corta. Eso describe el resultado observado; no basta para juzgar todo su rendimiento.';const note=document.createElement('p');note.textContent='Las tres comparaciones son ficticias, fijas y didácticas. Este reto comprueba si puedes leer y sumar una métrica; no evalúa conocimiento táctico ni predice partidos.';summary.append(h,p,note);});
+$('danger-reset').addEventListener('click',()=>{index=0;score=0;render();question.focus();});render();
 })();
 
 (function(){
@@ -163,21 +123,21 @@ const areaLabel=name=>name==='Play'?'Juegos':name;
 function render(){
  if($('progreso'))$('progreso').textContent=new Set(state.areas).size+' de '+areas.length+' áreas exploradas';
  if($('sellos'))$('sellos').querySelectorAll('input').forEach((input,i)=>input.checked=state.areas.includes(areas[i]));
- stamps.forEach(({name,button})=>{const marked=state.areas.includes(name);button.textContent=marked?areaLabel(name)+' guardado · Quitar del pasaporte':'Guardar '+areaLabel(name)+' en mi pasaporte';button.setAttribute('aria-pressed',String(marked));});
+ stamps.forEach(({name,button})=>{const marked=state.areas.includes(name);button.textContent=marked?areaLabel(name)+' guardado · Quitar del recorrido':'Guardar '+areaLabel(name)+' en mi recorrido';button.setAttribute('aria-pressed',String(marked));});
  if($('pasaporte-barra'))$('pasaporte-barra').value=state.areas.length;
  if($('pasaporte-retomar')){const next=areas.find(name=>!state.areas.includes(name));$('pasaporte-retomar').href=globalThis.LDP2.areaLink(next?next.toLowerCase():'datalab',document.body?.dataset.areaRoot);$('pasaporte-retomar').textContent=next?'Continuar por '+areaLabel(next)+' →':'Has explorado todas las áreas · Volver a DataLab →';}
 }
 stamps.forEach(({name,button})=>{button.hidden=false;button.addEventListener('click',()=>{state.areas=state.areas.includes(name)?state.areas.filter(item=>item!==name):[...state.areas,name];save();});});
-function save(){try{localStorage.setItem(key,JSON.stringify(state));if($('guardado'))$('guardado').textContent='Guardado en este navegador.';}catch(e){storage=false;if($('guardado'))$('guardado').textContent='No se puede guardar en este navegador. Descarga tu pasaporte para conservarlo.';}render();}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));if($('guardado'))$('guardado').textContent='Guardado en este navegador.';}catch(e){storage=false;if($('guardado'))$('guardado').textContent='No se puede guardar en este navegador. Descarga tu recorrido para conservarlo.';}render();}
 if($('sellos'))areas.forEach(name=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=state.areas.includes(name);input.addEventListener('change',()=>{state.areas=state.areas.filter(x=>x!==name);if(input.checked)state.areas.push(name);save();});label.append(input,document.createTextNode(areaLabel(name)));$('sellos').append(label);});
 if($('nota')){$('nota').value=state.nota;$('nota').addEventListener('input',()=>{state.nota=$('nota').value;save();});}
-if($('exportar'))$('exportar').addEventListener('click',()=>{const blob=new Blob(['LÍNEA DE PASE · PASAPORTE\n\nÁreas exploradas: '+state.areas.map(areaLabel).join(', ')+'\n\nMi aprendizaje:\n'+state.nota],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='linea-de-pase-pasaporte.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+if($('exportar'))$('exportar').addEventListener('click',()=>{const blob=new Blob(['LÍNEA DE PASE · MI RECORRIDO\n\nÁreas exploradas: '+state.areas.map(areaLabel).join(', ')+'\n\nMi aprendizaje:\n'+state.nota],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='linea-de-pase-mi-recorrido.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 if($('borrar'))$('borrar').addEventListener('click',()=>{state={areas:[],nota:''};let removed=true;try{localStorage.removeItem(key);}catch(e){removed=false;}$('nota').value='';$('sellos').querySelectorAll('input').forEach(i=>i.checked=false);if($('guardado'))$('guardado').textContent=removed?'Recorrido borrado.':'Recorrido vaciado en pantalla. El navegador no permitió borrar la copia guardada; elimínala desde los datos del sitio.';render();});render();if(!storage)if($('guardado'))$('guardado').textContent='Almacenamiento no disponible. Puedes descargar tu recorrido.';
 if($('pasaporte-json')){
  let pending=null;
- $('pasaporte-json').addEventListener('click',()=>{const content=JSON.stringify({version:1,areas:state.areas,nota:state.nota},null,2),blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='linea-de-pase-pasaporte.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ $('pasaporte-json').addEventListener('click',()=>{const content=JSON.stringify({version:1,areas:state.areas,nota:state.nota},null,2),blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='linea-de-pase-mi-recorrido.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
  let importRequest=0;
- $('pasaporte-archivo').addEventListener('change',async()=>{const request=++importRequest;pending=null;$('pasaporte-aplicar').disabled=true;const file=$('pasaporte-archivo').files[0];if(!file){$('pasaporte-importacion').textContent='No se ha elegido un archivo.';return;}try{if(file.size>25000)throw new Error('Archivo demasiado grande');const parsed=globalThis.LDP2.passport(JSON.parse(await file.text()),areas);if(request!==importRequest)return;pending=parsed;$('pasaporte-importacion').textContent='Copia válida: '+parsed.areas.length+' áreas y '+parsed.nota.length+' caracteres de nota. Confirma para sustituir tu recorrido.';$('pasaporte-aplicar').disabled=false;}catch(e){if(request===importRequest)$('pasaporte-importacion').textContent='No se pudo leer la copia. Elige un JSON de pasaporte válido, de hasta 25 KB y con una nota de hasta 2000 caracteres.';}});
+ $('pasaporte-archivo').addEventListener('change',async()=>{const request=++importRequest;pending=null;$('pasaporte-aplicar').disabled=true;const file=$('pasaporte-archivo').files[0];if(!file){$('pasaporte-importacion').textContent='No se ha elegido un archivo.';return;}try{if(file.size>25000)throw new Error('Archivo demasiado grande');const parsed=globalThis.LDP2.passport(JSON.parse(await file.text()),areas);if(request!==importRequest)return;pending=parsed;$('pasaporte-importacion').textContent='Copia válida: '+parsed.areas.length+' áreas y '+parsed.nota.length+' caracteres de nota. Confirma para sustituir tu recorrido.';$('pasaporte-aplicar').disabled=false;}catch(e){if(request===importRequest)$('pasaporte-importacion').textContent='No se pudo leer la copia. Elige un JSON del recorrido válido, de hasta 25 KB y con una nota de hasta 2000 caracteres.';}});
  $('pasaporte-aplicar').addEventListener('click',()=>{if(!pending)return;state=pending;pending=null;$('nota').value=state.nota;if($('sellos'))$('sellos').querySelectorAll('input').forEach((input,i)=>input.checked=state.areas.includes(areas[i]));save();$('pasaporte-importacion').textContent='Copia aplicada al recorrido.';$('pasaporte-aplicar').disabled=true;});
 }
 

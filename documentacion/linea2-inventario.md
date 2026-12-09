@@ -2,7 +2,7 @@
 
 Generado con `python herramientas/inventario_linea2.py`. Clasificación editorial de archivos locales; no certifica vigencia, datos ni publicación.
 
-**76 páginas HTML · 62 URLs en sitemap.** Se excluyen fragmentos de análisis, dependencias e informes de pruebas.
+**78 páginas HTML · 64 URLs en sitemap.** Se excluyen fragmentos de análisis, dependencias e informes de pruebas.
 
 Cada ruta se asigna a un área principal para planificar; puede aparecer enlazada desde otras. Todas se conservan. El prototipo queda separado del catálogo público.
 
@@ -16,7 +16,7 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | Prototipo | 10 |
 | Studio | 2 |
 | Transversal | 7 |
-| Zaragoza | 37 |
+| Zaragoza | 39 |
 
 | Ruta que se conserva | Área principal | Título | Sitemap |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/datalab-prototipo/inicio/` | Prototipo | Elige tu recorrido · Línea de Pase 2.0 · Prototipo | No |
 | `/datalab-prototipo/media/` | Prototipo | Media · Línea de Pase 2.0 · Prototipo | No |
 | `/datalab-prototipo/museo/` | Prototipo | Museo · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/pasaporte/` | Prototipo | Pasaporte · Línea de Pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/pasaporte/` | Prototipo | Mi recorrido · Línea de Pase 2.0 · Prototipo | No |
 | `/datalab-prototipo/play/` | Prototipo | Juegos · Línea de Pase 2.0 · Prototipo | No |
 | `/datalab-prototipo/pro/` | Prototipo | Pro · Línea de Pase 2.0 · Prototipo | No |
 | `/datalab-prototipo/studio/` | Prototipo | Studio · Línea de Pase 2.0 · Prototipo | No |
@@ -59,7 +59,7 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/proyectos/liga-f-xt/` | DataLab | El peligro empieza antes del último pase · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/evolucion.html` | Zaragoza | Real Zaragoza 2026/27: puntos, goles y tiros · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/goles-en-video.html` | Zaragoza | Los goles del Real Zaragoza, vistos uno a uno · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/grupo-2.html` | Zaragoza | Grupo 2 de Primera Federación: resultados J14 y datos avanzados J8 · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/grupo-2.html` | Zaragoza | Grupo 2 de Primera Federación: resultados J15 y datos avanzados J14 · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/` | Zaragoza | Real Zaragoza 2026/27: análisis y estadísticas · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/informe-completo.html` | Zaragoza | Informe completo: Real Zaragoza 2026/27 · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-1.html` | Zaragoza | J1: Gimnàstic de Tarragona 2-0 Real Zaragoza · Línea de pase | Sí |
@@ -68,6 +68,7 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/proyectos/real-zaragoza/jornada-12.html` | Zaragoza | J12: Real Jaén 0-4 Real Zaragoza · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-13.html` | Zaragoza | J13: Real Zaragoza 2-0 Rayo Majadahonda · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-14.html` | Zaragoza | J14: Alcorcón 1-1 Real Zaragoza · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/jornada-15.html` | Zaragoza | J15: Real Zaragoza 1-0 CDA Águilas FC · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-2.html` | Zaragoza | J2: Real Zaragoza 1-0 Antequera CF · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-3.html` | Zaragoza | J3: Juventud Torremolinos CF 3-4 Real Zaragoza · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jornada-4.html` | Zaragoza | J4: Real Zaragoza 1-0 FC Cartagena · Línea de pase | Sí |
@@ -79,17 +80,18 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/proyectos/real-zaragoza/jornadas.html` | Zaragoza | Real Zaragoza 2026/27, jornada a jornada · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/jugador-del-mes.html` | Zaragoza | Índice ofensivo observable del Real Zaragoza · Noviembre 2026 · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/plantilla.html` | Zaragoza | Plantilla Real Zaragoza 2026/27: minutos y goles · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa-copa-burgos-20261203.html` | Zaragoza | Previa de Copa: Real Zaragoza–Burgos CF · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa-copa-tudelano-20261027.html` | Zaragoza | Tudelano 0–4 Real Zaragoza: análisis de la Copa · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa-jornada-10.html` | Zaragoza | Previa: Real Zaragoza – Villarreal B · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa-jornada-11.html` | Zaragoza | Previa: Real Zaragoza – SD Huesca · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa-jornada-12.html` | Zaragoza | Previa: Real Jaén – Real Zaragoza · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa-jornada-13.html` | Zaragoza | Previa: Real Zaragoza – Rayo Majadahonda · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa-jornada-14.html` | Zaragoza | Previa: Alcorcón – Real Zaragoza · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/previa.html` | Zaragoza | Previa: Alcorcón – Real Zaragoza · Línea de pase | No |
+| `/proyectos/real-zaragoza/previa-copa-burgos-20261203.html` | Zaragoza | Real Zaragoza 5–0 Burgos: análisis de la Copa · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-copa-tudelano-20261027.html` | Zaragoza | Tudelano 0–4 Real Zaragoza: una eliminatoria resuelta antes del descanso · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-jornada-10.html` | Zaragoza | Real Zaragoza 2–2 Villarreal B: del 0-2 al empate en siete minutos · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-jornada-11.html` | Zaragoza | Real Zaragoza 2–0 SD Huesca: el derbi aragonés se queda en Zaragoza · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-jornada-12.html` | Zaragoza | Real Jaén 0–4 Real Zaragoza: tres goles desde el banquillo en Jaén · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-jornada-13.html` | Zaragoza | Real Zaragoza 2–0 Rayo Majadahonda: un gol por banda y otro desde el banquillo · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-jornada-14.html` | Zaragoza | Alcorcón 1–1 Real Zaragoza: un punto desde los once metros · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa-jornada-15.html` | Zaragoza | Previa: Real Zaragoza – CDA Águilas FC · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/previa.html` | Zaragoza | Real Zaragoza–Águilas: el líder vuelve a casa · Línea de pase | No |
 | `/proyectos/real-zaragoza/resumen-jornada-13.html` | Zaragoza | Resumen: Real Zaragoza 2-0 Rayo Majadahonda · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/simulacion.html` | Zaragoza | Simulación del grupo 2 (J13) · Línea de pase | Sí |
-| `/proyectos/real-zaragoza/ultimo-partido.html` | Zaragoza | Último partido: Real Zaragoza 2-0 Rayo Majadahonda · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/simulacion.html` | Zaragoza | Simulación del grupo 2 (J15) · Línea de pase | Sí |
+| `/proyectos/real-zaragoza/ultimo-partido.html` | Zaragoza | Último partido: Real Zaragoza 1-0 CDA Águilas FC · Línea de pase | Sí |
 | `/proyectos/xg/` | DataLab | xG, sin líos · Línea de pase | Sí |
 | `/reloj-del-marcador/` | Play | El reloj del marcador · Línea de pase | Sí |
 | `/seleccion/` | Pro | Una selección de trabajos · Línea de pase | Sí |

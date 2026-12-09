@@ -16,13 +16,14 @@ class GamesPageTests(unittest.TestCase):
             'detective-progreso', 'detective-respuesta',
             'role="status"', 'aria-live="polite"',
             'JUEGO 01 · TRES RONDAS', 'JUEGO 02 · CINCO CASOS',
-            '¿Gol o no gol?', 'probability-question', 'probability-summary',
-            'Probabilidades y resultados simulados con fines didácticos.',
-            'Una pregunta, una semana', 'titulo-reto-semanal', 'JUEGO 05 · 60 PREGUNTAS / TRES NIVELES',
+            'Una pregunta, una semana', 'titulo-reto-semanal', 'JUEGO 04 · 60 PREGUNTAS / TRES NIVELES',
             'museo-quiz-nivel', 'Inicio · repaso de los hitos', 'Experto · fechas y contexto',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, html)
+        for removed in ('¿Gol o no gol?', 'probability-question', 'probability-summary', 'game-probability'):
+            with self.subTest(removed=removed):
+                self.assertNotIn(removed, html)
 
     def test_el_trivial_no_promete_guardar_puntuaciones(self):
         html = game_content()
@@ -45,8 +46,20 @@ class GamesPageTests(unittest.TestCase):
             self.assertIn(expected, html)
         museum = history_exhibition()
         self.assertIn('Ir al trivial histórico →', museum)
+        self.assertIn('equipo de Ricardo Arribas, fundado en 1921', museum)
+        self.assertIn('TAZ-TFG-2020-2009.pdf#page=7', museum)
         self.assertNotIn('id="museo-quiz"', museum)
         script = (ROOT / 'assets' / 'linea2-historia-quiz.js').read_text(encoding='utf-8')
+        bank = (ROOT / 'assets' / 'linea2-historia-quiz-banco.js').read_text(encoding='utf-8')
+        self.assertIn('¿En qué año se fundó el Real Zaragoza actual?', script)
+        self.assertIn("a: ['1921', '1932', '1945'], c: 1", script)
+        self.assertIn('El Zaragoza Foot-Ball Club de Ricardo Arribas pertenece a una etapa anterior.', script)
+        self.assertIn('¿Qué dos clubes se unieron para fundar el Real Zaragoza actual en 1932?', script)
+        self.assertNotIn('Zaragoza Foot-Ball Club, origen del Real Zaragoza actual', script)
+        self.assertIn('¿En qué año fundó Ricardo Arribas el Zaragoza Foot-Ball Club que se unió al Stadium?', bank)
+        self.assertIn("a: ['1921', '1903', '1932'], c: 0", bank)
+        self.assertIn('No debe confundirse con el Real Zaragoza actual, nacido en 1932', bank)
+        self.assertIn('TAZ-TFG-2020-2009.pdf#page=7', bank)
         for source in ('90-aniversario-del-real-zaragoza', 'la-romareda', '58-anos-del-primer-titulo', '92-anos-de-nobleza-y-valor', '16-anos-del-galacticazo', 'campeones-copa-1986', 'heroes-recopa', 'final-copera-el-titulo-de-2001'):
             with self.subTest(source=source):
                 self.assertIn(source, script)

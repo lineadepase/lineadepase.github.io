@@ -32,6 +32,59 @@ class PublicacionPrevias(unittest.TestCase):
                              'hora':'21:00','estadio':'Estadio de prueba','fecha_publicacion':'2026-10-26','fecha_actualizacion':'2026-10-28'})
         guardar(self.root/'datos/previas.json', json.dumps(self.entries))
 
+    def test_previa_aguilas_sincroniza_versiones_sociales_y_modelo_actual(self):
+        from preparar_previa_aguilas_j15 import ENTRY
+        root = Path(__file__).resolve().parents[2]
+        article = (root / ENTRY['pagina']).read_text(encoding='utf-8')
+        cover = root / ENTRY['imagen']
+        share = root / ENTRY['imagen_social']
+        instagram = root / ENTRY['imagen_instagram']
+        story = root / ENTRY['imagen_historia']
+        from PIL import Image
+        with Image.open(cover) as image:
+            self.assertEqual(image.size, (1920, 1080))
+            bar_pixel = image.getpixel((1400, 465))
+            self.assertLess(sum(abs(a-b) for a,b in zip(bar_pixel, (236, 238, 243))), 8)
+        with Image.open(share) as image:
+            self.assertEqual(image.size, (1200, 675))
+        with Image.open(instagram) as image:
+            self.assertEqual(image.size, (1080, 1350))
+            self.assertNotEqual(image.getpixel((540, 700)), (0, 0, 0))
+        with Image.open(story) as image:
+            self.assertEqual(image.size, (1080, 1920))
+        self.assertLess(cover.stat().st_size, 600_000)
+        self.assertIn('70 %, 18 %, 12 %', ENTRY['alt'])
+        self.assertIn('69,6 %, 18,4 % y 12,0 %', ENTRY['pie'])
+        self.assertIn('A seguir:', ENTRY['pie_redes'])
+        self.assertIn('En juego:', ENTRY['pie_redes'])
+        self.assertNotIn('PRUEBA · NO PUBLICAR', article)
+        self.assertEqual(ENTRY['hora'], '20:30')
+        self.assertIn('indican las 20:30', ENTRY['noticia_html'])
+        self.assertIn('muestran las 19:30', ENTRY['noticia_html'])
+        self.assertIn('designaciones oficiales de la RFEF', ENTRY['noticia_html'])
+        self.assertIn('rfef.es/sites/default/files/designaciones_1a_rfef_masculina', ENTRY['noticia_html'])
+        self.assertIn('designaciones oficiales de la RFEF', ENTRY['noticia_html'])
+        self.assertIn('rfef.es/sites/default/files/designaciones_1a_rfef_masculina', ENTRY['noticia_html'])
+        self.assertIn('confirma el horario en los canales oficiales', ENTRY['noticia_html'])
+        self.assertIn('Final · 1–0', article)
+        self.assertIn('jornada-15/resultado-zaragoza-aguilas.webp', article)
+        self.assertIn('archivo-previa-congelada', article)
+        self.assertIn('corte de datos: jornada 14, 28/11/2026', article)
+
+    def test_resultado_copa_usa_plantilla_y_no_deja_pendiente_el_sorteo(self):
+        root = Path(__file__).resolve().parents[2]
+        entries = json.loads((root / 'datos/previas.json').read_text(encoding='utf-8'))
+        cup = next(item for item in entries if item.get('pagina', '').endswith('previa-copa-burgos-20261203.html'))
+        self.assertTrue(cup['imagen'].endswith('real-zaragoza-burgos-copa-2026-12-03-plantilla.webp'))
+        page = (root / cup['pagina']).read_text(encoding='utf-8')
+        self.assertIn('Resultado final', page)
+        self.assertIn('Real Zaragoza 5–0 Burgos', page)
+        from linea2_actualidad import upcoming_copa
+        upcoming = upcoming_copa(root)
+        self.assertIn('FC Barcelona', upcoming)
+        self.assertIn('martes 15 de diciembre', upcoming.casefold())
+        self.assertNotIn('sorteo de esa ronda está previsto', upcoming)
+
     def publish(self, jornada):
         html = f'<head><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/previa.html"></head><main><section class="cab-proyecto"><h1>Rival {jornada}</h1></section><p>Datos {jornada}</p></main>'
         result = publicar_liga(jornada, html, self.root)

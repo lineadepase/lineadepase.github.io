@@ -53,7 +53,10 @@ def incorporar_cronologia(raw, file):
 
 def page(title, description, body, extra_head='', canonical=None):
     template = (ROOT / 'proyectos/index.html').read_text(encoding='utf-8')
-    head = template[:template.index('<body>')]
+    body_start = re.search(r'<body\b[^>]*>', template, re.I)
+    if not body_start:
+        raise ValueError('La plantilla de proyectos no contiene la etiqueta <body>.')
+    head = template[:body_start.start()]
     head = re.sub(r'<!-- SEO:[\s\S]*?<!-- /SEO -->', '', head)
     head = re.sub(r'<title>.*?</title>', '<title>' + escape(title) + ' · Línea de pase</title>', head)
     head = re.sub(r'<meta name="description"[^>]+>', '<meta name="description" content="' + escape(description, quote=True) + '">', head)

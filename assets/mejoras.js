@@ -24,7 +24,9 @@
   const main = document.querySelector('main');
   if (main) {
     main.id ||= 'contenido';
-    const skip = document.createElement('a'); skip.href='#'+main.id; skip.className='saltar'; skip.textContent='Saltar al contenido'; document.body.prepend(skip);
+    let skip = document.querySelector('a.skip[href^="#"]');
+    if (skip) skip.href='#'+main.id;
+    else { skip = document.createElement('a'); skip.href='#'+main.id; skip.className='saltar'; skip.textContent='Saltar al contenido'; document.body.prepend(skip); }
   }
   const informe = document.querySelector('[data-informe]');
   if (informe) {

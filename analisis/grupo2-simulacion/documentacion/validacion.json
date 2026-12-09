@@ -1,35 +1,35 @@
 {
-  "tras_jornada": 13,
-  "partidos_jugados": 130,
-  "partidos_pendientes": 250,
+  "tras_jornada": 15,
+  "partidos_jugados": 150,
+  "partidos_pendientes": 230,
   "clasificacion_reproducida": true,
   "simulaciones": 10000,
   "penalizacion": 32,
   "validacion_cruzada_log_verosimilitud": {
-    "0.5": -2.9890292118616197,
-    "1": -2.9785481908643097,
-    "2": -2.9622023301888194,
-    "4": -2.9404957173045596,
-    "8": -2.917937189168625,
-    "16": -2.90228863048977,
-    "32": -2.898487061129118,
-    "64": -2.9037748412537567
+    "0.5": -2.9675099695628897,
+    "1": -2.959352337317418,
+    "2": -2.946327781526302,
+    "4": -2.9285528217662256,
+    "8": -2.909846959955302,
+    "16": -2.8976380563387574,
+    "32": -2.8973374398763094,
+    "64": -2.906355120191408
   },
-  "referencia_sin_fuerzas_de_equipo": -2.9264880954617323,
-  "mejora_sobre_referencia": 0.02800103433261425,
-  "ventaja_local_multiplicativa": 1.3805589318115274,
+  "referencia_sin_fuerzas_de_equipo": -2.9380646993409423,
+  "mejora_sobre_referencia": 0.04072725946463285,
+  "ventaja_local_multiplicativa": 1.3690557313944056,
   "suma_probabilidades_por_puesto": 1.0,
   "error_muestreo_maximo_pp": 0.98,
   "zaragoza": {
-    "ascenso_directo": 0.5194,
-    "playoff": 0.406,
-    "descenso": 0.0004,
-    "puntos_medios": 71.6691
+    "ascenso_directo": 0.5344,
+    "playoff": 0.4145,
+    "descenso": 0.0001,
+    "puntos_medios": 72.6101
   },
-  "python": "3.12.3",
+  "python": "3.14.7",
   "dependencias": {
-    "pandas": "3.1.1",
-    "numpy": "2.5.5",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "matplotlib": "3.11.2"
   }
