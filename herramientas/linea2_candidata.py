@@ -609,6 +609,7 @@ class PageMetadataParser(HTMLParser):
 def latest_updates_html(root):
     """Generate the release homepage feed from the editorial data source."""
     items = json.loads((root / 'datos/novedades.json').read_text(encoding='utf-8'))[:3]
+    match_publications = json.loads((root / 'datos/previas.json').read_text(encoding='utf-8'))
     if not items:
         return ''
 
@@ -624,7 +625,19 @@ def latest_updates_html(root):
         metadata_parser.feed(article_file.read_text(encoding='utf-8'))
         description = metadata_parser.metadata.get('description', '')
         image_url = metadata_parser.metadata.get('og:image', '')
-        image = urlsplit(urljoin(BASE + article_url.path, image_url))
+        editorial_path = article_url.path.lstrip('/')
+        match = next((entry for entry in match_publications
+                      if editorial_path in {
+                          str(entry.get('pagina', '')).lstrip('/'),
+                          str(entry.get('postpartido_url', '')).lstrip('/'),
+                      } and entry.get('imagen')), None)
+        image_alt = ''
+        if match:
+            image_path = '/' + str(match['imagen']).lstrip('/')
+            image = urlsplit(urljoin(BASE + '/', image_path))
+            image_alt = str(match.get('alt', '')).strip()
+        else:
+            image = urlsplit(urljoin(BASE + article_url.path, image_url))
         if image.netloc != 'lineadepase.com' or not image.path.startswith('/'):
             raise ValueError(f'La portada necesita una imagen local para {article_url.path}')
         if not (root / image.path.lstrip('/')).is_file():
@@ -639,10 +652,11 @@ def latest_updates_html(root):
         featured = index == 0
         layout_class = ' home-update--featured' if featured else ' home-update--secondary'
         image_priority = 'eager" fetchpriority="high' if featured else 'lazy'
+        accessible_alt = escape(image_alt or f'Imagen de «{safe_title}».', quote=True)
         cards.append(
             f'<article class="home-update{layout_class}">'
             f'<a class="home-update-image" href="{path}"><img src="{image_path}" '
-            f'loading="{image_priority}" decoding="async" alt="Imagen de «{safe_title}»."></a>'
+            f'loading="{image_priority}" decoding="async" alt="{accessible_alt}"></a>'
             '<div class="home-update-copy">'
             f'<p class="eyebrow">{escape(label.upper())} / {escape(date_label)}</p>'
             f'<h3><a href="{path}">{safe_title}</a></h3>'

@@ -107,6 +107,15 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
 });
 
 test('la página J15 conserva el resultado confirmado y archiva de forma clara la previa anterior',async({page})=>{
+ const resultImage='/proyectos/real-zaragoza/graficos/jornada-15/resultado-zaragoza-aguilas.webp';
+ await page.goto('/');
+ await expect(page.locator('.home-update--featured img')).toHaveAttribute('src',resultImage);
+ for(const route of ['/proyectos/real-zaragoza/jornada-15.html','/proyectos/real-zaragoza/ultimo-partido.html']){
+  await page.goto(route);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',`https://lineadepase.com${resultImage}`);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content',`https://lineadepase.com${resultImage}`);
+  await expect(page.getByRole('link',{name:'Abrir imagen para compartir'})).toHaveAttribute('href',resultImage);
+ }
  await page.goto('/proyectos/real-zaragoza/previa-jornada-15.html');
  await expect(page.getByRole('heading',{level:1,name:/Real Zaragoza 1–0 CDA Águilas FC/})).toBeVisible();
  await expect(page.locator('.resultado-confirmado')).toContainText('1–0');
