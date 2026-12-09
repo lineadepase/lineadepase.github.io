@@ -1,0 +1,32 @@
+const { defineConfig, devices } = require("@playwright/test");
+
+module.exports = defineConfig({
+  testDir: ".",
+  testMatch: "*.spec.cjs",
+  fullyParallel: true,
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 2 : undefined,
+  reporter: "line",
+  use: {
+    baseURL: "http://127.0.0.1:4173",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+  },
+  projects: [
+    {
+      name: "escritorio-chromium",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1365, height: 900 } },
+    },
+    {
+      name: "movil-pixel-chromium",
+      use: { ...devices["Pixel 7"] },
+    },
+  ],
+  webServer: {
+    command: "node server.cjs",
+    url: "http://127.0.0.1:4173/aula/laboratorio.html",
+    reuseExistingServer: !process.env.CI,
+    timeout: 15_000,
+  },
+});

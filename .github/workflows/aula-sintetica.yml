@@ -36,3 +36,33 @@ jobs:
         with:
           node-version: 22
       - run: node --test aula/pruebas/*.test.cjs
+  navegador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: aula/pruebas/navegador/package-lock.json
+      - name: Instalar dependencias de navegador
+        working-directory: aula/pruebas/navegador
+        run: npm ci
+      - name: Instalar Chromium y dependencias del sistema
+        working-directory: aula/pruebas/navegador
+        run: npx playwright install --with-deps chromium
+      - name: Probar escritorio y móvil emulado
+        working-directory: aula/pruebas/navegador
+        run: npm test
+  produccion:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [datos-sinteticos, navegador]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Esperar el despliegue y verificar páginas y huellas SHA-256
+        run: node aula/pruebas/publicacion-remota.cjs

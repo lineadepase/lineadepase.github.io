@@ -1,0 +1,82 @@
+// Contrasta la versión publicada y las huellas públicas con el manifiesto del commit.
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const root = path.resolve(__dirname, "..");
+const manifestPath = process.env.AULA_MANIFEST_PATH || path.join(root, "MANIFIESTO.json");
+const expected = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const origin = "https://lineadepase.com/aula/";
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function get(url) {
+  return fetch(url, { cache: "no-store", redirect: "follow" });
+}
+
+async function publishedManifest() {
+  let lastVersion = "sin respuesta";
+  for (let attempt = 1; attempt <= 20; attempt += 1) {
+    try {
+      const response = await get(`${origin}MANIFIESTO.json?revision=${expected.version}`);
+      if (response.ok) {
+        const remote = await response.json();
+        lastVersion = remote.version || "versión ausente";
+        if (remote.version === expected.version) return remote;
+      } else {
+        lastVersion = `HTTP ${response.status}`;
+      }
+    } catch (error) {
+      lastVersion = error.message;
+    }
+    console.log(`Esperando despliegue ${expected.version}: ${lastVersion} (${attempt}/20)`);
+    await pause(10_000);
+  }
+  throw new Error(`La web no publicó ${expected.version}; la última versión observada fue ${lastVersion}.`);
+}
+
+async function verifyAsset(name, expectedHash) {
+  const response = await get(`${origin}${encodeURIComponent(name).replaceAll("%2F", "/")}?revision=${expected.version}`);
+  if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+  const body = Buffer.from(await response.arrayBuffer());
+  const actualHash = crypto.createHash("sha256").update(body).digest("hex");
+  if (actualHash !== expectedHash) throw new Error(`${name}: SHA-256 distinto al manifiesto`);
+}
+
+async function main() {
+  const remote = await publishedManifest();
+  if (remote.model_sha256 !== expected.model_sha256) {
+    throw new Error("La huella del modelo público no coincide con la versión del repositorio.");
+  }
+
+  const htmlFiles = Object.keys(expected.files).filter((name) => name.endsWith(".html"));
+  for (const file of htmlFiles) {
+    const url = file === "index.html" ? origin : `${origin}${file}`;
+    const response = await get(`${url}?revision=${expected.version}`);
+    if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+    const html = await response.text();
+    const canonical = file === "index.html" ? origin : `${origin}${file}`;
+    if (!html.includes(`<link rel="canonical" href="${canonical}">`)) {
+      throw new Error(`${file}: falta o no coincide su URL canónica`);
+    }
+    if (!html.includes(`share-card.png?v=${expected.version}`)) {
+      throw new Error(`${file}: la tarjeta social no está versionada con la entrega`);
+    }
+  }
+
+  // El archivo _headers es configuración del alojamiento y no se sirve como recurso público.
+  const assets = Object.entries(expected.files).filter(([name]) => name !== "_headers");
+  let next = 0;
+  const workers = Array.from({ length: Math.min(6, assets.length) }, async () => {
+    while (next < assets.length) {
+      const [name, hash] = assets[next++];
+      await verifyAsset(name, hash);
+    }
+  });
+  await Promise.all(workers);
+  console.log(`Producción correcta: versión ${expected.version}; ${htmlFiles.length} páginas y ${assets.length} archivos con huellas verificadas.`);
+}
+
+main().catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

@@ -1,0 +1,12 @@
+{
+  "name": "linea-de-pase-pruebas-navegador",
+  "version": "1.0.0",
+  "description": "Pruebas de interacción del aula de Línea de Pase",
+  "private": true,
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
