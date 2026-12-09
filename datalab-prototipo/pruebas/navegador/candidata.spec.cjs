@@ -33,7 +33,8 @@ test('títulos comunes, accesos de Real Zaragoza e imagen de resultado sincroniz
  const resultImage=page.locator('.match-template-feature img');
  await expect(resultImage).toBeVisible();
  await expect(resultImage).toHaveAttribute('src',/resultado-zaragoza-aguilas\.webp$/);
- expect(await resultImage.evaluate(el=>el.complete&&el.naturalWidth>0)).toBeTruthy();
+ await resultImage.scrollIntoViewIfNeeded();
+ await expect.poll(()=>resultImage.evaluate(el=>el.complete&&el.naturalWidth>0),{timeout:10000}).toBeTruthy();
  expect(await resultImage.getAttribute('src')).toBe(homeImage);
 });
 test('accesibilidad automática de inicio y áreas con sus controles activos',async({page},info)=>{
