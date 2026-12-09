@@ -1,6 +1,14 @@
 # Línea de Pase — aula de machine learning
 
-Entrega técnica 10.15.0, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.16.0, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+
+## Novedades de 10.16.0
+
+- Pruebas de interacción con Chromium en escritorio y en una vista móvil emulada: búsqueda, filtros, pestañas con teclado, guardado local y listas.
+- Las pruebas observan que las acciones del laboratorio no hacen solicitudes a otros dominios.
+- Tras integrar en `main`, se contrasta la versión activa del sitio, el acceso a las páginas y los SHA-256 publicados con el manifiesto del commit.
+- El control de publicación espera a que Cloudflare sirva la nueva versión para evitar confundir un despliegue en curso con un fallo.
+- Las huellas se calculan sobre los bytes preparados en Git para evitar diferencias de finales de línea entre sistemas operativos.
 
 ## Novedades de 10.15.0
 
@@ -48,3 +56,5 @@ La guía, prácticas, glosario y laboratorio conservan ejemplos sintéticos. Est
 El aula se ofrece como beta educativa en `https://lineadepase.com/aula/`. No equivale a investigación empírica sobre fútbol, auditoría independiente, certificación de accesibilidad ni evaluación con lectores externos. El piloto con aficionados no se ha realizado; la revisión final de privacidad debe contrastarse con la configuración vigente de Cloudflare y del dominio.
 
 No se han incorporado datos de StatsBomb ni derivados mientras no exista autorización escrita. Antes de presentar resultados deportivos hacen falta datos con derechos de uso claros, un protocolo de evaluación y revisión externa. La lista de revisión y las propuestas futuras están en `LISTA_PUBLICACION.md` y `NUEVAS_PROPUESTAS.md`.
+
+Para actualizar el manifiesto tras cambiar archivos públicos, prepara primero esos archivos con `git add`, ejecuta `node aula/pruebas/actualizar-manifiesto.cjs` y añade el manifiesto generado. El test de integridad usa el contenido del índice de Git, que es el que quedará en el commit y en el despliegue.

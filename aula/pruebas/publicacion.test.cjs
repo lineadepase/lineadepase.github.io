@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
+const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -39,5 +41,14 @@ test("las páginas HTML del aula conservan idioma, título y enlace canónico", 
     assert.match(html, /<html\s+lang="es"/i, `${page}: idioma`);
     assert.match(html, /<title>[^<]+<\/title>/i, `${page}: título`);
     assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/lineadepase\.com\/aula\//i, `${page}: URL canónica`);
+  }
+});
+
+test("las huellas del manifiesto coinciden con los bytes preparados para Git", () => {
+  const manifest = JSON.parse(read("MANIFIESTO.json"));
+  for (const [file, expectedHash] of Object.entries(manifest.files)) {
+    const stagedBytes = execFileSync("git", ["show", `:aula/${file}`]);
+    const actualHash = crypto.createHash("sha256").update(stagedBytes).digest("hex");
+    assert.equal(actualHash, expectedHash, `${file}: actualizar el manifiesto desde el contenido de Git`);
   }
 });

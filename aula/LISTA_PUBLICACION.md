@@ -1,6 +1,6 @@
 # Revisión de publicación — Línea de Pase
 
-Entrega 10.15.0 · 9 de diciembre de 2026.
+Entrega 10.16.0 · 9 de diciembre de 2026.
 
 ## Incorporado
 
@@ -24,6 +24,9 @@ Entrega 10.15.0 · 9 de diciembre de 2026.
 - Los errores del laboratorio reciben una explicación directa y un enlace a la ficha metodológica.
 - Pruebas de regresión para equilibrio por posición, repetibilidad, métricas, predicciones finitas, cobertura y enlaces/documentos esenciales.
 - El flujo de integración continua cubre páginas y documentación del aula además del modelo y el laboratorio.
+- Pruebas de interacción en navegador para escritorio y móvil emulado: filtros, teclado, listas y persistencia local.
+- Comprobación postpublicación de páginas, versión y huellas SHA-256 del manifiesto.
+- Generación y prueba de hashes desde los bytes preparados en Git, para evitar falsos hashes debidos a finales de línea del equipo local.
 
 ## Límites aún vigentes
 
@@ -43,6 +46,8 @@ Entrega 10.15.0 · 9 de diciembre de 2026.
 | Compartir | Confirmar `og:image`, `twitter:image`, alt, URL versionada y respuesta `200 image/png` para la imagen. Tras desplegar, refrescar la URL con los depuradores sociales y comprobar la vista en la app. | Página y PNG públicos en `200`; Facebook y LinkedIn vuelven a leer la URL, y las publicaciones nuevas muestran foto y título. |
 | Tamaño de botones sociales | Revisar visualmente los glifos de 18 px y activar los objetivos táctiles en móvil. | Símbolos discretos y botones con objetivo de 46 × 46 px. |
 | Comprobador pospublicación | Desde la carpeta de integración, ejecutar `python COMPROBAR_PUBLICACION.py`. | Ocho páginas, canónicas, metadatos, PNG para cinco agentes sociales y dos PDFs correctos. Los encabezados ausentes se listan como avisos para revisar en Cloudflare. |
+| Integridad tras cada despliegue | Revisar el resultado del trabajo `produccion` de la acción de GitHub después de integrar cambios del aula en `main`. | El manifiesto remoto coincide con la versión del commit; páginas y recursos devuelven 200 y sus hashes coinciden. |
+| Interacciones de la aplicación | Consultar el trabajo `navegador` de la acción de GitHub. | Pasan los seis recorridos Chromium en escritorio y móvil emulado. No equivale a una prueba en hardware real ni con lector de pantalla. |
 | Caso de principio a fin | En la guía principal, abrir «Ver un ejemplo de principio a fin» con ratón, teclado y pantalla táctil; verificar que el ejemplo empieza cerrado y que el orden termina en revisión humana. | El lector puede explicar el uso como apoyo a la observación y que el ejemplo no decide un fichaje ni usa datos reales. |
 | Privacidad | Contrastar `privacidad.html` con almacenamiento, importación local, vídeos, exportaciones, analítica y servicios añadidos por el dominio; comprobar que `https://lineadepase.com/privacidad/` siga accesible. | Texto actualizado al despliegue; enlace al aviso general del dominio operativo y revisión jurídica si corresponde. |
 | Volver arriba | En cada página, bajar, activar el botón flotante con teclado y volver al principio; comprobar pie de página sin JavaScript y movimiento reducido. | Enlace visible al desplazarse, foco anunciado y destino `#top` correcto. |
