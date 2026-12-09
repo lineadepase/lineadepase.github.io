@@ -539,10 +539,14 @@ def sincronizar(root=ROOT):
     primary_urls = {BASE + entry['pagina'] for entry in entries}
     alias_urls = {BASE + alias for entry in entries
                   for alias in entry.get('alias', [])} - primary_urls
+    urls_vistas = set()
     for url in list(tree.getroot().findall(ns+'url')):
         location = url.find(ns+'loc')
-        if location is not None and location.text in alias_urls:
+        value = location.text if location is not None else None
+        if value in alias_urls or (value and value in urls_vistas):
             tree.getroot().remove(url)
+        elif value:
+            urls_vistas.add(value)
     existing = {x.text for x in tree.getroot().iter(ns+'loc')}
     for entry in entries:
         if BASE+entry['pagina'] not in existing:

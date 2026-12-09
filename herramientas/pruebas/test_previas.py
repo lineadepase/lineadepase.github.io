@@ -117,6 +117,24 @@ class PublicacionPrevias(unittest.TestCase):
         self.assertEqual(current.count('<!-- imagen-previa -->'),1)
         self.assertIn('Datos 10',current)
 
+    def test_sincronizar_elimina_urls_repetidas_del_sitemap(self):
+        import xml.etree.ElementTree as ET
+        self.publish(10)
+        ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+        root = ET.Element(f'{{{ns}}}urlset')
+        address = 'https://lineadepase.com/' + self.entries[0]['pagina']
+        for _ in range(2):
+            item = ET.SubElement(root, f'{{{ns}}}url')
+            ET.SubElement(item, f'{{{ns}}}loc').text = address
+        ET.register_namespace('', ns)
+        ET.ElementTree(root).write(self.root/'sitemap.xml', encoding='utf-8', xml_declaration=True)
+
+        sincronizar(self.root)
+
+        locations = [node.text for node in ET.parse(self.root/'sitemap.xml').getroot().iter(f'{{{ns}}}loc')]
+        self.assertEqual(len(locations), len(set(locations)))
+        self.assertIn(address, locations)
+
     def test_sin_imagen_no_publica(self):
         (self.root/'assets/j10.webp').unlink()
         before = (self.root/'index.html').read_bytes()

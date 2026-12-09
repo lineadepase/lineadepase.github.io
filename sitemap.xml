@@ -43,30 +43,6 @@
     <loc>https://lineadepase.com/mapa-grupo/</loc>
   </url>
   <url>
-    <loc>https://lineadepase.com/datos-en-revision/</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
-    <loc>https://lineadepase.com/esquemas-del-juego/</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
-    <loc>https://lineadepase.com/galeria-visual/</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
-    <loc>https://lineadepase.com/herramientas/</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://lineadepase.com/mapa-de-lo-que-cambio/</loc>
-    <lastmod>2026-11-22</lastmod>
-  </url>
-  <url>
-    <loc>https://lineadepase.com/mapa-grupo/</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
     <loc>https://lineadepase.com/marcador-a-ciegas/</loc>
   </url>
   <url>
@@ -228,4 +204,36 @@
   <url>
     <loc>https://lineadepase.com/zaragoza/</loc>
   </url>
-<url><loc>https://lineadepase.com/aula/</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/recorrido.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/recorrido-completo.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/practicas.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/laboratorio.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/glosario.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/privacidad.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/correcciones.html</loc><lastmod>2026-12-09</lastmod></url></urlset>
+  <url>
+    <loc>https://lineadepase.com/aula/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/aula/recorrido.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/aula/recorrido-completo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/aula/practicas.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/aula/laboratorio.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/aula/glosario.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/aula/privacidad.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://lineadepase.com/aula/correcciones.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+</urlset>

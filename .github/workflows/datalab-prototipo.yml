@@ -7,6 +7,8 @@ on:
       - 'assets/linea2*'
       - 'herramientas/linea2*.py'
       - 'herramientas/pruebas/test_linea2.py'
+      - 'herramientas/previas.py'
+      - 'herramientas/pruebas/test_previas.py'
       - 'datos/zaragoza.json'
       - 'datos/comparador-grupo2.json'
       - 'datos/previas.json'
@@ -37,6 +39,8 @@ on:
       - 'assets/linea2*'
       - 'herramientas/linea2*.py'
       - 'herramientas/pruebas/test_linea2.py'
+      - 'herramientas/previas.py'
+      - 'herramientas/pruebas/test_previas.py'
       - 'datos/zaragoza.json'
       - 'datos/comparador-grupo2.json'
       - 'datos/previas.json'
@@ -75,6 +79,7 @@ jobs:
       - run: git diff --exit-code -- datalab-prototipo assets/linea2.js assets/linea2-experiencias.js assets/linea2-cuaderno.js
       - run: python herramientas/auditar_enlaces.py
       - run: python -m unittest discover -s herramientas/pruebas -p test_linea2.py
+      - run: python -m unittest discover -s herramientas/pruebas -p test_previas.py
       - run: python herramientas/linea2_datos.py
   navegador:
     needs: probabilidad
