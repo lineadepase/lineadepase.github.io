@@ -112,18 +112,37 @@ def main():
     puesto_probable = int(distribucion.loc[EQUIPO].idxmax())
     p_puesto = distribucion.loc[EQUIPO].max()
     if validacion["penalizacion"] >= 16:
-        lectura_penalizacion = "La respuesta fue acercarlas mucho: a estas alturas, los resultados dicen poco de la fuerza real de cada equipo."
+        lectura_penalizacion = "La respuesta fue acercarlas mucho: a estas alturas, los datos dicen poco de la fuerza real de cada equipo."
     else:
-        lectura_penalizacion = "Con las jornadas jugadas, los resultados ya permiten separar a los equipos con cierta confianza."
+        lectura_penalizacion = "Con las jornadas jugadas, los datos ya permiten separar a los equipos con cierta confianza."
+    peso = validacion.get("peso_goles", 1.0)
+    if peso == 0:
+        ajuste = "las ocasiones (xG) de cada partido"
+        datos_modelo = f"xG de FlashScore de {validacion.get('partidos_con_xg', 0)} partidos y resultados de los {validacion['partidos_jugados']} jugados"
+    elif peso < 1:
+        ajuste = f"una mezcla de goles ({pct(peso)}) y xG ({pct(1 - peso)}) de cada partido"
+        datos_modelo = f"Resultados de los {validacion['partidos_jugados']} partidos jugados y xG de FlashScore de {validacion.get('partidos_con_xg', 0)}"
+    else:
+        ajuste = "los resultados"
+        datos_modelo = f"Resultados de los {validacion['partidos_jugados']} partidos jugados"
+    formato = lambda v: f"{v:.3f}".replace(".", ",").replace("-", "−")
+    ll_mejor = formato(validacion.get("validacion_cruzada_por_peso", {}).get(str(peso), 0))
+    ll_goles = formato(validacion.get("log_verosimilitud_solo_goles", 0))
+    # Hasta qué jornada llegan las estadísticas de FlashScore (10 partidos por jornada).
+    jornada_xg = validacion.get("partidos_con_xg", 0) // 10
+    origen_resultados = (f"FlashScore hasta la J{jornada_xg} (los mismos marcadores registrados antes con Sofascore, "
+                         "El Periódico de Ceuta, futbolme y la web del Real Zaragoza)")
+    if jornada_xg < jornada:
+        origen_resultados += " y futbolme, contrastado con futboltotal, para las jornadas posteriores"
     copiar_recursos()
 
     cuerpo = f"""  <section class="cab-proyecto">
     <p class="etiqueta">Investigación · Simulación Monte Carlo</p>
     <h1>¿Y si el grupo 2 se jugara 10.000 veces?</h1>
-    <p class="entradilla">Este estudio simula 10.000 veces el resto de la temporada de Primera Federación con un modelo de goles ajustado a los resultados. Tras la jornada {jornada}, el Real Zaragoza acaba entre los cinco primeros en el {pct(z.ascenso_o_playoff)} de las simulaciones.</p>
+    <p class="entradilla">Este estudio simula 10.000 veces el resto de la temporada de Primera Federación con un modelo de goles ajustado a {ajuste}. Tras la jornada {jornada}, el Real Zaragoza acaba entre los cinco primeros en el {pct(z.ascenso_o_playoff)} de las simulaciones.</p>
     <dl class="ficha-tecnica">
       <div><dt>Pregunta</dt><dd>¿Qué probabilidad tiene cada equipo de ascender, jugar el playoff o descender?</dd></div>
-      <div><dt>Datos</dt><dd>Resultados de los {validacion['partidos_jugados']} partidos jugados · {validacion['partidos_pendientes']} partidos pendientes</dd></div>
+      <div><dt>Datos</dt><dd>{datos_modelo} · {validacion['partidos_pendientes']} partidos pendientes</dd></div>
       <div><dt>Herramientas</dt><dd>Python (pandas, NumPy, SciPy) · <a href="{CODIGO_GITHUB}">código y datos</a></dd></div>
     </dl>
   </section>
@@ -154,6 +173,7 @@ def main():
     <p class="etiqueta">Método</p>
     <h2>Un modelo de goles y 10.000 temporadas</h2>
     <p>Cada equipo tiene una fuerza de ataque y otra de defensa, y el local juega con ventaja. Los goles de cada equipo en un partido siguen una distribución de Poisson cuya media depende de su ataque, de la defensa del rival y de quién juega en casa. Es el modelo clásico de Maher, el punto de partida de casi todos los modelos de resultados.</p>
+    <p>Las fuerzas se estiman con {ajuste}. Los goles dependen mucho del acierto de unos pocos remates; el xG mide la calidad de todas las ocasiones y cambia menos de un partido a otro. Cuánto pesa cada cosa no se decide a ojo: la misma validación cruzada compara desde «solo goles» hasta «solo xG» y se queda con la opción que mejor predice los goles reales de la jornada que se deja fuera. Con {jornada} jornadas, la elegida predice mejor que el modelo ajustado solo con goles (log-verosimilitud media por partido de {ll_mejor} frente a {ll_goles}). Los partidos que todavía no tienen xG se ajustan con su resultado. Desde el 30 de noviembre de 2026 el modelo usa el xG; la evolución de la gráfica se ha recalculado con el mismo método, pero las cifras publicadas antes con el modelo de goles no son comparables.</p>
     <p>Con {jornada} jornadas cada equipo ha jugado {jornada} partidos, y una racha corta puede engañar. Por eso las fuerzas se acercan a la media del grupo salvo que los resultados lo justifiquen. Cuánto se acercan se decide con validación cruzada: el modelo se ajusta dejando fuera una jornada cada vez y se elige la opción que mejor predice la jornada que falta. {lectura_penalizacion}</p>
     <p>En cada simulación se sortean unas fuerzas dentro de su margen de incertidumbre, se juegan los {validacion['partidos_pendientes']} partidos pendientes y la tabla se ordena con el reglamento de la competición: puntos, puntos y diferencia de goles entre los empatados, diferencia general y goles a favor. Antes de simular, el programa comprueba que los resultados reproducen exactamente la clasificación publicada tras la jornada {jornada}; si no, se detiene.</p>
     <h2>Lo que la simulación no sabe</h2>

@@ -9,8 +9,16 @@
    "local": "AD Alcorcón",
    "visitante": "Real Zaragoza",
    "competicion": "Primera Federación",
-   "jornada": 14,
+   "jornada": 16,
    "tv": [
+    {
+     "canal": "Aragón TV",
+     "abierto": true
+    },
+    {
+     "canal": "Primera Federación (Movistar Plus+)",
+     "abierto": false
+    },
     {
      "canal": "FANPlay (Esp)",
      "abierto": false

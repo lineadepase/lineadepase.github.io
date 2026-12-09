@@ -105,9 +105,9 @@ def enrich(raw, file):
             if match:
                 date = match['fecha']
         if file.name == 'grupo-2.html':
-            context = 'Datos hasta '+date+' · Sofascore y fuentes complementarias de xG; cobertura y método en el análisis.'
+            context = 'Datos hasta '+date+' · Estadísticas de FlashScore; cobertura y método en el análisis.'
         else:
-            context = 'Datos hasta '+date+' · Estadísticas de Sofascore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
+            context = 'Datos hasta '+date+' · Estadísticas de FlashScore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
     elif relative == 'proyectos/futbol-femenino/index.html':
         context = 'Fuentes: CSD, licencias 2023 y 2025; INE, población a 1 de enero de 2025. Elaboración propia.'
     if context:

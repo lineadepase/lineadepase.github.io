@@ -23,7 +23,7 @@ EQUIPO = "Real Zaragoza"
 
 def _pie(jornada, n):
     simulaciones = f"{n:,}".replace(",", ".")
-    return (f"Primera Federación 2026/27, grupo 2 · Tras la jornada {jornada} · Marcadores: Sofascore y RFEF\n"
+    return (f"Primera Federación 2026/27, grupo 2 · Tras la jornada {jornada} · Datos: marcadores publicados y xG de FlashScore\n"
             f"Modelo de Poisson con ataque, defensa y ventaja local · {simulaciones} simulaciones")
 
 

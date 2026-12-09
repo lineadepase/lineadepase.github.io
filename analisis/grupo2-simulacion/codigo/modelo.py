@@ -38,10 +38,19 @@ def diseno(locales, visitantes, equipos):
     return filas
 
 
-def ajustar(partidos, equipos, penalizacion):
-    """Máxima verosimilitud penalizada. Devuelve los parámetros y su covarianza aproximada."""
+def ajustar(partidos, equipos, penalizacion, objetivo=None):
+    """Máxima verosimilitud penalizada. Devuelve los parámetros y su covarianza aproximada.
+
+    objetivo: si se indica, array (n_partidos × 2) con lo que se ajusta en lugar
+    de los goles (por ejemplo, una mezcla de goles y xG). La función de Poisson
+    admite valores no enteros como cuasi-verosimilitud: los parámetros se
+    estiman igual y el término que depende solo de y no cambia el óptimo.
+    """
     X = diseno(partidos.local, partidos.visitante, equipos)
-    y = np.column_stack([partidos.goles_local, partidos.goles_visitante]).ravel()
+    if objetivo is None:
+        y = np.column_stack([partidos.goles_local, partidos.goles_visitante]).ravel()
+    else:
+        y = np.asarray(objetivo, dtype=float).ravel()
     n = len(equipos)
     penal = np.r_[0.0, 0.0, np.full(2 * n, penalizacion)]   # base y casa no se penalizan
 

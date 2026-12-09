@@ -11,4 +11,7 @@ def nota_corte_grupo(jornada_grupo, fecha_grupo, jornada_zaragoza, fecha_zaragoz
         return f"Datos del grupo y del Zaragoza actualizados hasta la jornada {jornada_grupo} ({_fecha(fecha_grupo)})."
     if jornada_zaragoza > jornada_grupo:
         return f"Datos comparativos del {grupo}. El {zaragoza}; esa jornada todavía no está incluida en la comparación."
+    if jornada_grupo == jornada_zaragoza:
+        # Misma jornada: solo cambia el día del último partido de cada vista.
+        return f"Datos comparativos del {grupo}. El {zaragoza}."
     return f"Datos comparativos del {grupo}. El {zaragoza}; los cortes de ambas vistas son distintos."

@@ -4,7 +4,7 @@ Qué es cada tabla del proyecto y qué significa cada columna. Este archivo lo g
 
 ## partidos
 
-Un partido oficial por fila (liga y copa) con el resultado final y al descanso. Archivo: `datos/entrada/partidos.csv` (14 filas).
+Un partido oficial por fila (liga y copa) con el resultado final y al descanso. Archivo: `datos/entrada/partidos.csv` (17 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Un partido oficial por fila (liga y copa) con el resultado final y al descanso. 
 
 ## goles
 
-Un gol por fila, a favor o en contra, con minuto, goleador y asistencia. Archivo: `datos/entrada/goles.csv` (43 filas).
+Un gol por fila, a favor o en contra, con minuto, goleador y asistencia. Archivo: `datos/entrada/goles.csv` (51 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Un gol por fila, a favor o en contra, con minuto, goleador y asistencia. Archivo
 
 ## alineaciones
 
-Once inicial del Zaragoza en cada partido: un titular por fila. Archivo: `datos/entrada/alineaciones.csv` (154 filas).
+Once inicial del Zaragoza en cada partido: un titular por fila. Archivo: `datos/entrada/alineaciones.csv` (187 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Once inicial del Zaragoza en cada partido: un titular por fila. Archivo: `datos/
 
 ## cambios
 
-Sustituciones del Zaragoza: quién entra, quién sale y en qué minuto. Archivo: `datos/entrada/cambios.csv` (70 filas).
+Sustituciones del Zaragoza: quién entra, quién sale y en qué minuto. Archivo: `datos/entrada/cambios.csv` (85 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Sustituciones del Zaragoza: quién entra, quién sale y en qué minuto. Archivo:
 
 ## tarjetas
 
-Tarjetas que ven los jugadores del Zaragoza. Archivo: `datos/entrada/tarjetas.csv` (41 filas).
+Tarjetas que ven los jugadores del Zaragoza. Archivo: `datos/entrada/tarjetas.csv` (46 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Tarjetas que ven los jugadores del Zaragoza. Archivo: `datos/entrada/tarjetas.cs
 
 ## tiros
 
-Tiros y posesión de cada partido, con una nota cuando el desglose no cuadra. Archivo: `datos/entrada/tiros.csv` (12 filas).
+Tiros y posesión de cada partido, con una nota cuando el desglose no cuadra. Archivo: `datos/entrada/tiros.csv` (13 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Tiros y posesión de cada partido, con una nota cuando el desglose no cuadra. Ar
 
 ## estadisticas
 
-Otras estadísticas de partido de fuentes públicas, en formato largo (una métrica por fila). Archivo: `datos/entrada/estadisticas.csv` (174 filas).
+Otras estadísticas de partido de fuentes públicas, en formato largo (una métrica por fila). Archivo: `datos/entrada/estadisticas.csv` (178 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -102,9 +102,22 @@ Otras estadísticas de partido de fuentes públicas, en formato largo (una métr
 | `calidad` | «ok» si lo he podido contrastar; otro valor si hay dudas. | Texto | ok |
 | `fuente_url` | Página de la que saqué el dato. | Texto | https://www.besoccer.com/match/real-zaragoza/antequera/20… |
 
+## flashscore
+
+Estadísticas de FlashScore de cada partido de liga del Zaragoza (J1-J14), xG incluido, en formato largo (una métrica por fila). Descarga de FutPythonTrader; es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (480 filas).
+
+| Columna | Qué es | Tipo | Ejemplo |
+|---|---|---|---|
+| `partido_id` | Partido (ver tabla partidos). | Número entero | 1 |
+| `evento_flashscore` | Identificador del partido en FlashScore. | Texto | KhraXPz0 |
+| `metrica` | Métrica, con los mismos nombres que en sofascore.csv. Las que acaban en _ok son aciertos y las que acaban en _total, intentos; duelos_ganados_pct se calcula con los duelos ganados por cada equipo. | Texto | xg |
+| `zaragoza` | Valor del Zaragoza. | Número decimal | 2.36 |
+| `valor_rival` | Valor del rival. | Número decimal | 1.13 |
+| `fuente_url` | Ficha del partido en FlashScore. | Texto | https://www.flashscore.com/match/KhraXPz0/ |
+
 ## sofascore
 
-Estadísticas de Sofascore de cada partido, xG incluido, en formato largo (una métrica por fila). Archivo: `datos/entrada/sofascore.csv` (303 filas).
+Estadísticas de Sofascore de cada partido (J1-J8), xG incluido, en formato largo (una métrica por fila). Se conserva como archivo; las fichas usan flashscore.csv desde el 30/11/2026. Archivo: `datos/entrada/sofascore.csv` (303 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -117,22 +130,22 @@ Estadísticas de Sofascore de cada partido, xG incluido, en formato largo (una m
 
 ## grupo2_partidos
 
-Todos los partidos del grupo 2 con estadísticas de Sofascore. Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. Archivo: `datos/entrada/grupo2_partidos.csv` (160 filas).
+Todos los partidos del grupo 2 con estadísticas de FlashScore (descarga de FutPythonTrader). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (280 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
 | `jornada` | Jornada de liga. | Número entero | 1 |
-| `evento_sofascore` | Identificador del partido en Sofascore. | Número entero | 16599360 |
+| `evento_sofascore` | Identificador del partido en Sofascore; vacío con los datos de FlashScore (el enlace está en fuente_url). | Número decimal |  |
 | `fecha` | Fecha del partido (AAAA-MM-DD). | Texto | 2026-08-29 |
 | `equipo` | Equipo al que se refiere la fila (mismo nombre que en la clasificación). | Texto | Algeciras |
 | `rival` | Rival en ese partido. | Texto | Cartagena |
-| `sede` | Local o Visitante. | Texto | Casa |
+| `sede` | Casa o Fuera. | Texto | Casa |
 | `goles_favor` | Goles del equipo. | Número entero | 1 |
 | `goles_contra` | Goles del rival. | Número entero | 3 |
-| `xg` | Goles esperados (xG) según Sofascore. Vacío si Sofascore no lo da. | Número decimal | 1.36 |
-| `xg_rival` | Lo mismo, del rival. | Número decimal | 1.48 |
-| `fuente_xg` | URL específica del xG; puede diferir de la fuente del resto de estadísticas. | Texto | https://www.sofascore.com/api/v1/event/16599360/statistics |
-| `nota_xg` | Limitación del proveedor o modelo de los xG complementarios. | Texto | Fuente complementaria; proveedor/modelo de xG no confirma… |
+| `xg` | Goles esperados (xG) según FlashScore. Vacío si la fuente no lo da. | Número decimal | 1.91 |
+| `xg_rival` | Lo mismo, del rival. | Número decimal | 1.37 |
+| `fuente_xg` | URL específica del xG; puede diferir de la fuente del resto de estadísticas. | Texto | https://www.flashscore.com/match/GdZwuHx9/ |
+| `nota_xg` | Limitación del proveedor o modelo de los xG complementarios. | Número decimal |  |
 | `ocasiones_claras` | Ocasiones claras (big chances). | Número entero | 7 |
 | `ocasiones_claras_rival` | Lo mismo, del rival. | Número entero | 2 |
 | `tiros` | Tiros totales. | Número entero | 21 |
@@ -155,19 +168,19 @@ Todos los partidos del grupo 2 con estadísticas de Sofascore. Una fila por equi
 | `amarillas_rival` | Lo mismo, del rival. | Número entero | 3 |
 | `rojas` | Tarjetas rojas. | Número entero | 0 |
 | `rojas_rival` | Lo mismo, del rival. | Número entero | 1 |
-| `duelos_ganados_pct` | Duelos ganados, en %. | Número entero | 57 |
+| `duelos_ganados_pct` | Duelos ganados, en % (con FlashScore, calculado a partir de los duelos ganados por cada equipo). | Número entero | 57 |
 | `duelos_ganados_pct_rival` | Lo mismo, del rival. | Número entero | 43 |
-| `entradas_ultimo_tercio` | Entradas al último tercio del campo. | Número entero | 74 |
-| `entradas_ultimo_tercio_rival` | Lo mismo, del rival. | Número entero | 54 |
-| `recuperaciones` | Recuperaciones de balón. | Número entero | 36 |
-| `recuperaciones_rival` | Lo mismo, del rival. | Número entero | 38 |
+| `entradas_ultimo_tercio` | Entradas al último tercio del campo. | Número decimal |  |
+| `entradas_ultimo_tercio_rival` | Lo mismo, del rival. | Número decimal |  |
+| `recuperaciones` | Recuperaciones de balón. | Número decimal |  |
+| `recuperaciones_rival` | Lo mismo, del rival. | Número decimal |  |
 | `paradas` | Paradas del portero. | Número entero | 1 |
 | `paradas_rival` | Lo mismo, del rival. | Número entero | 6 |
-| `fuente_url` | Dirección de la API de Sofascore de la que copié el dato. | Texto | https://www.sofascore.com/api/v1/event/16599360/statistics |
+| `fuente_url` | Ficha del partido en la fuente de las estadísticas (FlashScore). | Texto | https://www.flashscore.com/match/GdZwuHx9/ |
 
 ## clasificacion
 
-Clasificación del grupo 2 después de cada jornada apuntada. Archivo: `datos/entrada/clasificacion.csv` (160 filas).
+Clasificación del grupo 2 después de cada jornada apuntada. Archivo: `datos/entrada/clasificacion.csv` (200 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -189,16 +202,16 @@ Próximos partidos del calendario. Archivo: `datos/entrada/proximos.csv` (1 fila
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
-| `jornada` | Jornada. | Número entero | 14 |
+| `jornada` | Jornada. | Número entero | 16 |
 | `competicion` | Competición. | Texto | Primera Federación |
-| `fecha` | Fecha prevista (puede cambiar). | Texto | 2026-11-28 |
+| `fecha` | Fecha prevista (puede cambiar). | Texto | 2026-12-12 |
 | `sede` | «Casa» o «Fuera». | Texto | Fuera |
-| `rival` | Rival. | Texto | Alcorcón |
-| `fuente_url` | Página de la que saqué el dato. | Texto | https://www.fotmob.com/es/matches/real-zaragoza-vs-alcorc… |
+| `rival` | Rival. | Texto | Real Madrid Castilla |
+| `fuente_url` | Página de la que saqué el dato. | Número decimal |  |
 
 ## partidos_rivales
 
-Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/entrada/partidos_rivales.csv` (70 filas).
+Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/entrada/partidos_rivales.csv` (99 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -213,7 +226,7 @@ Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/en
 
 ## incidencias
 
-Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (131 filas).
+Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (160 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -276,18 +289,18 @@ Tabla calculada: minutos y participación en goles de cada jugador en liga. Arch
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
 | `jugador` | Jugador. | Texto | Westerveld |
-| `partidos` | Partidos jugados. | Número entero | 12 |
-| `titularidades` | Partidos como titular. | Número entero | 12 |
-| `minutos` | Minutos jugados, sin contar el descuento. | Número entero | 1080 |
+| `partidos` | Partidos jugados. | Número entero | 14 |
+| `titularidades` | Partidos como titular. | Número entero | 14 |
+| `minutos` | Minutos jugados, sin contar el descuento. | Número entero | 1260 |
 | `goles` | Goles. | Número entero | 0 |
 | `asistencias` | Asistencias (solo las que constan). | Número entero | 0 |
 | `participaciones_con_minutos` | Goles + asistencias. | Número entero | 0 |
 | `participaciones_por_90` | Goles + asistencias por cada 90 minutos jugados. | Número decimal | 0.0 |
-| `minutos_por_participacion` | Minutos que tarda de media en participar en un gol. Vacío si no ha participado en ninguno. | Número entero | 347 |
+| `minutos_por_participacion` | Minutos que tarda de media en participar en un gol. Vacío si no ha participado en ninguno. | Número entero | 305 |
 
 ## minutos_partido
 
-Tabla calculada: minutos de cada jugador en cada partido de liga. Archivo: `datos/salida/minutos_partido.csv` (208 filas).
+Tabla calculada: minutos de cada jugador en cada partido de liga. Archivo: `datos/salida/minutos_partido.csv` (240 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|

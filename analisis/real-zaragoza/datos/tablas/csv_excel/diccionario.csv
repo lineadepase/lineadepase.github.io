@@ -50,6 +50,12 @@ estadisticas;zaragoza;Valor del Zaragoza.;Número entero;67
 estadisticas;valor_rival;Valor del rival.;Número entero;33
 estadisticas;calidad;"«ok» si lo he podido contrastar; otro valor si hay dudas.";Texto;ok
 estadisticas;fuente_url;Página de la que saqué el dato.;Texto;https://www.besoccer.com/match/real-zaragoza/antequera/20…
+flashscore;partido_id;Partido (ver tabla partidos).;Número entero;1
+flashscore;evento_flashscore;Identificador del partido en FlashScore.;Texto;KhraXPz0
+flashscore;metrica;"Métrica, con los mismos nombres que en sofascore.csv. Las que acaban en _ok son aciertos y las que acaban en _total, intentos; duelos_ganados_pct se calcula con los duelos ganados por cada equipo.";Texto;xg
+flashscore;zaragoza;Valor del Zaragoza.;Número decimal;2.36
+flashscore;valor_rival;Valor del rival.;Número decimal;1.13
+flashscore;fuente_url;Ficha del partido en FlashScore.;Texto;https://www.flashscore.com/match/KhraXPz0/
 sofascore;partido_id;Partido (ver tabla partidos).;Número entero;1
 sofascore;evento_sofascore;Identificador del partido en Sofascore.;Número entero;16599367
 sofascore;metrica;Métrica. Las que acaban en _ok son aciertos y las que acaban en _total, intentos.;Texto;posesion_pct
@@ -57,17 +63,17 @@ sofascore;zaragoza;Valor del Zaragoza.;Número decimal;74.0
 sofascore;valor_rival;Valor del rival.;Número decimal;26.0
 sofascore;fuente_url;Dirección de la API de Sofascore de la que copié el dato.;Texto;https://www.sofascore.com/api/v1/event/16599367/statistics
 grupo2_partidos;jornada;Jornada de liga.;Número entero;1
-grupo2_partidos;evento_sofascore;Identificador del partido en Sofascore.;Número entero;16599360
+grupo2_partidos;evento_sofascore;"Identificador del partido en Sofascore; vacío con los datos de FlashScore (el enlace está en fuente_url).";Número decimal;
 grupo2_partidos;fecha;Fecha del partido (AAAA-MM-DD).;Texto;2026-08-29
 grupo2_partidos;equipo;Equipo al que se refiere la fila (mismo nombre que en la clasificación).;Texto;Algeciras
 grupo2_partidos;rival;Rival en ese partido.;Texto;Cartagena
-grupo2_partidos;sede;Local o Visitante.;Texto;Casa
+grupo2_partidos;sede;Casa o Fuera.;Texto;Casa
 grupo2_partidos;goles_favor;Goles del equipo.;Número entero;1
 grupo2_partidos;goles_contra;Goles del rival.;Número entero;3
-grupo2_partidos;xg;Goles esperados (xG) según Sofascore. Vacío si Sofascore no lo da.;Número decimal;1.36
-grupo2_partidos;xg_rival;Lo mismo, del rival.;Número decimal;1.48
-grupo2_partidos;fuente_xg;"URL específica del xG; puede diferir de la fuente del resto de estadísticas.";Texto;https://www.sofascore.com/api/v1/event/16599360/statistics
-grupo2_partidos;nota_xg;Limitación del proveedor o modelo de los xG complementarios.;Texto;"Fuente complementaria; proveedor/modelo de xG no confirma…"
+grupo2_partidos;xg;Goles esperados (xG) según FlashScore. Vacío si la fuente no lo da.;Número decimal;1.91
+grupo2_partidos;xg_rival;Lo mismo, del rival.;Número decimal;1.37
+grupo2_partidos;fuente_xg;"URL específica del xG; puede diferir de la fuente del resto de estadísticas.";Texto;https://www.flashscore.com/match/GdZwuHx9/
+grupo2_partidos;nota_xg;Limitación del proveedor o modelo de los xG complementarios.;Número decimal;
 grupo2_partidos;ocasiones_claras;Ocasiones claras (big chances).;Número entero;7
 grupo2_partidos;ocasiones_claras_rival;Lo mismo, del rival.;Número entero;2
 grupo2_partidos;tiros;Tiros totales.;Número entero;21
@@ -90,15 +96,15 @@ grupo2_partidos;amarillas;Tarjetas amarillas.;Número entero;2
 grupo2_partidos;amarillas_rival;Lo mismo, del rival.;Número entero;3
 grupo2_partidos;rojas;Tarjetas rojas.;Número entero;0
 grupo2_partidos;rojas_rival;Lo mismo, del rival.;Número entero;1
-grupo2_partidos;duelos_ganados_pct;Duelos ganados, en %.;Número entero;57
+grupo2_partidos;duelos_ganados_pct;Duelos ganados, en % (con FlashScore, calculado a partir de los duelos ganados por cada equipo).;Número entero;57
 grupo2_partidos;duelos_ganados_pct_rival;Lo mismo, del rival.;Número entero;43
-grupo2_partidos;entradas_ultimo_tercio;Entradas al último tercio del campo.;Número entero;74
-grupo2_partidos;entradas_ultimo_tercio_rival;Lo mismo, del rival.;Número entero;54
-grupo2_partidos;recuperaciones;Recuperaciones de balón.;Número entero;36
-grupo2_partidos;recuperaciones_rival;Lo mismo, del rival.;Número entero;38
+grupo2_partidos;entradas_ultimo_tercio;Entradas al último tercio del campo.;Número decimal;
+grupo2_partidos;entradas_ultimo_tercio_rival;Lo mismo, del rival.;Número decimal;
+grupo2_partidos;recuperaciones;Recuperaciones de balón.;Número decimal;
+grupo2_partidos;recuperaciones_rival;Lo mismo, del rival.;Número decimal;
 grupo2_partidos;paradas;Paradas del portero.;Número entero;1
 grupo2_partidos;paradas_rival;Lo mismo, del rival.;Número entero;6
-grupo2_partidos;fuente_url;Dirección de la API de Sofascore de la que copié el dato.;Texto;https://www.sofascore.com/api/v1/event/16599360/statistics
+grupo2_partidos;fuente_url;Ficha del partido en la fuente de las estadísticas (FlashScore).;Texto;https://www.flashscore.com/match/GdZwuHx9/
 clasificacion;tras_jornada;Jornada después de la cual se toma la clasificación.;Número entero;6
 clasificacion;posicion;Puesto en la tabla.;Número entero;1
 clasificacion;equipo;Equipo.;Texto;Real Zaragoza
@@ -110,12 +116,12 @@ clasificacion;gf;Goles a favor.;Número entero;12
 clasificacion;gc;Goles en contra.;Número entero;6
 clasificacion;puntos;Puntos.;Número entero;15
 clasificacion;fuente_url;Página de la que saqué el dato.;Texto;https://www.fotmob.com/es-419/teams/8394/overview
-proximos;jornada;Jornada.;Número entero;14
+proximos;jornada;Jornada.;Número entero;16
 proximos;competicion;Competición.;Texto;Primera Federación
-proximos;fecha;Fecha prevista (puede cambiar).;Texto;2026-11-28
+proximos;fecha;Fecha prevista (puede cambiar).;Texto;2026-12-12
 proximos;sede;«Casa» o «Fuera».;Texto;Fuera
-proximos;rival;Rival.;Texto;Alcorcón
-proximos;fuente_url;Página de la que saqué el dato.;Texto;https://www.fotmob.com/es/matches/real-zaragoza-vs-alcorc…
+proximos;rival;Rival.;Texto;Real Madrid Castilla
+proximos;fuente_url;Página de la que saqué el dato.;Número decimal;
 partidos_rivales;equipo;Equipo del que son los resultados.;Texto;Real Murcia
 partidos_rivales;jornada;Jornada.;Número entero;1
 partidos_rivales;fecha;Fecha.;Texto;2026-08-29
@@ -162,14 +168,14 @@ resumenes_youtube;titulo;Título del vídeo.;Texto;Resumen #PrimeraFederación |
 resumenes_youtube;duracion;Duración (minutos:segundos).;Texto;4:03
 resumenes_youtube;url;Enlace al vídeo.;Texto;https://www.youtube.com/watch?v=psvkPAyTRhk
 jugadores;jugador;Jugador.;Texto;Westerveld
-jugadores;partidos;Partidos jugados.;Número entero;12
-jugadores;titularidades;Partidos como titular.;Número entero;12
-jugadores;minutos;Minutos jugados, sin contar el descuento.;Número entero;1080
+jugadores;partidos;Partidos jugados.;Número entero;14
+jugadores;titularidades;Partidos como titular.;Número entero;14
+jugadores;minutos;Minutos jugados, sin contar el descuento.;Número entero;1260
 jugadores;goles;Goles.;Número entero;0
 jugadores;asistencias;Asistencias (solo las que constan).;Número entero;0
 jugadores;participaciones_con_minutos;Goles + asistencias.;Número entero;0
 jugadores;participaciones_por_90;Goles + asistencias por cada 90 minutos jugados.;Número decimal;0.0
-jugadores;minutos_por_participacion;Minutos que tarda de media en participar en un gol. Vacío si no ha participado en ninguno.;Número entero;347
+jugadores;minutos_por_participacion;Minutos que tarda de media en participar en un gol. Vacío si no ha participado en ninguno.;Número entero;305
 minutos_partido;partido_id;Partido (ver tabla partidos).;Número entero;1
 minutos_partido;jugador;Jugador.;Texto;Westerveld
 minutos_partido;rol;«Titular» o «Suplente».;Texto;Titular

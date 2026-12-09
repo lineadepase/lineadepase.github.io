@@ -65,7 +65,7 @@ def main():
         leccion = (f"Con {j} jornadas, la mejor opción es una penalización fuerte: el modelo con fuerzas de equipo "
                    "apenas predice mejor que uno en el que todos son iguales.")
     else:
-        leccion = f"Con {j} jornadas, los resultados ya separan a los equipos: la penalización elegida es {validacion['penalizacion']}."
+        leccion = f"Con {j} jornadas, los datos ya separan a los equipos: la penalización elegida es {validacion['penalizacion']}."
     carpeta = ESTUDIO / "publicaciones"
     carpeta.mkdir(parents=True, exist_ok=True)
 
@@ -117,7 +117,7 @@ Ilustración creada con IA.
 
     (carpeta / "linkedin.txt").write_text(f"""Con {j} jornadas jugadas, la clasificación dice menos de lo que parece. Línea de pase lo ha medido con una simulación Monte Carlo del grupo 2 de Primera Federación, programada en Python:
 
-· Modelo de Poisson con ataque, defensa y ventaja local (Maher, 1982), ajustado solo con los resultados de los partidos.
+· Modelo de Poisson con ataque, defensa y ventaja local (Maher, 1982), ajustado con {"el xG de FlashScore de cada partido" if validacion.get("peso_goles", 1.0) == 0 else "los resultados y el xG de cada partido" if validacion.get("peso_goles", 1.0) < 1 else "los resultados de los partidos"}; el peso de cada dato se elige con validación cruzada.
 · Penalización de las fuerzas hacia la media, elegida con validación cruzada dejando fuera una jornada cada vez. {leccion}
 · 10.000 temporadas, con incertidumbre en los parámetros y desempates según el reglamento de la RFEF (puntos y diferencia particular entre empatados, diferencia general, goles a favor).
 · Comprobación previa: los resultados tienen que reproducir la clasificación publicada, o el programa se detiene.

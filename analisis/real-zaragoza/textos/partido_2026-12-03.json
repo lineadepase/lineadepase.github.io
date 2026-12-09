@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-03",
+  "competicion": "Copa del Rey",
+  "fase": "Segunda eliminatoria",
+  "local": "Real Zaragoza",
+  "visitante": "Burgos CF",
+  "goles_local": 5,
+  "goles_visitante": 0,
+  "estadio": "Ibercaja Estadio",
+  "estado": "finalizado",
+  "goles": [
+    {"equipo": "local", "jugador": "Yussif Saidu", "minuto": "26"},
+    {"equipo": "local", "jugador": "Pau Sans", "minuto": "33"},
+    {"equipo": "local", "jugador": "Pau Sans", "minuto": "38"},
+    {"equipo": "local", "jugador": "Yussif Saidu", "minuto": "54"},
+    {"equipo": "local", "jugador": "Edu Espiau", "minuto": "75"}
+  ],
+  "fuentes": [
+    {"url": "https://www.realzaragoza.com/partidos/temporada-2026-2027-copa-del-rey-4-real-zaragoza-vs-burgos-cf-5246", "marcador": "5-0", "consultado": "2026-12-04"},
+    {"url": "https://www.aragondigital.es/articulo/real-zaragoza/que-vendaval/202612032307541026341.html", "marcador": "5-0", "consultado": "2026-12-04"},
+    {"url": "https://diarioaragones.com/el-real-zaragoza-arrolla-al-burgos-en-copa-del-rey-5-0/", "marcador": "5-0", "consultado": "2026-12-04"}
+  ]
+}

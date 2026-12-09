@@ -1,0 +1,267 @@
+{
+ "partido": "2026-12-03-real-zaragoza-burgos-cf",
+ "version_plantilla": "1.0",
+ "prueba": false,
+ "publicable": true,
+ "ok": true,
+ "motivos": [],
+ "archivos": {
+  "web": "/home/claude/lineadepase.github.io/analisis/real-zaragoza/datos/salida/resultado/resultado_web.png",
+  "web_webp": "/home/claude/lineadepase.github.io/analisis/real-zaragoza/datos/salida/resultado/resultado_web.webp",
+  "vertical": "/home/claude/lineadepase.github.io/analisis/real-zaragoza/datos/salida/resultado/resultado_1_portada.png",
+  "textos": "/home/claude/lineadepase.github.io/analisis/real-zaragoza/datos/salida/resultado/textos_2026-12-03-real-zaragoza-burgos-cf.json"
+ },
+ "generado": "2026-12-04T01:16+01:00",
+ "comprobaciones": [
+  {
+   "id": "datos-completos",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "partido-finalizado",
+   "ok": true,
+   "detalle": "estado «finalizado»"
+  },
+  {
+   "id": "fecha",
+   "ok": true,
+   "detalle": "2026-12-03"
+  },
+  {
+   "id": "marcador",
+   "ok": true,
+   "detalle": "5-0"
+  },
+  {
+   "id": "equipos-distintos",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "juega-el-zaragoza",
+   "ok": true,
+   "detalle": "Real Zaragoza - Burgos CF"
+  },
+  {
+   "id": "fase",
+   "ok": true,
+   "detalle": "Segunda eliminatoria"
+  },
+  {
+   "id": "resultado-contrastado",
+   "ok": true,
+   "detalle": "3 de 2 fuentes válidas"
+  },
+  {
+   "id": "goleadores-cuadran",
+   "ok": true,
+   "detalle": "goles anotados 5-0"
+  },
+  {
+   "id": "sin-duplicado",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "coincide-con-la-web",
+   "ok": true,
+   "detalle": "sin ficha de liga para esta fecha (copa o partido aún no incorporado)"
+  },
+  {
+   "id": "colores-local",
+   "ok": true,
+   "detalle": "textos/temas_ilustracion.json (camiseta blanca y pantalón azul)"
+  },
+  {
+   "id": "escudo-local",
+   "ok": true,
+   "detalle": "../../../assets/real-zaragoza-escudo.png"
+  },
+  {
+   "id": "colores-visitante",
+   "ok": true,
+   "detalle": "Primera equipación 2026/27 blanca con detalles negros (burgoscf.es, 24/06/2026); pantalón negro (futbolme)"
+  },
+  {
+   "id": "escudo-visitante",
+   "ok": true,
+   "detalle": "recursos/escudos/burgos-cf.png"
+  },
+  {
+   "id": "skyline-local",
+   "ok": true,
+   "detalle": "recursos/skylines/zaragoza.png"
+  },
+  {
+   "id": "monumentos-local",
+   "ok": true,
+   "detalle": "skyline de la ciudad"
+  },
+  {
+   "id": "skyline-visitante",
+   "ok": true,
+   "detalle": "recursos/skylines/burgos.png"
+  },
+  {
+   "id": "monumentos-visitante",
+   "ok": true,
+   "detalle": "skyline de la ciudad"
+  },
+  {
+   "id": "estadio",
+   "ok": true,
+   "detalle": "recursos/estadios/ibercaja-estadio.png"
+  },
+  {
+   "id": "encaje-estadio",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "contraste-skyline-real-zaragoza",
+   "ok": true,
+   "detalle": "13.8:1"
+  },
+  {
+   "id": "contraste-skyline-burgos-cf",
+   "ok": true,
+   "detalle": "18.9:1"
+  },
+  {
+   "id": "encaje-monumentos-arriba",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "web-tipografia",
+   "ok": true,
+   "detalle": "Big Shoulders Display cargada"
+  },
+  {
+   "id": "web-texto-nombre-local",
+   "ok": true,
+   "detalle": "cuerpo 64 (mínimo 36), ocupa 351 de 410"
+  },
+  {
+   "id": "web-texto-nombre-visitante",
+   "ok": true,
+   "detalle": "cuerpo 64 (mínimo 36), ocupa 249 de 410"
+  },
+  {
+   "id": "web-texto-estadio",
+   "ok": true,
+   "detalle": "cuerpo 32 (mínimo 22), ocupa 222 de 392"
+  },
+  {
+   "id": "web-texto-marcador",
+   "ok": true,
+   "detalle": "cuerpo 170 (mínimo 150), ocupa 237 de 238"
+  },
+  {
+   "id": "web-texto-franja",
+   "ok": true,
+   "detalle": "cuerpo 36 (mínimo 30), ocupa 792 de 800"
+  },
+  {
+   "id": "web-texto-firma",
+   "ok": true,
+   "detalle": "cuerpo 86 (mínimo 80), ocupa 439 de 440"
+  },
+  {
+   "id": "web-nada-cortado",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "web-simetria-escudos",
+   "ok": true,
+   "detalle": "centros reflejados"
+  },
+  {
+   "id": "web-marcador-despejado",
+   "ok": true,
+   "detalle": "marcador -119…117, escudos hasta -153 y desde 136"
+  },
+  {
+   "id": "web-contraste-marcador",
+   "ok": true,
+   "detalle": "13.8:1"
+  },
+  {
+   "id": "web-contraste-firma",
+   "ok": true,
+   "detalle": "12.8:1"
+  },
+  {
+   "id": "web-dimensiones",
+   "ok": true,
+   "detalle": "1920 × 1080"
+  },
+  {
+   "id": "vertical-tipografia",
+   "ok": true,
+   "detalle": "Big Shoulders Display cargada"
+  },
+  {
+   "id": "vertical-texto-nombre-local",
+   "ok": true,
+   "detalle": "cuerpo 64 (mínimo 36), ocupa 351 de 410"
+  },
+  {
+   "id": "vertical-texto-nombre-visitante",
+   "ok": true,
+   "detalle": "cuerpo 64 (mínimo 36), ocupa 249 de 410"
+  },
+  {
+   "id": "vertical-texto-estadio",
+   "ok": true,
+   "detalle": "cuerpo 32 (mínimo 22), ocupa 222 de 392"
+  },
+  {
+   "id": "vertical-texto-marcador",
+   "ok": true,
+   "detalle": "cuerpo 170 (mínimo 150), ocupa 237 de 238"
+  },
+  {
+   "id": "vertical-texto-franja",
+   "ok": true,
+   "detalle": "cuerpo 36 (mínimo 30), ocupa 792 de 800"
+  },
+  {
+   "id": "vertical-texto-firma",
+   "ok": true,
+   "detalle": "cuerpo 86 (mínimo 80), ocupa 439 de 440"
+  },
+  {
+   "id": "vertical-nada-cortado",
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "vertical-simetria-escudos",
+   "ok": true,
+   "detalle": "centros reflejados"
+  },
+  {
+   "id": "vertical-marcador-despejado",
+   "ok": true,
+   "detalle": "marcador -119…117, escudos hasta -153 y desde 136"
+  },
+  {
+   "id": "vertical-contraste-marcador",
+   "ok": true,
+   "detalle": "13.8:1"
+  },
+  {
+   "id": "vertical-contraste-firma",
+   "ok": true,
+   "detalle": "12.8:1"
+  },
+  {
+   "id": "vertical-dimensiones",
+   "ok": true,
+   "detalle": "1080 × 1350"
+  }
+ ]
+}

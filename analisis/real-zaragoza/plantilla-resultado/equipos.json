@@ -1,0 +1,437 @@
+{
+  "_doc": "Registro único de equipos y estadios. Un recurso solo se usa si tiene archivo, sha256, fuente, licencia o permiso de uso, fecha de consulta y «verificado»: true tras mirarlo. Si falta algo, la imagen no se genera para publicar. Los escudos nunca se generan ni se retocan con IA. Si un equipo tiene «skyline» verificado, la plantilla usa esa silueta completa sobre su nombre, tal cual, en lugar de los monumentos.",
+  "equipos": {
+    "real-zaragoza": {
+      "nombre": "Real Zaragoza",
+      "alias": [
+        "Zaragoza"
+      ],
+      "ciudad": "Zaragoza",
+      "estadio": "ibercaja-estadio",
+      "colores": {
+        "principal": "#ffffff",
+        "secundario": "#1d4f9e",
+        "verificado": true,
+        "fuente": "textos/temas_ilustracion.json (camiseta blanca y pantalón azul)"
+      },
+      "escudo": {
+        "archivo": "../../../assets/real-zaragoza-escudo.png",
+        "sha256": "ca3b620d3de34e25dd40cb79ced769e96a8b38868404677de548e94f4445ebf0",
+        "fuente": "https://statics-maker.llt-services.com/zar/images/2023/03/07/xsmall/30654b76-084f-4feb-81f0-c7b9c8149f75.png",
+        "licencia": "Marca de su titular; uso identificativo del equipo (assets/real-zaragoza-escudo-origen.txt)",
+        "consultado": "2026-10-14",
+        "verificado": true
+      },
+      "monumentos": [
+        {
+          "id": "basilica-del-pilar",
+          "nombre": "Basílica del Pilar",
+          "archivo": "recursos/monumentos/basilica-del-pilar.png",
+          "sha256": "39aec9eb24d6920b021ee770ae39f56fd5285aa3a7a567f5715ede8461c57545",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Basilica_del_Pilar_(Zaragoza,_Aragon).jpg",
+          "licencia": "CC BY-SA 3.0, Willtron (silueta derivada; se comparte con la misma licencia)",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Silueta extraída del cielo de la foto con codigo/ilustraciones_plantilla/silueta.py y comparada con ella."
+        },
+        {
+          "id": "puente-de-piedra",
+          "nombre": "Puente de Piedra",
+          "archivo": "recursos/monumentos/puente-de-piedra.png",
+          "sha256": "c10fd2c6302173c147a73e7de4c2461c13dd4ed6c11b0ecc681329082c357303",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Puente_de_Piedra_Zaragoza_05.jpg",
+          "licencia": "CC BY-SA 4.0, Ajzh2074 (dibujo derivado; se comparte con la misma licencia)",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/puente.py): cinco vanos, tablero y farolas."
+        },
+        {
+          "id": "aljaferia",
+          "nombre": "Palacio de la Aljafería",
+          "archivo": "recursos/monumentos/aljaferia.png",
+          "sha256": "f9dd8b2ab664cb9e6753bb3d56f4bf78bcdd80c405a840a294540039f8950081",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Zaragoza-Aljaferia-exterior-1.JPG",
+          "licencia": "CC BY-SA 3.0, Misburg3014 (silueta derivada; se comparte con la misma licencia)",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Silueta extraída del cielo de la foto con codigo/ilustraciones_plantilla/silueta.py: fachada con torreones almenados."
+        }
+      ],
+      "skyline": {
+        "nombre": "Skyline de Zaragoza",
+        "archivo": "recursos/skylines/zaragoza.png",
+        "sha256": "b4c0e900a797da37339d8497f429ac098699932e3fb48ed819817a19ef2fe970",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
+    },
+    "ad-alcorcon": {
+      "nombre": "AD Alcorcón",
+      "alias": [
+        "Alcorcón",
+        "A.D. Alcorcón",
+        "Agrupación Deportiva Alcorcón"
+      ],
+      "ciudad": "Alcorcón",
+      "estadio": "santo-domingo",
+      "colores": {
+        "principal": "#ffd200",
+        "secundario": "#0d1b3f",
+        "verificado": true,
+        "fuente": "textos/temas_ilustracion.json (amarillo)"
+      },
+      "escudo": {
+        "archivo": "recursos/escudos/ad-alcorcon.png",
+        "sha256": "82a428363e63586add16038359b69e2314153ea976cbed89b8561206fc7c05c6",
+        "fuente": "https://www.adalcorcon.com/escudo-alcorcon.png (web oficial del club)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
+      },
+      "monumentos": [
+        {
+          "id": "castillos-san-jose-de-valderas",
+          "nombre": "Castillos de San José de Valderas",
+          "archivo": null,
+          "verificado": false,
+          "nota": "Pendiente: referencia fotográfica con autor y licencia"
+        },
+        {
+          "id": "santa-maria-la-blanca",
+          "nombre": "Iglesia de Santa María la Blanca",
+          "archivo": null,
+          "verificado": false,
+          "nota": "Pendiente: referencia fotográfica con autor y licencia"
+        }
+      ],
+      "skyline": {
+        "nombre": "Skyline de Alcorcón",
+        "archivo": "recursos/skylines/alcorcon.png",
+        "sha256": "77740ef230d03a9f292c09c59aec2903bbec0ac50b877dcda8f46ca371137d56",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
+    },
+    "burgos-cf": {
+      "nombre": "Burgos CF",
+      "alias": [
+        "Burgos"
+      ],
+      "ciudad": "Burgos",
+      "estadio": "el-plantio",
+      "colores": {
+        "principal": "#ffffff",
+        "secundario": "#111111",
+        "verificado": true,
+        "fuente": "Primera equipación 2026/27 blanca con detalles negros (burgoscf.es, 24/06/2026); pantalón negro (futbolme)"
+      },
+      "escudo": {
+        "archivo": "recursos/escudos/burgos-cf.png",
+        "sha256": "dcc6ca5f9331dc0d424965ef7ed08466ed58d219068ccb815c08a392eebda20e",
+        "fuente": "https://statics-maker.llt-services.com/bur/images/2022/11/17/xlarge/52aae538ab986887ff70311a2e762ca0.png (imagen de burgoscf.es)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
+      },
+      "monumentos": [
+        {
+          "id": "catedral-de-burgos",
+          "nombre": "Catedral de Burgos",
+          "archivo": null,
+          "verificado": false
+        },
+        {
+          "id": "arco-de-santa-maria",
+          "nombre": "Arco de Santa María",
+          "archivo": null,
+          "verificado": false
+        }
+      ],
+      "skyline": {
+        "nombre": "Skyline de Burgos",
+        "archivo": "recursos/skylines/burgos.png",
+        "sha256": "7de3412f6fb345d7cb3260c95f7d3367411c68fcf4fcd2629bab1b5973ed53d8",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
+    },
+    "cda-aguilas": {
+      "nombre": "Águilas FC",
+      "alias": [
+        "CDA Águilas",
+        "CDA Águilas FC",
+        "Águilas",
+        "Águilas FC",
+        "Águilas Fútbol Club"
+      ],
+      "ciudad": "Águilas",
+      "estadio": "el-rubial",
+      "colores": {
+        "principal": "#005095",
+        "secundario": "#ffffff",
+        "verificado": true,
+        "fuente": "Escudo oficial (azul #005095) y equipación titular blanquiazul con pantalón azul (es.wikipedia.org/wiki/Águilas_FC)"
+      },
+      "escudo": {
+        "archivo": "recursos/escudos/aguilas-fc.png",
+        "sha256": "437f9dd790cfa5f0583105fb6ed735a93941de148dfe4634a110e06d97dff6d1",
+        "fuente": "https://www.aguilasfc.es/aguilasfc/assets/images/logo.svg (web oficial; se usa solo el escudo, sin el rótulo)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
+      },
+      "monumentos": [
+        {
+          "id": "castillo-san-juan-de-las-aguilas",
+          "nombre": "Castillo de San Juan de las Águilas",
+          "archivo": null,
+          "verificado": false
+        },
+        {
+          "id": "embarcadero-del-hornillo",
+          "nombre": "Embarcadero del Hornillo",
+          "archivo": null,
+          "verificado": false
+        }
+      ],
+      "skyline": {
+        "nombre": "Skyline de Águilas",
+        "archivo": "recursos/skylines/aguilas.png",
+        "sha256": "d8c6cc660b3ba37165a5aa07c7ce2076dd69a907abcc6673277dbfa55d03fa75",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
+    },
+    "rayo-majadahonda": {
+      "nombre": "Rayo Majadahonda",
+      "alias": [
+        "CF Rayo Majadahonda",
+        "C.F. Rayo Majadahonda",
+        "Majadahonda",
+        "CF Rayo"
+      ],
+      "ciudad": "Majadahonda",
+      "estadio": "cerro-del-espino",
+      "colores": {
+        "principal": "#cc2a30",
+        "secundario": "#094780",
+        "verificado": true,
+        "fuente": "Escudo oficial (rojo #cc2a30 y azul #094780) y equipación titular blanca con franja roja y pantalón azul (es.wikipedia.org/wiki/Club_de_Fútbol_Rayo_Majadahonda, sección Uniforme)"
+      },
+      "escudo": {
+        "archivo": "recursos/escudos/rayo-majadahonda.png",
+        "sha256": "9c120cd67034b4d007c0b53325874e1c634cbb69d3abe9e861216a049d58794f",
+        "fuente": "https://static.wixstatic.com/media/6f7cc2_05da2d738c3540778388d6f46ad8c64c~mv2.png (web oficial rayomajadahonda.com, «LOGO_OFICIAL_RAYO_MAJADAHONDA_COLOR_PANTONE», 15/12/2025)",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "consultado": "2026-11-29",
+        "verificado": true
+      },
+      "monumentos": [
+        {
+          "id": "ayuntamiento-majadahonda",
+          "nombre": "Ayuntamiento de Majadahonda",
+          "archivo": "recursos/monumentos/ayuntamiento-majadahonda.png",
+          "sha256": "c389b1b945d1f5ee88a92d4efe43496da49c76c632a8512d3d6e2c1e113245ec",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Majadahonda.jpg",
+          "licencia": "CC BY 3.0 es, Dirección General de Turismo, Comunidad de Madrid",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Dibujado por código con las medidas de la foto (codigo/ilustraciones_plantilla/ayto.py): remate con veleta, tejado y soportales."
+        },
+        {
+          "id": "santa-catalina-martir",
+          "nombre": "Iglesia de Santa Catalina Mártir",
+          "archivo": "recursos/monumentos/santa-catalina-martir.png",
+          "sha256": "2f11437b20f200ce2deb3099c6546de22a2108aa299e5156641950bdbd5eecb4",
+          "fuente": "https://commons.wikimedia.org/wiki/File:Majadahonda_-_Iglesia_de_Santa_Catalina_M%C3%A1rtir_01.jpg",
+          "licencia": "CC0, Zarateman",
+          "consultado": "2026-11-29",
+          "verificado": true,
+          "tintar": true,
+          "nota": "Silueta extraída del cielo de la foto: cuerpo octogonal con linterna y campanario."
+        }
+      ],
+      "skyline": {
+        "nombre": "Skyline de Majadahonda",
+        "archivo": "recursos/skylines/majadahonda.png",
+        "sha256": "1a73de128b89e126eabdf77fb00496399f17a27f45612c471a49a50da117982b",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual: no se recompone ni se redibuja. Si existe, sustituye a los monumentos sueltos."
+      }
+    },
+    "real-madrid-castilla": {
+      "nombre": "Real Madrid Castilla",
+      "alias": [
+        "Castilla",
+        "Real Madrid B",
+        "RM Castilla"
+      ],
+      "ciudad": "Madrid",
+      "estadio": "alfredo-di-stefano",
+      "colores": {
+        "principal": "#ffffff",
+        "secundario": "#2b3a67",
+        "verificado": true,
+        "fuente": "Equipación blanca del Real Madrid Castilla; azul del escudo (#2b3a67) como secundario"
+      },
+      "escudo": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 29/11/2026",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "archivo": "recursos/escudos/real-madrid-castilla.png",
+        "sha256": "34297c6cf1776bfb16fdb416a06eee870e8bfd273c9e2c61c7f379c3b3420862",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "nota": "Escudo del Real Madrid, que también usa el Castilla; fondo blanco quitado."
+      },
+      "monumentos": [],
+      "skyline": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 29/11/2026",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "nombre": "Skyline de Madrid",
+        "archivo": "recursos/skylines/madrid.png",
+        "sha256": "82be1f674496803af5fef7aa0f9c9af964de316f7a05bd4844cfa6d885a27c01",
+        "licencia": "Uso propio de Línea de pase",
+        "tintar": true
+      }
+    }
+  },
+  "estadios": {
+    "ibercaja-estadio": {
+      "nombre": "Ibercaja Estadio",
+      "alias": [],
+      "ilustracion": {
+        "archivo": "recursos/estadios/ibercaja-estadio.png",
+        "sha256": "2482d1b1b52ff883594b2ba4df4b77aa2f6019a25f7d3d4fb9fa154eb85ff4a0",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual. Sustituye al dibujo hecho a partir de la foto de Commons."
+      },
+      "coordenadas": {
+        "lat": 41.6488,
+        "lon": -0.8891,
+        "nota": "coordenadas aproximadas de Zaragoza; solo para la previsión del tiempo"
+      }
+    },
+    "santo-domingo": {
+      "nombre": "Estadio Santo Domingo",
+      "alias": [
+        "Estadio Municipal de Santo Domingo",
+        "Municipal de Santo Domingo",
+        "Santo Domingo"
+      ],
+      "ilustracion": {
+        "archivo": "recursos/estadios/santo-domingo.png",
+        "sha256": "57bad990813f749bc2149e9f2d0b528a1a7eacb00a63c18aef7c3e7d24f9d98f",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 29/11/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Se usa tal cual."
+      },
+      "coordenadas": {
+        "lat": 40.3456,
+        "lon": -3.8249,
+        "nota": "coordenadas aproximadas de Alcorcón; solo para la previsión del tiempo"
+      }
+    },
+    "cerro-del-espino": {
+      "nombre": "Estadio Cerro del Espino",
+      "alias": [
+        "Cerro del Espino"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente"
+      },
+      "coordenadas": {
+        "lat": 40.4729,
+        "lon": -3.872,
+        "nota": "coordenadas aproximadas de Majadahonda; solo para la previsión del tiempo"
+      }
+    },
+    "el-rubial": {
+      "nombre": "Estadio Centenario El Rubial",
+      "alias": [
+        "El Rubial"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: silueta"
+      },
+      "coordenadas": {
+        "lat": 37.4063,
+        "lon": -1.5829,
+        "nota": "coordenadas aproximadas de Águilas; solo para la previsión del tiempo"
+      }
+    },
+    "el-plantio": {
+      "nombre": "Estadio Municipal de El Plantío",
+      "alias": [
+        "El Plantío"
+      ],
+      "ilustracion": {
+        "archivo": null,
+        "verificado": false,
+        "nota": "Pendiente: silueta"
+      },
+      "coordenadas": {
+        "lat": 42.344,
+        "lon": -3.6969,
+        "nota": "coordenadas aproximadas de Burgos; solo para la previsión del tiempo"
+      }
+    },
+    "alfredo-di-stefano": {
+      "nombre": "Estadio Alfredo Di Stéfano",
+      "alias": [
+        "Alfredo Di Stéfano",
+        "Di Stéfano"
+      ],
+      "ilustracion": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 29/11/2026",
+        "consultado": "2026-11-29",
+        "verificado": true,
+        "archivo": "recursos/estadios/alfredo-di-stefano.png",
+        "sha256": "7d397c9de460ad39f3d15d64f3732378066734c3010f82f3bd652f565151e533",
+        "licencia": "Uso propio de Línea de pase",
+        "tintar": true,
+        "nota": "Vista aérea; la que Ángel indicó como más parecida."
+      },
+      "coordenadas": {
+        "lat": 40.481,
+        "lon": -3.617,
+        "nota": "coordenadas aproximadas de Valdebebas (Madrid); solo para la previsión del tiempo"
+      }
+    }
+  }
+}

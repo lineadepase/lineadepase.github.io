@@ -2,26 +2,31 @@
 Imágenes del resultado y análisis del último partido para redes y web.
 
 Lee las cifras de datos/salida y datos/entrada y los textos editoriales de
-textos/resultado_jornada.json (titular, destacados y fuentes). No usa escudos,
-logotipos, fotografías ni imágenes generadas con IA: todo se dibuja con HTML
-y CSS y se exporta con Chromium (Playwright).
+textos/resultado_jornada.json. La portada del carrusel y la imagen de la web salen
+de la plantilla oficial (plantilla_resultado.py, ../plantilla-resultado/ESPECIFICACION.md),
+que las bloquea si el resultado o los recursos no están verificados. Las otras cuatro
+imágenes son de datos, sin escudos, fotografías ni imágenes generadas con IA.
 
 Uso, desde la raíz del repositorio:
-    python analisis/real-zaragoza/codigo/resultado_redes.py
+    python analisis/real-zaragoza/codigo/resultado_redes.py [--salida CARPETA] [--sustituir]
 
 Escribe en datos/salida/resultado/:
-    resultado_1_portada.png      1080 × 1350
+    resultado_1_portada.png      1080 × 1350 (plantilla oficial, para Instagram)
     resultado_2_cronologia.png   1080 × 1350
     resultado_3_numeros.png      1080 × 1350
     resultado_4_contexto.png     1080 × 1350
     resultado_5_siguiente.png    1080 × 1350
-    resultado_web.png            1672 × 941 (y una copia .webp para la web)
+    resultado_web.png            1920 × 1080 (plantilla oficial: web, LinkedIn y Facebook; copia .webp)
     resultado.json               cifras y textos usados en las imágenes
+    partido.json                 datos que recibe la plantilla (sirve para --texto y --registrar)
+    control_<partido>.json       comprobaciones de la plantilla y motivo si queda bloqueada
+
+Termina con código 2 si la plantilla queda bloqueada: ese partido no se publica.
 """
 
 import json
 import os
-import re
+import sys
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -29,6 +34,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+import plantilla_resultado
 from cargar_datos import CARPETA_ENTRADA, CARPETA_SALIDA, CARPETA_TEXTOS, RAIZ_WEB
 
 ZARAGOZA = "Real Zaragoza"
@@ -160,29 +166,6 @@ body{width:WIDTHpx;height:HEIGHTpx;overflow:hidden;font-family:Archivo,sans-seri
 """
 
 
-def sin_corte(texto):
-    """Escapa el texto y evita que un marcador como 2-2 se parta en dos líneas."""
-    return re.sub(r"(\d+-\d+)", r'<span style="white-space:nowrap">\1</span>', escape(texto))
-
-
-def con_ilustracion(extra, t, clave):
-    """Si textos/resultado_jornada.json trae una ilustración (ruta desde la raíz del repositorio),
-    la usa de fondo con un velo oscuro para que el marcador y el titular se lean bien."""
-    ruta = t.get(clave)
-    if not ruta:
-        return extra
-    imagen = (RAIZ_WEB / ruta).resolve()
-    if not imagen.is_file():
-        raise SystemExit(f"No existe la ilustración {ruta}")
-    return extra + f"""
-body{{background:#0b1d13 url({imagen.as_uri()}) center/cover no-repeat}}
-.campo{{display:none}}
-.velo{{background:linear-gradient(180deg,rgba(7,22,14,.6) 0%,rgba(7,22,14,.08) 26%,rgba(7,22,14,.08) 50%,rgba(7,22,14,.88) 72%,rgba(7,22,14,.96) 100%)}}
-body{{filter:saturate(1.15)}}
-.goles,.equipo,.titular{{text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.5)}}
-"""
-
-
 def pagina(cuerpo, ancho=1080, alto=1350, extra=""):
     css = CSS.replace("FUENTES", FUENTES.as_uri()).replace("WIDTH", str(ancho)).replace("HEIGHT", str(alto))
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}{extra}</style></head>
@@ -193,91 +176,6 @@ def pie(fuentes):
     marca = '<span><strong>Línea de pase</strong><br>lineadepase.com</span>'
     credito = f'<span style="text-align:right;max-width:620px">{escape(fuentes)}</span>' if fuentes.strip() else ''
     return f'<div class="pie">{marca}{credito}</div>'
-
-
-def portada(d, t, cab):
-    goles = [e for e in d["eventos"] if e["tipo"] == "gol"]
-    def lista(equipo):
-        return "<br>".join(f"{escape(e['jugador'])} {e['minuto']}'" for e in goles if e["equipo"] == equipo) or "—"
-    extra = """
-.velo{background:radial-gradient(circle at 50% 36%,rgba(255,106,43,.28),rgba(255,106,43,0) 42%),linear-gradient(180deg,rgba(9,30,18,.45),rgba(9,30,18,.9))}
-.equipo{font-family:Big;font-weight:900;font-size:112px;text-transform:uppercase;line-height:.9}
-.equipo.der{text-align:right}
-.goles{font-family:Big;font-weight:900;font-size:330px;line-height:.78;display:flex;justify-content:center;align-items:center;gap:34px;margin:22px 0 16px;text-shadow:0 8px 40px rgba(0,0,0,.35)}
-.goles i{font-style:normal;color:var(--senal);font-size:200px}
-.autores{display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:26px;color:var(--suave);line-height:1.45;margin-top:26px}
-.autores div:last-child{text-align:right}
-.autores b{color:var(--cal);font-weight:700}
-.titular{margin-top:20px;font-size:84px}
-.sub{margin-top:18px;font-size:31px;line-height:1.35;color:var(--cal);max-width:900px}
-.lugar{margin-top:16px;margin-bottom:26px;font-size:26px;color:var(--claro);font-weight:600}
-"""
-    cuerpo = f"""<p class="etiqueta">{escape(cab)}</p>
-<div class="equipo" style="margin-top:38px">{escape(d['local'])}</div>
-<div class="goles">{d['gl']}<i>–</i>{d['gv']}</div>
-<div class="equipo der">{escape(d['visitante'])}</div>
-<div class="autores"><div><b>{escape(d['local'])}</b><br>{lista(d['local'])}</div><div><b>{escape(d['visitante'])}</b><br>{lista(d['visitante'])}</div></div>
-<div class="barra" style="margin-top:34px"></div>
-<h1 class="titulo titular">{sin_corte(t['titular'])}</h1>
-<p class="sub">{sin_corte(t['subtitulo'])}</p>
-<p class="lugar">{escape(fecha_larga(d['partido']['fecha']).capitalize())} · {escape(t['estadio'])}</p>
-{pie(t['fuentes'])}"""
-    extra = con_ilustracion(extra, t, "ilustracion")
-    return pagina(cuerpo, extra=extra)
-
-
-def dos_lineas(nombre):
-    """Parte el nombre del equipo en dos líneas para que local y visitante tengan la misma altura."""
-    partes = nombre.split(" ", 1)
-    return "<br>".join(escape(p) for p in partes)
-
-
-def cartel(d, t, cab, panoramica=False):
-    """Portada con la ilustración a la vista: el texto ocupa una franja (arriba en vertical,
-    a la izquierda en la web) y deja ver la escena del partido."""
-    clave = "ilustracion_web" if panoramica else "ilustracion"
-    imagen = (RAIZ_WEB / t[clave]).resolve()
-    if not imagen.is_file():
-        raise SystemExit(f"No existe la ilustración {t[clave]}")
-    if panoramica:
-        extra = f"""
-.lienzo{{padding:64px 84px}}
-body{{background:#0b1d13 url({imagen.as_uri()}) center/cover no-repeat}}
-.campo{{display:none}}
-.velo{{background:linear-gradient(90deg,rgba(7,22,14,.94) 0%,rgba(7,22,14,.82) 30%,rgba(7,22,14,0) 46%),linear-gradient(0deg,rgba(7,22,14,.85) 0%,rgba(7,22,14,0) 16%)}}
-.bloque{{width:600px;margin-top:40px}}
-.equipo{{font-family:Big;font-weight:900;font-size:78px;text-transform:uppercase;line-height:.95}}
-.goles{{font-family:Big;font-weight:900;font-size:190px;line-height:.85;margin:14px 0;white-space:nowrap}}
-.goles i{{font-style:normal;color:var(--senal);font-size:110px;margin:0 14px;vertical-align:middle}}
-.titular{{margin-top:34px;font-size:64px}}
-.lugar{{margin-top:16px;font-size:26px;color:var(--claro);font-weight:600}}
-.pie{{font-size:20px}}
-"""
-        cuerpo = f"""<p class="etiqueta">{escape(cab)}</p>
-<div class="bloque"><div class="equipo">{escape(d['local'])}</div>
-<div class="goles">{d['gl']}<i>–</i>{d['gv']}</div>
-<div class="equipo">{escape(d['visitante'])}</div>
-<h1 class="titulo titular">{sin_corte(t['titular'])}</h1>
-<p class="lugar">{escape(fecha_larga(d['partido']['fecha']).capitalize())} · {escape(t['estadio'])}</p></div>
-<div style="flex:1"></div>{pie(t['fuentes'])}"""
-        return pagina(cuerpo, 1672, 941, extra)
-    extra = f"""
-body{{background:#0b1d13 url({imagen.as_uri()}) center/cover no-repeat}}
-.campo{{display:none}}
-.velo{{background:linear-gradient(180deg,rgba(7,22,14,.95) 0%,rgba(7,22,14,.82) 19%,rgba(7,22,14,0) 30%,rgba(7,22,14,0) 86%,rgba(7,22,14,.9) 100%)}}
-.marcador{{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px}}
-.equipo{{font-family:Big;font-weight:900;font-size:66px;text-transform:uppercase;line-height:.95;width:330px}}
-.equipo.der{{text-align:right}}
-.goles{{font-family:Big;font-weight:900;font-size:150px;line-height:.85;white-space:nowrap}}
-.goles i{{font-style:normal;color:var(--senal);font-size:90px;margin:0 10px;vertical-align:middle}}
-.titular{{margin-top:40px;font-size:56px;text-align:center}}
-"""
-    cuerpo = f"""<p class="etiqueta" style="text-align:center">{escape(cab)}</p>
-<div class="marcador"><div class="equipo">{dos_lineas(d['local'])}</div><div class="goles">{d['gl']}<i>–</i>{d['gv']}</div>
-<div class="equipo der">{dos_lineas(d['visitante'])}</div></div>
-<h1 class="titulo titular">{sin_corte(t['titular'])}</h1>
-<div style="flex:1"></div>{pie(t['fuentes'])}"""
-    return pagina(cuerpo, extra=extra)
 
 
 def cronologia(d, t, cab):
@@ -377,35 +275,33 @@ def siguiente(d, t, cab, s):
     return pagina(cuerpo, extra=extra)
 
 
-def web(d, t, cab):
-    goles = [e for e in d["eventos"] if e["tipo"] == "gol"]
-    def lista(equipo):
-        return " · ".join(f"{escape(e['jugador'])} {e['minuto']}'" for e in goles if e["equipo"] == equipo) or "—"
-    extra = """
-.lienzo{padding:64px 84px}
-.velo{background:radial-gradient(circle at 50% 34%,rgba(255,106,43,.26),rgba(255,106,43,0) 40%),linear-gradient(180deg,rgba(9,30,18,.45),rgba(9,30,18,.9))}
-.fila{display:flex;align-items:center;justify-content:space-between;margin-top:46px}
-.equipo{font-family:Big;font-weight:900;font-size:92px;text-transform:uppercase;width:520px;line-height:.95}
-.equipo.der{text-align:right}
-.goles{font-family:Big;font-weight:900;font-size:280px;line-height:.8;white-space:nowrap}
-.goles i{font-style:normal;color:var(--senal);font-size:150px;margin:0 18px;vertical-align:middle}
-.autores{display:flex;justify-content:space-between;margin-top:26px;font-size:26px;color:var(--suave)}
-.titular{margin-top:70px;font-size:96px;text-align:center}
-.lugar{margin-top:18px;text-align:center;font-size:30px;color:var(--claro);font-weight:600}
-.pie{font-size:20px}
-"""
-    cuerpo = f"""<p class="etiqueta" style="text-align:center">{escape(cab)}</p>
-<div class="fila"><div class="equipo">{escape(d['local'])}</div><div class="goles">{d['gl']}<i>–</i>{d['gv']}</div>
-<div class="equipo der">{escape(d['visitante'])}</div></div>
-<div class="autores"><span>{lista(d['local'])}</span><span>{lista(d['visitante'])}</span></div>
-<h1 class="titulo titular">{sin_corte(t['titular'])}</h1>
-<p class="lugar">{escape(fecha_larga(d['partido']['fecha']).capitalize())} · {escape(t['estadio'])}</p>{pie(t['fuentes'])}"""
-    extra = con_ilustracion(extra, t, "ilustracion_web")
-    return pagina(cuerpo, 1672, 941, extra)
+def partido_plantilla(d, t):
+    """Datos del partido en el formato de la plantilla, con la verificación anotada en resultado_jornada.json."""
+    p = d["partido"]
+    comprobado = t.get("verificacion", {})
+    return {"fecha": str(pd.Timestamp(p["fecha"]).date()), "competicion": str(p["competicion"]),
+            "fase": comprobado.get("fase") or (f"Jornada {int(p['jornada'])}" if pd.notna(p["jornada"]) else ""),
+            "local": d["local"], "visitante": d["visitante"], "goles_local": d["gl"], "goles_visitante": d["gv"],
+            "estadio": t["estadio"], "estado": comprobado.get("estado", "sin comprobar"),
+            "fuentes": comprobado.get("fuentes", []),
+            "goles": [{"equipo": "local" if e["equipo"] == d["local"] else "visitante", "jugador": e["jugador"],
+                       "minuto": e["minuto"], "penalti": "de penalti" in e.get("detalle", ""),
+                       "propia": "propia puerta" in e.get("detalle", "")}
+                      for e in d["eventos"] if e["tipo"] == "gol"],
+            "rojas": [{"equipo": "local" if e["equipo"] == d["local"] else "visitante", "jugador": e["jugador"],
+                       "minuto": e["minuto"]} for e in d["eventos"] if e["tipo"] == "roja"],
+            **{k: comprobado[k] for k in ("penaltis", "prorroga", "sede_neutral", "estadio_confirmado", "eliminatoria_global")
+               if k in comprobado}}
 
 
-def main():
+def main(argumentos=None):
+    import argparse
     from playwright.sync_api import sync_playwright
+    opciones = argparse.ArgumentParser(description="Imágenes del resultado del último partido")
+    opciones.add_argument("--salida", default=str(SALIDA))
+    opciones.add_argument("--sustituir", action="store_true", help="rehacer la portada de un partido ya anotado como publicado")
+    o = opciones.parse_args(argumentos)
+    salida = Path(o.salida).resolve()
     t = json.loads((CARPETA_TEXTOS / "resultado_jornada.json").read_text(encoding="utf-8"))
     d = datos_partido(t["partido_id"])
     p = d["partido"]
@@ -419,39 +315,45 @@ def main():
     cab = (f"{p['competicion']} · Jornada {int(p['jornada'])}" if pd.notna(p["jornada"])
            else str(p["competicion"])) + f" · {pd.Timestamp(p['fecha']).day} {MESES[pd.Timestamp(p['fecha']).month - 1][:3]}"
     s = siguiente_partido(p["fecha"])
-    con_ia = bool(t.get("ilustracion")) and bool(t.get("ilustracion_web"))
-    piezas = [("resultado_1_portada", cartel(d, t, cab) if con_ia else portada(d, t, cab)), ("resultado_2_cronologia", cronologia(d, t, cab)),
-              ("resultado_3_numeros", numeros(d, t, cab)), ("resultado_4_contexto", contexto(d, t, cab)),
-              ("resultado_5_siguiente", siguiente(d, t, cab, s)), ("resultado_web", cartel(d, t, cab, True) if con_ia else web(d, t, cab))]
-    SALIDA.mkdir(parents=True, exist_ok=True)
+    piezas = [("resultado_2_cronologia", cronologia(d, t, cab)), ("resultado_3_numeros", numeros(d, t, cab)),
+              ("resultado_4_contexto", contexto(d, t, cab)), ("resultado_5_siguiente", siguiente(d, t, cab, s))]
+    salida.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         navegador = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
         for nombre, html in piezas:
             if html is None:
                 continue
-            ancho, alto = (1672, 941) if nombre == "resultado_web" else (1080, 1350)
-            ruta_html = SALIDA / f"{nombre}.html"
+            ruta_html = salida / f"{nombre}.html"
             ruta_html.write_text(html, encoding="utf-8")
-            pagina_nav = navegador.new_page(viewport={"width": ancho, "height": alto})
+            pagina_nav = navegador.new_page(viewport={"width": 1080, "height": 1350})
             pagina_nav.goto(ruta_html.as_uri())
             pagina_nav.evaluate("document.fonts.ready")
             pagina_nav.wait_for_timeout(300)
-            pagina_nav.screenshot(path=str(SALIDA / f"{nombre}.png"))
+            pagina_nav.screenshot(path=str(salida / f"{nombre}.png"))
             pagina_nav.close()
             ruta_html.unlink()
+        publicaciones = plantilla_resultado.REGISTRO if salida == SALIDA.resolve() else salida / "publicaciones.json"
+        partido = partido_plantilla(d, t)
+        (salida / "partido.json").write_text(json.dumps(partido, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        portada = plantilla_resultado.generar(partido, salida, sustituir=o.sustituir,
+                                              publicaciones=publicaciones, navegador=navegador)
         navegador.close()
-    from PIL import Image
-    Image.open(SALIDA / "resultado_web.png").convert("RGB").save(SALIDA / "resultado_web.webp", quality=86)
     resumen = {"partido_id": t["partido_id"], "local": d["local"], "visitante": d["visitante"],
                "marcador": f"{d['gl']}-{d['gv']}", "fecha": str(p["fecha"]),
                "eventos": [{k: v for k, v in e.items() if k != "orden"} for e in d["eventos"]],
                "numeros": [{"metrica": n[0], "zaragoza": n[1], "rival": n[2]} for n in d["numeros"]],
                "siguiente": None if s is None else {**{k: v for k, v in s.items() if k != "inicio"},
                                                     "inicio": s["inicio"].isoformat()},
+               "portada": {k: portada[k] for k in ("partido", "publicable", "motivos", "version_plantilla")},
                "textos": t}
-    (SALIDA / "resultado.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("Imágenes del resultado en", SALIDA)
+    (salida / "resultado.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Imágenes del resultado en", salida)
+    if not portada["publicable"]:
+        print("BLOQUEADO: sin portada ni imagen web de la plantilla; no publiques este resultado.",
+              *portada["motivos"], sep="\n  ")
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

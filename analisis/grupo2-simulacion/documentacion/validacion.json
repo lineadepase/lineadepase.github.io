@@ -4,7 +4,10 @@
   "partidos_pendientes": 230,
   "clasificacion_reproducida": true,
   "simulaciones": 10000,
-  "penalizacion": 32,
+  "penalizacion": 8,
+  "peso_goles": 0.0,
+  "partidos_con_xg": 140,
+  "fuente_xg": "FlashScore (analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv)",
   "validacion_cruzada_log_verosimilitud": {
     "0.5": -2.9675099695628897,
     "1": -2.959352337317418,

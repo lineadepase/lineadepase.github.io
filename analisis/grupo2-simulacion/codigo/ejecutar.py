@@ -6,7 +6,9 @@ Uso, desde la raíz del repositorio:
 
 Pasos:
 1. Lee los resultados y comprueba que reproducen la clasificación publicada.
-2. Elige la penalización del modelo con validación cruzada por jornadas.
+2. Elige con validación cruzada por jornadas la penalización del modelo y el
+   peso de los goles frente al xG de FlashScore en el ajuste (desde el
+   30/11/2026; con peso 1 el modelo solo usa marcadores).
 3. Ajusta el modelo y simula 10.000 veces el resto de la temporada.
 4. Repite la simulación con los datos que había en cada jornada anterior
    (desde la 3) para ver cómo ha cambiado la previsión.
@@ -24,7 +26,8 @@ import numpy as np
 import pandas as pd
 
 from datos import comprobar_contra_clasificacion, leer_resultados, matriz_goles, partidos_pendientes
-from modelo import ajustar, elegir_penalizacion, log_verosimilitud, probabilidades_1x2, tasas
+from comparar_xg import con_xg, objetivo, validacion as validacion_xg
+from modelo import ajustar, log_verosimilitud, probabilidades_1x2, tasas
 from simulacion import resumir, simular
 from visualizaciones import EQUIPO, crear_carrusel, crear_figuras
 
@@ -53,14 +56,19 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     doc.mkdir(parents=True, exist_ok=True)
 
-    partidos = leer_resultados()
+    partidos = con_xg(leer_resultados())
     jornada = comprobar_contra_clasificacion(partidos)
     equipos, pendientes = partidos_pendientes(partidos)
-    penalizacion, puntuaciones = elegir_penalizacion(partidos, equipos)
+    # Validación cruzada conjunta: peso de los goles (w) y penalización. La
+    # puntuación es siempre la predicción de los goles reales de la jornada excluida.
+    todas = validacion_xg(partidos, equipos)
+    peso, penalizacion = max(todas, key=todas.get)
+    puntuaciones = {pen: v for (w, pen), v in todas.items() if w == peso}
+    solo_goles = max(v for (w, _), v in todas.items() if w == 1.0)
     referencia = referencia_sin_equipos(partidos, equipos)
-    modelo = ajustar(partidos, equipos, penalizacion)
+    modelo = ajustar(partidos, equipos, penalizacion, objetivo(partidos, peso))
     print(f"Tras la jornada {jornada}: {len(partidos)} partidos jugados y {len(pendientes)} pendientes. "
-          f"Penalización elegida: {penalizacion}", flush=True)
+          f"Peso de los goles: {peso}. Penalización elegida: {penalizacion}", flush=True)
 
     puestos, puntos = simular(modelo, matriz_goles(partidos, equipos), pendientes, n=SIMULACIONES)
     tabla, distribucion = resumir(puestos, puntos, equipos)
@@ -93,7 +101,7 @@ def main():
     for corte in range(3, jornada):
         hasta = partidos[partidos.jornada <= corte]
         _, pend = partidos_pendientes(hasta)
-        m = ajustar(hasta, equipos, penalizacion)
+        m = ajustar(hasta, equipos, penalizacion, objetivo(hasta, peso))
         pu, pt = simular(m, matriz_goles(hasta, equipos), pend, n=4_000, semilla=corte)
         t, _ = resumir(pu, pt, equipos)
         evolucion.append(fila_evolucion(corte, t))
@@ -114,7 +122,13 @@ def main():
         "clasificacion_reproducida": True,
         "simulaciones": SIMULACIONES,
         "penalizacion": penalizacion,
+        "peso_goles": peso,
+        "partidos_con_xg": int(partidos.xg_local.notna().sum()),
+        "fuente_xg": "FlashScore (analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv)",
         "validacion_cruzada_log_verosimilitud": puntuaciones,
+        "validacion_cruzada_por_peso": {str(w): max(v for (w2, _), v in todas.items() if w2 == w)
+                                        for w in sorted({w for w, _ in todas})},
+        "log_verosimilitud_solo_goles": solo_goles,
         "referencia_sin_fuerzas_de_equipo": referencia,
         "mejora_sobre_referencia": puntuaciones[penalizacion] - referencia,
         "ventaja_local_multiplicativa": float(np.exp(casa)),
@@ -135,7 +149,7 @@ def main():
     pd.set_option("display.width", 200)
     print(tabla[["equipo", "ascenso_directo", "playoff", "descenso", "puntos_medios"]].round(3).to_string(index=False))
     print(evolucion.round(3).to_string(index=False))
-    print(json.dumps({k: validacion[k] for k in ("penalizacion", "referencia_sin_fuerzas_de_equipo",
+    print(json.dumps({k: validacion[k] for k in ("peso_goles", "penalizacion", "log_verosimilitud_solo_goles", "referencia_sin_fuerzas_de_equipo",
                                                  "mejora_sobre_referencia", "ventaja_local_multiplicativa")}, indent=2))
 
 

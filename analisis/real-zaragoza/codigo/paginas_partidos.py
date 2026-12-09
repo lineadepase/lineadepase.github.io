@@ -100,7 +100,7 @@ def leer(nombre):
 def cargar():
     """Junta en un diccionario todas las tablas que necesito."""
     d = {nombre: leer(f"{nombre}.csv") for nombre in
-         ("partidos", "goles", "alineaciones", "cambios", "tarjetas", "tiros", "proximos", "sofascore", "clasificacion")}
+         ("partidos", "goles", "alineaciones", "cambios", "tarjetas", "tiros", "proximos", "sofascore", "flashscore", "clasificacion")}
     d["video"] = leer("video/goles_video.csv")
     d["resumenes"] = leer("video/resumenes_youtube.csv")
     # Solo la liga tiene número de jornada, que es lo que uso para las URL
@@ -261,8 +261,8 @@ def bloque_goles(p, goles, tarjetas):
 
 
 def bloque_estadisticas(p, sofa, tiros):
-    """Barras enfrentadas Zaragoza-rival con las estadísticas de Sofascore.
-    Si Sofascore no tiene el partido, uso al menos los tiros y la posesión de tiros.csv."""
+    """Barras enfrentadas Zaragoza-rival con las estadísticas de FlashScore.
+    Si FlashScore no tiene el partido, uso al menos los tiros y la posesión de tiros.csv."""
     s = dict(sofa.get(p.partido_id, {}))
     if not s:
         t = tiros[tiros["partido_id"] == p.partido_id]
@@ -463,7 +463,7 @@ def pagina_jornadas(d, sofa):
   <section class="seccion primera" aria-labelledby="t-jornadas">
     <p class="etiqueta">Archivo de temporada</p>
     <h1 id="t-jornadas">Jornada a jornada</h1>
-    <p class="entradilla">Cada partido de liga tiene su propia ficha: marcador, goles, tarjetas, alineación, estadísticas de Sofascore y, cuando hay resumen en vídeo, cómo fueron los goles.</p>
+    <p class="entradilla">Cada partido de liga tiene su propia ficha: marcador, goles, tarjetas, alineación, estadísticas de FlashScore y, cuando hay resumen en vídeo, cómo fueron los goles.</p>
     <p class="nota">Marcador desde el punto de vista del Real Zaragoza: goles a favor–goles en contra. Los puntos son acumulados.</p>
     <div class="rejilla-jornadas">{"".join(tarjetas)}</div>
     <p class="nota"><a href="../../analisis/real-zaragoza/datos/salida/partidos_liga.csv" download>Descargar los partidos de liga (CSV)</a> · <a href="../../analisis/real-zaragoza/datos/tablas/datos_real_zaragoza.xlsx" download>Todas las tablas en Excel</a></p>
@@ -565,7 +565,7 @@ def cronica(p, goles_partido, sofa):
             juicio = "el rival generó bastante más peligro"
         else:
             juicio = "las ocasiones estuvieron bastante igualadas"
-        frases.append(f"Según el xG de Sofascore ({numero(z, 2)} a {numero(r, 2)}), {juicio}.")
+        frases.append(f"Según el xG de FlashScore ({numero(z, 2)} a {numero(r, 2)}), {juicio}.")
     return " ".join(frases)
 
 
@@ -618,7 +618,7 @@ def linea_goles_svg(goles_partido):
 
 def comparativa_temporada(p, sofa):
     """Tabla con las cifras del partido frente a la media de la temporada del Zaragoza.
-    La media es de todos los partidos de liga que tengo en Sofascore, este incluido."""
+    La media es de todos los partidos de liga con estadísticas de FlashScore, este incluido."""
     filas_metricas = [("xg", "xG a favor", 0, 2, False), ("xg", "xG en contra", 1, 2, False),
                       ("tiros", "Tiros", 0, 0, False), ("tiros_a_puerta", "Tiros a puerta", 0, 0, False),
                       ("tiros", "Tiros del rival", 1, 0, False), ("posesion_pct", "Posesión", 0, 0, True),
@@ -740,7 +740,7 @@ def pagina_ultimo(d, sofa):
 
   <section class="seccion" aria-labelledby="t-comparativa">
     <p class="etiqueta">¿Fue un partido normal?</p><h2 id="t-comparativa">Frente a la media de la temporada</h2>
-    <p class="nota">Cifras del Zaragoza en este partido comparadas con su media en liga (datos de Sofascore).</p>
+    <p class="nota">Cifras del Zaragoza en este partido comparadas con su media en liga (datos de FlashScore).</p>
     {comparativa_temporada(p, sofa)}
   </section>
   {notas}
@@ -755,7 +755,10 @@ def pagina_ultimo(d, sofa):
 
 def main():
     d = cargar()
-    sofa = sofascore_por_partido(d["sofascore"]) if len(d["sofascore"]) else {}
+    # Desde el 30/11/2026 las estadísticas por partido salen de FlashScore
+    # (flashscore.csv, J1-J14); sofascore.csv se conserva como archivo de la J1-J8.
+    estadisticas = d["flashscore"] if len(d["flashscore"]) else d["sofascore"]
+    sofa = sofascore_por_partido(estadisticas) if len(estadisticas) else {}
     pagina_jornadas(d, sofa)
     for p in d["liga"].itertuples():
         pagina_partido(p, d, sofa)

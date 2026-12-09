@@ -1,6 +1,6 @@
 """
-El grupo 2 de Primera Federación con los datos de Sofascore: los 20 equipos,
-no solo el Zaragoza.
+El grupo 2 de Primera Federación con las estadísticas de FlashScore: los 20
+equipos, no solo el Zaragoza.
 
 Uso (desde la raíz del repositorio):
     python analisis/real-zaragoza/codigo/grupo2.py
@@ -10,7 +10,9 @@ También se ejecuta al final de actualizar.py.
 Qué hace:
     1. Lee datos/entrada/grupo2_partidos.csv: una fila por equipo y partido
        (cada partido aparece dos veces, una desde cada lado), con el resultado
-       y las estadísticas de Sofascore de los dos equipos.
+       y las estadísticas de FlashScore de los dos equipos (descarga de
+       FutPythonTrader). La versión anterior, con Sofascore hasta la J8, se
+       conserva en grupo2_partidos_sofascore_j1_j8.csv.
     2. Calcula una tabla por equipo: puntos, goles, xG a favor y en contra,
        puntos esperados, tiros, calidad de los tiros, posesión…
     3. Dibuja los gráficos en proyectos/real-zaragoza/graficos/grupo2/.
@@ -33,8 +35,8 @@ Puntos esperados (xPts):
     ignora que los goles de un partido no son del todo independientes, pero
     sirve para ver qué equipos van por encima o por debajo de lo que generan.
     Los encuentros sin xG se excluyen de xPts y de su comparación con puntos
-    reales: ambas magnitudes usan los mismos partidos. Dos encuentros usan fuentes
-    complementarias, identificadas por separado en el CSV y en el método.
+    reales: ambas magnitudes usan los mismos partidos. Todo el xG procede de un
+    único proveedor (FlashScore), sin mezclar modelos.
 """
 
 import html
@@ -276,7 +278,11 @@ def solapes(t, cx, cy, eje_y_invertido=False):
     if cx == "tiros" and cy == "xg_por_tiro":
         mover.update({"Gimnàstic": (-6, 4, "right"),
                       "SD Huesca": (-6, -12, "right"),
-                      "Sant Andreu": (6, -12, "left")})
+                      "Sant Andreu": (-6, -12, "right")})
+    if cx == "xg_pp" and cy == "xg_contra_pp":
+        mover.update({"Real Murcia": (-6, -10, "right"),
+                      "UD Ibiza": (6, -10, "left"),
+                      "Juventud Torremolinos CF": (-6, -10, "right")})
     if cx == "posesion" and cy == "xg_pp":
         mover.update({"CE Europa": (-6, 10, "right"),
                       "Real Jaén": (-6, -10, "right"),
@@ -303,7 +309,7 @@ def mapa_dominio(t):
     ax.invert_yaxis()
     # Rótulos de los cuadrantes en las esquinas
     caja = dict(fontsize=8.5, color=TINTA_SUAVE, style="italic")
-    ax.text(0.98, 0.86, "Genera mucho y concede poco", transform=ax.transAxes, ha="right", va="top", **caja)
+    ax.text(0.98, 0.83, "Genera mucho y concede poco", transform=ax.transAxes, ha="right", va="top", **caja)
     ax.text(0.02, 0.02, "Genera poco y concede mucho", transform=ax.transAxes, ha="left", va="bottom", **caja)
     ax.set_xlabel("xG a favor por partido →")
     ax.set_ylabel("← xG en contra por partido (arriba, mejor)")
@@ -366,7 +372,7 @@ def eficacia(t):
             lbl.set_fontweight("bold")
     fig.suptitle("¿Quién rinde por encima de lo que generan sus ocasiones?", x=0.02, ha="left",
                  fontweight="bold", fontsize=13)
-    fig.text(0.02, -0.01, "Positivo: mejor de lo esperado. Solo partidos con xG; dos usan fuentes complementarias.", fontsize=8.5,
+    fig.text(0.02, -0.01, "Positivo: mejor de lo esperado. xG de FlashScore en todos los partidos.", fontsize=8.5,
              color=TINTA_SUAVE)
     fig.tight_layout()
     guardar(fig, "eficacia.png")
@@ -453,7 +459,7 @@ def numero(v, dec=2):
 
 
 def tabla_html(t):
-    """Tabla de la página: clasificación con las métricas de Sofascore al lado."""
+    """Tabla de la página: clasificación con las métricas de FlashScore al lado."""
     filas = []
     for f in t.itertuples():
         clase = ' class="propio"' if f.equipo == ZARAGOZA else ""
@@ -506,6 +512,15 @@ def actualidad_html():
         filas.append(f'<tr{clase}><td>{f.posicion}</td><th scope="row">{e(f.equipo)}</th>'
                      f'<td>{f.pj}</td><td><b>{f.puntos}</b></td><td>{f.g}</td><td>{f.e}</td>'
                      f'<td>{f.p}</td><td>{f.gf}</td><td>{f.gc}</td><td>{f.gf-f.gc:+d}</td></tr>')
+    # La etiqueta con la fecha y el párrafo de la jornada se escriben a mano en
+    # textos/grupo2_actualidad.html; si no corresponde a la jornada, se omite
+    # en lugar de publicar un resumen de otra jornada.
+    ruta = TEXTOS / "grupo2_actualidad.html"
+    texto = ruta.read_text(encoding="utf-8").strip() if ruta.exists() else ""
+    if f"Jornada {j} completa" not in texto:
+        texto = f'<p class="etiqueta">Jornada {j} completa</p>'
+    etiqueta, _, resumen = texto.partition("</p>")
+    etiqueta, resumen = etiqueta + "</p>", resumen.strip()
     partidos = ''.join(f'<li>{e(f.local)} <strong>{f.goles_local}–{f.goles_visitante}</strong> {e(f.visitante)}</li>'
                        for f in resultados.itertuples())
     return j, f"""<section class="seccion" aria-labelledby="t-actualidad">
@@ -525,7 +540,7 @@ def escribir_pagina(t, jornada):
     import paginas_partidos as pp                      # reutilizo la plantilla y las pestañas
     texto_ruta = TEXTOS / "grupo2.html"
     analisis = texto_ruta.read_text(encoding="utf-8") if texto_ruta.exists() else ""
-    figura = lambda archivo, alt, pie: (f'<figure class="figura"><img src="graficos/grupo2/{archivo}?v=j{jornada}-xg79-cobertura" alt="{alt}" '
+    figura = lambda archivo, alt, pie: (f'<figure class="figura"><img src="graficos/grupo2/{archivo}?v=j{jornada}-flashscore" alt="{alt}" '
                                         f'loading="lazy"><figcaption>{pie}</figcaption></figure>')
     jornada_actual, actualidad = actualidad_html()
     cuerpo = f"""<main class="envoltorio">
@@ -563,9 +578,9 @@ def escribir_pagina(t, jornada):
   <section class="seccion lectura" id="metodo-grupo" aria-labelledby="t-metodo-grupo">
     <p class="etiqueta">Cómo está hecho</p><h2 id="t-metodo-grupo">Método y límites</h2>
     <ul>
-      <li>Base de Sofascore de los {int(t.pj.sum() / 2)} partidos jugados del grupo, con dos xG recuperados de fuentes complementarias; la J8 está contrastada con capturas y texto aportados por el usuario. Tabla completa: en <a href="../../analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv">grupo2_partidos.csv</a> (una fila por equipo y partido).</li>
+      <li>Estadísticas de FlashScore de los {int(t.pj.sum() / 2)} partidos de las jornadas 1 a {jornada}, descargadas de <a href="https://futpythontrader.com.br/datasets" target="_blank" rel="noopener">FutPythonTrader</a> (cada fila enlaza a su ficha de FlashScore). Los resultados coinciden con los registrados y reproducen la clasificación tras la jornada {jornada}. Tabla completa: en <a href="../../analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv">grupo2_partidos.csv</a> (una fila por equipo y partido).</li>
       <li>Los puntos esperados suponen que los goles de cada equipo siguen una distribución de Poisson con media igual a su xG. Es una aproximación: no tiene en cuenta el marcador ni cómo cambia un partido después de un gol.</li>
-      <li>Hay xG en 79 de los 80 encuentros: 77 de Sofascore y dos de fuentes complementarias. Villarreal B–Algeciras (J2): 0,93–2,07, publicado por <a href="https://scangoal.com/h2h/algeciras-vs-villarreal-b">ScanGoal</a>. Gimnàstic–Sant Andreu (J5): 0,52–2,19, publicado por <a href="https://nb-bet.com/en/Events/1624476-himnastik-sant-andryu-prognoz-na-match">nb-bet</a> y coincidente en ScanGoal. No se ha confirmado el proveedor ni el modelo de estos dos xG: la serie combinada puede tener diferencias metodológicas. Las columnas fuente_xg y nota_xg identifican su procedencia; se conserva la <a href="../../analisis/real-zaragoza/datos/salida/grupo2_equipos_solo_sofascore.csv">tabla calculada solo con Sofascore</a> para comparar. Huesca–Sant Andreu (J1) sigue sin xG fiable: se excluye de las medias de xG y de ambos lados de la comparación entre puntos reales y esperados. No se le asigna un xG ni xPts. PJ xG indica la cobertura de cada equipo.</li>
+      <li>Todos los encuentros tienen xG y todo procede del mismo modelo, el de FlashScore. Hasta el 30/11/2026 la página usaba el de Sofascore para las jornadas 1 a 8: en esos 80 partidos los recuentos (tiros, córners, paradas, tarjetas) coinciden casi siempre, pero el xG de FlashScore es en conjunto un 17 % más bajo y en 46 de 154 registros difiere en más de 0,5. Por eso las cifras de esta página no son comparables con las publicadas antes. La versión anterior se conserva en <a href="../../analisis/real-zaragoza/datos/entrada/grupo2_partidos_sofascore_j1_j8.csv">grupo2_partidos_sofascore_j1_j8.csv</a>. Los duelos ganados se calculan como porcentaje a partir de los duelos de cada equipo; FlashScore no publica entradas en el último tercio ni recuperaciones, que quedan vacías.</li>
       <li>Con {jornada} jornadas, una racha buena o mala de cara a puerta pesa mucho. Estas cifras describen lo que ha pasado; no predicen la clasificación final.</li>
       <li>La tabla ordena los empates por diferencia de goles. El reglamento usa antes el enfrentamiento directo, así que algún puesto puede no coincidir con la clasificación oficial.</li>
     </ul>
@@ -584,13 +599,6 @@ def main():
     # Guardo la tabla por equipo en UTF-8 con BOM, para que Excel enseñe bien las tildes
     SALIDA.mkdir(parents=True, exist_ok=True)
     t.round(3).to_csv(SALIDA / "grupo2_equipos.csv", index=False, encoding="utf-8-sig")
-    # Una segunda tabla permite consultar solo la cobertura de Sofascore.
-    original = p.copy()
-    extra = original["nota_xg"].fillna("").ne("")
-    original.loc[extra, ["xg", "xg_rival", "xpts"]] = np.nan
-    original.loc[extra, "con_xg"] = False
-    tabla_equipos(original).round(3).to_csv(
-        SALIDA / "grupo2_equipos_solo_sofascore.csv", index=False, encoding="utf-8-sig")
     mapa_dominio(t)
     puntos_vs_esperados(t)
     eficacia(t)
