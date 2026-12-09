@@ -1002,7 +1002,7 @@
     $("contactInfo").innerHTML =
       `Contacto público: <a href="mailto:${C.esc(S.email)}">${C.esc(S.email)}</a>`;
     $("syntheticReport").innerHTML =
-      `<p>Entrenamiento hasta 2023; validación para elegir alpha en 2023; calibración separada en 2024; prueba en 2025 (${D.report.test.n} objetivos).</p><p>MAE del Ridge: ${f(D.report.test.mae)}; referencia reciente: ${f(D.report.baseline.mae)}. RMSE: ${f(D.report.test.rmse)} frente a ${f(D.report.baseline.rmse)}. Cobertura de banda: ${f(D.report.coverage * 100)} %.</p><p>${C.esc(D.report.warning)} El Ridge no mejora el MAE de referencia en esta prueba; no se presenta como superior.</p>`;
+      `<p>El modelo lineal se ajusta con 180 perfiles inventados y se examina con otros ${D.report.test.n}, que no intervienen en el ajuste.</p><p>En ese examen, el error medio fue de ${f(D.report.test.mae)} pases por 90. La referencia sencilla (la media del grupo de ajuste) tuvo un error de ${f(D.report.baseline.mae)}. En este ejemplo, un número menor indica que las estimaciones quedaron más cerca de los valores inventados.</p><details><summary>Ver otros indicadores</summary><p>El RMSE, que penaliza más los errores grandes, fue ${f(D.report.test.rmse)} para el modelo y ${f(D.report.baseline.rmse)} para la referencia. La banda del modelo cubrió el valor del examen en el ${f(D.report.coverage * 100)} % de los casos de esta simulación.</p></details><p>${C.esc(D.report.warning)} Estas cifras resumen esta simulación, no el rendimiento en fútbol real.</p>`;
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {

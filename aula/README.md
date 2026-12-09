@@ -1,6 +1,49 @@
 # Línea de Pase — aula de machine learning
 
-Entrega técnica 10.12.0, del 7 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.18.0, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+
+## Novedades de 10.18.0
+
+- Comprobación automática de enlaces, recursos y anclas internos de las páginas del aula.
+- Las pruebas de navegador cubren Chromium de escritorio, móvil emulado, Firefox y WebKit.
+- La auditoría axe-core con criterios WCAG 2.2 AA se ejecuta en las ocho páginas principales en los cuatro proyectos de navegador.
+- El flujo de integración continua instala y prueba los tres motores de navegador.
+- El validador omite recursos externos al aula y recursos compartidos ausentes únicamente cuando se trabaja en un checkout parcial; la CI completa comprueba el repositorio entero.
+
+## Novedades de 10.17.0
+
+- Auditoría automatizada de accesibilidad con axe-core y Playwright en las ocho páginas principales, en escritorio y móvil emulado, siguiendo criterios WCAG 2.2 AA.
+- La revisión detectó y corrigió un enlace del manual cuyo color de texto heredado no contrastaba con el fondo.
+- Las pruebas de navegador pasan a 22 recorridos: ocho páginas por dos tamaños, además de los escenarios de uso del laboratorio.
+- La revisión automática no sustituye pruebas con personas que usan lector de pantalla, ampliación o dispositivos reales.
+
+## Novedades de 10.16.1
+
+- Pruebas de interacción con Chromium en escritorio y en una vista móvil emulada: búsqueda, filtros, pestañas con teclado, guardado local y listas.
+- Las pruebas observan que las acciones del laboratorio no hacen solicitudes a otros dominios.
+- Tras integrar en `main`, se contrasta la versión y los SHA-256 del Worker de producción. Si el firewall limita la consulta de GitHub Actions al dominio principal, lo informa como aviso y valida directamente el Worker.
+- El control de publicación espera a que Cloudflare sirva la nueva versión para evitar confundir un despliegue en curso con un fallo.
+- Las huellas se calculan sobre los bytes preparados en Git para evitar diferencias de finales de línea entre sistemas operativos.
+
+## Novedades de 10.15.0
+
+- Las pruebas comprueban que cada rol futbolístico tenga la misma cantidad de perfiles en ajuste y examen.
+- Se verifica la repetibilidad del conjunto sintético, la validez de las predicciones, la cobertura declarada y el cableado de los recursos públicos.
+- La integración continua ejecuta estas comprobaciones al cambiar las páginas y documentos del aula, además del código del laboratorio.
+
+## Novedades de 10.14.0
+
+- Ficha pública del modelo: procedencia sintética, variables, división de entrenamiento y examen, comparación, resultados y límites.
+- Explicación junto a los errores del laboratorio para que el público entienda qué significa la cifra y por qué no representa rendimiento con futbolistas reales.
+- Se incorpora la ficha a la documentación del aula y a los enlaces de la guía.
+- Se sincroniza la versión del laboratorio, la privacidad, las vistas sociales y el manifiesto de integridad.
+
+## Novedades de 10.13.0
+
+- El laboratorio vuelve a iniciar con 240 perfiles sintéticos generados en el propio archivo; no se restauran datos de proveedores ni estadísticas de partidos reales.
+- El examen reserva 60 perfiles que no participan en el ajuste del modelo lineal. La pantalla y la guía explican qué representa el resultado y qué no se puede afirmar.
+- El aula resume el resultado didáctico: MAE aproximado de 3,80 pases por 90 para el modelo y 5,62 para la referencia sencilla en esta simulación. La relación se incluyó deliberadamente en los datos ficticios.
+- Se eliminaron cinco cargas repetidas de compartir y navegación en cada una de las ocho páginas del aula.
 
 ## Novedades de 10.12.0
 
@@ -25,6 +68,8 @@ La guía, prácticas, glosario y laboratorio conservan ejemplos sintéticos. Est
 
 ## Alcance profesional
 
-El paquete queda mejor preparado para revisión y publicación como beta educativa. No equivale a una auditoría independiente, certificación de accesibilidad, ni evaluación con lectores externos. El piloto con aficionados sigue aplazado por decisión del titular. La publicación y la revisión de la configuración real de Cloudflare/privacidad siguen pendientes.
+El aula se ofrece como beta educativa en `https://lineadepase.com/aula/`. No equivale a investigación empírica sobre fútbol, auditoría independiente, certificación de accesibilidad ni evaluación con lectores externos. El piloto con aficionados no se ha realizado; la revisión final de privacidad debe contrastarse con la configuración vigente de Cloudflare y del dominio.
 
-Usa `Linea_de_Pase_Integracion_Aula_10.12.0.zip` para revisar una integración separada y `LISTA_PUBLICACION.md` para los pasos previos a producción. No sustituyas la portada ni la configuración del sitio existente.
+No se han incorporado datos de StatsBomb ni derivados mientras no exista autorización escrita. Antes de presentar resultados deportivos hacen falta datos con derechos de uso claros, un protocolo de evaluación y revisión externa. La lista de revisión y las propuestas futuras están en `LISTA_PUBLICACION.md` y `NUEVAS_PROPUESTAS.md`.
+
+Para actualizar el manifiesto tras cambiar archivos públicos, prepara primero esos archivos con `git add`, ejecuta `node aula/pruebas/actualizar-manifiesto.cjs` y añade el manifiesto generado. El test de integridad usa el contenido del índice de Git, que es el que quedará en el commit y en el despliegue.
