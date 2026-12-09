@@ -50,8 +50,6 @@ IMAGE_PREVIEWS = {
     '../../assets/fotos/historia-zaragoza/plantilla-1955-56.webp': '../../assets/linea2-previews/plantilla-1955-56-card.webp',
     '../../assets/fotos/historia-zaragoza/la-romareda-2006.webp': '../../assets/linea2-previews/la-romareda-2006-card.webp',
     '../../assets/fotos/historia-zaragoza/trofeo-recopa.webp': '../../assets/linea2-previews/trofeo-recopa-card.webp',
-    '../../analisis/espana-eurocopa-redes/graficos/01_red_final_instagram.png': '../../assets/linea2-previews/01_red_final_instagram-card.webp',
-    '../../proyectos/liga-f-xt/graficos/02_superficie_xt_instagram.png': '../../assets/linea2-previews/02_superficie_xt_instagram-card.webp',
     '../../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp': '../../assets/linea2-previews/jugador-mes-2026-11-web-card.webp',
     '../../proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp': '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',
     '../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp': '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-plantilla-card.webp',

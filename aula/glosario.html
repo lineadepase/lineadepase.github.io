@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Glosario claro de machine learning, datos y análisis de fútbol de Línea de Pase.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Glosario de datos y fútbol · Línea de Pase</title>
+  <link rel="stylesheet" href="aula.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://lineadepase.com/aula/glosario.html">
+<meta property="og:title" content="Glosario de datos y fútbol"><meta property="og:description" content="Glosario claro de machine learning, datos y análisis de fútbol de Línea de Pase."><meta property="og:type" content="website"><meta property="og:url" content="https://lineadepase.com/aula/glosario.html"><meta property="og:locale" content="es_ES"><meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.12.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.12.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.12.0"><meta name="twitter:image:alt" content="Tarjeta de Línea de Pase sobre machine learning y fútbol, con un campo esquemático"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1"><link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1"><link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1"><link rel="stylesheet" href="linea2-aula.css?v=20261209aula1"></head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header><nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a><details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details><details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details></nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta">
+    <span class="beta-badge">VERSIÓN BETA</span>
+    <p>Estamos probando el aula. Si encuentras un error o una explicación poco clara, escríbenos a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p>
+  </aside>
+  <main id="contenido">
+    <section class="hero">
+      <p class="eyebrow">CONSULTA RÁPIDA</p>
+      <h1>Palabras de datos, explicadas en fútbol</h1>
+      <p class="lead">Una definición breve para volver a la lectura sin perder el hilo. El glosario no requiere conocimientos previos.</p>
+      <div class="actions">
+        <a class="button" href="index.html">Volver a la guía</a>
+        <a class="button secondary" href="guia-rapida-cifras.pdf" download="Guia-rapida-para-leer-cifras-Linea-de-Pase.pdf">Descargar hoja de una página (PDF)</a>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <p class="eyebrow">IDEAS PRINCIPALES</p>
+      <h2>De los ejemplos a una estimación</h2>
+      <dl class="glossary-grid">
+        <div id="machine-learning"><dt>Machine learning o aprendizaje automático</dt><dd>Métodos que ajustan relaciones a partir de ejemplos para estimar casos nuevos. El programa calcula patrones; no entiende el partido ni decide por sí solo.</dd></div>
+        <div id="big-data"><dt>Big data</dt><dd>Conjuntos que plantean retos por su tamaño, velocidad o variedad. Un proyecto de machine learning puede usar pocos datos; más filas no garantizan datos mejores.</dd></div>
+        <div id="variable"><dt>Variable o característica</dt><dd>Una señal registrada que se usa para describir un caso, como minutos, posición o pases. Su definición y calidad afectan a lo que puede aprender el modelo.</dd></div>
+        <div id="objetivo"><dt>Objetivo</dt><dd>El resultado concreto que se intenta estimar, por ejemplo, pases completados por 90. No debe incluir información que aún no existía cuando se habría hecho la predicción.</dd></div>
+        <div id="entrenamiento"><dt>Entrenamiento</dt><dd>Etapa en que el método ajusta sus parámetros con ejemplos conocidos. No es lo mismo que enseñarle una lista de nombres ni que comprobar su calidad.</dd></div>
+        <div id="validacion"><dt>Validación y prueba</dt><dd>La validación ayuda a elegir entre opciones durante el desarrollo. La prueba reserva casos distintos para medir el método ya decidido. Si se reutiliza el examen para elegir, deja de ser independiente.</dd></div>
+        <div id="sobreajuste"><dt>Sobreajuste</dt><dd>El modelo se ajusta demasiado a detalles de los ejemplos de entrenamiento y falla más con casos nuevos. Por eso se compara su resultado en datos reservados.</dd></div>
+        <div id="probabilidad"><dt>Probabilidad</dt><dd>Una estimación de posibilidad, no una promesa. Con muchos casos comparables, las frecuencias pueden acercarse a las probabilidades; una serie pequeña puede apartarse bastante.</dd></div>
+        <div id="xg"><dt>xG o goles esperados</dt><dd>Probabilidad estimada de que un tiro termine en gol, según sus características. Un xG de 0,2 equivale aproximadamente a dos goles por cada diez tiros comparables a largo plazo, no garantiza el resultado de un tiro concreto.</dd></div>
+        <div id="calibracion"><dt>Calibración</dt><dd>Comprobación de si las probabilidades anunciadas se parecen a lo que ocurre en muchos casos comparables. Decir 70 % no significa acertar siempre siete de los diez próximos casos.</dd></div>
+        <div id="mae"><dt>MAE o error absoluto medio</dt><dd>Promedio de las distancias entre estimaciones y resultados. Si el MAE es 4 pases por 90, el error medio en esa muestra fue de cuatro pases por 90; no es un porcentaje.</dd></div>
+        <div id="referencia"><dt>Referencia sencilla o baseline</dt><dd>Una alternativa básica con la que comparar el modelo, como repetir una media reciente. Si el modelo complejo no la supera en una prueba justa, no hay evidencia de que aporte esa mejora.</dd></div>
+        <div id="sintetico"><dt>Dato sintético</dt><dd>Dato inventado o generado para enseñar y probar una interfaz. No describe a un futbolista real ni sirve para concluir que un modelo funcionará en una competición.</dd></div>
+      </dl>
+    </section>
+    <section class="chapter sources">
+      <h2>Cómo usar este glosario</h2>
+      <p>Las definiciones ayudan a seguir el contenido; no sustituyen la descripción del modelo, la fuente, la muestra o el contexto de cada análisis.</p>
+      <p><a href="index.html#experimento">Probar el modelo de la guía</a> · <a href="practicas.html#azar">Practicar con xG</a> · <a href="guia-rapida-cifras.pdf" download="Guia-rapida-para-leer-cifras-Linea-de-Pase.pdf">Descargar la hoja rápida imprimible</a>.</p>
+      <p>Contacto: <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p>
+    </section>
+  </main>
+  <div class="ldp-share aula-share" data-ldp-share data-share-title="Glosario de datos y fútbol" data-share-url="https://lineadepase.com/aula/glosario.html" role="group" aria-label="Compartir esta página">
+  <div class="share-copy"><strong>Comparte esta página</strong><span>Se comparte el enlace público; no tus respuestas ni datos del laboratorio.</span></div>
+  <div class="share-links"><a class="ldp-share-link ldp-share-facebook" data-share-network="facebook" data-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flineadepase.com%2Faula%2Fglosario.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en Facebook" title="Compartir en Facebook"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.5h2.9l.4-3.3h-3.3V7.1c0-1 .3-1.6 1.7-1.6H17V2.6c-.3 0-1.4-.1-2.7-.1-2.8 0-4.7 1.7-4.7 4.8v1.9H6.7v3.3h2.9V21h3.9z"/></svg></a>
+<a class="ldp-share-link ldp-share-x" data-share-network="x" data-label="X" href="https://x.com/intent/tweet?url=https%3A%2F%2Flineadepase.com%2Faula%2Fglosario.html&amp;text=Glosario%20de%20datos%20y%20f%C3%BAtbol%20%C2%B7%20L%C3%ADnea%20de%20Pase" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en X" title="Compartir en X"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.3L5.5 22H2.4l7.3-8.3L2 2h6.5l4.6 6.8L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/></svg></a>
+<a class="ldp-share-link ldp-share-linkedin" data-share-network="linkedin" data-label="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flineadepase.com%2Faula%2Fglosario.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en LinkedIn" title="Compartir en LinkedIn"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 7.7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 9.2h3.4V21H3.5zM9 9.2h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.4V21h-3.4v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9z"/></svg></a>
+<a class="ldp-share-link ldp-share-whatsapp" data-share-network="whatsapp" data-label="WhatsApp" href="https://wa.me/?text=Glosario%20de%20datos%20y%20f%C3%BAtbol%20%C2%B7%20L%C3%ADnea%20de%20Pase%20%E2%80%94%20https%3A%2F%2Flineadepase.com%2Faula%2Fglosario.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en WhatsApp" title="Compartir en WhatsApp"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.4-1.4A9.8 9.8 0 1 0 12 2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.3A8 8 0 1 1 12 19.7zm4.4-5.9c-.2-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.2 1 2.7.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg></a>
+<a class="ldp-share-link ldp-share-telegram" data-share-network="telegram" data-label="Telegram" href="https://t.me/share/url?url=https%3A%2F%2Flineadepase.com%2Faula%2Fglosario.html&amp;text=Glosario%20de%20datos%20y%20f%C3%BAtbol" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en Telegram" title="Compartir en Telegram"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.4-3.3 16c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 2.7c.9-.3 1.7.2 1.5.7z"/></svg></a></div><span class="ldp-share-status" data-share-status role="status" aria-live="polite"></span>
+</div><footer><p><a href="correcciones.html">Correcciones y versiones</a></p><p><a href="https://lineadepase.com/" rel="noreferrer">Volver a Línea de Pase</a></p><p>Línea de Pase · Interpretar antes de decidir.</p><a href="#top">Volver al principio</a><p><a href="privacidad.html">Privacidad y datos del aula</a></p></footer>
+<a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a><a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-compartir.js" defer></script><script src="/assets/linea2-navigation.js" defer></script><script src="/assets/linea2-compartir.js" defer></script><script src="/assets/linea2-navigation.js" defer></script><script src="/assets/linea2-compartir.js" defer></script><script src="/assets/linea2-navigation.js" defer></script><script src="/assets/linea2-compartir.js" defer></script><script src="/assets/linea2-navigation.js" defer></script><script src="/assets/linea2-compartir.js" defer></script><script src="/assets/linea2-navigation.js" defer></script><script src="/assets/linea2-compartir.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body>
+</html>

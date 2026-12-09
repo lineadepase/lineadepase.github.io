@@ -9,74 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def generate_anual_visual():
-    data=json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
-    played=[row for row in data['partidos'] if int(row['jornada'])<=int(data['jornada'])]
-    goals_for=sum(int(row['goles_favor']) for row in played)
-    goals_against=sum(int(row['goles_contra']) for row in played)
-    xt_page=(ROOT/'proyectos/liga-f-xt/index.html').read_text(encoding='utf-8')
-    territory=(ROOT/'proyectos/futbol-femenino/index.html').read_text(encoding='utf-8')
-    xt=re.search(r'(0,\d+) xT neto por 90 minutos',xt_page)
-    share=re.search(r'(28,6) %.{0,150}?(23,4) %',territory,re.S)
-    if not xt or not share:
-        raise ValueError('No se encuentran las cifras publicadas para la lámina anual.')
-    teams=json.loads((ROOT/'datos/comparador-grupo2.json').read_text(encoding='utf-8'))
-    team_count=len({row['equipo'] for row in teams['partidos']})
-    sim_page=(ROOT/'proyectos/real-zaragoza/simulacion.html').read_text(encoding='utf-8')
-    simulations=re.search(r'(\d[\d.]+) simulaciones',sim_page)
-    if not simulations:
-        raise ValueError('No se encuentra el número publicado de simulaciones.')
-    issue=f"J{int(data['jornada']):02d}"
-    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1740" role="img" aria-labelledby="titulo descripcion">
-<title id="titulo">Línea de pase · Cuaderno visual 2026</title><desc id="descripcion">Cuatro proyectos publicados: seguimiento del Real Zaragoza tras {int(data['jornada'])} jornadas, {simulations[1]} simulaciones de una competición de {team_count} equipos, {xt[1]} xT neto por 90 minutos en la Liga F 2023/24 y comparación territorial de población y licencias de fútbol femenino.</desc>
-<rect width="1200" height="1740" fill="#f3f5ef"/><path d="M0 0h1200v320H0z" fill="#103b24"/><path d="M900 0h300v320H900z" fill="#174a30"/><path d="M930 0v320m90-320v320m90-320v320M900 106h300m-300 106h300" stroke="#b9d4c2" stroke-opacity=".15" stroke-width="2"/>
-<text x="70" y="82" fill="#bed8c4" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">LÍNEA DE PASE · CUADERNO VISUAL</text><text x="66" y="188" fill="#f7f8f4" font-family="Arial,sans-serif" font-size="84" font-weight="800">2026</text><text x="70" y="252" fill="#e0e9e2" font-family="Arial,sans-serif" font-size="34">Cuatro proyectos. Cuatro formas de mirar el juego.</text>
-<path d="M70 340h1060" stroke="#ff7a2f" stroke-width="7"/><circle cx="70" cy="340" r="11" fill="#ff7a2f"/>
-<g font-family="Arial,sans-serif"><rect x="64" y="392" width="1072" height="270" rx="18" fill="#fff" stroke="#d4ded6" stroke-width="2"/><rect x="64" y="392" width="12" height="270" rx="6" fill="#245b9b"/><text x="110" y="448" fill="#536257" font-size="24" font-weight="700" letter-spacing="3">01 · SEGUIMIENTO DE TEMPORADA</text><text x="110" y="552" fill="#163e28" font-size="92" font-weight="800">{issue}</text><text x="110" y="605" fill="#293c30" font-size="30">{len(played)} partidos · {goals_for} goles a favor · {goals_against} en contra</text><path d="M870 456h180m-180 34h130m-130 34h160m-160 34h100" stroke="#245b9b" stroke-width="6" stroke-linecap="round" opacity=".65"/><circle cx="1080" cy="558" r="18" fill="#ff7a2f"/>
-<rect x="64" y="688" width="1072" height="270" rx="18" fill="#fff" stroke="#d4ded6" stroke-width="2"/><rect x="64" y="688" width="12" height="270" rx="6" fill="#597c2d"/><text x="110" y="744" fill="#536257" font-size="24" font-weight="700" letter-spacing="3">02 · SIMULACIÓN DEL GRUPO</text><text x="110" y="848" fill="#365722" font-size="84" font-weight="800">{simulations[1]}</text><text x="110" y="901" fill="#293c30" font-size="30">temporadas simuladas · {team_count} equipos</text><path d="M870 895c55-115 105-12 155-100s95 5 122-67" fill="none" stroke="#597c2d" stroke-width="8" stroke-linecap="round"/><circle cx="870" cy="895" r="10" fill="#597c2d"/><circle cx="1147" cy="728" r="12" fill="#ff7a2f"/>
-<rect x="64" y="984" width="1072" height="270" rx="18" fill="#fff" stroke="#d4ded6" stroke-width="2"/><rect x="64" y="984" width="12" height="270" rx="6" fill="#387b79"/><text x="110" y="1040" fill="#536257" font-size="24" font-weight="700" letter-spacing="3">03 · AMENAZA ESPERADA · LIGA F 2023/24</text><text x="110" y="1144" fill="#276c68" font-size="84" font-weight="800">{xt[1]}</text><text x="110" y="1197" fill="#293c30" font-size="30">xT neto por 90 minutos</text><path d="M855 1190h235m-180-72 55-50 54 30 73-100" fill="none" stroke="#387b79" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 13"/><circle cx="1087" cy="998" r="14" fill="#ff7a2f"/>
-<rect x="64" y="1280" width="1072" height="270" rx="18" fill="#fff" stroke="#d4ded6" stroke-width="2"/><rect x="64" y="1280" width="12" height="270" rx="6" fill="#8a5a82"/><text x="110" y="1336" fill="#536257" font-size="24" font-weight="700" letter-spacing="3">04 · FÚTBOL FEMENINO · TERRITORIO</text><text x="110" y="1440" fill="#744c70" font-size="68" font-weight="800">{share[1]}% <tspan fill="#aeb8b0" font-size="40">/</tspan> {share[2]}%</text><text x="110" y="1493" fill="#293c30" font-size="26">población femenina / licencias en dos comunidades</text><circle cx="955" cy="1415" r="62" fill="none" stroke="#8a5a82" stroke-width="3"/><circle cx="1050" cy="1415" r="62" fill="none" stroke="#c7a6c4" stroke-width="3"/><path d="M985 1415h35" stroke="#ff7a2f" stroke-width="7" stroke-linecap="round"/>
-</g><text x="70" y="1625" fill="#405448" font-family="Arial,sans-serif" font-size="25" font-weight="700">Cifras tomadas de los proyectos publicados en Línea de pase.</text><text x="70" y="1670" fill="#64766b" font-family="Arial,sans-serif" font-size="21">Cada estudio conserva su temporada, corte, fuentes y método en la página correspondiente.</text><text x="70" y="1710" fill="#64766b" font-family="Arial,sans-serif" font-size="20">lineadepase.com · Edición 2026</text></svg>'''
     folder=ROOT/'assets/ilustraciones'
-    folder.mkdir(exist_ok=True)
-    (folder/'anuario-visual-2026.svg').write_text(svg,encoding='utf-8')
-    cards=[
-        ('01 · SEGUIMIENTO DE TEMPORADA',issue,f'{len(played)} partidos · {goals_for} goles a favor · {goals_against} en contra','#245b9b',72),
-        ('02 · SIMULACIÓN DEL GRUPO',simulations[1],f'temporadas simuladas · {team_count} equipos','#597c2d',72),
-        ('03 · AMENAZA ESPERADA · LIGA F 2023/24',xt[1],'xT neto por 90 minutos','#387b79',72),
-        ('04 · FÚTBOL FEMENINO · TERRITORIO',f'{share[1]}%  /  {share[2]}%','población femenina / licencias en dos comunidades','#8a5a82',56),
-    ]
-    def tile(x,y,width,height,index,label,value,detail,color,value_size):
-        label_y=y+(43 if height<300 else 55)
-        value_y=y+(116 if height<300 else 177)
-        detail_y=y+(158 if height<300 else 229)
-        motif=(f'<path d="M{x+width-126} {y+height-60}h62m-62 16h43m-43 16h55" stroke="{color}" stroke-width="4" stroke-linecap="round" opacity=".65"/><circle cx="{x+width-37}" cy="{y+height-38}" r="10" fill="#ff7a2f"/>') if width>700 else ''
-        return (f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="18" fill="#fff" stroke="#d4ded6" stroke-width="2"/><rect x="{x}" y="{y}" width="10" height="{height}" rx="5" fill="{color}"/>'
-                f'<text x="{x+30}" y="{label_y}" fill="#536257" font-size="18" font-weight="700" letter-spacing="2">{label}</text>'
-                f'<text x="{x+30}" y="{value_y}" fill="{color}" font-size="{value_size}" font-weight="800">{value}</text>'
-                f'<text x="{x+30}" y="{detail_y}" fill="#293c30" font-size="19">{detail}</text>'
-                +motif)
-    def make_social(name,width,height,vertical=False,landscape=False):
-        if vertical:
-            header_h=190; card_h=216; gap=22; margin=48; y0=218
-            placements=[(margin,y0+i*(card_h+gap),width-2*margin,card_h,i,*card) for i,card in enumerate(cards)]
-            title_y=72; year_y=130; subtitle_y=167; foot_y=1285
-            subtitle_size=22
-        elif landscape:
-            header_h=126; margin=36; gap=18; card_w=(width-2*margin-gap)//2; card_h=214
-            positions=[(margin,145),(margin+card_w+gap,145),(margin,378),(margin+card_w+gap,378)]
-            placements=[(*positions[i],card_w,card_h,i,*card) for i,card in enumerate(cards)]
-            title_y=34; year_y=76; subtitle_y=111; foot_y=624; subtitle_size=17
-        else:
-            header_h=190; margin=48; gap=24; card_w=(width-2*margin-gap)//2; card_h=356
-            positions=[(margin,220),(margin+card_w+gap,220),(margin,600),(margin+card_w+gap,600)]
-            placements=[(*positions[i],card_w,card_h,i,*card) for i,card in enumerate(cards)]
-            title_y=64; year_y=119; subtitle_y=164; foot_y=1032; subtitle_size=20
-        tile_markup=''.join(tile(x,y,w,h,i+1,label,value,detail,color,value_size if w>700 else min(value_size,56)) for x,y,w,h,i,label,value,detail,color,value_size in placements)
-        source=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="titulo descripcion"><title id="titulo">Línea de pase · Cuaderno visual 2026</title><desc id="descripcion">Resumen gráfico de cuatro proyectos publicados con sus temporadas y cifras.</desc><rect width="{width}" height="{height}" fill="#f3f5ef"/><path d="M0 0h{width}v{header_h}H0z" fill="#103b24"/><path d="M0 {header_h-4}h{width}" stroke="#ff7a2f" stroke-width="7"/><text x="{margin}" y="{title_y}" fill="#bed8c4" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">LÍNEA DE PASE · CUADERNO VISUAL</text><text x="{margin}" y="{year_y}" fill="#f7f8f4" font-family="Arial,sans-serif" font-size="48" font-weight="800">2026</text><text x="{margin}" y="{subtitle_y}" fill="#e0e9e2" font-family="Arial,sans-serif" font-size="{subtitle_size}">Cuatro proyectos. Cuatro formas de mirar el juego.</text><g font-family="Arial,sans-serif">{tile_markup}</g><text x="{margin}" y="{foot_y}" fill="#405448" font-family="Arial,sans-serif" font-size="17" font-weight="700">Cifras de los proyectos publicados · cortes y métodos en cada estudio.</text><text x="{margin}" y="{foot_y+30}" fill="#64766b" font-family="Arial,sans-serif" font-size="16">lineadepase.com · Edición 2026</text></svg>'''
-        (folder/name).write_text(source,encoding='utf-8')
-    make_social('anuario-visual-2026-cuadrado.svg',1080,1080)
-    make_social('anuario-visual-2026-vertical.svg',1080,1350,True)
-    make_social('anuario-visual-2026-apaisado.svg',1200,675,landscape=True)
+    for path in folder.glob('anuario-visual-2026*'):
+        if path.is_file(): path.unlink()
 
 
 def generate_matchday_visual():
@@ -260,9 +195,11 @@ def generate_map(page):
 
 
 def generate_home():
-    from entregas import latest_delivery
     file=ROOT/'index.html'
     raw=file.read_text(encoding='utf-8')
+    if (ROOT/'.linea2-publicada.json').exists() or 'directory-datalab' in raw:
+        return
+    from entregas import latest_delivery
     data=json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
     latest=max(data['partidos'],key=lambda r:r['jornada'])
     j=latest['jornada']; rival=latest['rival']; home=latest['sede']=='Casa'
@@ -272,7 +209,6 @@ def generate_home():
     match_visual=('<figure class="resultado-portada-visual" data-jornada="'+e(str(j))+'" data-fecha-partido="'+e(str(latest['fecha']))+'"><a href="proyectos/real-zaragoza/ultimo-partido.html" aria-label="Abrir el análisis de '+e(title)+'"><img src="assets/ilustraciones/resultado-real-zaragoza-ultima-jornada.png" width="1200" height="630" loading="lazy" alt="Marcador final de '+e(title)+' · Jornada '+e(str(j))+'"></a><figcaption>Marcador · Jornada '+e(str(j))+'</figcaption></figure>')
     clues=json.loads((ROOT/'datos/claves-editoriales.json').read_text(encoding='utf-8'))
     lead=clues.get(str(j),{}).get('conclusion','Resultado, estadísticas y contexto del último encuentro de liga.')
-    photo=json.loads((ROOT/'analisis/liga-f-xt/recursos/foto.json').read_text(encoding='utf-8'))
     territory_photo=json.loads((ROOT/'analisis/futbol-femenino/recursos/foto.json').read_text(encoding='utf-8'))
     delivery=latest_delivery()
     question=('<h3 class="pregunta-portada">'+e(delivery[2]['pregunta'])+'</h3>') if delivery else ''
@@ -297,7 +233,6 @@ def generate_home():
 <div class="envoltorio">
 <section class="actualidad-editorial actualidad-compacta"><article class="analisis-principal"><p class="etiqueta">Último partido de liga · Jornada {j}</p><div class="titulo-resultado"><h2><a href="proyectos/real-zaragoza/jornada-{j}.html">{e(title)}</a></h2><p class="marcador-editorial">{score}</p></div>{match_visual}{question}<p class="entradilla">{e(lead)}</p><p class="fecha-datos">{date} · Temporada 2026/27</p>{coverage_note}<div class="enlaces">{brief}<a class="enlace-editorial" href="proyectos/real-zaragoza/jornada-{j}.html#t-partido">El análisis completo →</a></div></article><aside class="mesa-de-datos"><p class="etiqueta">Para explorar</p><h2>Haz tu propia comparación</h2><a class="imagen-menu-comparador" href="comparador/index.html" aria-label="Abrir el comparador de equipos"><img src="assets/ilustraciones/comparador-grupo2.webp" width="1672" height="941" loading="lazy" alt="Ilustración editorial de dos equipos comparados sobre un campo de fútbol"></a><a href="comparador/index.html"><strong>Dos equipos, frente a frente →</strong><span>Resultados, ocasiones y contexto.</span></a><a href="mapa-grupo/index.html"><strong>El mapa del Grupo 2 →</strong><span>Veinte equipos en una misma vista.</span></a><a href="archivo/index.html"><strong>Buscar un análisis →</strong><span>Por rival, temporada o tema.</span></a><a href="marcador-a-ciegas/index.html"><strong>El marcador a ciegas →</strong><span>¿Qué cuentan los tiros y la posesión?</span></a><a href="preguntas-del-partido/index.html"><strong>Preguntas del partido →</strong><span>Lo que se planteó antes y se comprobó después.</span></a></aside></section>
 {detail_visual}
-<section class="investigacion-editorial investigacion-con-foto"><figure class="foto foto-lectura"><a href="proyectos/liga-f-xt/index.html"><img src="proyectos/liga-f-xt/graficos/foto.jpg" width="1080" height="1000" loading="lazy" alt="Caroline Graham Hansen con el FC Barcelona en 2024"></a><figcaption>Foto: {e(photo['autor'])} · <a href="{e(photo['licencia_url'],quote=True)}">{e(photo['licencia'])}</a> · <a href="{e(photo['pagina'],quote=True)}">Wikimedia Commons</a> ({e(photo['cambios'])}).</figcaption></figure><div><p class="etiqueta">Investigación · Liga F 2023/24</p><h2><a href="proyectos/liga-f-xt/index.html">¿Quién acerca el balón a las zonas de gol?</a></h2><p>Graham Hansen encabeza el estudio de amenaza esperada. El análisis explica qué mide el xT y qué queda fuera del número.</p><a class="enlace-editorial" href="proyectos/liga-f-xt/index.html">Leer «El peligro empieza antes del último pase» →</a></div></section>
 <section class="otras-lecturas lecturas-visuales"><article class="lectura-territorio"><figure class="foto foto-lectura"><a href="proyectos/futbol-femenino/index.html"><img src="assets/fotos/seleccion-espanola-riazor-2024.jpg" width="1280" height="859" alt="Selección española femenina en Riazor en 2024" loading="lazy"></a><figcaption>Selección española · 2024. Foto: {e(territory_photo['autor'])} · <a href="{e(territory_photo['licencia_url'],quote=True)}">{e(territory_photo['licencia'])}</a> · <a href="{e(territory_photo['pagina'],quote=True)}">Wikimedia Commons</a> (recortada).</figcaption></figure><div><p class="etiqueta">Fútbol femenino · Territorio</p><h2><a href="proyectos/futbol-femenino/index.html">Más jugadoras, una base más amplia</a></h2><p>¿Dónde empezar un programa de iniciación? Un análisis de licencias y población, con mapa y criterios para elegir.</p><a class="enlace-editorial" href="proyectos/futbol-femenino/index.html">Ver la propuesta →</a></div></article><article class="lectura-video"><a class="miniatura-video" href="videos/index.html#fvs" aria-label="Ver la explicación del FVS de Primera Federación"><img src="assets/fvs-portada.jpg" width="1920" height="1080" loading="lazy" alt="Portada del vídeo sobre el FVS de Primera Federación"><span aria-hidden="true">▶</span></a><div><p class="etiqueta">En vídeo · Reglamento</p><h2><a href="videos/index.html#fvs">El FVS, explicado</a></h2><p>Cuándo se puede pedir una revisión y qué jugadas entran.</p></div></article></section>
 <section class="bloque-profesional"><div class="firma-con-retrato"><img src="assets/angel-marqueta.webp" width="640" height="640" loading="lazy" alt="Ángel Marqueta Alonso"><div><p class="etiqueta">Quién está detrás</p><h2>Del dato al informe</h2><p>Tres proyectos de Ángel Marqueta: las preguntas, el método y lo que se puede concluir.</p></div></div><div class="enlaces"><a class="boton lleno" href="seleccion/index.html">Conocer su trabajo</a><a class="boton" href="assets/documentos/dossier-linea-de-pase.pdf">Dossier (PDF)</a></div></section>
 """

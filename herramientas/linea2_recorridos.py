@@ -15,8 +15,8 @@ def purpose(area):
 
 def professional_routes():
     cases = [
-      ('01 / MODELOS', 'Revisar un modelo de amenaza', 'Liga F · xT', 'Comprueba qué representa el valor de cada zona, con qué datos se ajusta y cómo se comprueba el resultado.', 'Separar el ajuste del modelo de su validación y anotar qué acciones quedan fuera.', 'proyectos/liga-f-xt/'),
-      ('02 / PERFILES', 'Interpretar grupos de jugadoras', 'Liga F · perfiles', 'Revisa las variables y la construcción de los perfiles antes de comparar dos jugadoras.', 'Distinguir similitud estadística, contexto del equipo y valoración deportiva.', 'proyectos/liga-f-perfiles/'),
+      ('01 / TEMPORADA', 'Leer una simulación de liga', 'Real Zaragoza · Primera Federación', 'Comprueba cómo las hipótesis, la muestra y los resultados observados condicionan una simulación de temporada.', 'Separar escenarios modelados, probabilidades y resultados ya disputados.', 'proyectos/real-zaragoza/simulacion.html'),
+      ('02 / PARTIDO', 'Separar contexto de marcador', 'Real Zaragoza · análisis de jornada', 'Contrasta la pregunta, el corte estadístico y la cobertura antes de interpretar una ficha de partido.', 'Distinguir datos completos, datos ausentes y conclusiones que el diseño no permite afirmar.', 'proyectos/real-zaragoza/jornada-15.html'),
       ('03 / TERRITORIO', 'Plantear un estudio de oportunidad', 'Fútbol femenino · territorio', 'Examina las tasas y fuentes territoriales. Anota qué información local necesitarías antes de tomar una decisión.', 'Diferenciar un indicador territorial de una demanda comprobada con clubes y participantes.', 'proyectos/futbol-femenino/'),
       ('04 / PUBLICACIONES', 'Separar contexto de marcador', 'Real Zaragoza · J14 y Copa', 'Compara la previa de Copa con el resultado de liga: cada plantilla responde a un momento distinto y necesita controles distintos.', 'Contrastar fecha, competición, sede, fuente y disponibilidad estadística antes de cerrar una pieza.', 'proyectos/real-zaragoza/jornada-14.html'),
     ]

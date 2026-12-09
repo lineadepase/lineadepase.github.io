@@ -76,16 +76,7 @@
     <loc>https://lineadepase.com/proyectos/</loc>
   </url>
   <url>
-    <loc>https://lineadepase.com/proyectos/espana-eurocopa-redes/</loc>
-  </url>
-  <url>
     <loc>https://lineadepase.com/proyectos/futbol-femenino/</loc>
-  </url>
-  <url>
-    <loc>https://lineadepase.com/proyectos/liga-f-perfiles/</loc>
-  </url>
-  <url>
-    <loc>https://lineadepase.com/proyectos/liga-f-xt/</loc>
   </url>
   <url>
     <loc>https://lineadepase.com/proyectos/real-zaragoza/</loc>
@@ -213,4 +204,4 @@
   <url>
     <loc>https://lineadepase.com/zaragoza/</loc>
   </url>
-</urlset>
+<url><loc>https://lineadepase.com/aula/</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/recorrido.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/recorrido-completo.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/practicas.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/laboratorio.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/glosario.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/privacidad.html</loc><lastmod>2026-12-09</lastmod></url><url><loc>https://lineadepase.com/aula/correcciones.html</loc><lastmod>2026-12-09</lastmod></url></urlset>

@@ -47,4 +47,9 @@ def incorporar_etiqueta(html):
     # Keep authored legal rows while ensuring every route has the same control.
     if re.search(r'<div class="cookies-enlaces">', html, flags=re.I):
         return incorporar_enlaces_legales(html)
-    return html.replace('</footer>', PIE.replace('\n', salto) + salto + '</footer>', 1)
+    pie = PIE.replace('\n', salto)
+    if re.search(r'</footer\s*>', html, flags=re.I):
+        return re.sub(r'</footer\s*>', lambda match: pie + salto + match.group(0), html, count=1, flags=re.I)
+    # Minimal temporary routes may not have a footer; still expose privacy and
+    # cookie controls before the document closes.
+    return re.sub(r'</body\s*>', lambda match: pie + salto + match.group(0), html, count=1, flags=re.I)

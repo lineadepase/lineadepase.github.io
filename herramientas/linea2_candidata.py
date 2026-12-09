@@ -48,8 +48,8 @@ AREA_ART = {
         ('proyectos/real-zaragoza/graficos/grupo2/posesion_peligro.png', 'Relación entre posesión y peligro creado en una muestra de partidos.', 'Una visualización para explorar el contexto detrás de la posesión.'),
     ],
     'pro': [
-        ('proyectos/liga-f-perfiles/graficos/02_perfiles_web.png', 'Perfiles estadísticos de jugadoras de Liga F.', 'Un proyecto de clasificación con método y límites explicados.'),
-        ('proyectos/liga-f-xt/graficos/02_superficie_xt_instagram.png', 'Superficie de valor de amenaza en un proyecto de Liga F.', 'Un análisis de xT con variables y cobertura documentadas.'),
+        ('proyectos/real-zaragoza/graficos/simulacion/04_veinte_equipos_web.png', 'Simulación de la competición con veinte equipos.', 'Un modelo de temporada con hipótesis y límites explicados.'),
+        ('proyectos/real-zaragoza/graficos/simulacion/05_puesto_zaragoza_web.png', 'Distribución de puestos del Real Zaragoza en la simulación.', 'Una visualización probabilística con corte y método documentados.'),
     ],
     'play': [
         ('assets/linea2-previews/escudo-1932-card.webp', 'Escudo histórico del Real Zaragoza, imagen que acompaña el trivial de historia.', 'Trivial histórico: reconocer etapas del club a partir de sus fuentes.'),
@@ -97,6 +97,7 @@ def navigation_html(path):
     elif path.startswith('/pro/'): current = 'Pro'
     elif path.startswith('/studio/') or path.startswith('/archivo-visual/'): current = 'Studio'
     elif path.startswith('/media/') or path.startswith('/videos/'): current = 'Media'
+    elif path.startswith('/aula/'): current = 'Aula de datos'
     elif path.startswith('/pasaporte/'): current = 'Mi recorrido'
     elif path.startswith('/sobre-mi/'): current = 'Sobre mí'
     elif path.startswith(('/proyectos/', '/analisis/', '/herramientas/', '/conceptos/')): current = 'DataLab'
@@ -112,7 +113,7 @@ def navigation_html(path):
                 f'<div class="nav-submenu">{"".join(entries)}</div></details>')
 
     discover = current in {'Museo', 'Juegos', 'Media'}
-    resources = current in {'Pro', 'Studio'}
+    resources = current in {'Pro', 'Studio', 'Aula de datos'}
     items = [
         link('Inicio', '/', current == 'Inicio'),
         link('DataLab', '/datalab/', current == 'DataLab'),
@@ -126,6 +127,7 @@ def navigation_html(path):
         menu('Recursos', resources, [
             link('Pro', '/pro/', current == 'Pro', 'Método y proyectos de análisis'),
             link('Studio', '/studio/', current == 'Studio', 'Crear láminas y publicaciones'),
+            link('Aula de datos', '/aula/', current == 'Aula de datos', 'Machine learning para aficionados'),
         ]),
     ]
     return '<nav class="nav site-nav" aria-label="Navegación principal">' + ''.join(items) + '</nav>'
@@ -208,6 +210,9 @@ def apply_social_sharing(destination):
         if 'datalab-prototipo' in file.parts:
             continue
         source = file.read_text(encoding='utf-8')
+        # Temporary noindex pages must not receive social previews for retired content.
+        if re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', source, re.I):
+            continue
         relative = file.relative_to(destination).as_posix()
         canonical_match = re.search(
             r'<link\s+rel=["\']canonical["\']\s+href=["\']https://lineadepase\.com([^"\']*)["\']',
@@ -747,6 +752,7 @@ def render_release(root, destination):
     ET.indent(tree)
     tree.write(destination / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     apply_shared_navigation(destination)
+    from google_analytics import incorporar_etiqueta
     for file in destination.rglob('*.html'):
         if 'datalab-prototipo' in file.parts:
             continue
@@ -761,6 +767,16 @@ def render_release(root, destination):
         apply_back_to_top(destination)
 
 
+def copy_tracked_tree(root, destination):
+    """Restore the staged release source after tools that regenerate old HTML."""
+    names = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode('utf-8').split('\0')
+    for name in names:
+        if name and (root / name).is_file():
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / name, target)
+
+
 def prepare(root, destination):
     root, destination = root.resolve(), destination.resolve()
     if destination.is_relative_to(root) or root.is_relative_to(destination):
@@ -768,12 +784,7 @@ def prepare(root, destination):
     if destination.exists() and any(destination.iterdir()):
         raise ValueError('La carpeta de candidata debe estar vacía; no se sobrescriben entregas')
     destination.mkdir(parents=True, exist_ok=True)
-    names = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode('utf-8').split('\0')
-    for name in names:
-        if name and (root / name).is_file():
-            target = destination / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(root / name, target)
+    copy_tracked_tree(root, destination)
     copy_supplemental_resources(root, destination)
     baseline = json.loads((root / 'documentacion/linea2-inventario.json').read_text(encoding='utf-8'))
     historical = {item['archivo']: (root / item['archivo']).read_text(encoding='utf-8')
@@ -788,6 +799,8 @@ def prepare(root, destination):
     (destination.parent / (destination.name+'-regeneracion.log')).write_bytes(result.stdout+result.stderr)
     if result.returncode:
         raise RuntimeError('La actualización habitual falló en la candidata: '+result.stderr.decode('utf-8',errors='replace')[-2000:])
+    # SEO regenerates older HTML. Restore reviewed source files before the final render.
+    copy_tracked_tree(root, destination)
     # actualizar_seo regenera las páginas de trabajo. Reaplica las rutas
     # públicas desde la fuente revisada para que esa regeneración no las deje
     # en una versión anterior a los cambios editoriales de la candidata.
@@ -797,11 +810,13 @@ def prepare(root, destination):
     # desde el árbol de trabajo antes de terminar la candidata.
     copy_supplemental_resources(root, destination)
     apply_shared_navigation(destination)
+    from google_analytics import incorporar_etiqueta
     for file in destination.rglob('*.html'):
         if 'datalab-prototipo' in file.parts:
             continue
         source = file.read_text(encoding='utf-8')
-        updated = add_legal_footer_links(source)
+        updated = incorporar_etiqueta(source)
+        updated = add_legal_footer_links(updated)
         if updated != source:
             file.write_text(updated, encoding='utf-8')
     apply_real_zaragoza_naming(destination)

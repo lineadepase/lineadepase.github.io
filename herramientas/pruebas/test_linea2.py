@@ -259,14 +259,15 @@ class CatalogueTests(unittest.TestCase):
     def test_catalogo_real_y_etiquetas_sin_presentar_lecturas_como_juegos(self):
         import linea2_catalogo as catalog
         resources=catalog.load_catalogue(module.R)
-        self.assertEqual(len(resources),35)
+        self.assertEqual(len(resources),32)
         play=[r for r in resources if 'play' in r['areas']]
         self.assertEqual(len(play),7)
         self.assertEqual(next(r for r in play if r['id']=='balance')['tipo'],'Registro editorial')
         html=catalog.catalogue('media',resources)
         self.assertIn('ldp_origen=media#modelo-xg',html)
         self.assertIn('Contexto y límites',html)
-        self.assertIn('liga-f-perfiles',catalog.catalogue('datalab',resources))
+        self.assertNotIn('liga-f-perfiles',catalog.catalogue('datalab',resources))
+        self.assertNotIn('espana-eurocopa-redes',catalog.catalogue('museo',resources))
         self.assertIn('pendientes de investigación',catalog.catalogue('datalab',resources))
 
     def test_catalogo_rechaza_rutas_inexistentes_y_escapa_textos(self):
@@ -506,6 +507,14 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(output.count('data-preferencias-cookies'), 1)
         self.assertIn('href="/condiciones-de-uso/"', output)
         self.assertIn('href="/aviso-legal/"', output)
+        self.assertEqual(google_analytics.incorporar_etiqueta(output), output)
+
+    def test_integracion_analytics_inserta_preferencias_si_la_ruta_no_tiene_footer(self):
+        import google_analytics
+        source = '<html><head></head><body><main>Contenido en revisión</main></body></html>'
+        output = google_analytics.incorporar_etiqueta(source)
+        self.assertIn('data-preferencias-cookies', output)
+        self.assertIn('href="/privacidad/"', output)
         self.assertEqual(google_analytics.incorporar_etiqueta(output), output)
 
     def test_integracion_analytics_completa_el_boton_en_un_pie_existente(self):

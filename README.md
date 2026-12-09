@@ -8,7 +8,6 @@ Web: https://lineadepase.com/
 
 | Proyecto | Pregunta | Técnicas | Código |
 | --- | --- | --- | --- |
-| [El peligro empieza antes del último pase](https://lineadepase.com/proyectos/liga-f-xt/) | ¿Qué jugadoras de la Liga F 2023/24 acercan el balón a las zonas de gol con pases y conducciones? | Modelo propio de amenaza esperada (xT), validación fuera de muestra por grupos de partidos, intervalos por remuestreo, pruebas con soluciones conocidas | [analisis/liga-f-xt](analisis/liga-f-xt/README.md) |
 | [Real Zaragoza 2026/27, jornada a jornada](https://lineadepase.com/proyectos/real-zaragoza/) | ¿Cómo evoluciona el equipo y qué explica sus resultados? | Recogida y contraste de fuentes, tablas reproducibles, comprobaciones en R, panel web, comparador del grupo y datos para Tableau | [analisis/real-zaragoza](analisis/real-zaragoza/README.md) |
 | [Fútbol femenino: dónde empezar a ampliar la base](https://lineadepase.com/proyectos/futbol-femenino/) | ¿En qué comunidades tendría más sentido un programa de iniciación? | Tasas por población con datos del CSD y del INE, criterios de selección explícitos, mapa | [analisis/futbol-femenino](analisis/futbol-femenino/README.md) |
 | [xG, sin líos](https://lineadepase.com/proyectos/xg/) | ¿Qué miden los goles esperados y cómo se interpretan? | Divulgación: vídeo subtitulado y explicación escrita | — |
@@ -18,11 +17,6 @@ Web: https://lineadepase.com/
 Cada carpeta de `analisis/` tiene su `README.md`, su `requirements.txt` y sus pruebas. Desde la raíz del repositorio:
 
 ```
-# Liga F 2023/24 (xT). La primera ejecución descarga unos 600 MB de StatsBomb Open Data
-pip install -r analisis/liga-f-xt/requirements.txt
-python analisis/liga-f-xt/codigo/ejecutar.py --cache <carpeta para los datos>
-python -m pytest analisis/liga-f-xt/pruebas
-
 # Real Zaragoza 2026/27
 pip install -r analisis/real-zaragoza/requirements.txt
 python analisis/real-zaragoza/codigo/actualizar.py
@@ -32,8 +26,6 @@ Rscript analisis/real-zaragoza/codigo/comprobar.R
 pip install -r analisis/futbol-femenino/requirements.txt
 python analisis/futbol-femenino/codigo/analisis.py
 ```
-
-Los datos de StatsBomb no se redistribuyen, como pide su acuerdo de uso: el código los descarga en una carpeta local.
 
 ### CSV de Primera RFEF Grupo 2 (FutPythonTrader)
 

@@ -45,10 +45,6 @@ def summaries():
         ('La propuesta', 'Andalucía y la Comunidad Valenciana son el punto de partida propuesto para un programa piloto de iniciación.'),
         ('El dato', 'Reúnen el 28,6 % de las mujeres de España y el 23,4 % de las licencias femeninas de fútbol.'),
         ('La lectura', 'Las tasas ayudan a elegir dónde estudiar un piloto; la demanda debe contrastarse con clubes, municipios y participantes.')]
-    items['proyectos/liga-f-xt/index.html'] = [
-        ('La conclusión', 'Graham Hansen destaca al medir el peligro que añaden los pases y las conducciones antes del tiro.'),
-        ('El dato', '0,593 xT neto por 90 minutos, con un mínimo de 900 minutos; ocho de las diez primeras juegan en el Barcelona.'),
-        ('La lectura', 'El contexto del equipo influye: dividir por 90 minutos no ajusta por posesión, posición, rival o marcador.')]
     items['proyectos/xg/index.html'] = [
         ('La idea', 'Los goles esperados estiman la calidad de los tiros, no deciden el resultado de un partido.'),
         ('El ejemplo', 'Un tiro de 0,20 xG tiene una probabilidad estimada del 20 % de acabar en gol.'),
@@ -96,16 +92,6 @@ def enrich(raw, file):
     raw = re.sub(r'(assets/mejoras\.js\?v=)[^"\s]+', r'\g<1>20261104clsfix1', raw)
     raw = re.sub(r'<meta name="grafico-contexto"[^>]*>\s*', '', raw)
     raw = re.sub(r'<!-- lamina-anual-visual -->[\s\S]*?<!-- /lamina-anual-visual -->\s*', '', raw)
-    if relative == 'proyectos/index.html':
-        atlas = ('<!-- lamina-anual-visual --><section class="lamina-anual" aria-labelledby="titulo-lamina-anual">'
-                 '<div><p class="etiqueta">Línea de pase · Edición visual 2026</p><h2 id="titulo-lamina-anual">Cuatro proyectos, cuatro formas de mirar el juego</h2>'
-                 '<p>Cifras de trabajos ya publicados; cada temporada y su corte permanecen visibles en el análisis correspondiente.</p>'
-                 '<nav class="enlaces enlaces-lamina" aria-label="Abrir proyectos y formatos visuales"><a href="real-zaragoza/">Temporada</a><a href="real-zaragoza/simulacion.html">Simulación</a><a href="liga-f-xt/">Amenaza esperada</a><a href="futbol-femenino/">Territorio</a><a href="../assets/ilustraciones/anuario-visual-2026-cuadrado.png" download>PNG cuadrado</a><a href="../assets/ilustraciones/anuario-visual-2026-vertical.png" download>PNG vertical 4:5</a><a href="../assets/ilustraciones/anuario-visual-2026-apaisado.png" download>PNG apaisado 16:9</a><a href="../assets/ilustraciones/anuario-visual-2026-impresion.pdf" download>PDF para imprimir</a><a href="../galeria-visual/">Abrir galería visual</a></nav></div>'
-                 '<figure><a href="../assets/ilustraciones/anuario-visual-2026.svg" target="_blank" rel="noopener"><img src="../assets/ilustraciones/anuario-visual-2026.svg" width="600" height="870" loading="lazy" alt="Lámina editorial 2026 con cuatro proyectos: seguimiento del Zaragoza, simulación de liga, amenaza esperada de Liga F y fútbol femenino territorial."></a>'
-                 '<figcaption><a href="../assets/ilustraciones/anuario-visual-2026.svg" download>Descargar la lámina vectorial (SVG)</a></figcaption></figure></section><!-- /lamina-anual-visual -->')
-        marker = '<div class="filtros"'
-        if marker in raw:
-            raw = raw.replace(marker, atlas + marker, 1)
     context = None
     if relative == 'index.html':
         data = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
@@ -124,8 +110,6 @@ def enrich(raw, file):
             context = 'Datos hasta '+date+' · Estadísticas de Sofascore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
     elif relative == 'proyectos/futbol-femenino/index.html':
         context = 'Fuentes: CSD, licencias 2023 y 2025; INE, población a 1 de enero de 2025. Elaboración propia.'
-    elif relative == 'proyectos/liga-f-xt/index.html':
-        context = 'Fuente: StatsBomb Open Data · Liga F 2023/24 · Modelo propio de xT. Elaboración propia.'
     if context:
         raw = raw.replace('</head>','<meta name="grafico-contexto" content="'+e(context,quote=True)+'">\n</head>',1)
     raw = re.sub(r'<!-- tres-claves -->[\s\S]*?<!-- /tres-claves -->', '', raw)
@@ -259,13 +243,13 @@ def generate_selection(page):
          'Panel de temporada, fichas de partido, comparación del grupo y materiales descargables.',
          'El registro de incidencias documenta decisiones; el método identifica las fuentes de xG y los límites de la muestra.',
          '../proyectos/real-zaragoza/index.html', '../analisis/real-zaragoza/datos/entrada/incidencias.csv', 'Registro de decisiones (CSV)'),
-        ('modelo', 'Amenaza esperada en la Liga F', 'Un modelo propio para estudiar lo que ocurre antes del último pase.',
-         'Medir qué jugadoras acercan el balón a las zonas desde las que se marca mediante pases y conducciones.',
-         'Separar los partidos de entrenamiento y valoración para no evaluar una jugadora con un modelo que ya ha visto ese encuentro.',
-         'Modelo de xT con Python, pandas y NumPy; visualizaciones con Matplotlib y documentación del procedimiento.',
-         'Investigación de la Liga F 2023/24, clasificación de jugadoras con mínimo de minutos y resultados descargables.',
-         'Validación fuera de muestra y límites explícitos: el valor por 90 minutos no ajusta el contexto del equipo.',
-         '../proyectos/liga-f-xt/index.html', '../proyectos/liga-f-xt/jugadoras_xt.csv', 'Resultados por jugadora (CSV)'),
+        ('modelo', 'Simulación de temporada', 'Escenarios de clasificación con el Real Zaragoza en Primera Federación.',
+         'Entender cómo cambian las probabilidades cuando varían los marcadores y las hipótesis del modelo.',
+         'Separar probabilidades de resultados observados y comprobar el corte de datos utilizado.',
+         'Preparación de datos, simulación Monte Carlo y comprobaciones reproducibles.',
+         'Distribución de puestos y escenarios de competición para los veinte equipos del grupo.',
+         'La simulación no predice un resultado concreto; sus estimaciones dependen de la muestra y los supuestos.',
+         '../proyectos/real-zaragoza/simulacion.html', '../proyectos/real-zaragoza/graficos/simulacion/probabilidades.csv', 'Probabilidades por puesto (CSV)'),
         ('territorio', 'Dónde ampliar la base del fútbol femenino', 'Datos públicos para orientar una decisión territorial.',
          'Elegir dónde estudiar un programa piloto de iniciación con criterios comparables y explícitos.',
          'Relacionar licencias del CSD y población del INE, evitando confundir el tamaño de una comunidad con su tasa de participación.',

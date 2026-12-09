@@ -1,0 +1,273 @@
+/* Colores, tipografía y controles del sistema visual de Línea de Pase 2.0. */
+:root {
+  --ink: #27251f;
+  --green: #a83526;
+  --paper: #f4efe3;
+  --muted: #625d52;
+  --line: #c9c0ad;
+  --blue: #285f91;
+  --orange: #83520f;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "Courier New", monospace;
+}
+
+body.aula-page {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 system-ui, sans-serif;
+}
+
+body.aula-page > header {
+  max-width: 1360px;
+  min-height: 92px;
+  margin: 0 auto;
+  padding: 24px 48px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body.aula-page > header .brand {
+  font: 700 1.65rem/1 var(--serif);
+  letter-spacing: -.05em;
+}
+
+body.aula-page > header .brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+body.aula-page > header .edition {
+  color: var(--muted);
+  font: 11px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+body.aula-page > header > a:last-child {
+  color: var(--ink);
+  font: 12px var(--mono);
+}
+
+body.aula-page > nav.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+}
+
+body.aula-page > main,
+body.aula-page > footer {
+  max-width: 1360px;
+  padding-right: 48px;
+  padding-left: 48px;
+}
+
+body.aula-page h1,
+body.aula-page h2,
+body.aula-page h3 {
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+body.aula-page h1 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+/* Evita que la rejilla general del sitio separe la etiqueta, el título y el texto introductorio. */
+body.aula-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.aula-page .hero h1 {
+  color: #f5fbf6;
+}
+
+body.aula-page .hero .eyebrow {
+  color: #b4e3c0;
+}
+
+body.aula-page .hero .lead {
+  color: #eff8f1;
+}
+
+body.aula-page .hero > p:not(.eyebrow):not(.lead):not(.byline) {
+  color: #d4e7d9;
+}
+
+body.aula-page .eyebrow,
+body.aula-page .tag,
+body.aula-page .byline,
+body.aula-page .source,
+body.aula-page .legend {
+  font-family: var(--mono);
+}
+
+body.aula-page .eyebrow,
+body.aula-page .tag,
+body.aula-page a {
+  color: var(--accent);
+}
+
+body.aula-page header a,
+body.aula-page .brand {
+  color: var(--ink);
+}
+
+body.aula-page .button,
+body.aula-page button {
+  min-height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--paper);
+  font: 700 13px/1.4 system-ui, sans-serif;
+}
+
+body.aula-page .button:hover,
+body.aula-page button:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body.aula-page .secondary {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+body.aula-page .cards article,
+body.aula-page .experiment-controls,
+body.aula-page .club-case,
+body.aula-page fieldset,
+body.aula-page .contents a,
+body.aula-page .deep-dive,
+body.aula-page .glossary-grid > div {
+  border-radius: 0;
+  border-color: var(--line);
+  background-color: var(--paper);
+  box-shadow: none;
+}
+
+body.aula-page .beta-banner {
+  border-color: #c9a989;
+  border-left-color: var(--accent);
+  border-radius: 0;
+  background: #fffaf0;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+body.aula-page .beta-badge {
+  border-radius: 0;
+  background: var(--accent);
+  color: #fffaf0;
+  font-family: var(--mono);
+}
+
+body.aula-page .share-copy {
+  flex: 1 1 100%;
+}
+
+body.aula-page .share-copy strong {
+  color: var(--ink);
+  font: 700 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+body.aula-page .share-copy span,
+body.aula-page .ldp-share-status {
+  color: var(--muted);
+  font: 12px/1.5 system-ui, sans-serif;
+}
+
+body.aula-page .ldp-share {
+  max-width: 1264px;
+  margin: 8px auto 0;
+  padding: 18px 48px 24px;
+  border-top: 1px solid var(--line);
+}
+
+body.aula-page .ldp-share-link {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+}
+
+body.aula-page .ldp-share-link svg {
+  width: 19px !important;
+  height: 19px !important;
+  max-width: 19px !important;
+}
+
+body.aula-page :focus-visible {
+  outline-color: #a83526;
+}
+
+body.aula-page .back-to-top,
+body.aula-page .ldp-back-to-top {
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body.aula-page .ldp-back-to-top-fallback {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 0;
+  color: var(--accent);
+  font: 700 12px var(--mono);
+}
+
+@media (max-width: 700px) {
+  body.aula-page > header {
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  body.aula-page > header .edition {
+    display: none;
+  }
+
+  body.aula-page > nav.site-nav {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.aula-page > main,
+  body.aula-page > footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.aula-page .ldp-share {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media print {
+  body.aula-page > header,
+  body.aula-page > nav.site-nav,
+  body.aula-page .beta-banner,
+  body.aula-page .ldp-back-to-top-fallback {
+    display: none !important;
+  }
+
+  body.aula-page .ldp-share {
+    display: none !important;
+  }
+}
+
+/* Mantiene los iconos sociales al mismo tamaño en todas las páginas del Aula. */
+body.aula-page a.ldp-share-link svg.share-icon {
+  width: 19px !important;
+  height: 19px !important;
+  max-width: 19px !important;
+}

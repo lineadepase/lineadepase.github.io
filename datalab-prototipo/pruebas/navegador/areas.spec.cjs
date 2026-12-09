@@ -278,7 +278,7 @@ test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas'
  await page.locator('#museo-observo').fill('Mi observación.');
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Descargar mi cuaderno de visita'}).click();
  const text=await fs.readFile(await(await download).path(),'utf8');
- expect(text).toContain('/proyectos/espana-eurocopa-redes/');expect(text).not.toContain('/datalab-prototipo/proyectos/');
+  expect(text).toContain('/museo/');expect(text).not.toContain('StatsBomb');expect(text).not.toContain('/datalab-prototipo/proyectos/');
 });
 
 

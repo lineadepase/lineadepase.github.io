@@ -134,13 +134,6 @@
   },
   {
     "fecha": "2026-10-21",
-    "tipo": "Publicación",
-    "titulo": "El peligro empieza antes del último pase",
-    "texto": "Investigación sobre la Liga F 2023/24 con un modelo propio de amenaza esperada (xT) para pases y conducciones.",
-    "url": "proyectos/liga-f-xt/index.html"
-  },
-  {
-    "fecha": "2026-10-21",
     "tipo": "Corrección",
     "titulo": "La descarga de Tableau recupera el dashboard completo",
     "texto": "El archivo de la jornada 8 conserva las cinco hojas y el dashboard original, además de las extracciones actualizadas.",

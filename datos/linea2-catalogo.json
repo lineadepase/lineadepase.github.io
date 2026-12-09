@@ -14,30 +14,6 @@
       "limite": "Explica una métrica: no es un modelo nuevo entrenado ni una predicción del marcador."
     },
     {
-      "id": "xt",
-      "titulo": "El peligro empieza antes del último pase",
-      "url": "proyectos/liga-f-xt/",
-      "areas": [
-        "datalab"
-      ],
-      "tipo": "Investigación",
-      "instruccion": "Consulta el modelo, sus gráficos y la validación antes de comparar jugadoras.",
-      "contexto": "Liga F 2023/24 · StatsBomb Open Data · código y método en el proyecto.",
-      "limite": "El contexto del equipo influye; el xT no representa todas las acciones ni las alternativas de decisión."
-    },
-    {
-      "id": "perfiles",
-      "titulo": "¿En qué perfil está tu jugadora favorita?",
-      "url": "proyectos/liga-f-perfiles/",
-      "areas": [
-        "datalab"
-      ],
-      "tipo": "Investigación",
-      "instruccion": "Compara perfiles y revisa cómo se construyen las agrupaciones.",
-      "contexto": "Proyecto existente de perfiles de Liga F; datos, código y comprobaciones en su apartado de fuentes.",
-      "limite": "Un grupo estadístico no es una etiqueta permanente de talento ni una clasificación de mejores jugadoras."
-    },
-    {
       "id": "base-femenina",
       "titulo": "Fútbol femenino: ampliar la base",
       "url": "proyectos/futbol-femenino/",
@@ -62,18 +38,6 @@
       "instruccion": "Busca la definición de una métrica y comprueba sus límites antes de usarla.",
       "contexto": "Guía existente con referencias de los conceptos.",
       "limite": "Las definiciones y coberturas pueden variar entre proveedores."
-    },
-    {
-      "id": "redes",
-      "titulo": "La selección conectada",
-      "url": "proyectos/espana-eurocopa-redes/",
-      "areas": [
-        "museo"
-      ],
-      "tipo": "Redes de pases",
-      "instruccion": "Observa nodos y conexiones y después consulta la metodología.",
-      "contexto": "España · Eurocopa femenina 2025 · StatsBomb Open Data.",
-      "limite": "La red usa una ventana y un umbral de pases; no resume todas las acciones del partido."
     },
     {
       "id": "galeria",
