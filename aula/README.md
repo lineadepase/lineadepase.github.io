@@ -1,6 +1,13 @@
 # Línea de Pase — aula de machine learning
 
-Entrega técnica 10.16.1, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.17.0, del 9 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+
+## Novedades de 10.17.0
+
+- Auditoría automatizada de accesibilidad con axe-core y Playwright en las ocho páginas principales, en escritorio y móvil emulado, siguiendo criterios WCAG 2.2 AA.
+- La revisión detectó y corrigió un enlace del manual cuyo color de texto heredado no contrastaba con el fondo.
+- Las pruebas de navegador pasan a 22 recorridos: ocho páginas por dos tamaños, además de los escenarios de uso del laboratorio.
+- La revisión automática no sustituye pruebas con personas que usan lector de pantalla, ampliación o dispositivos reales.
 
 ## Novedades de 10.16.1
 

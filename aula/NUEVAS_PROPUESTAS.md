@@ -1,6 +1,6 @@
 # Próximas propuestas para Línea de Pase
 
-Entrega 10.16.1 · 9 de diciembre de 2026.
+Entrega 10.17.0 · 9 de diciembre de 2026.
 
 ## Aplicado en esta versión
 
@@ -14,11 +14,12 @@ Entrega 10.16.1 · 9 de diciembre de 2026.
 - Control de solicitudes externas durante las pruebas del laboratorio.
 - Comprobación tras publicar: compara con el manifiesto las huellas SHA-256 de los recursos del Worker, además de las canónicas y la versión de la imagen social. Si Cloudflare limita el acceso del runner al dominio principal, lo registra como aviso.
 - Se detectó y corrigió la diferencia de finales de línea entre la copia de Windows y los bytes desplegados; el manifiesto se genera desde el índice de Git y el test compara esos mismos bytes.
+- Auditoría axe-core automatizada sobre ocho páginas principales en escritorio y móvil emulado, con criterios WCAG 2.2 AA. Se corrigió el contraste del enlace al manual.
 
 ## Próximas mejoras recomendadas
 
 1. **Piloto con aficionados.** Comprobar si 3–5 personas pueden explicar con sus palabras qué aprende el modelo, qué significa un error de 3,80 pases por 90 y por qué no es evidencia sobre futbolistas reales. Guardar únicamente dudas anónimas.
-2. **Revisión humana de accesibilidad y privacidad.** Recorrer la guía con teclado y lector de pantalla; contrastar los avisos con la configuración activa del dominio y Cloudflare. La emulación automática de móvil no sustituye una tablet o teléfono real.
+2. **Revisión humana de accesibilidad y privacidad.** Recorrer la guía con teclado y lector de pantalla; contrastar los avisos con la configuración activa del dominio y Cloudflare. La emulación automática y axe-core no sustituyen una tablet o teléfono real ni una revisión con lectores de pantalla.
 3. **Investigar fútbol real, solo con permisos.** Obtener autorización escrita para cada fuente, fijar pregunta, población y protocolo, reservar partidos futuros y publicar comparación, errores e incertidumbre.
 4. **Evaluar una tarea de club.** Tras validar el modelo con datos autorizados, medir si ahorra tiempo o mejora una tarea concreta frente al proceso habitual. No tomar goles o puntos como efecto del modelo sin un diseño que permita sostenerlo.
 5. **Añadir control de cambios de contexto.** Con datos adecuados, comprobar degradación por temporada, posición y competición; definir cuándo retirar o recalibrar un modelo.

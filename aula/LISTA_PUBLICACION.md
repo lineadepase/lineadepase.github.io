@@ -1,6 +1,6 @@
 # Revisión de publicación — Línea de Pase
 
-Entrega 10.16.1 · 9 de diciembre de 2026.
+Entrega 10.17.0 · 9 de diciembre de 2026.
 
 ## Incorporado
 
