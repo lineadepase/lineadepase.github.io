@@ -1,6 +1,6 @@
 # Revisión de publicación — Línea de Pase
 
-Entrega 10.12.0 · 7 de diciembre de 2026.
+Entrega 10.13.0 · 9 de diciembre de 2026.
 
 ## Incorporado
 
@@ -17,13 +17,16 @@ Entrega 10.12.0 · 7 de diciembre de 2026.
 - Caso de scouting ficticio y desplegable que recorre la pregunta, los datos, el entrenamiento, el examen reservado y la decisión humana.
 - Iconos de las redes sociales algo más pequeños (18 px); el área de pulsación se mantiene en 46 px para no perder comodidad.
 - Recorrido opcional del ejemplo de scouting con botones «Anterior», «Siguiente» y «Ver todos». Sin JavaScript o al imprimir se muestran los seis pasos.
+- Catálogo del laboratorio regenerado con 240 perfiles ficticios. El modelo lineal se ajusta con 180 y se evalúa con 60 reservados; la fuente generadora permite repetir el ejemplo sin datos de terceros.
+- Resultado de la simulación explicado junto a sus límites: 3,80 frente a 5,62 pases/90 de MAE para esta demostración artificial; no constituye un hallazgo sobre fútbol real.
+- Se corrigieron cargas repetidas de los recursos de compartir y navegación en las ocho páginas del aula.
 
 ## Límites aún vigentes
 
 - El piloto con 3–5 aficionados no se ha hecho y queda aplazado.
 - No se ha hecho una auditoría de accesibilidad externa ni se certifica conformidad WCAG. La nueva página de privacidad describe el funcionamiento del aula, pero no sustituye el aviso legal del dominio ni una revisión jurídica.
 - Los ejemplos siguen siendo sintéticos. No se incorporan datos de StatsBomb ni afirmaciones de rendimiento de jugadores reales.
-- No se ha publicado ni fusionado el paquete. Durante esta revisión, `/aula/` y `/aula/share-card.png` respondieron 404 incluso a los rastreadores sociales; la foto no podrá aparecer hasta que se publique la integración.
+- El aula está publicada como beta educativa; la revisión visual completa con lectores, teclado y dispositivos reales sigue pendiente. Los checks automáticos no sustituyen esa revisión.
 
 ## Revisión que debe cerrarse antes de publicar
 

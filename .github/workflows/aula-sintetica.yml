@@ -1,0 +1,28 @@
+name: Integridad del laboratorio didáctico
+
+on:
+  push:
+    paths:
+      - "aula/data.js"
+      - "aula/app.js"
+      - "aula/pruebas/**"
+      - ".github/workflows/aula-sintetica.yml"
+  pull_request:
+    paths:
+      - "aula/data.js"
+      - "aula/app.js"
+      - "aula/pruebas/**"
+      - ".github/workflows/aula-sintetica.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  datos-sinteticos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test aula/pruebas/*.test.cjs
