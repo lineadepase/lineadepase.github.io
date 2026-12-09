@@ -80,7 +80,7 @@ En esta demostración, la curva flexible obtiene error **0,00** en los seis ejem
 3. Selecciona un perfil para abrir su ficha, historia, métricas y contexto. Añádelo a una lista si quieres conservarlo en tu sesión.
 4. Crea una **búsqueda por rol** eligiendo posición, muestra mínima, métrica y condición. La tabla muestra los perfiles que cumplen los criterios.
 
-El catálogo contiene 120 perfiles ficticios. El panel del modelo muestra un MAE aproximado de **6,66** frente a **6,63** para la referencia sencilla en una prueba sintética. El modelo no supera esa referencia. Estas cifras solo describen la simulación indicada en pantalla.
+El catálogo contiene 240 perfiles ficticios. El modelo lineal se ajusta con 180 y se examina con 60 que se mantienen aparte. En esta simulación reproducible, el error absoluto medio es aproximadamente **3,80 pases por 90**, frente a **5,62** de la referencia sencilla (la media del grupo de ajuste). La relación entre variables forma parte de los datos inventados; esta diferencia solo comprueba el ejercicio y no demuestra rendimiento con partidos reales.
 
 Las listas y búsquedas organizan criterios. No entrenan el modelo ni indican quién es mejor.
 
@@ -113,7 +113,7 @@ La relación entre vídeo y acción es manual. La app no confirma el partido, el
 
 ## Registrar un plan de evaluación
 
-En **Experimentos**, genera una clave de sesión y registra el periodo de entrenamiento, calibración y prueba futura. Las fechas deben estar ordenadas y la prueba debe comenzar después de registrar el plan. El resultado esperado es una ficha de plan y un aviso de que **no se ha ejecutado un entrenamiento**.
+En **Experimentos**, genera una clave de sesión y registra el periodo o criterio de entrenamiento, calibración y prueba futura. Antes de registrar el plan, define cómo separarás los datos y cuándo consideras iniciada la prueba. El resultado esperado es una ficha de plan y un aviso de que **no se ha ejecutado un entrenamiento**.
 
 Las firmas sirven para comprobar que un contenido coincide con el contenido firmado por una clave. No son un sello de tiempo externo, no demuestran quién es la persona, no hacen inmutable el almacenamiento y no equivalen a revisión científica.
 

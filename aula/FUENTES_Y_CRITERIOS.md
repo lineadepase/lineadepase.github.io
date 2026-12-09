@@ -13,7 +13,7 @@ Fecha de comprobación: 5 de diciembre de 2026. Página: index.html. Las fuentes
 
 Los apartados de posibles usos y aportaciones son una explicación general, no una lista de capacidades del software de Línea de Pase ni de productos concretos. Los departamentos descritos son funciones posibles, no un organigrama afirmado de un club.
 
-El ejercicio usa regresión ordinaria univariable, con ocho ejemplos fijos de entrenamiento y dos exámenes alternativos de cuatro ejemplos inventados cada uno. Están diseñados para enseñar acierto, cambio de contexto y fuga. No se ofrece intervalo de confianza ni inferencia deportiva. El predictor Ridge del laboratorio es otro modelo y sus resultados no se mezclan.
+El ejercicio de la guía usa regresión ordinaria univariable, con ocho ejemplos fijos de entrenamiento y dos exámenes alternativos de cuatro ejemplos inventados cada uno. Están diseñados para enseñar acierto, cambio de contexto y fuga. No se ofrece intervalo de confianza ni inferencia deportiva. El laboratorio usa otro modelo lineal ajustado sobre perfiles sintéticos generados en el propio archivo; sus resultados se presentan por separado y tampoco son evidencia deportiva.
 
 Pendiente: revisión editorial por una persona experta en análisis de fútbol y lectura de prueba por aficionados; no se presentan como realizadas. Ver LISTA_PUBLICACION.md.
 
