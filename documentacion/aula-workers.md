@@ -14,7 +14,7 @@ El sitemap mantiene todas las URL de la web y contiene ahora ocho URL del aula c
 
 `package.json` y `package-lock.json` fijan Wrangler 4.171.0. Ejecutar `npm ci` y `npm run cf:check`; el comando ejecuta `wrangler deploy --dry-run` y no publica ni activa el Worker. Revisar la lista de activos para confirmar que no incluya `.assetsignore`, `_headers`, `MANIFIESTO.json` ni documentación operativa.
 
-El paquete local 10.12.0 ya pasó sus verificaciones de enlaces, metadatos, accesibilidad automatizada, flujo guiado, impresión, vista móvil, hashes y ZIP. Esta actualización ya está sincronizada en el checkout local de la rama del PR. Después de enviarla al remoto, deben volver a ejecutarse el dry-run, las comprobaciones del repositorio y las acciones de GitHub sobre la nueva cabecera. Los checks anteriores corresponden a otra revisión del PR y no prueban este cambio hasta que terminen los checks nuevos.
+El paquete local 10.12.0 pasó sus verificaciones de enlaces, metadatos, accesibilidad automatizada, flujo guiado, impresión, vista móvil, hashes y ZIP. La integración se sincronizó con `main` y se subió a la rama del PR en el commit `b8cbec1`. En esa cabecera, los checks de GitHub «Workers Builds» y «enlaces-y-accesibilidad» terminaron correctamente. El dry-run de Wrangler y las auditorías locales también pasan.
 
 ## Encabezados y producción
 
@@ -36,6 +36,6 @@ Los documentos de privacidad describen el módulo; contrastarlos con los servici
 
 ## Contexto de Cloudflare
 
-La compilación previa del control Workers Builds fallaba porque `npx wrangler preview` exige `previews` en la configuración. Se añadió `previews: {}`. En la revisión anterior, la compilación real terminó correctamente y subió 23 activos; ese resultado es de la versión anterior y debe renovarse para esta actualización 10.12.0.
+La compilación previa del control Workers Builds fallaba porque `npx wrangler preview` exige `previews` en la configuración. Se añadió `previews: {}`. La compilación remota de la revisión 10.12.0 terminó correctamente. El Worker no tiene una URL de vista previa activa y no se ha asociado al dominio público.
 
 Fuentes consultadas en la revisión anterior: https://developers.cloudflare.com/workers/previews/configuration/ y https://developers.cloudflare.com/workers/static-assets/binding/.
