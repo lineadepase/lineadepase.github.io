@@ -1,0 +1,13 @@
+¿Cuántos puntos cuesta subir desde Primera Federación?
+
+Línea de pase ha revisado cinco temporadas de Primera RFEF y Primera Federación (2021/22 a 2025/26): 10 grupos de 20 equipos y 38 partidos.
+
+· El campeón de grupo sumó entre 65 y 82 puntos (mediana, 73); el 5.º, entre 58 y 64. Tras la jornada 14, 3 de 10 líderes acabaron campeones.
+· Para igualar al campeón mediano, el Real Zaragoza necesitaría 1,75 puntos por partido en los 24 que le quedan; su ritmo actual es de 2,21.
+· Con 76,7 puntos, la media de la simulación del grupo 2, el equipo habría ganado 7 de los 10 grupos.
+
+Límites: son 10 grupos, una muestra corta; los datos son de Wikipedia (CC BY-SA 4.0) y aún no están contrastados con la RFEF.
+
+Estudio, código y datos en abierto: https://lineadepase.com/proyectos/puntos-ascenso/?utm_source=linkedin&utm_medium=social&utm_campaign=puntos-ascenso
+
+#AnaliticaDeportiva #Futbol #PrimeraFederacion #Python #CienciaDeDatos

@@ -1,0 +1,75 @@
+{
+  "tras_jornada": 14,
+  "puesto": 1,
+  "pj": 14,
+  "puntos": 31,
+  "puntos_por_partido": 2.214,
+  "partidos_restantes": 24,
+  "segundo": {
+    "equipo": "Villarreal B",
+    "puntos": 27
+  },
+  "quinto": {
+    "equipo": "UD Ibiza",
+    "puntos": 24
+  },
+  "simulacion": {
+    "ascenso_directo": 0.5865,
+    "ascenso_o_playoff": 0.9573,
+    "puntos_medios": 76.6732,
+    "puntos_p10": 66.0,
+    "puntos_p90": 87.0,
+    "simulaciones": 10000
+  },
+  "ritmo_proyectado_actual": 84.1,
+  "umbrales": [
+    {
+      "umbral": "mediana de los campeones",
+      "puntos": 73.0,
+      "faltan": 42.0,
+      "puntos_por_partido_restante": 1.75,
+      "victorias_equivalentes": 14.0
+    },
+    {
+      "umbral": "campeón más alto",
+      "puntos": 82.0,
+      "faltan": 51.0,
+      "puntos_por_partido_restante": 2.125,
+      "victorias_equivalentes": 17.0
+    },
+    {
+      "umbral": "campeón más bajo",
+      "puntos": 65.0,
+      "faltan": 34.0,
+      "puntos_por_partido_restante": 1.417,
+      "victorias_equivalentes": 11.3
+    },
+    {
+      "umbral": "mediana del 5.º",
+      "puntos": 60.0,
+      "faltan": 29.0,
+      "puntos_por_partido_restante": 1.208,
+      "victorias_equivalentes": 9.7
+    },
+    {
+      "umbral": "mediana de los ascendidos por playoff",
+      "puntos": 67.5,
+      "faltan": 36.5,
+      "puntos_por_partido_restante": 1.521,
+      "victorias_equivalentes": 12.2
+    },
+    {
+      "umbral": "ascendido por playoff más bajo",
+      "puntos": 60.0,
+      "faltan": 29.0,
+      "puntos_por_partido_restante": 1.208,
+      "victorias_equivalentes": 9.7
+    }
+  ],
+  "ganaria_historicamente": {
+    "con_los_puntos_medios_simulados": 7,
+    "con_p10": 1,
+    "con_p90": 10,
+    "grupos": 10
+  }
+}
