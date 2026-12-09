@@ -79,6 +79,19 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
    await expect(page.locator('main a[href*="TAZ-TFG-2020-2009.pdf"]')).toBeVisible();
   }
   const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  const chartDescriptionIssues=await page.locator('svg[role="img"],canvas[role="img"]').evaluateAll(charts=>charts.flatMap(chart=>{
+   const caption=chart.closest('figure')?.querySelector('figcaption');
+   const describedBy=(chart.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+   const labelIds=(chart.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean);
+   const labelledBy=labelIds.map(id=>document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ');
+   const hasName=Boolean((chart.getAttribute('aria-label')||'').trim()||labelledBy||chart.querySelector('title,desc')?.textContent.trim());
+   const issues=[];
+   if(!hasName)issues.push('gráfica sin nombre accesible');
+   if(caption&&(!caption.id||!describedBy.includes(caption.id)))issues.push('la gráfica no anuncia su pie visible');
+   if(describedBy.some(id=>!document.getElementById(id)))issues.push('aria-describedby apunta a un elemento inexistente');
+   return issues.map(issue=>({id:chart.id||chart.className?.baseVal||chart.tagName,issue}));
+  }));
+  expect(chartDescriptionIssues,`nombres y pies accesibles en ${url}`).toEqual([]);
   await fs.writeFile(info.outputPath('axe-'+area+'.json'),JSON.stringify({url:page.url(),violations:results.violations,incomplete:results.incomplete},null,2));
   expect(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),area).toEqual([]);
  }
