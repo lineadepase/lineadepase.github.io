@@ -31,6 +31,10 @@ SUPPLEMENTAL_RELEASE_FILES = (
     'assets/linea2-compartir.css',
     'assets/linea2-scrolltop.js',
     'assets/linea2-scrolltop.css',
+    'assets/ml-tabla.css',
+    'proyectos/ml-tabla/index.html',
+    'proyectos/ml-tabla/probabilidad-top5.svg',
+    'proyectos/ml-tabla/elo-2026-27.json',
     'assets/linea2-experiencias.js',
     'assets/linea2-laboratorios.js',
     'analisis/real-zaragoza/datos/entrada/grupo2_partidos_sofascore_j1_j8.csv',
@@ -170,6 +174,7 @@ def navigation_html(path):
     elif path.startswith('/museo/'): current = 'Museo'
     elif path.startswith('/play/'): current = 'Juegos'
     elif path.startswith('/zaragoza/') or path.startswith('/proyectos/real-zaragoza/'): current = 'Real Zaragoza'
+    elif path.startswith('/proyectos/ml-tabla/'): current = 'Pro'
     elif path.startswith('/pro/'): current = 'Pro'
     elif path.startswith('/studio/') or path.startswith('/archivo-visual/'): current = 'Studio'
     elif path.startswith('/media/') or path.startswith('/videos/'): current = 'Media'
@@ -321,15 +326,25 @@ def apply_social_sharing(destination):
             result = re.sub(r'<button\b[^>]*data-compartir-pagina[^>]*>.*?</button>',
                             share_component(route, title), result, count=1, flags=re.I | re.S)
         elif 'data-ldp-share' not in result and relative == 'museo/index.html':
-            result, count = re.subn(r'(<main\b[^>]*>.*?<h1\b[^>]*>.*?</h1>)',
+            result, count = re.subn(r'(<div\s+class="page-intro-title-line">.*?</div>)',
                                     r'\1' + share_component(route, title), result, count=1, flags=re.I | re.S)
+            if count == 0:
+                # Keep the helper compatible with older/simple page templates
+                # which do not yet wrap the title and its descriptor together.
+                result, count = re.subn(r'(<main\b[^>]*>.*?<h1\b[^>]*>.*?</h1>)',
+                                        r'\1' + share_component(route, title), result,
+                                        count=1, flags=re.I | re.S)
             if count != 1:
-                raise ValueError('Museo debe conservar un encabezado principal para compartir su exposición')
+                raise ValueError('Museo debe conservar el bloque de título para compartir su exposición')
         elif 'data-ldp-share' not in result and relative == 'play/index.html':
-            result, count = re.subn(r'(<main\b[^>]*>.*?<h1\b[^>]*>.*?</h1>)',
+            result, count = re.subn(r'(<div\s+class="page-intro-title-line">.*?</div>)',
                                     r'\1' + share_component('/play/#trivial-historico', title), result, count=1, flags=re.I | re.S)
+            if count == 0:
+                result, count = re.subn(r'(<main\b[^>]*>.*?<h1\b[^>]*>.*?</h1>)',
+                                        r'\1' + share_component('/play/#trivial-historico', title), result,
+                                        count=1, flags=re.I | re.S)
             if count != 1:
-                raise ValueError('Juegos debe conservar un encabezado principal para compartir su reto')
+                raise ValueError('Juegos debe conservar el bloque de título para compartir su reto')
 
         needs_social_assets = 'data-ldp-share' in result
         if result == source and not needs_social_assets:
@@ -455,7 +470,9 @@ def add_public_contact_email(html):
 
 def apply_real_zaragoza_naming(destination):
     """Use the club's full name in visible copy while preserving historical names and place names."""
-    historical = re.compile(r'(?i)\b(?:el\s+|del\s+|al\s+)?Zaragoza\s+Foot[- ]?Ball\s+Club\b')
+    historical = re.compile(
+        r'(?i)\b(?:el\s+|del\s+|al\s+)?Zaragoza\s+'
+        r'(?:Foot[- ]?Ball\s+Club|Club\s+Deportivo)\b')
     direct = re.compile(r'(?i)\b(el|del|al)\s+Zaragoza\b')
     subject = re.compile(
         r'(?i)(?<!Real )(?<![\w/])Zaragoza(?=\s+(?:(?:ha|habia)\s+)?'
@@ -898,7 +915,7 @@ def render_release(root, destination):
         # controls as retained routes, including the homepage and all areas.
         rendered = incorporar_etiqueta(rendered)
         rendered = re.sub(r'(/assets/linea2-identidad\.css)(?:\?[^"\']*)?(?=["\'])',
-                          r'\1?v=20261209titles2', rendered)
+                          r'\1?v=20261209header5', rendered)
         rendered = re.sub(r'(/assets/linea2-areas\.css)(?:\?[^"\']*)?(?=["\'])',
                           r'\1?v=20261209match1', rendered)
         target.write_text(rendered, encoding='utf-8')

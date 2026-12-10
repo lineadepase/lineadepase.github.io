@@ -9,12 +9,12 @@ D=R/'datalab-prototipo'
 sections={
 'datalab':('DataLab', 'Pregunta. Experimenta. Contrasta.', 'Experimenta, comprende e investiga. Cambia una variable antes de sacar conclusiones.', []),
 'museo':('Museo', 'Una ciudad. Un escudo. Muchas generaciones.', 'La historia del Real Zaragoza en sus equipos, títulos, estadios e imágenes de archivo con procedencia y licencia visibles.', []),
-'play':('Juegos', 'Primero intuye. Después comprueba.', 'Retos breves para mirar el partido con otras preguntas.', []),
-'zaragoza':('Real Zaragoza', 'Un equipo. Muchas preguntas.', 'Seguimiento de temporada con fecha de corte, fuentes y cobertura explícitas.', []),
-'pro':('Pro', 'Del gráfico a la decisión.', 'Proyectos, fuentes y cuaderno de investigación para sostener una conclusión con evidencia.', []),
-'studio':('Studio', 'Dale forma a lo que has descubierto.', 'Crea piezas con los generadores existentes. Revisa el corte y las fuentes antes de compartir.', []),
-'media':('Media', 'El fútbol también se explica mirando.', 'Vídeos y lecturas para seguir una pregunta más allá del laboratorio.', []),
-'pasaporte':('Mi recorrido', 'Tu recorrido, a tu ritmo.', 'Guarda las áreas que has explorado y una nota de aprendizaje. Solo en este navegador.', []),
+'play':('Juegos', 'Un reto. Una respuesta. Y el porqué.', 'Resuelve triviales y retos de fútbol; al terminar verás la explicación y las fuentes.', []),
+'zaragoza':('Real Zaragoza', 'La temporada, jornada a jornada.', 'Resultados, evolución del equipo y análisis de cada jornada, con el corte y las fuentes a la vista.', []),
+'pro':('Pro', 'Proyectos, método y fuentes.', 'Consulta cómo se preparó cada análisis, qué datos entraron y dónde están sus límites.', []),
+'studio':('Studio', 'De la idea a la publicación.', 'Prepara gráficas y piezas con las plantillas del proyecto. Revisa los datos antes de descargar o compartir.', []),
+'media':('Media', 'Vídeos y textos para entender el juego.', 'Explicaciones de fútbol y análisis que puedes ver o leer a tu ritmo.', []),
+'pasaporte':('Mi recorrido', 'Tu libreta de visita.', 'Anota lo que has explorado y descarga tus notas. Se guardan solo en este navegador.', []),
 }
 
 def snapshot(data):

@@ -176,9 +176,12 @@ class CurrentEditorialTests(unittest.TestCase):
                 self.assertIn(image,html)
         self.assertIn('CC0 1.0, dedicación al dominio público mundial',html)
         self.assertIn('El proyecto de La Romareda llegaría después',html)
+        self.assertIn('empató 0–0 con el Celta en la final de 1994 y ganó 5–4',html)
+        self.assertEqual(html.count('class="history-visual"'),12)
+        self.assertIn('Ficha gráfica original de Línea de Pase; no es una fotografía histórica.',html)
 
         registry=json.loads((module.R/'documentacion/museo-imagenes.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(registry['imagenes']),7)
+        self.assertEqual(len(registry['imagenes']),6)
         for item in registry['imagenes']:
             with self.subTest(image=item['id']):
                 self.assertTrue(item['fuente'].startswith('https://'))
@@ -190,7 +193,7 @@ class CurrentEditorialTests(unittest.TestCase):
                 self.assertTrue((module.R/item['archivo_web']).is_file())
         report=linea2_datos.audit_museum_rights(module.R)
         self.assertEqual(report['errores'],[])
-        self.assertEqual(report['imagenes'],7)
+        self.assertEqual(report['imagenes'],6)
         self.assertIn('1929–2026',html)
         self.assertIn('CC BY-SA 4.0',html)
         self.assertTrue((module.R/'assets/fotos/historia-zaragoza/rendimiento-liguero-1929-2026.svg').is_file())
@@ -481,12 +484,13 @@ class CandidateTests(unittest.TestCase):
         from linea2_candidata import apply_real_zaragoza_naming
         with TemporaryDirectory() as temp:
             root=Path(temp); page=root/'index.html'
-            page.write_text('<head><title>Zaragoza · Línea de Pase</title><meta name="description" content="Zaragoza: seguimiento de temporada."><meta property="og:title" content="Zaragoza · Línea de Pase"><meta name="twitter:title" content="Zaragoza · Línea de Pase"><meta property="og:image:alt" content="Zaragoza · Línea de Pase"></head><h1>Zaragoza</h1><p>04 / ZARAGOZA</p><p>Marcador de liga en orden Zaragoza–rival</p><p>Marcadores en orden Zaragoza–rival</p><p>Guardar Zaragoza en mi pasaporte</p><p>El Zaragoza ganó en Zaragoza.</p><p>El Real Real Zaragoza ganó en casa.</p><p>El Zaragoza Foot-Ball Club compitió.</p><p>Seguir hacia Zaragoza</p><p>Real Zaragoza 5–0 Burgos CF</p><p>Zaragoza–Burgos</p><img src="/assets/real-zaragoza-burgos-copa-card.webp"><nav><a href="../zaragoza/">Zaragoza</a><a href="/zaragoza/">Zaragoza</a></nav><article class="directory-zaragoza"><h3><a href="/zaragoza/">Zaragoza →</a></h3></article><div><h3>Zaragoza</h3><ul><li><a href="/zaragoza/#titulo-explorador">Filtrar</a></li></ul></div><h2>Sigo al Zaragoza</h2>',encoding='utf-8')
+            page.write_text('<head><title>Zaragoza · Línea de Pase</title><meta name="description" content="Zaragoza: seguimiento de temporada."><meta property="og:title" content="Zaragoza · Línea de Pase"><meta name="twitter:title" content="Zaragoza · Línea de Pase"><meta property="og:image:alt" content="Zaragoza · Línea de Pase"></head><h1>Zaragoza</h1><p>04 / ZARAGOZA</p><p>Marcador de liga en orden Zaragoza–rival</p><p>Marcadores en orden Zaragoza–rival</p><p>Guardar Zaragoza en mi pasaporte</p><p>El Zaragoza ganó en Zaragoza.</p><p>El Real Real Zaragoza ganó en casa.</p><p>El Zaragoza Foot-Ball Club compitió.</p><p>El Zaragoza Club Deportivo se constituyó en 1925.</p><p>Seguir hacia Zaragoza</p><p>Real Zaragoza 5–0 Burgos CF</p><p>Zaragoza–Burgos</p><img src="/assets/real-zaragoza-burgos-copa-card.webp"><nav><a href="../zaragoza/">Zaragoza</a><a href="/zaragoza/">Zaragoza</a></nav><article class="directory-zaragoza"><h3><a href="/zaragoza/">Zaragoza →</a></h3></article><div><h3>Zaragoza</h3><ul><li><a href="/zaragoza/#titulo-explorador">Filtrar</a></li></ul></div><h2>Sigo al Zaragoza</h2>',encoding='utf-8')
             apply_real_zaragoza_naming(root)
             html=page.read_text(encoding='utf-8')
             self.assertIn('El Real Zaragoza ganó en Zaragoza.',html)
             self.assertNotIn('Real Real Zaragoza',html)
             self.assertIn('El Zaragoza Foot-Ball Club compitió.',html)
+            self.assertIn('El Zaragoza Club Deportivo se constituyó en 1925.',html)
             self.assertIn('Seguir hacia el Real Zaragoza',html)
             self.assertIn('Real Zaragoza 5–0 Burgos CF',html)
             self.assertIn('Zaragoza–Burgos',html)
@@ -523,7 +527,8 @@ class CandidateTests(unittest.TestCase):
                 '{"pregunta":"¿Cuánto tardó el Zaragoza?",'
                 '"cronica":"El Zaragoza evitó la derrota; el Real Zaragoza ganó.",'
                 '"ciudad":"El partido se celebró en Zaragoza.",'
-                '"historico":"El Zaragoza Foot-Ball Club compitió en 1921."}', encoding='utf-8')
+                '"historico":"El Zaragoza Foot-Ball Club compitió en 1921.",'
+                '"historia_1925":"El Zaragoza Club Deportivo se constituyó en 1925."}', encoding='utf-8')
             apply_real_zaragoza_naming(root)
             normalized = registry.read_text(encoding='utf-8')
             self.assertIn('el Real Zaragoza?', normalized)
@@ -531,6 +536,7 @@ class CandidateTests(unittest.TestCase):
             self.assertNotIn('El Real Real Zaragoza', normalized)
             self.assertIn('se celebró en Zaragoza.', normalized)
             self.assertIn('El Zaragoza Foot-Ball Club', normalized)
+            self.assertIn('El Zaragoza Club Deportivo se constituyó', normalized)
 
     def test_portada_publica_conserva_titulo_seo_descriptivo(self):
         from linea2_candidata import public_html

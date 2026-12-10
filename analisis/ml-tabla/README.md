@@ -1,0 +1,41 @@
+# Investigación 1 · Los puntos engañan
+
+Proyecto de machine learning para estimar la fortaleza competitiva del Grupo 2 de Primera Federación. La primera entrega incorpora un Elo dinámico en 2026/27 y una regresión logística histórica que sirve como referencia sencilla para la señal de la clasificación.
+
+## Resultado y alcance
+
+- Elo: 150 partidos disputados en el Grupo 2 hasta J15 de 2026/27. El rating se actualiza tras cada partido y tiene en cuenta el rating del rival y la localía.
+- Evaluación Elo: pronóstico previo a cada partido de J9–J15 (70 partidos), frente a una referencia basada en frecuencias anteriores de local/empate/visitante.
+- Referencia histórica de clasificación: 5 temporadas completas (2021/22–2025/26), 10 grupos-temporada y 200 equipos por corte.
+- En cada corte histórico se reserva una temporada completa y se ajusta con las otras cuatro.
+- La referencia histórica usa únicamente posición de tabla para estimar acabar en top-5; no equivale a ascender ni a ganar el grupo.
+- El Real Zaragoza terminó J15 de 2026/27 en el primer puesto y ocupa el primero del Elo inicial mostrado. Esa posición Elo es descriptiva, no una probabilidad oficial ni una predicción de ascenso.
+
+## Reproducir
+
+```powershell
+python analisis/ml-tabla/codigo/elo.py
+python analisis/ml-tabla/codigo/modelo.py
+```
+
+Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe el rating, el ranking y las métricas de evaluación en JSON. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
+
+## Datos y atribución
+
+`datos/historico_top5.csv` contiene posiciones en las jornadas 15, 19 y 28 y el puesto final. Se deriva de las tablas de clasificación y evolución de Wikipedia en español. Las fuentes y revisiones consultadas están enumeradas en [`documentacion/fuentes.md`](documentacion/fuentes.md). Este conjunto derivado se distribuye bajo CC BY-SA 4.0, con atribución a sus autores y enlace a las versiones citadas.
+
+El Elo lee los ficheros de resultados del Grupo 2 que ya mantiene el análisis del Real Zaragoza en este repositorio. Los marcadores de J1–J14 enlazan a fichas de Flashscore en la base original; los diez resultados de J15 proceden de [AS, jornada 15](https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/). El modelo usa solo equipos, marcadores, fecha y sede. No utiliza datos de StatsBomb, cuotas ni imágenes de terceros.
+
+## Método
+
+Elo empieza con 1500 puntos por equipo, usa K=20 y añade 65 puntos de ventaja local al rating local al calcular el resultado esperado. Después del partido, los ratings se actualizan con la diferencia entre el resultado observado (victoria=1, empate=0, derrota=0) y el esperado. Son parámetros de inicio, fijados sin optimizarlos sobre la muestra de evaluación.
+
+Para evaluar, se pronostican las jornadas 9–15 antes de conocer sus resultados. En cada jornada se reconstruye el rating usando solo jornadas anteriores. Las probabilidades 1X2 derivan de la expectativa Elo con una probabilidad de empate fija del 25 %. La comparación usa las frecuencias de local/empate/visitante observadas antes de cada corte, con suavizado de Laplace. Brier multiclase y log-loss se calculan sobre 70 partidos.
+
+La referencia histórica ajusta una regresión logística con regularización L2 ligera (λ=0,1) para estimar terminar en los puestos 1–5 a partir de la posición en J15, J19 o J28. La validación reserva una temporada completa cada vez. AUC mide ordenación; Brier evalúa probabilidades. El modelo no agrega señal de rendimiento a la posición misma.
+
+## Límites
+
+La evaluación Elo contiene una sola temporada y 70 partidos de prueba; no basta para afirmar que el modelo generalice. Los valores K=20, ventaja local=65 y empate fijo del 25 % aún necesitan análisis de sensibilidad. Elo es una estimación relativa, sensible al orden de actualización. La fuente de marcadores y las actas deben revisarse antes de presentar la evaluación como estudio cerrado.
+
+En la referencia histórica hay diez grupos-temporada por corte; los equipos de un mismo grupo no son observaciones independientes. Las posiciones dependen de puntos, calendario y desempates. El top-5 no equivale a ascender, las probabilidades no son cuotas de apuestas y las discrepancias detectadas en otras jornadas de Wikipedia siguen pendientes de contraste oficial.

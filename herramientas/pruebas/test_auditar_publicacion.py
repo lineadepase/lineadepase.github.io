@@ -59,7 +59,8 @@ class AuditoriaPublicacion(unittest.TestCase):
             area.parent.mkdir()
             area.write_text(
                 '<title>Real Zaragoza · Línea de Pase</title><h1>Real Zaragoza</h1>'
-                '<a href="/zaragoza/">Real Zaragoza</a><script>El Zaragoza</script>', encoding="utf-8")
+                '<a href="/zaragoza/">Real Zaragoza</a><script>El Zaragoza</script>'
+                '<p>El Zaragoza Club Deportivo antecedió al Real Zaragoza.</p>', encoding="utf-8")
             home = root / "index.html"
             home.write_text('<h3><a href="/zaragoza/">Real Zaragoza →</a></h3>', encoding="utf-8")
             pages, issues = audit_names(root)

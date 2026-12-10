@@ -26,6 +26,19 @@ SCRIPTS = {
     'pasaporte': [],
 }
 
+PAGE_SUMMARIES = {
+    'datalab': 'Prueba una idea con datos y mira cómo cambia el resultado al mover una variable.',
+    'museo': 'Fechas, equipos y objetos de la historia del Real Zaragoza, con fuentes y licencias.',
+    'play': 'Triviales y retos para poner a prueba lo que sabes de fútbol.',
+    'zaragoza': 'Resultados y evolución de temporada, con el corte y las fuentes a la vista.',
+    'pro': 'Proyectos de análisis: qué se preguntó, cómo se estudió y hasta dónde llegan los datos.',
+    'studio': 'Plantillas para convertir datos revisados en gráficas y publicaciones.',
+    'media': 'Vídeos y artículos sobre fútbol, análisis y cultura de datos.',
+    'pasaporte': 'Un registro privado en este navegador para guardar tus visitas y notas.',
+    'aula': 'Ejercicios guiados para entender cómo se usan los datos y los modelos en el fútbol.',
+    'sobre-mi': 'Proyectos, formación y publicaciones de Ángel Marqueta Alonso.',
+}
+
 PAGE_INDEXES = {
     'museo': [('Cronología del club', 'historia-cronologia'), ('Trivial histórico en Juegos', '../play/#trivial-historico'), ('Palmarés', 'historia-palmares'),
               ('Archivo visual', 'archivo-visual-titulo'), ('Investigaciones y archivo', 'catalogo-museo')],
@@ -45,7 +58,6 @@ IMAGE_PREVIEWS = {
     '../proyectos/real-zaragoza/graficos/previa/real-zaragoza-burgos-copa-2026-12-03.webp': '../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',
     '../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp': '../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-plantilla-card.webp',
     '../../assets/fotos/historia-zaragoza/escudo-1932.webp': '../../assets/linea2-previews/escudo-1932-card.webp',
-    '../../assets/fotos/historia-zaragoza/escudo-1951.webp': '../../assets/linea2-previews/escudo-1951-card.webp',
     '../../assets/fotos/historia-zaragoza/la-romareda-2016.webp': '../../assets/linea2-previews/la-romareda-2016-card.webp',
     '../../assets/fotos/historia-zaragoza/plantilla-1955-56.webp': '../../assets/linea2-previews/plantilla-1955-56-card.webp',
     '../../assets/fotos/historia-zaragoza/la-romareda-2006.webp': '../../assets/linea2-previews/la-romareda-2006-card.webp',
@@ -92,7 +104,10 @@ def build_pages(destination, sections, fragments):
                               f'>{escape(values[0])}</a>' for area, values in sections.items())
         js = ''.join(f'<script src="../../assets/linea2-{name}.js" defer></script>'
                      for name in ['core', *scripts, 'pasaporte', 'acceso', 'compartir'])
-        intro = '' if key == 'inicio' else f'''<div class="page-intro"><a href="../inicio/">← Inicio por recorridos</a><p class="prototype">Prototipo de desarrollo · sin publicar</p><h1 class="area-page-title">{escape(title)}</h1></div>'''
+        summary = PAGE_SUMMARIES.get(key, '')
+        title_line = (f'<div class="page-intro-title-line"><h1 class="area-page-title">{escape(title)}</h1>'
+                      f'<p class="area-page-summary">{escape(summary)}</p></div>')
+        intro = '' if key == 'inicio' else f'''<div class="page-intro"><a href="../inicio/">← Inicio por recorridos</a><p class="prototype">Prototipo de desarrollo · sin publicar</p>{title_line}</div>'''
         page_index = ''
         if key in PAGE_INDEXES:
             links = ''.join('<a href="{}">{}</a>'.format(escape(anchor if anchor.startswith('../') else '#'+anchor), escape(label)) for label, anchor in PAGE_INDEXES[key])

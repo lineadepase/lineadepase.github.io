@@ -20,8 +20,12 @@ QUARANTINED = (
     "proyectos/liga-f-perfiles/",
     "proyectos/liga-f-xt/",
 )
-HISTORICAL_CLUB = re.compile(r"(?i)\b(?:el\s+|del\s+|al\s+)?Zaragoza\s+Foot[- ]?Ball\s+Club\b")
-SHORT_CLUB_NAME = re.compile(r"(?i)\b(?:el|del|al)\s+Zaragoza\b(?!\s+Foot[- ]?Ball\s+Club)")
+HISTORICAL_CLUB = re.compile(
+    r"(?i)\b(?:el\s+|del\s+|al\s+)?Zaragoza\s+"
+    r"(?:Foot[- ]?Ball\s+Club|Club\s+Deportivo)\b")
+SHORT_CLUB_NAME = re.compile(
+    r"(?i)\b(?:el|del|al)\s+Zaragoza\b"
+    r"(?!\s+(?:Foot[- ]?Ball\s+Club|Club\s+Deportivo))")
 DOUBLE_CLUB_NAME = re.compile(r"(?i)\bReal\s+Real\s+Zaragoza\b")
 CLUB_AS_SUBJECT = re.compile(
     r"(?i)(?<!Real )(?<![\w/])Zaragoza(?=\s+(?:(?:ha|habia)\s+)?"
