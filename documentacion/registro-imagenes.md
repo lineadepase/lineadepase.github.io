@@ -1,6 +1,8 @@
 # Registro editorial de imágenes
 
-Actualizado el 2 de noviembre de 2026. El registro separa fotografías identificables de ilustraciones y gráficos propios. Una imagen con licencia no se reutiliza fuera de los términos enlazados.
+Actualizado el 10 de diciembre de 2026. El registro separa fotografías identificables de ilustraciones y gráficos propios. Una imagen con licencia no se reutiliza fuera de los términos enlazados.
+
+El registro `museo-imagenes.json` mantiene una huella SHA-256 del archivo original y de la versión publicada (`sha256_original` y `sha256_web`). La auditoría comprueba ambas huellas, la existencia de los archivos y que sus rutas permanezcan dentro del proyecto. Si se reemplaza una imagen, hay que revisar su procedencia y actualizar deliberadamente las huellas; no se deben regenerar para ocultar un cambio no revisado.
 
 ## Fotografías con licencia verificada
 

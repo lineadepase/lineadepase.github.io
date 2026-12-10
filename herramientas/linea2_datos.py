@@ -1,8 +1,10 @@
 """Contrasta resultados, cobertura y procedencia local sin completar cifras."""
 import csv
+import hashlib
 from datetime import date
 import json
 from pathlib import Path
+from pathlib import PurePosixPath
 
 
 def freshness(cutoff, today=None):
@@ -24,11 +26,12 @@ def freshness(cutoff, today=None):
 
 
 def audit_museum_rights(root):
-    """Comprueba que cada imagen del Museo tenga ficha y archivos locales."""
+    """Comprueba procedencia, rutas seguras e integridad de las imágenes del Museo."""
     manifest_path = root / 'documentacion/museo-imagenes.json'
     registry = json.loads(manifest_path.read_text(encoding='utf-8'))
     errors = []
     seen = set()
+    root_resolved = root.resolve()
     for item in registry.get('imagenes', []):
         image_id = item.get('id', '(sin id)')
         if image_id in seen:
@@ -41,10 +44,30 @@ def audit_museum_rights(root):
             errors.append(f'{image_id}: fuente no HTTPS')
         if item.get('licencia', '').startswith('CC BY') and not item.get('licencia_url', '').startswith('https://'):
             errors.append(f'{image_id}: falta enlace de licencia')
-        for field in ('archivo_original', 'archivo_web'):
+        for field, checksum_field in (('archivo_original', 'sha256_original'),
+                                      ('archivo_web', 'sha256_web')):
             relative_path = item.get(field, '')
-            if not relative_path or not (root / relative_path).is_file():
+            if not isinstance(relative_path, str) or not relative_path:
+                errors.append(f'{image_id}: ruta insegura en {field}')
+                continue
+            path = PurePosixPath(relative_path)
+            if path.is_absolute() or '..' in path.parts:
+                errors.append(f'{image_id}: ruta insegura en {field}')
+                continue
+            file_path = (root / Path(*path.parts)).resolve()
+            try:
+                file_path.relative_to(root_resolved)
+            except ValueError:
+                errors.append(f'{image_id}: ruta fuera del proyecto en {field}')
+                continue
+            if not file_path.is_file():
                 errors.append(f'{image_id}: falta {field}')
+                continue
+            expected = item.get(checksum_field, '')
+            if not isinstance(expected, str) or len(expected) != 64 or any(char not in '0123456789abcdef' for char in expected):
+                errors.append(f'{image_id}: falta o no es válida {checksum_field}')
+            elif hashlib.sha256(file_path.read_bytes()).hexdigest() != expected:
+                errors.append(f'{image_id}: {checksum_field} no coincide con el archivo')
     if not registry.get('imagenes'):
         errors.append('El registro del Museo no contiene imágenes')
     return {'imagenes': len(registry.get('imagenes', [])), 'errores': errors}

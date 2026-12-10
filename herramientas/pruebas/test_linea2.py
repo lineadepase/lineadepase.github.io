@@ -17,6 +17,42 @@ spec.loader.exec_module(module)
 def match(day='2026-11-20', **values):
     return dict(fecha=day, jornada=13, rival='Rival <A>', sede='Casa', goles_favor=2, goles_contra=1) | values
 
+class MuseumRightsAuditTests(unittest.TestCase):
+    def test_detecta_archivos_modificados_y_rutas_fuera_del_proyecto(self):
+        import hashlib
+        import linea2_datos
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'documentacion').mkdir()
+            (root/'assets').mkdir()
+            original=root/'assets/original.png';original.write_bytes(b'original')
+            web=root/'assets/web.webp';web.write_bytes(b'web')
+            item={
+                'id':'prueba','titulo':'Imagen de prueba','autor':'Autor','licencia':'CC BY 4.0',
+                'alcance':'Internacional','adaptacion':'Conversión técnica','fuente':'https://example.com/ficha',
+                'licencia_url':'https://creativecommons.org/licenses/by/4.0/',
+                'archivo_original':'assets/original.png','archivo_web':'assets/web.webp',
+                'sha256_original':hashlib.sha256(b'original').hexdigest(),
+                'sha256_web':hashlib.sha256(b'web').hexdigest(),
+            }
+            manifest=root/'documentacion/museo-imagenes.json'
+            manifest.write_text(json.dumps({'imagenes':[item]}),encoding='utf-8')
+            self.assertEqual(linea2_datos.audit_museum_rights(root)['errores'],[])
+
+            web.write_bytes(b'alterada')
+            report=linea2_datos.audit_museum_rights(root)
+            self.assertTrue(any('sha256_web no coincide' in error for error in report['errores']))
+
+            item['archivo_original']='../fuera.png'
+            manifest.write_text(json.dumps({'imagenes':[item]}),encoding='utf-8')
+            report=linea2_datos.audit_museum_rights(root)
+            self.assertTrue(any('ruta insegura en archivo_original' in error for error in report['errores']))
+
+            item['archivo_original']=None
+            manifest.write_text(json.dumps({'imagenes':[item]}),encoding='utf-8')
+            report=linea2_datos.audit_museum_rights(root)
+            self.assertTrue(any('ruta insegura en archivo_original' in error for error in report['errores']))
+
 class CupResultImportTests(unittest.TestCase):
     def valid_record(self, **values):
         return ({'estado':'finalizado','competicion':'Copa del Rey','fecha':'2026-12-03',

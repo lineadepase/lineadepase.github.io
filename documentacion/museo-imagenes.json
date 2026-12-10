@@ -1,7 +1,7 @@
 {
   "version": 1,
   "proposito": "Registro de procedencia, licencias y adaptaciones de las imágenes del Museo de Línea de Pase 2.0.",
-  "revisado": "2026-12-09",
+  "revisado": "2026-12-10",
   "regla": "Conservar autoría, ficha original y licencia junto a cada pieza. Las obras marcadas como dominio público se limitan a los territorios indicados por su ficha; no se presume dominio público mundial.",
   "imagenes": [
     {
@@ -13,7 +13,9 @@
       "archivo_original": "assets/fotos/historia-zaragoza/escudo-1932.png",
       "archivo_web": "assets/fotos/historia-zaragoza/escudo-1932.webp",
       "adaptacion": "Conversión técnica a WebP, sin retoque visual.",
-      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png"
+      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png",
+      "sha256_original": "4ac164a60f91b35913c2ac7cd8f00cd99b130b2910b3d25b59414e98de05ec0f",
+      "sha256_web": "a89eadf7ccdb6063eb4e144e0b7ee9f8681ea1a4d37807c887d9dd2d92a9f431"
     },
     {
       "id": "plantilla-1955-56",
@@ -25,7 +27,9 @@
       "archivo_web": "assets/fotos/historia-zaragoza/plantilla-1955-56.webp",
       "adaptacion": "Conversión técnica a WebP y reducción a 720 px, sin recorte ni retoque visual.",
       "fuente": "https://commons.wikimedia.org/wiki/File:Plantilla_del_Real_Zaragoza_1955-1956.jpg",
-      "licencia_url": "https://creativecommons.org/licenses/by/4.0/"
+      "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256_original": "e819d8e5efb1028ecc2129407670ab3fa7d7eb7bd9c6479dc4e9383aa5415889",
+      "sha256_web": "039cf1ed37f0c67fa57a7b054aed6ade725a17159140a81ab6cf196276b502dc"
     },
     {
       "id": "la-romareda-2006",
@@ -37,7 +41,9 @@
       "archivo_web": "assets/fotos/historia-zaragoza/la-romareda-2006.webp",
       "adaptacion": "Conversión técnica a WebP, sin recorte ni retoque; la adaptación conserva CC BY-SA 2.0.",
       "fuente": "https://commons.wikimedia.org/wiki/File:La_Romareda_(Zaragoza).jpg",
-      "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sha256_original": "bbb130e89ad648f46188e0d933fba7d34f6b9b23da200916bba4dd2c833d1723",
+      "sha256_web": "daac23a0ed779f62c38c521a9eac0d7eb97318c214d026b27d78f8b8ccb4628e"
     },
     {
       "id": "la-romareda-2016",
@@ -49,7 +55,9 @@
       "archivo_web": "assets/fotos/historia-zaragoza/la-romareda-2016.webp",
       "adaptacion": "Conversión técnica a WebP, sin recorte ni retoque.",
       "fuente": "https://commons.wikimedia.org/wiki/File:Zaragoza_-_Estadio_de_La_Romareda_1.jpg",
-      "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256_original": "199fd5d421f8f06f9855752f30aad652c6b593b994f6604f964cb515778f36b3",
+      "sha256_web": "b8780e7c04160b2113dde9e6cd58962d97f09f2b49e5cbb31dbe5d6cb3369c70"
     },
     {
       "id": "trofeo-recopa",
@@ -61,7 +69,9 @@
       "archivo_web": "assets/fotos/historia-zaragoza/trofeo-recopa.webp",
       "adaptacion": "Conversión técnica a WebP, sin recorte ni retoque; la adaptación conserva CC BY-SA 3.0.",
       "fuente": "https://commons.wikimedia.org/wiki/File:Recopa_de_Europa_Real_Zaragoza.jpg",
-      "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256_original": "b59043d50b0ff4a9f4c241dc26dcf7927abd72d43840007684a9a0745efb79da",
+      "sha256_web": "e9cf4421f433e8b07fd15e9486f4de9f8939b1e638003a99d559ae14c29766db"
     },
     {
       "id": "rendimiento-liguero-1929-2026",
@@ -73,7 +83,9 @@
       "archivo_web": "assets/fotos/historia-zaragoza/rendimiento-liguero-1929-2026.svg",
       "adaptacion": "Distribución del SVG sin cambios; la exposición aclara que representa categorías por temporada y no resultados de partidos.",
       "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_league_performance_1929-present.svg",
-      "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256_original": "68fd17adb68a0d47161b5251f6335f9fd05e2362c6fa05ce7cb1fb2cf8ab4dfc",
+      "sha256_web": "68fd17adb68a0d47161b5251f6335f9fd05e2362c6fa05ce7cb1fb2cf8ab4dfc"
     }
   ]
 }
