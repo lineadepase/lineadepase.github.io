@@ -403,3 +403,14 @@ En la candidata local, las **27/27** combinaciones de ruta y vista respondieron 
 Estas cifras de Chromium sin limitación de red o CPU son pruebas de laboratorio: no describen la velocidad que recibe cada visitante y no equivalen a CrUX, RUM ni a una evaluación de campo de Core Web Vitals. La candidata local y el dominio público se midieron por separado y sus cifras no se comparan directamente. Para decidir sobre rendimiento real hará falta observar tráfico de usuarios después del lanzamiento.
 
 No se cambia ni se publica la web en este paquete. La candidata sigue sin fusionar con `main`; la autorización de StatsBomb continúa siendo un bloqueo para publicar los proyectos que dependen de esa fuente.
+
+
+## Carga adaptable de la portada · candidata v114 · 10 de diciembre de 2026
+
+La portada ya entrega variantes WebP en `srcset` para la noticia principal y sus dos tarjetas de apoyo. El navegador elige el tamaño según el ancho disponible; se conservan el original, el recorte, el texto alternativo y el orden visual. La imagen principal sigue siendo eager y de alta prioridad; las tarjetas secundarias siguen en carga diferida. Las variantes existen previamente en `assets/adaptadas/`, así que no se volvió a exportar ni a redibujar el cartel de resultado.
+
+La estimación del auditor de imágenes a un ancho de selección de hasta 800 px baja de **699.264 a 180.602 bytes** para la portada (74 % menos). La parte inicial baja de **231.912 a 93.106 bytes** (60 % menos); las imágenes secundarias permanecen diferidas. El valor real depende del dispositivo, densidad de pantalla, caché y negociación del navegador; es una estimación a partir del `srcset`, no una captura de transferencia en producción.
+
+Se añadió una regresión que verifica que el cartel de portada conserve su prioridad, dimensiones, candidatos WebP y que cada URL candidata exista. `herramientas/calidad_web.py` termina sin cambios al repetirla. La auditoría general revisa **96 páginas y 261 imágenes**, sin alt ausentes o pendientes ni páginas por encima del presupuesto de 1.200 KiB.
+
+El flujo de publicación conserva en `src` el original del cartel y el navegador selecciona los derivados ya registrados. La página puede volver a desplegarse una vez pase la revisión de este PR. La comprobación de accesibilidad con TalkBack/NVDA y tablet física sigue pendiente; los proyectos StatsBomb permanecen excluidos.
