@@ -377,3 +377,14 @@ La auditoría de publicación termina con `ok: true`: revisa **102 páginas HTML
 Las tres páginas de proyectos que esperan autorización escrita de StatsBomb permanecen reemplazadas por páginas temporales `noindex,nofollow`; los recursos están excluidos, las rutas no figuran en sitemap y la auditoría falla si otra página vuelve a enlazarlos o cargarlos. El permiso sigue sin constar y no debe publicarse material de esa fuente hasta resolverlo.
 
 **Revisión humana antes del lanzamiento:** abrir las vistas finales en la tablet física y aprobar la presentación; comprobar una vez las rutas públicas del dominio y la configuración del alojamiento; recorrer Inicio, Museo y Real Zaragoza con TalkBack o NVDA. La autorización de StatsBomb es una condición de contenido, no un paso que se pueda inferir de la auditoría. El PR de esta estabilización queda abierto en borrador, sin fusionar y sin publicar.
+
+
+## Comprobación HTTP del dominio y rutas públicas · candidata v112 · 10 de diciembre de 2026
+
+Se añadió `herramientas/auditar_dominio.py`, un control de solo lectura para repetir la revisión del sitio alojado. Verifica HTTPS, respuesta y tipo de contenido de Inicio, título y descripción, canonical, un H1, indexabilidad, imagen social segura, tamaño del HTML inicial (máximo 256 KiB), validez y unicidad de `sitemap.xml`, host HTTPS de cada URL, exclusión de rutas StatsBomb y referencia del sitemap en `robots.txt`. Con `--rutas` comprueba además cada URL del sitemap en paralelo, con el número de peticiones limitado entre 1 y 8.
+
+Comando completo: `python herramientas/auditar_dominio.py https://lineadepase.com/ --rutas --hilos 4 --json informe-dominio.json`.
+
+En la comprobación del 10/12/2026, el dominio respondió correctamente: **78/78 rutas del sitemap en HTTP 200**; canonical, título, descripción, H1, imagen social, robots y sitemap coherentes; **0** rutas de StatsBomb en el sitemap. El HTML de portada fue de **13.586 bytes** y la respuesta tardó **121,2 ms** en esa ejecución. Ese tiempo es una medición puntual de la petición HTTP completa, no una métrica Core Web Vitals ni una garantía de velocidad para cada visitante.
+
+Las siete pruebas aisladas del auditor pasan. La batería de herramientas pasa **120/120** pruebas y la batería de plantillas de partido pasa **24/24**. La revisión local de la candidata v111 y sus 180 pruebas de navegador siguen vigentes. La revisión en Edge de Inicio, DataLab y Real Zaragoza se completó; no había una tablet física accesible desde las herramientas de control, por lo que su inspección visual real y el recorrido TalkBack/NVDA siguen en la lista de revisión humana.
