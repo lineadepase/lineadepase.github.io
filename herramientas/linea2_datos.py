@@ -66,8 +66,14 @@ def audit_museum_rights(root):
             expected = item.get(checksum_field, '')
             if not isinstance(expected, str) or len(expected) != 64 or any(char not in '0123456789abcdef' for char in expected):
                 errors.append(f'{image_id}: falta o no es válida {checksum_field}')
-            elif hashlib.sha256(file_path.read_bytes()).hexdigest() != expected:
-                errors.append(f'{image_id}: {checksum_field} no coincide con el archivo')
+            else:
+                content = file_path.read_bytes()
+                # Git may check SVG text out with CRLF on Windows and LF on Linux.
+                if file_path.suffix.lower() == '.svg':
+                    content = content.replace(b'\r\n', b'\n')
+                actual = hashlib.sha256(content).hexdigest()
+                if actual != expected:
+                    errors.append(f'{image_id}: {checksum_field} no coincide con el archivo')
     if not registry.get('imagenes'):
         errors.append('El registro del Museo no contiene imágenes')
     return {'imagenes': len(registry.get('imagenes', [])), 'errores': errors}

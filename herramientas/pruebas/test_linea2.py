@@ -25,14 +25,14 @@ class MuseumRightsAuditTests(unittest.TestCase):
             root=Path(directory)
             (root/'documentacion').mkdir()
             (root/'assets').mkdir()
-            original=root/'assets/original.png';original.write_bytes(b'original')
+            original=root/'assets/original.svg';original.write_bytes(b'<svg>\r\n</svg>\r\n')
             web=root/'assets/web.webp';web.write_bytes(b'web')
             item={
                 'id':'prueba','titulo':'Imagen de prueba','autor':'Autor','licencia':'CC BY 4.0',
                 'alcance':'Internacional','adaptacion':'Conversión técnica','fuente':'https://example.com/ficha',
                 'licencia_url':'https://creativecommons.org/licenses/by/4.0/',
-                'archivo_original':'assets/original.png','archivo_web':'assets/web.webp',
-                'sha256_original':hashlib.sha256(b'original').hexdigest(),
+                'archivo_original':'assets/original.svg','archivo_web':'assets/web.webp',
+                'sha256_original':hashlib.sha256(b'<svg>\n</svg>\n').hexdigest(),
                 'sha256_web':hashlib.sha256(b'web').hexdigest(),
             }
             manifest=root/'documentacion/museo-imagenes.json'
