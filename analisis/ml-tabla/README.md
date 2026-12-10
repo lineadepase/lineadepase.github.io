@@ -7,6 +7,8 @@ Proyecto de machine learning para estimar la fortaleza competitiva del Grupo 2 d
 - Elo: 150 partidos disputados en el Grupo 2 hasta J15 de 2026/27. El rating se actualiza tras cada partido y tiene en cuenta el rating del rival y la localía.
 - Evaluación Elo: pronóstico previo a cada partido de J9–J15 (70 partidos), frente a una referencia basada en frecuencias anteriores de local/empate/visitante.
 - Sensibilidad: 27 combinaciones de K (10/20/30), ventaja local (0/65/100) y empate (20/25/30 %) se comparan sobre los mismos 70 partidos. Describe cuánto dependen las métricas de los supuestos; no escoge el resultado que mejor se ajusta.
+- Calibración: compara, por resultado 1X2 y bandas de probabilidad del 20 %, lo que el Elo pronosticó con la frecuencia observada en esos mismos 70 partidos. Las bandas pequeñas se muestran con sus tamaños y no se usan para ajustar el modelo.
+- Seguimiento prospectivo: conserva el primer pronóstico fechado antes del Real Madrid Castilla–Real Zaragoza (J16, 12/12/2026). Al incorporar una jornada completa nueva y volver a generar los resultados, el script conserva las probabilidades originales y calcula su Brier y log-loss frente al marcador verificado.
 - El Real Zaragoza aparece primero en las 27 combinaciones probadas; el rating numérico cambia entre 1541,3 y 1610,5. Esta estabilidad solo vale en la rejilla y muestra examinadas.
 - Referencia histórica de clasificación: 5 temporadas completas (2021/22–2025/26), 10 grupos-temporada y 200 equipos por corte.
 - En cada corte histórico se reserva una temporada completa y se ajusta con las otras cuatro.
@@ -20,7 +22,7 @@ python analisis/ml-tabla/codigo/elo.py
 python analisis/ml-tabla/codigo/modelo.py
 ```
 
-Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe los ratings, el ranking, las métricas de evaluación y las 27 combinaciones en JSON, y regenera `sensibilidad-elo.svg`. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
+Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe los ratings, el ranking, las métricas de evaluación, las 27 combinaciones, las bandas de calibración y el seguimiento prospectivo en JSON, y regenera las figuras `sensibilidad-elo.svg` y `calibracion-elo.svg`. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
 
 ## Datos y atribución
 
@@ -38,6 +40,6 @@ La referencia histórica ajusta una regresión logística con regularización L2
 
 ## Límites
 
-La evaluación Elo contiene una sola temporada y 70 partidos de prueba; no basta para afirmar que el modelo generalice. La rejilla de sensibilidad muestra cambios de Brier entre 0,629 y 0,663; el Elo publicado obtiene 0,633 y la referencia 0,659. Como los parámetros se prueban sobre los mismos 70 encuentros, esta comparación no es una validación independiente ni una razón para elegir la combinación con menor error. Elo es una estimación relativa, sensible al orden de actualización. La fuente de marcadores y las actas deben revisarse antes de presentar la evaluación como estudio cerrado.
+La evaluación Elo contiene una sola temporada y 70 partidos de prueba; no basta para afirmar que el modelo generalice. La rejilla de sensibilidad muestra cambios de Brier entre 0,629 y 0,663; el Elo publicado obtiene 0,633 y la referencia 0,659. Como los parámetros se prueban sobre los mismos 70 encuentros, esta comparación no es una validación independiente ni una razón para elegir la combinación con menor error. El diagnóstico de calibración reutiliza esa muestra y algunos grupos son muy pequeños; no permite ajustar o validar probabilidades de forma concluyente. Elo es una estimación relativa, sensible al orden de actualización. La fuente de marcadores y las actas deben revisarse antes de presentar la evaluación como estudio cerrado.
 
 En la referencia histórica hay diez grupos-temporada por corte; los equipos de un mismo grupo no son observaciones independientes. Las posiciones dependen de puntos, calendario y desempates. El top-5 no equivale a ascender, las probabilidades no son cuotas de apuestas y las discrepancias detectadas en otras jornadas de Wikipedia siguen pendientes de contraste oficial.

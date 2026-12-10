@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+<title id="title">Calibración por resultado del modelo Elo</title>
+<desc id="desc">Cada punto compara probabilidad media y frecuencia observada por bandas del 20 por ciento, sobre 70 partidos. La diagonal representa coincidencia ideal. local: 70 observaciones; empate: 70 observaciones; visitante: 70 observaciones. Las bandas pequeñas son descriptivas y tienen alta incertidumbre.</desc>
+<rect width="100%" height="100%" fill="#f5f0e5"/>
+<g font-family="Arial, sans-serif" fill="#17232b">
+<text x="105" y="34" font-size="18" font-weight="700">Frecuencia observada frente a probabilidad media</text>
+<path d="M105.0 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 380.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="105.0" y="404" text-anchor="middle" font-size="13">0%</text>
+<text x="93" y="384.0" text-anchor="end" font-size="13">0%</text>
+<path d="M178.5 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 349.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="178.5" y="404" text-anchor="middle" font-size="13">10%</text>
+<text x="93" y="353.0" text-anchor="end" font-size="13">10%</text>
+<path d="M252.0 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 318.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="252.0" y="404" text-anchor="middle" font-size="13">20%</text>
+<text x="93" y="322.0" text-anchor="end" font-size="13">20%</text>
+<path d="M325.5 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 287.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="325.5" y="404" text-anchor="middle" font-size="13">30%</text>
+<text x="93" y="291.0" text-anchor="end" font-size="13">30%</text>
+<path d="M399.0 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 256.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="399.0" y="404" text-anchor="middle" font-size="13">40%</text>
+<text x="93" y="260.0" text-anchor="end" font-size="13">40%</text>
+<path d="M472.5 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 225.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="472.5" y="404" text-anchor="middle" font-size="13">50%</text>
+<text x="93" y="229.0" text-anchor="end" font-size="13">50%</text>
+<path d="M546.0 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 194.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="546.0" y="404" text-anchor="middle" font-size="13">60%</text>
+<text x="93" y="198.0" text-anchor="end" font-size="13">60%</text>
+<path d="M619.5 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 163.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="619.5" y="404" text-anchor="middle" font-size="13">70%</text>
+<text x="93" y="167.0" text-anchor="end" font-size="13">70%</text>
+<path d="M693.0 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 132.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="693.0" y="404" text-anchor="middle" font-size="13">80%</text>
+<text x="93" y="136.0" text-anchor="end" font-size="13">80%</text>
+<path d="M766.5 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 101.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="766.5" y="404" text-anchor="middle" font-size="13">90%</text>
+<text x="93" y="105.0" text-anchor="end" font-size="13">90%</text>
+<path d="M840.0 70V380" stroke="#d7d0c3" stroke-width="1"/>
+<path d="M105 70.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="840.0" y="404" text-anchor="middle" font-size="13">100%</text>
+<text x="93" y="74.0" text-anchor="end" font-size="13">100%</text>
+<path d="M105 380L840 70" stroke="#17232b" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="472.5" y="494" text-anchor="middle" font-size="14">Probabilidad media predicha</text>
+<text transform="translate(24 225.0) rotate(-90)" text-anchor="middle" font-size="14">Frecuencia observada</text>
+<circle cx="379.9" cy="335.7" r="7" fill="#166b72" stroke="#fff" stroke-width="2"/>
+<circle cx="455.9" cy="237.7" r="7" fill="#166b72" stroke="#fff" stroke-width="2"/>
+<circle cx="559.6" cy="70.0" r="7" fill="#166b72" stroke="#fff" stroke-width="2"/>
+<rect x="282.8" y="285.4" width="12" height="12" fill="#d85c38" stroke="#fff" stroke-width="2"/>
+<path d="M213.3 373.0l7 13h-14z" fill="#65568d" stroke="#fff" stroke-width="2"/>
+<path d="M314.3 285.1l7 13h-14z" fill="#65568d" stroke="#fff" stroke-width="2"/>
+<circle cx="111" cy="448" r="6" fill="#166b72"/>
+<text x="125" y="452" font-size="13">1 · gana el local</text>
+<rect x="340" y="442" width="12" height="12" fill="#d85c38"/>
+<text x="360" y="452" font-size="13">X · empate</text>
+<path d="M581 440l7 13h-14z" fill="#65568d"/>
+<text x="595" y="452" font-size="13">2 · gana el visitante</text>
+</g></svg>

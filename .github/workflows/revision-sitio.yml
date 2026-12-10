@@ -21,7 +21,7 @@ jobs:
           python -m unittest discover -s analisis/ml-tabla/pruebas -p 'test_*.py'
           python analisis/ml-tabla/codigo/elo.py
           python analisis/ml-tabla/codigo/modelo.py
-          git diff --exit-code -- analisis/ml-tabla/datos/salida proyectos/ml-tabla/elo-2026-27.json proyectos/ml-tabla/probabilidad-top5.svg proyectos/ml-tabla/sensibilidad-elo.svg
+          git diff --exit-code -- analisis/ml-tabla/datos/salida proyectos/ml-tabla/elo-2026-27.json proyectos/ml-tabla/probabilidad-top5.svg proyectos/ml-tabla/sensibilidad-elo.svg proyectos/ml-tabla/calibracion-elo.svg proyectos/ml-tabla/pronosticos-prospectivos.json
       - name: Revisar enlaces, anclas e imágenes
         run: python herramientas/auditar_enlaces.py
       - name: Revisar direcciones canónicas

@@ -48,8 +48,10 @@ class EloTests(unittest.TestCase):
 
     def test_match_data_has_20_teams_and_10_games_per_round(self):
         matches = elo.cargar_partidos()
-        self.assertEqual(len(matches), 150)
-        self.assertEqual(Counter(m["jornada"] for m in matches), {j: 10 for j in range(1, 16)})
+        counts = Counter(m["jornada"] for m in matches)
+        self.assertGreaterEqual(max(counts), 15)
+        self.assertEqual(counts, {j: 10 for j in range(1, max(counts) + 1)})
+        self.assertEqual(len(matches), max(counts) * 10)
 
     def test_evaluation_uses_only_seven_complete_test_rounds(self):
         result, predictions = elo.evaluar(elo.cargar_partidos())
@@ -73,12 +75,61 @@ class EloTests(unittest.TestCase):
         self.assertEqual(result["resumen"]["puesto_elo_real_zaragoza_maximo"], 1)
         self.assertIn("no para escoger", result["lectura"])
 
+    def test_calibration_bands_preserve_each_class_denominator_and_small_samples(self):
+        _, predictions = elo.evaluar(elo.cargar_partidos())
+        result = elo.calibracion(predictions)
+        self.assertEqual(result["partidos"], 70)
+        self.assertEqual(result["ancho_banda"], 0.2)
+        self.assertEqual({label: sum(r["partidos"] for r in result["bandas"] if r["clase"] == label)
+                          for label in ("Local", "Empate", "Visitante")},
+                         {"Local": 70, "Empate": 70, "Visitante": 70})
+        draw = next(r for r in result["bandas"] if r["clase"] == "Empate")
+        self.assertAlmostEqual(draw["probabilidad_media"], 0.25)
+        self.assertAlmostEqual(draw["frecuencia_observada"], 20 / 70)
+        self.assertEqual(min(r["partidos"] for r in result["bandas"]), 2)
+        with self.assertRaises(ValueError):
+            elo.calibracion(predictions, ancho=0)
+
+    def test_prospective_forecast_is_frozen_at_declared_cut_and_has_no_outcome(self):
+        matches = elo.cargar_partidos()
+        actual = elo.pronosticos_prospectivos(matches)["pronosticos"][0]
+        self.assertEqual(actual["fecha_captura"], "2026-12-10")
+        self.assertEqual(actual["corte_jornada"], 15)
+        self.assertEqual(actual["jornada"], 16)
+        self.assertEqual(actual["local"], "Real Madrid Castilla")
+        self.assertEqual(actual["visitante"], "Real Zaragoza")
+        self.assertAlmostEqual(actual["probabilidad_local"], 0.3649275531)
+        self.assertAlmostEqual(actual["probabilidad_empate"], 0.25)
+        self.assertAlmostEqual(actual["probabilidad_visitante"], 0.3850724469)
+        self.assertIsNone(actual["goles_local"])
+        self.assertIsNone(actual["goles_visitante"])
+        self.assertEqual(actual["estado_evaluacion"], "Pendiente de resultado verificado")
+        self.assertIsNone(actual["resultado"])
+        self.assertTrue(all(source.startswith("https://") for source in actual["fuentes_partido"]))
+        future_result = {**matches[0], "jornada": 16, "fecha": "2026-12-12", "local": "real madrid castilla",
+                         "visitante": "real zaragoza", "local_nombre": "Real Madrid Castilla",
+                         "visitante_nombre": "Real Zaragoza", "goles_local": 9, "goles_visitante": 0}
+        after = elo.pronosticos_prospectivos(matches + [future_result])["pronosticos"][0]
+        self.assertEqual(actual["probabilidad_visitante"], after["probabilidad_visitante"])
+        self.assertEqual(after["estado_evaluacion"], "Evaluado tras incorporar el resultado")
+        self.assertEqual((after["goles_local"], after["goles_visitante"]), (9, 0))
+        self.assertAlmostEqual(after["brier_multiclase"], sum(
+            (after[f"probabilidad_{name}"] - (1 if index == 0 else 0)) ** 2
+            for index, name in enumerate(("local", "empate", "visitante"))))
+
     def test_reproducible_outputs_and_public_page_use_stable_main_links(self):
         result = elo.ejecutar()
         self.assertEqual(result["sensibilidad"]["configuraciones"], 27)
         self.assertTrue((elo.PUBLIC / "sensibilidad-elo.svg").is_file())
+        self.assertTrue((elo.PUBLIC / "calibracion-elo.svg").is_file())
+        self.assertEqual(result["calibracion"]["partidos"], 70)
+        self.assertEqual(result["pronosticos_prospectivos"]["pronosticos"][0]["estado_evaluacion"],
+                         "Pendiente de resultado verificado")
+        self.assertTrue((elo.PUBLIC / "pronosticos-prospectivos.json").is_file())
         page = (elo.PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertIn("/proyectos/ml-tabla/sensibilidad-elo.svg", page)
+        self.assertIn("/proyectos/ml-tabla/calibracion-elo.svg", page)
+        self.assertIn("/proyectos/ml-tabla/pronosticos-prospectivos.json", page)
         self.assertIn("/blob/main/analisis/ml-tabla/codigo/elo.py", page)
         self.assertNotIn("/blob/mejora/investigacion-ml-top5/", page)
 

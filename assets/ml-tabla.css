@@ -13,6 +13,8 @@
 .ml-study .ml-metric span{display:block;margin-top:8px;font-size:.88rem;line-height:1.4}
 .ml-study .ml-chart{margin:0;padding:16px;background:var(--ml-paper);border:1px solid #ded5c7}
 .ml-study .ml-chart img{display:block;width:100%;height:auto}
+.ml-study .ml-chart--calibration .ml-chart-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.ml-study .ml-chart--calibration .ml-chart-scroll img{width:100%;max-width:100%}
 .ml-study .ml-chart figcaption{padding:12px 4px 2px;font-size:.9rem;line-height:1.5}
 .ml-study .ml-table-wrap{overflow-x:auto}
 .ml-study table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -23,4 +25,4 @@
 .ml-study .ml-code{padding:18px;background:#17232b;color:#fff9ed;overflow:auto}
 .ml-study .ml-code a{color:#ffd69a}
 .ml-study .ml-sources{font-size:.92rem;line-height:1.65}
-@media(max-width:700px){.ml-study .ml-hero{grid-template-columns:1fr}.ml-study .ml-metrics{grid-template-columns:1fr}.ml-study th,.ml-study td{padding:9px 10px}}
+@media(max-width:700px){.ml-study .ml-hero{grid-template-columns:1fr}.ml-study .ml-metrics{grid-template-columns:1fr}.ml-study th,.ml-study td{padding:9px 10px}.ml-study .ml-chart--calibration .ml-chart-scroll img{width:720px;max-width:none}}
