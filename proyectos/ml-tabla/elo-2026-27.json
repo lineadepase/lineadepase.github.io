@@ -1,0 +1,171 @@
+{
+  "temporada": "2026/27",
+  "grupo": 2,
+  "corte_jornada": 15,
+  "partidos": 150,
+  "equipos": 20,
+  "elo": {
+    "inicial": 1500.0,
+    "k": 20.0,
+    "ventaja_local": 65.0,
+    "empate_probabilidad_fija": 0.25
+  },
+  "evaluacion": {
+    "corte": "J9–J15, pronóstico antes de cada jornada",
+    "partidos": 70,
+    "brier_elo": 0.6334778252575607,
+    "brier_frecuencias_previas": 0.6592836235140083,
+    "logloss_elo": 1.0515793418773276,
+    "logloss_frecuencias_previas": 1.0923911985132757
+  },
+  "real_zaragoza": {
+    "puesto_elo": 1,
+    "equipo": "Real Zaragoza",
+    "puntos": 34,
+    "diferencia_goles": 16,
+    "elo": 1577.8
+  },
+  "ranking_elo": [
+    {
+      "puesto_elo": 1,
+      "equipo": "Real Zaragoza",
+      "puntos": 34,
+      "diferencia_goles": 16,
+      "elo": 1577.8
+    },
+    {
+      "puesto_elo": 2,
+      "equipo": "Villarreal B",
+      "puntos": 28,
+      "diferencia_goles": 14,
+      "elo": 1546.4
+    },
+    {
+      "puesto_elo": 3,
+      "equipo": "Cartagena",
+      "puntos": 28,
+      "diferencia_goles": 11,
+      "elo": 1546.1
+    },
+    {
+      "puesto_elo": 4,
+      "equipo": "Alcorcón",
+      "puntos": 26,
+      "diferencia_goles": 11,
+      "elo": 1544.1
+    },
+    {
+      "puesto_elo": 5,
+      "equipo": "UD Ibiza",
+      "puntos": 27,
+      "diferencia_goles": 12,
+      "elo": 1534.4
+    },
+    {
+      "puesto_elo": 6,
+      "equipo": "Real Jaén",
+      "puntos": 23,
+      "diferencia_goles": 0,
+      "elo": 1515.7
+    },
+    {
+      "puesto_elo": 7,
+      "equipo": "Sant Andreu",
+      "puntos": 22,
+      "diferencia_goles": 6,
+      "elo": 1510.5
+    },
+    {
+      "puesto_elo": 8,
+      "equipo": "SD Huesca",
+      "puntos": 21,
+      "diferencia_goles": -1,
+      "elo": 1507.9
+    },
+    {
+      "puesto_elo": 9,
+      "equipo": "Real Madrid Castilla",
+      "puntos": 21,
+      "diferencia_goles": 1,
+      "elo": 1505.8
+    },
+    {
+      "puesto_elo": 10,
+      "equipo": "Real Murcia",
+      "puntos": 23,
+      "diferencia_goles": 1,
+      "elo": 1504.0
+    },
+    {
+      "puesto_elo": 11,
+      "equipo": "Atlético Madrileño",
+      "puntos": 20,
+      "diferencia_goles": 1,
+      "elo": 1497.9
+    },
+    {
+      "puesto_elo": 12,
+      "equipo": "Antequera",
+      "puntos": 20,
+      "diferencia_goles": 2,
+      "elo": 1497.5
+    },
+    {
+      "puesto_elo": 13,
+      "equipo": "Hércules",
+      "puntos": 21,
+      "diferencia_goles": -4,
+      "elo": 1496.7
+    },
+    {
+      "puesto_elo": 14,
+      "equipo": "Gimnàstic",
+      "puntos": 17,
+      "diferencia_goles": -4,
+      "elo": 1480.7
+    },
+    {
+      "puesto_elo": 15,
+      "equipo": "Algeciras",
+      "puntos": 17,
+      "diferencia_goles": -6,
+      "elo": 1477.5
+    },
+    {
+      "puesto_elo": 16,
+      "equipo": "CE Europa",
+      "puntos": 16,
+      "diferencia_goles": -13,
+      "elo": 1470.7
+    },
+    {
+      "puesto_elo": 17,
+      "equipo": "CDA Águilas FC",
+      "puntos": 12,
+      "diferencia_goles": -10,
+      "elo": 1456.6
+    },
+    {
+      "puesto_elo": 18,
+      "equipo": "Juventud Torremolinos CF",
+      "puntos": 11,
+      "diferencia_goles": -12,
+      "elo": 1452.3
+    },
+    {
+      "puesto_elo": 19,
+      "equipo": "CD Teruel",
+      "puntos": 11,
+      "diferencia_goles": -14,
+      "elo": 1451.2
+    },
+    {
+      "puesto_elo": 20,
+      "equipo": "Rayo Majadahonda",
+      "puntos": 8,
+      "diferencia_goles": -11,
+      "elo": 1425.9
+    }
+  ],
+  "nota": "Evaluación exploratoria en una sola temporada. Las probabilidades de empate son fijas; no son cuotas ni una previsión validada para apuestas. Elo y tabla resumen resultados distintos: Elo añade una memoria ponderada de rivales y localía."
+}

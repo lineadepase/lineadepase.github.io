@@ -1,7 +1,7 @@
 {
   "version": 1,
   "proposito": "Registro de procedencia, licencias y adaptaciones de las imágenes del Museo de Línea de Pase 2.0.",
-  "revisado": "2026-12-03",
+  "revisado": "2026-12-09",
   "regla": "Conservar autoría, ficha original y licencia junto a cada pieza. Las obras marcadas como dominio público se limitan a los territorios indicados por su ficha; no se presume dominio público mundial.",
   "imagenes": [
     {
@@ -14,17 +14,6 @@
       "archivo_web": "assets/fotos/historia-zaragoza/escudo-1932.webp",
       "adaptacion": "Conversión técnica a WebP, sin retoque visual.",
       "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png"
-    },
-    {
-      "id": "escudo-1951",
-      "titulo": "Recreación digital del emblema de 1951",
-      "autor": "Desconocido",
-      "licencia": "Dominio público por expiración del plazo de obra anónima",
-      "alcance": "Unión Europea y países con plazo equivalente según la ficha de Commons; no se asume cobertura mundial.",
-      "archivo_original": "assets/fotos/historia-zaragoza/escudo-1951.png",
-      "archivo_web": "assets/fotos/historia-zaragoza/escudo-1951.webp",
-      "adaptacion": "Conversión técnica a WebP, sin recorte. La página aclara que no es una fotografía ni una pieza original.",
-      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1951.png"
     },
     {
       "id": "plantilla-1955-56",

@@ -10,11 +10,25 @@ test('títulos comunes, accesos de Real Zaragoza e imagen de resultado sincroniz
  const homeTitle=page.locator('main h1');
  const homeStyle=await homeTitle.evaluate(el=>({font:getComputedStyle(el).fontFamily,size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing}));
  const homeImage=await page.locator('.home-update--featured img').getAttribute('src');
- await expect(page.locator('link[rel="stylesheet"][href*="linea2-identidad.css"]')).toHaveAttribute('href',/20261209titles2/);
- for(const path of ['/datalab/','/museo/','/play/','/zaragoza/','/pro/','/studio/','/media/','/pasaporte/','/sobre-mi/']){
+ await expect(page.locator('link[rel="stylesheet"][href*="linea2-identidad.css"]')).toHaveAttribute('href',/20261209header5/);
+ const homeLogoWidth=await page.locator('header .brand-original').evaluate(el=>el.getBoundingClientRect().width);
+ for(const path of ['/datalab/','/museo/','/play/','/zaragoza/','/pro/','/studio/','/media/','/pasaporte/','/aula/','/sobre-mi/']){
   await page.goto(path);
-  const title=page.locator(path==='/sobre-mi/'?'.about-page-intro h1':'main h1');
+  const title=page.locator(path==='/sobre-mi/'?'.about-page-intro h1':'main h1').first();
   await expect(title,`un título principal en ${path}`).toHaveCount(1);
+  await expect(page.locator('.page-intro-title-line .area-page-summary'),`una descripción junto al título en ${path}`).toHaveCount(1);
+  const logoWidth=await page.locator('header .brand-original').evaluate(el=>el.getBoundingClientRect().width);
+  expect(logoWidth,`el tamaño del logo en ${path}`).toBeCloseTo(homeLogoWidth,1);
+  const titleAndSummary=await page.locator('.page-intro-title-line').evaluate(el=>{
+   const title=el.querySelector('h1').getBoundingClientRect(),summary=el.querySelector('.area-page-summary').getBoundingClientRect();
+   return {viewport:innerWidth,title:{x:title.x,y:title.y,right:title.right,bottom:title.bottom},summary:{x:summary.x,y:summary.y}};
+  });
+  if(titleAndSummary.viewport>760){
+   expect(titleAndSummary.summary.x,`descripción a la derecha del título en ${path}`).toBeGreaterThan(titleAndSummary.title.right);
+   expect(Math.abs(titleAndSummary.summary.y-titleAndSummary.title.y),`descripción alineada con el título en ${path}`).toBeLessThan(80);
+  }else{
+   expect(titleAndSummary.summary.y,`descripción debajo del título en ${path}`).toBeGreaterThanOrEqual(titleAndSummary.title.bottom-2);
+  }
   const style=await title.evaluate(el=>({font:getComputedStyle(el).fontFamily,size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing}));
   expect(style,`tipografía común en ${path}`).toEqual(homeStyle);
  }
@@ -77,6 +91,10 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
   if(area==='museo'){
    await expect(page.locator('main')).toContainText('equipo de Ricardo Arribas, fundado en 1921');
    await expect(page.locator('main a[href*="TAZ-TFG-2020-2009.pdf"]')).toBeVisible();
+   await expect(page.locator('.history-timeline>article[data-decade]')).toHaveCount(12);
+   await expect(page.locator('.history-timeline>article[data-decade] .history-visual')).toHaveCount(12);
+   await expect(page.locator('#historia-cronologia')).toContainText('ganó 5–4 en la tanda de penaltis');
+   await expect(page.locator('.history-gallery')).not.toContainText('escudo-1951');
   }
   const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
   const chartDescriptionIssues=await page.locator('svg[role="img"],canvas[role="img"]').evaluateAll(charts=>charts.flatMap(chart=>{
@@ -292,7 +310,8 @@ test('artículos y retos se comparten con iconos accesibles y enlaces de vista p
 test('el acceso Volver arriba aparece al bajar y devuelve el foco visual al inicio',async({page})=>{
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  await page.goto('/');
- await page.getByRole('button',{name:'Rechazar',exact:true}).click();
+ const rejectAnalytics=page.getByRole('button',{name:'Rechazar',exact:true});
+ if(await rejectAnalytics.isVisible().catch(()=>false)) await rejectAnalytics.click();
  const backTop=page.locator('[data-back-to-top]');
  await expect(backTop).toBeHidden();
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));

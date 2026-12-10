@@ -225,6 +225,10 @@ body.aula-page .ldp-back-to-top-fallback {
   font: 700 12px var(--mono);
 }
 
+body.aula-page footer .cookies-enlaces {
+  color: #155a45;
+}
+
 @media (max-width: 700px) {
   body.aula-page > header {
     gap: 12px;

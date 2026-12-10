@@ -7,10 +7,17 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from auditar_publicacion import (audit_chart_captions, audit_names, audit_quarantine,
-                                 audit_visual_records, audit_zaragoza_area)
+                                 audit_visual_records, audit_zaragoza_area,
+                                 latest_result_publication)
 
 
 class AuditoriaPublicacion(unittest.TestCase):
+    def test_la_previa_futura_no_desplaza_el_ultimo_resultado_destacado(self):
+        preview = ({"jornada": 16, "fecha_publicacion": "2026-12-10"}, Path("previa.html"), Path("previa.webp"))
+        result = ({"jornada": 15, "fecha_actualizacion": "2026-12-08", "resultado_confirmado": {}},
+                  Path("resultado.html"), Path("resultado.webp"))
+        self.assertEqual(latest_result_publication([preview, result]), result)
+
     def test_pies_de_graficas_son_explicativos_y_no_genericos(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -59,7 +66,8 @@ class AuditoriaPublicacion(unittest.TestCase):
             area.parent.mkdir()
             area.write_text(
                 '<title>Real Zaragoza · Línea de Pase</title><h1>Real Zaragoza</h1>'
-                '<a href="/zaragoza/">Real Zaragoza</a><script>El Zaragoza</script>', encoding="utf-8")
+                '<a href="/zaragoza/">Real Zaragoza</a><script>El Zaragoza</script>'
+                '<p>El Zaragoza Club Deportivo antecedió al Real Zaragoza.</p>', encoding="utf-8")
             home = root / "index.html"
             home.write_text('<h3><a href="/zaragoza/">Real Zaragoza →</a></h3>', encoding="utf-8")
             pages, issues = audit_names(root)

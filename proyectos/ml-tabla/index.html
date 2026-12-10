@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Consentimiento de analítica -->
+<link rel="stylesheet" href="/assets/consentimiento.css?v=20261205contrast1">
+<script src="/assets/consentimiento.js?v=20261029keyboard2" defer></script>
+<!-- /Consentimiento de analítica -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lineadepase.com/proyectos/ml-tabla/">
+<title>Los puntos engañan: Elo y fuerza competitiva · Línea de Pase</title>
+<meta name="description" content="Una investigación de machine learning compara el rating Elo con la clasificación y evalúa sus predicciones en el Grupo 2 de Primera Federación.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Línea de Pase">
+<meta property="og:url" content="https://lineadepase.com/proyectos/ml-tabla/">
+<meta property="og:title" content="Los puntos engañan · Línea de Pase">
+<meta property="og:description" content="Elo dinámico para medir la fuerza relativa de los equipos del Grupo 2.">
+<meta property="og:image" content="https://lineadepase.com/proyectos/ml-tabla/probabilidad-top5.svg">
+<meta property="og:image:alt" content="Curvas de probabilidad estimada de top-5 según la posición en las jornadas 15, 19 y 28.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/marca/linea-de-pase-icon-32.png">
+<link rel="stylesheet" href="/assets/linea2.css">
+<link rel="stylesheet" href="/assets/linea2-areas.css">
+<link rel="stylesheet" href="/assets/linea2-identidad.css?v=20261209header5">
+<link rel="stylesheet" href="/assets/linea2-compartir.css">
+<link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1">
+<link rel="stylesheet" href="/assets/ml-tabla.css?v=20261210ml2">
+<link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261207top1">
+<script src="/assets/linea2-scrolltop.js?v=20261207top1" defer></script>
+</head>
+<body data-section="pro" data-area-root="/" data-site-root="/" data-release="2" id="top">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+  <span class="edition">Del campo al dato.</span>
+  <a href="/pasaporte/">Mi recorrido ↗</a>
+</header>
+<nav class="nav site-nav" aria-label="Navegación principal">
+  <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a>
+  <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+  <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/" aria-current="page">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  <a href="/sobre-mi/">Sobre mí</a>
+</nav>
+<header class="page-intro">
+  <div class="envoltorio">
+    <p class="prototype">Investigación 1 · Machine learning · Real Zaragoza</p>
+    <div class="page-intro-title-line"><h1 class="area-page-title">Los puntos engañan</h1><p class="area-page-summary">Elo ajusta la lectura de la clasificación por la fuerza de los rivales y la localía.</p></div>
+  </div>
+</header>
+<main id="contenido" class="envoltorio ml-study" tabindex="-1">
+  <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true"> / </span><a href="/pro/">Pro</a><span aria-hidden="true"> / </span><span aria-current="page">Investigación</span></nav>
+  <section class="ml-hero" aria-labelledby="ml-question">
+    <div><p class="eyebrow">GRUPO 2 / TEMPORADA 2026/27 / CORTE J15</p><h2 id="ml-question">¿La tabla mide la fuerza o solo cuenta los puntos?</h2><p>El rating Elo se actualiza partido a partido. Una victoria ante un rival bien valorado aporta más que una victoria ante uno con rating bajo; jugar en casa también entra en el cálculo.</p></div>
+    <aside class="ml-stamp"><strong>1577,8</strong><span>rating Elo del Real Zaragoza tras la jornada 15 · 1.º en el ranking Elo del grupo.</span></aside>
+  </section>
+  <section class="seccion" aria-labelledby="elo-j15">
+    <p class="eyebrow">PRIMER MODELO / RATING DINÁMICO</p><h2 id="elo-j15">Una segunda lectura de la tabla del Real Zaragoza</h2>
+    <p>Al terminar J15, el Real Zaragoza sumaba 34 puntos y lideraba tanto la clasificación como el rating Elo. El orden Elo separa equipos con los mismos puntos: por ejemplo, sitúa al Villarreal B por delante del Cartagena por una diferencia mínima de rating. Es una lectura complementaria; el marcador y la clasificación oficial siguen siendo la referencia descriptiva.</p>
+    <div class="ml-metrics" aria-label="Configuración del Elo"><div class="ml-metric"><strong>1500</strong><span>rating inicial igual para los 20 equipos</span></div><div class="ml-metric"><strong>K = 20</strong><span>peso del resultado al actualizar la valoración</span></div><div class="ml-metric"><strong>+65</strong><span>puntos de ventaja local para calcular el esperado</span></div></div>
+    <div class="ml-table-wrap"><table><caption>Primeros cinco ratings tras la jornada 15 · Grupo 2</caption><thead><tr><th scope="col">Elo</th><th scope="col">Equipo</th><th scope="col">Puntos</th><th scope="col">Diferencia de goles</th><th scope="col">Rating</th></tr></thead><tbody><tr><th scope="row">1.º</th><td>Real Zaragoza</td><td>34</td><td>+16</td><td>1577,8</td></tr><tr><th scope="row">2.º</th><td>Villarreal B</td><td>28</td><td>+14</td><td>1546,4</td></tr><tr><th scope="row">3.º</th><td>Cartagena</td><td>28</td><td>+11</td><td>1546,1</td></tr><tr><th scope="row">4.º</th><td>Alcorcón</td><td>26</td><td>+11</td><td>1544,1</td></tr><tr><th scope="row">5.º</th><td>UD Ibiza</td><td>27</td><td>+12</td><td>1534,4</td></tr></tbody></table></div>
+    <p class="ml-note"><strong>Lectura:</strong> los tres primeros puestos Elo y los puntos acumulados cuentan aspectos distintos. El rating pondera resultados pasados según la valoración del rival; no incorpora goles esperados, alineaciones, lesiones ni calidad individual.</p>
+  </section>
+  <section class="seccion" aria-labelledby="elo-evaluacion">
+    <p class="eyebrow">EVALUACIÓN PROSPECTIVA PARCIAL</p><h2 id="elo-evaluacion">El primer backtest mejora poco y todavía no demuestra generalización</h2>
+    <p>Se pronosticaron 70 partidos de J9 a J15 antes de jugarse cada jornada, usando solo los resultados anteriores. Frente a una referencia sencilla de frecuencias previas de local, empate y visitante, Elo reduce ligeramente el Brier multiclase y el log-loss. La diferencia es pequeña y la prueba cubre una sola temporada: por ahora es una señal inicial, no una conclusión firme.</p>
+    <div class="ml-table-wrap"><table><caption>Predicción 1X2 previa a cada encuentro · 70 partidos de evaluación</caption><thead><tr><th scope="col">Modelo</th><th scope="col">Brier multiclase ↓</th><th scope="col">Log-loss ↓</th></tr></thead><tbody><tr><th scope="row">Elo con ventaja local</th><td>0,633</td><td>1,052</td></tr><tr><th scope="row">Frecuencias de jornadas anteriores</th><td>0,659</td><td>1,092</td></tr></tbody></table></div>
+    <p class="ml-note"><strong>Antes de publicar una conclusión:</strong> ampliar el seguimiento prospectivo, comprobar la cobertura de resultados y repetir el análisis con varias temporadas completas. Los valores actuales de K, localía y empate son iniciales y no están afinados con la muestra de prueba.</p>
+    <p><a href="/proyectos/ml-tabla/elo-2026-27.json">Descargar ratings y métricas en JSON →</a> · <a href="https://github.com/lineadepase/lineadepase.github.io/blob/mejora/investigacion-ml-top5/analisis/ml-tabla/codigo/elo.py" rel="noopener noreferrer">Consultar el código del Elo →</a></p>
+  </section>
+  <section class="seccion" aria-labelledby="ml-resultados">
+    <p class="eyebrow">REFERENCIA HISTÓRICA / CINCO TEMPORADAS</p><h2 id="ml-resultados">¿Qué anticipa la posición sobre el top-5 final?</h2>
+    <p>En los cortes evaluados, la regresión logística mejora el error de probabilidad (Brier) frente a una referencia fija del 25 % y frente a la regla rígida «quinto o mejor = sí». El AUC queda muy cerca del que ofrece la propia posición: el modelo no descubre una nueva señal, traduce el puesto a una probabilidad histórica.</p>
+    <div class="ml-metrics" aria-label="Métricas agregadas de validación temporal"><div class="ml-metric"><strong>200</strong><span>clubes por jornada de corte, en 10 grupos-temporada</span></div><div class="ml-metric"><strong>5</strong><span>temporadas completas; cada una queda fuera una vez</span></div><div class="ml-metric"><strong>1 variable</strong><span>posición en la clasificación, sin goles ni métricas avanzadas</span></div></div>
+    <figure class="ml-chart"><img src="/proyectos/ml-tabla/probabilidad-top5.svg" width="900" height="500" loading="lazy" alt="Tres curvas de regresión logística. En cada jornada de corte, la probabilidad histórica de acabar en el top-5 disminuye al alejarse de los primeros puestos; la curva de J28 es más pronunciada que las de J15 y J19."><figcaption>La probabilidad histórica cae con cada puesto que se pierde. Las curvas se ajustan con las cinco temporadas; las métricas de evaluación se calculan dejando fuera una temporada completa cada vez.</figcaption></figure>
+    <div class="ml-table-wrap"><table><caption>Error probabilístico y capacidad de ordenación en la validación temporal</caption><thead><tr><th scope="col">Corte</th><th scope="col">AUC, modelo</th><th scope="col">AUC, posición</th><th scope="col">Brier, modelo</th><th scope="col">Brier, base 25 %</th><th scope="col">Brier, regla top-5</th></tr></thead><tbody><tr><th scope="row">J15</th><td>0,850</td><td>0,852</td><td>0,138</td><td>0,188</td><td>0,170</td></tr><tr><th scope="row">J19</th><td>0,894</td><td>0,896</td><td>0,124</td><td>0,188</td><td>0,170</td></tr><tr><th scope="row">J28</th><td>0,955</td><td>0,957</td><td>0,099</td><td>0,188</td><td>0,100</td></tr></tbody></table></div>
+    <p class="ml-note"><strong>Cómo leerlo:</strong> AUC compara el orden entre equipos que sí y no acabaron en top-5; Brier puntúa la calidad de las probabilidades y cuanto menor, mejor. No se muestran intervalos porque diez grupos-temporada por corte no bastan para dar una incertidumbre estable.</p>
+  </section>
+  <section class="seccion" aria-labelledby="ml-zaragoza">
+    <p class="eyebrow">REFERENCIA HISTÓRICA / APLICACIÓN ILUSTRATIVA</p><h2 id="ml-zaragoza">¿Qué probabilidad histórica corresponde a ir primero en J15?</h2>
+    <p>Después de vencer al CDA Águilas FC el 7 de diciembre de 2026, el Real Zaragoza ocupaba el primer puesto del Grupo 2. La regresión histórica regularizada asigna un 53,3 % a acabar en top-5 para un equipo que marcha primero tras 15 jornadas, usando cinco temporadas anteriores.</p>
+    <p>Ese porcentaje describe lo observado en esta pequeña muestra histórica. No estima el ascenso directo, el playoff ni el resultado de un partido. No incluye calendario restante, diferencia de puntos, goles, presupuesto, lesiones ni cambios de plantilla; tampoco se ha calibrado con temporadas posteriores a 2025/26.</p>
+  </section>
+  <section class="seccion" aria-labelledby="ml-metodo">
+    <p class="eyebrow">MÉTODO REPRODUCIBLE</p><h2 id="ml-metodo">Dos modelos responden preguntas distintas</h2>
+    <ol><li><strong>Elo 2026/27:</strong> actualiza un rating a partir del marcador, la valoración previa del rival y la localía.</li><li><strong>Validación del Elo:</strong> pronóstico 1X2 de J9–J15 antes de cada jornada; cada ajuste usa solo partidos previos. Se compara con frecuencias previas de resultados.</li><li><strong>Regresión histórica:</strong> regresión logística con regularización L2 ligera para estimar top-5 final a partir de la posición en J15, J19 o J28.</li><li><strong>Validación histórica:</strong> leave-one-season-out; nunca se entrena con la temporada que se está prediciendo.</li><li><strong>Integridad:</strong> el Elo requiere 20 equipos y diez marcadores por jornada; el conjunto histórico comprueba que cada clasificación usada tenga los puestos 1–20.</li></ol>
+    <p>El Elo cubre una temporada y 150 partidos disputados; su evaluación temporal abarca 70 encuentros. La referencia de top-5 incluye 600 filas: 200 equipos en cada uno de tres cortes. En ambas, los equipos de un mismo grupo están relacionados y reducen el tamaño efectivo de la muestra.</p>
+  </section>
+  <section class="seccion" aria-labelledby="ml-fuentes">
+    <p class="eyebrow">DATOS, FUENTES Y LÍMITES</p><h2 id="ml-fuentes">La fuente importa tanto como el algoritmo</h2>
+    <p>La posición histórica y el top-5 proceden de tablas de Wikipedia en español, consultadas el 7 de diciembre de 2026. Los resultados del Grupo 2 2026/27 proceden de las fichas de partido enlazadas en la base de Línea de Pase; J15 se contrastó con <a href="https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/" rel="noopener noreferrer">AS, resultados y clasificación de la jornada</a>. Las revisiones históricas, la atribución CC BY-SA 4.0 y el detalle de las fuentes están en <a href="https://github.com/lineadepase/lineadepase.github.io/blob/mejora/investigacion-ml-top5/analisis/ml-tabla/documentacion/fuentes.md" rel="noopener noreferrer">la ficha de fuentes</a>. Las discrepancias detectadas en otros datos históricos justifican mantener el proyecto como exploratorio hasta completar el contraste oficial.</p>
+    <p>La investigación no usa StatsBomb, cuotas ni imágenes de terceros. Las figuras son originales de Línea de Pase. El CSV histórico derivado se distribuye bajo CC BY-SA 4.0.</p>
+    <p class="ml-code"><a href="https://github.com/lineadepase/lineadepase.github.io/tree/mejora/investigacion-ml-top5/analisis/ml-tabla" rel="noopener noreferrer">Código, CSV y resultados reproducibles →</a></p>
+  </section>
+  <nav class="visit-actions" aria-label="Seguir explorando"><a href="/aula/">Aprender machine learning en el Aula →</a><a href="/pro/">Volver a Pro →</a><a href="/zaragoza/">Seguir el Real Zaragoza →</a></nav>
+</main>
+<footer><a href="/">Inicio</a> · <a href="/sobre-mi/">Sobre mí</a> · <a href="/privacidad/">Privacidad</a> · <a href="/condiciones-de-uso/">Condiciones de uso</a> · <a href="/aviso-legal/">Aviso legal</a><p>Ángel Marqueta Alonso · Línea de Pase · Fútbol, datos y preguntas con fuentes visibles.</p><p class="site-contact-email"><span>Correo de contacto:</span> <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a></p><!-- Preferencias de cookies --><div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a> · <a href="/condiciones-de-uso/">Condiciones de uso</a> · <a href="/aviso-legal/">Aviso legal</a> <button type="button" data-preferencias-cookies hidden>Preferencias de cookies</button></div><!-- /Preferencias de cookies --></footer>
+<script src="/assets/linea2-core.js" defer></script>
+<script src="/assets/linea2-navigation.js?v=20261209chartdesc1" defer></script>
+<a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+</body>
+</html>

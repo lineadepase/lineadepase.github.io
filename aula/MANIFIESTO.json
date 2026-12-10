@@ -1,6 +1,6 @@
 {
   "version": "10.18.0",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "syntheticOnly": true,
   "profiles": 240,
   "model_sha256": "85d5731008be5f1091e9949deaa93c9589b8be31091121ce7a56a81009d0b86e",
@@ -23,7 +23,7 @@
     "guia-rapida-cifras.md": "dff87b2f54d0475d7ef0563de443d6dae86c6361e3ac1f5f5084cfeed9fe5028",
     "guia-rapida-cifras.pdf": "2367c40a088531e2b45a2fb02484531cc6f48cc1a9a554f17e47703a03dbe47d",
     "guion_divulgativo.md": "f5b0b4a7d0e33470885358a82082ea8c32e7de2230442f877ef78c07fd42586d",
-    "index.html": "67a862aa3f1b72bca861bfa635f2ded4083a991436a6c684580eab88d5a58295",
+    "index.html": "f4c50ed0d7c04627402e31d7adefcedcfe8212ce77c7fd1d43f1db4214dec2ab",
     "laboratorio.html": "b566436c86c582900300003d6a0b62439ea66751cc593b2c72c4c5e7d6676486",
     "LISTA_PUBLICACION.md": "98305f8d68c04b49000380c4920f54b00adbf36853de19a1d51e7eba742489ad",
     "manual-uso.md": "f6d9643c3e2956d647aeac79fc0abeefa5e3212572ea6ef5e3a4cfbf7b46292c",
