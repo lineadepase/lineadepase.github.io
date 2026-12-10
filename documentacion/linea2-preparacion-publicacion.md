@@ -390,3 +390,16 @@ En la comprobación del 10/12/2026, el dominio respondió correctamente: **78/78
 El sitemap de la candidata también se comparó ruta por ruta con el dominio actual: **78/78 conservadas**, ninguna ausente ni añadida.
 
 Las ocho pruebas aisladas del auditor pasan. La batería de herramientas pasa **122/122** pruebas y la batería de plantillas de partido pasa **24/24**. La revisión local de la candidata v111 y sus 180 pruebas de navegador siguen vigentes. La revisión en Edge de Inicio, DataLab y Real Zaragoza se completó; no había una tablet física accesible desde las herramientas de control, por lo que su inspección visual real y el recorrido TalkBack/NVDA siguen en la lista de revisión humana.
+
+
+## Medición sintética de rendimiento y presupuesto de recursos · candidata v113 · 10 de diciembre de 2026
+
+Se incorporó `datalab-prototipo/pruebas/navegador/audit-performance.cjs`, invocable con `npm run audit:performance`. Recorre Inicio, DataLab, Museo, Juegos, Real Zaragoza, Pro, Studio, Media y Aula en escritorio, tablet y móvil. Cada vista usa un contexto nuevo y registra LCP con el elemento que lo produjo, CLS, FCP, tiempos de navegación, tareas largas, peso transferido y los ocho recursos más grandes. Permite limitar la medición a rutas concretas y repetirla hasta cinco veces. El informe JSON ayuda a detectar fallos HTTP, recursos rotos y regresiones de peso.
+
+El auditor aplica límites preventivos de **1.200.000 bytes por página** para recursos del mismo origen y **512.000 bytes por recurso individual**. Son presupuestos de transferencia sin caché para detectar aumentos antes de una revisión; no son umbrales de aprobación de Core Web Vitals. Ejemplos: `npm run audit:performance -- --base-url https://lineadepase.com`; `npm run audit:performance -- --base-url https://lineadepase.com --paths /,/datalab/ --repeat 5 --output informe.json`.
+
+En la candidata local, las **27/27** combinaciones de ruta y vista respondieron HTTP 200 y no hubo fallos de recursos. El máximo observado fue **806 KiB** de transferencia propia en Inicio y **347 KiB** para el recurso individual más pesado; todas las páginas quedaron bajo ambos presupuestos. En la repetición final, el LCP de laboratorio estuvo entre **152 y 400 ms** y el CLS entre **0 y 0,0051**. La portada pública también se recorrió en las 27 combinaciones sin errores; cinco repeticiones adicionales de la portada dieron LCP entre **240 y 656 ms** en escritorio y móvil. Una medición inicial atípica de 3,46 s no se reprodujo.
+
+Estas cifras de Chromium sin limitación de red o CPU son pruebas de laboratorio: no describen la velocidad que recibe cada visitante y no equivalen a CrUX, RUM ni a una evaluación de campo de Core Web Vitals. La candidata local y el dominio público se midieron por separado y sus cifras no se comparan directamente. Para decidir sobre rendimiento real hará falta observar tráfico de usuarios después del lanzamiento.
+
+No se cambia ni se publica la web en este paquete. La candidata sigue sin fusionar con `main`; la autorización de StatsBomb continúa siendo un bloqueo para publicar los proyectos que dependen de esa fuente.
