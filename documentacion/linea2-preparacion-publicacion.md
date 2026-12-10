@@ -366,3 +366,14 @@ La prueba de navegador recorre las áreas con gráficos y comprueba que cada uno
 Verificación v110: **113 pruebas Python, 12 pruebas Node del Aula, 44 pruebas Playwright del Aula y 52 pruebas Playwright de la candidata** aprobadas. Las pruebas del Aula cubren Chromium, Firefox y WebKit; la candidata cubre escritorio, tablet simulada, móvil y móvil estrecho.
 
 La comprobación manual con TalkBack/NVDA queda como siguiente verificación especializada. Esta candidata se prepara en una rama y no se fusiona con `main` sin aprobación.
+
+
+## Puerta de lanzamiento y estabilización final · candidata v111 · 10 de diciembre de 2026
+
+La batería de Playwright de la candidata pasa **180/180** casos con un trabajador, en escritorio, tablet simulada, móvil y móvil estrecho. El test de Play ahora resuelve el consentimiento antes de abrir cada recurso; así evita competir con el aviso de cookies y pasa **12/12** ejecuciones al repetirse tres veces por vista. Las pruebas de lógica pasan **45/45** y la suite estadística **12/12**.
+
+La auditoría de publicación termina con `ok: true`: revisa **102 páginas HTML**, **5.927 enlaces y recursos locales**, **264 imágenes** (sin texto alternativo ausente ni pendiente), **56 figuras con pies**, las **9 publicaciones de partido**, los registros de licencia visual y la cuarentena de tres rutas StatsBomb. El mayor presupuesto estimado de página es 859 KiB frente al máximo estático de 1.200 KiB. La estimación no sustituye una medición de Web Vitals en producción.
+
+Las tres páginas de proyectos que esperan autorización escrita de StatsBomb permanecen reemplazadas por páginas temporales `noindex,nofollow`; los recursos están excluidos, las rutas no figuran en sitemap y la auditoría falla si otra página vuelve a enlazarlos o cargarlos. El permiso sigue sin constar y no debe publicarse material de esa fuente hasta resolverlo.
+
+**Revisión humana antes del lanzamiento:** abrir las vistas finales en la tablet física y aprobar la presentación; comprobar una vez las rutas públicas del dominio y la configuración del alojamiento; recorrer Inicio, Museo y Real Zaragoza con TalkBack o NVDA. La autorización de StatsBomb es una condición de contenido, no un paso que se pueda inferir de la auditoría. El PR de esta estabilización queda abierto en borrador, sin fusionar y sin publicar.

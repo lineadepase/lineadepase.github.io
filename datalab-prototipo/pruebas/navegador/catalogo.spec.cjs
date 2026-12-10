@@ -36,7 +36,7 @@ test('catálogo conserva los 35 destinos y explica contexto y límites',async({p
 test('siete recursos de Play funcionan y permiten volver al área',async({page},info)=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const item of resources.filter(r=>r.areas.includes('play'))){
-  await page.goto(entry+'play/');await page.locator('[data-resource="'+item.id+'"]').getByRole('link').click();await dismissCookies(page);
+  await page.goto(entry+'play/');await dismissCookies(page);await page.locator('[data-resource="'+item.id+'"]').getByRole('link').click();
   await expect(page.locator('.linea2-retorno')).toContainText('Vienes de Juegos');
   if(item.id==='ciegas'){
    const card=page.locator('.reto-marcador').first();await card.locator('[name="local"]').fill('0');await card.locator('[name="visitante"]').fill('0');
