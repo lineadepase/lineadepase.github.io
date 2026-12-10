@@ -18,6 +18,134 @@
     "logloss_elo": 1.0515793418773276,
     "logloss_frecuencias_previas": 1.0923911985132757
   },
+  "evaluacion_ventana_temprana": {
+    "calentamiento_jornadas": 5,
+    "por_jornada": [
+      {
+        "jornada": 6,
+        "partidos": 10,
+        "resultados_previos": 50,
+        "brier_elo": 0.5330066882287599,
+        "brier_frecuencias_previas": 0.5756496974012103,
+        "logloss_elo": 0.9192849451652046,
+        "logloss_frecuencias_previas": 0.9703756242546872
+      },
+      {
+        "jornada": 7,
+        "partidos": 10,
+        "resultados_previos": 60,
+        "brier_elo": 0.7248718908350545,
+        "brier_frecuencias_previas": 0.7196271101033005,
+        "logloss_elo": 1.1916414323642828,
+        "logloss_frecuencias_previas": 1.1759009441433956
+      },
+      {
+        "jornada": 8,
+        "partidos": 10,
+        "resultados_previos": 70,
+        "brier_elo": 0.5697556979456263,
+        "brier_frecuencias_previas": 0.5833739913679865,
+        "logloss_elo": 0.9622988961430157,
+        "logloss_frecuencias_previas": 0.9762049924713917
+      },
+      {
+        "jornada": 9,
+        "partidos": 10,
+        "resultados_previos": 80,
+        "brier_elo": 0.6467261583794526,
+        "brier_frecuencias_previas": 0.6072869792422704,
+        "logloss_elo": 1.0732017375121505,
+        "logloss_frecuencias_previas": 1.0050655568678504
+      },
+      {
+        "jornada": 10,
+        "partidos": 10,
+        "resultados_previos": 90,
+        "brier_elo": 0.565908238182954,
+        "brier_frecuencias_previas": 0.5694762400277489,
+        "logloss_elo": 0.9623437694150379,
+        "logloss_frecuencias_previas": 0.952323736450958
+      },
+      {
+        "jornada": 11,
+        "partidos": 10,
+        "resultados_previos": 100,
+        "brier_elo": 0.6915423611203766,
+        "brier_frecuencias_previas": 0.6125742294278443,
+        "logloss_elo": 1.1327164858285366,
+        "logloss_frecuencias_previas": 0.9904782443785415
+      },
+      {
+        "jornada": 12,
+        "partidos": 10,
+        "resultados_previos": 110,
+        "brier_elo": 0.6718133458628487,
+        "brier_frecuencias_previas": 0.7989975722452815,
+        "logloss_elo": 1.0981693162261732,
+        "logloss_frecuencias_previas": 1.3402205261363658
+      },
+      {
+        "jornada": 13,
+        "partidos": 10,
+        "resultados_previos": 120,
+        "brier_elo": 0.6221367816293585,
+        "brier_frecuencias_previas": 0.7098155859607377,
+        "logloss_elo": 1.0269975593024017,
+        "logloss_frecuencias_previas": 1.1806892506234683
+      },
+      {
+        "jornada": 14,
+        "partidos": 10,
+        "resultados_previos": 130,
+        "brier_elo": 0.7107454691186421,
+        "brier_frecuencias_previas": 0.7541862174232573,
+        "logloss_elo": 1.160182400732451,
+        "logloss_frecuencias_previas": 1.2286425677530475
+      },
+      {
+        "jornada": 15,
+        "partidos": 10,
+        "resultados_previos": 140,
+        "brier_elo": 0.525472422509293,
+        "brier_frecuencias_previas": 0.5626485402709178,
+        "logloss_elo": 0.9074441241245423,
+        "logloss_frecuencias_previas": 0.9493185073826995
+      }
+    ],
+    "ventanas": [
+      {
+        "nombre": "Arranque evaluado",
+        "desde": 6,
+        "hasta": 8,
+        "partidos": 30,
+        "brier_elo": 0.6092114256698136,
+        "brier_frecuencias_previas": 0.6262169329574991,
+        "logloss_elo": 1.024408424557501,
+        "logloss_frecuencias_previas": 1.0408271869564916
+      },
+      {
+        "nombre": "Backtest principal",
+        "desde": 9,
+        "hasta": 15,
+        "partidos": 70,
+        "brier_elo": 0.6334778252575607,
+        "brier_frecuencias_previas": 0.6592836235140083,
+        "logloss_elo": 1.0515793418773276,
+        "logloss_frecuencias_previas": 1.0923911985132757
+      },
+      {
+        "nombre": "J6–J15 combinado",
+        "desde": 6,
+        "hasta": 15,
+        "partidos": 100,
+        "brier_elo": 0.6261979053812365,
+        "brier_frecuencias_previas": 0.6493636163470555,
+        "logloss_elo": 1.0434280666813798,
+        "logloss_frecuencias_previas": 1.0769219950462405
+      }
+    ],
+    "lectura": "Las tres ventanas reutilizan partidos entre sí y pertenecen a una única temporada; son un diagnóstico del arranque, no una validación independiente."
+  },
   "sensibilidad": {
     "partidos_evaluados": 70,
     "configuraciones": 27,

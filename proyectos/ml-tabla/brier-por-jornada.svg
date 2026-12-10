@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+<title id="title">Brier por jornada: Elo y referencia de frecuencias anteriores</title>
+<desc id="desc">Cada punto corresponde a diez partidos de una jornada, pronosticados antes de jugarse. Menor Brier es mejor. Elo: Brier 0.525–0.725; Frecuencias previas: Brier 0.563–0.799. La variación por jornada es amplia y procede de una sola temporada.</desc>
+<rect width="100%" height="100%" fill="#f5f0e5"/>
+<g font-family="Arial, sans-serif" fill="#17232b">
+<text x="90" y="30" font-size="18" font-weight="700">Brier multiclase por jornada · menor es mejor</text>
+<path d="M90 265.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="78" y="269.0" text-anchor="end" font-size="13">0.45</text>
+<path d="M90 230.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="78" y="234.0" text-anchor="end" font-size="13">0.52</text>
+<path d="M90 195.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="78" y="199.0" text-anchor="end" font-size="13">0.58</text>
+<path d="M90 160.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="78" y="164.0" text-anchor="end" font-size="13">0.65</text>
+<path d="M90 125.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="78" y="129.0" text-anchor="end" font-size="13">0.72</text>
+<path d="M90 90.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="78" y="94.0" text-anchor="end" font-size="13">0.78</text>
+<path d="M90 55.0H840" stroke="#d7d0c3" stroke-width="1"/>
+<text x="78" y="59.0" text-anchor="end" font-size="13">0.85</text>
+<path d="M90.0 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="90.0" y="287" text-anchor="middle" font-size="12">J6</text>
+<path d="M173.3 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="173.3" y="287" text-anchor="middle" font-size="12">J7</text>
+<path d="M256.7 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="256.7" y="287" text-anchor="middle" font-size="12">J8</text>
+<path d="M340.0 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="340.0" y="287" text-anchor="middle" font-size="12">J9</text>
+<path d="M423.3 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="423.3" y="287" text-anchor="middle" font-size="12">J10</text>
+<path d="M506.7 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="506.7" y="287" text-anchor="middle" font-size="12">J11</text>
+<path d="M590.0 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="590.0" y="287" text-anchor="middle" font-size="12">J12</text>
+<path d="M673.3 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="673.3" y="287" text-anchor="middle" font-size="12">J13</text>
+<path d="M756.7 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="756.7" y="287" text-anchor="middle" font-size="12">J14</text>
+<path d="M840.0 55V265" stroke="#e3ddd2" stroke-width="1"/>
+<text x="840.0" y="287" text-anchor="middle" font-size="12">J15</text>
+<polyline points="90.0,221.4 173.3,120.7 256.7,202.1 340.0,161.7 423.3,204.1 506.7,138.2 590.0,148.5 673.3,174.6 756.7,128.1 840.0,225.4" fill="none" stroke="#197277" stroke-width="3"/>
+<circle cx="90.0" cy="221.4" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="173.3" cy="120.7" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="256.7" cy="202.1" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="340.0" cy="161.7" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="423.3" cy="204.1" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="506.7" cy="138.2" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="590.0" cy="148.5" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="673.3" cy="174.6" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="756.7" cy="128.1" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<circle cx="840.0" cy="225.4" r="5" fill="#197277" stroke="#fff" stroke-width="1"/>
+<polyline points="90.0,199.0 173.3,123.4 256.7,195.0 340.0,182.4 423.3,202.3 506.7,179.6 590.0,81.8 673.3,128.6 756.7,105.3 840.0,205.9" fill="none" stroke="#d85c38" stroke-width="3"/>
+<rect x="86.0" y="195.0" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="169.3" y="119.4" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="252.7" y="191.0" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="336.0" y="178.4" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="419.3" y="198.3" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="502.7" y="175.6" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="586.0" y="77.8" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="669.3" y="124.6" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="752.7" y="101.3" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<rect x="836.0" y="201.9" width="8" height="8" fill="#d85c38" stroke="#fff" stroke-width="1"/>
+<circle cx="306" cy="316" r="6" fill="#197277"/>
+<text x="320" y="320" font-size="14">Elo</text>
+<rect x="550" y="310" width="12" height="12" fill="#d85c38"/>
+<text x="570" y="320" font-size="14">Frecuencias previas</text>
+</g></svg>

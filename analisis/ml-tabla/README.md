@@ -6,6 +6,7 @@ Proyecto de machine learning para estimar la fortaleza competitiva del Grupo 2 d
 
 - Elo: 150 partidos disputados en el Grupo 2 hasta J15 de 2026/27. El rating se actualiza tras cada partido y tiene en cuenta el rating del rival y la localía.
 - Evaluación Elo: pronóstico previo a cada partido de J9–J15 (70 partidos), frente a una referencia basada en frecuencias anteriores de local/empate/visitante.
+- Ventana temprana: evaluación adicional de J6–J15 (100 partidos) después de reservar cinco jornadas completas para inicializar los ratings; separa J6–J8 y J9–J15, y muestra métricas por jornada. Es un diagnóstico de arranque de temporada; las ventanas se solapan y siguen perteneciendo a una sola temporada.
 - Sensibilidad: 27 combinaciones de K (10/20/30), ventaja local (0/65/100) y empate (20/25/30 %) se comparan sobre los mismos 70 partidos. Describe cuánto dependen las métricas de los supuestos; no escoge el resultado que mejor se ajusta.
 - Calibración: compara, por resultado 1X2 y bandas de probabilidad del 20 %, lo que el Elo pronosticó con la frecuencia observada en esos mismos 70 partidos. Las bandas pequeñas se muestran con sus tamaños y no se usan para ajustar el modelo.
 - Seguimiento prospectivo: conserva el primer pronóstico fechado antes del Real Madrid Castilla–Real Zaragoza (J16, 12/12/2026). Al incorporar una jornada completa nueva y volver a generar los resultados, el script conserva las probabilidades originales y calcula su Brier y log-loss frente al marcador verificado.
@@ -22,7 +23,7 @@ python analisis/ml-tabla/codigo/elo.py
 python analisis/ml-tabla/codigo/modelo.py
 ```
 
-Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe los ratings, el ranking, las métricas de evaluación, las 27 combinaciones, las bandas de calibración y el seguimiento prospectivo en JSON, y regenera las figuras `sensibilidad-elo.svg` y `calibracion-elo.svg`. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
+Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe los ratings, el ranking, las métricas principal y ampliada, las 27 combinaciones, las bandas de calibración y el seguimiento prospectivo en JSON, y regenera las figuras `sensibilidad-elo.svg`, `brier-por-jornada.svg` y `calibracion-elo.svg`. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
 
 ## Datos y atribución
 

@@ -59,6 +59,22 @@ class EloTests(unittest.TestCase):
         self.assertEqual({p["jornada"] for p in predictions}, set(range(9, 16)))
         self.assertLess(result["brier_elo"], 1.0)
 
+    def test_early_window_uses_only_prior_rounds_and_preserves_primary_backtest(self):
+        matches = elo.cargar_partidos()
+        early = elo.evaluar_ventana_temprana(matches)
+        self.assertEqual(early["calentamiento_jornadas"], 5)
+        self.assertEqual([(r["jornada"], r["partidos"], r["resultados_previos"])
+                          for r in early["por_jornada"]],
+                         [(j, 10, (j - 1) * 10) for j in range(6, 16)])
+        windows = {r["nombre"]: r for r in early["ventanas"]}
+        self.assertEqual(windows["Arranque evaluado"]["partidos"], 30)
+        self.assertEqual(windows["J6–J15 combinado"]["partidos"], 100)
+        original, _ = elo.evaluar(matches)
+        for field in ("brier_elo", "brier_frecuencias_previas", "logloss_elo",
+                      "logloss_frecuencias_previas"):
+            self.assertAlmostEqual(windows["Backtest principal"][field], original[field])
+        self.assertIn("no una validación independiente", early["lectura"])
+
     def test_sensitivity_is_descriptive_and_keeps_all_parameters_visible(self):
         matches = elo.cargar_partidos()
         result = elo.sensibilidad(matches)
@@ -120,6 +136,10 @@ class EloTests(unittest.TestCase):
     def test_reproducible_outputs_and_public_page_use_stable_main_links(self):
         result = elo.ejecutar()
         self.assertEqual(result["sensibilidad"]["configuraciones"], 27)
+        self.assertEqual(result["evaluacion_ventana_temprana"]["ventanas"][-1]["partidos"], 100)
+        self.assertTrue((elo.PUBLIC / "brier-por-jornada.svg").is_file())
+        graph = (elo.PUBLIC / "brier-por-jornada.svg").read_text(encoding="utf-8")
+        self.assertIn("role=\"img\"", graph)
         self.assertTrue((elo.PUBLIC / "sensibilidad-elo.svg").is_file())
         self.assertTrue((elo.PUBLIC / "calibracion-elo.svg").is_file())
         self.assertEqual(result["calibracion"]["partidos"], 70)
