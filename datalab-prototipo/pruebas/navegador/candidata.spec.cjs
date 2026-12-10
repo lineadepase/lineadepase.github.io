@@ -47,6 +47,14 @@ test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({
  await expect(page.locator('[data-ldp-share] a[data-share-network]')).toHaveCount(6);
  await expect(page.locator('[data-ldp-share]')).toHaveAttribute('aria-label','Compartir este contenido');
  await expect(page.locator('a[href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/ml-tabla"]')).toBeVisible();
+ const provenance=page.locator('#elo-procedencia');
+ await expect(provenance).toContainText('140 de 140');
+ await expect(provenance).toContainText('150 de 150');
+ await expect(provenance).toContainText('Futbolme');
+ await expect(provenance).toHaveAttribute('aria-label',/desplazamiento horizontal disponible/);
+ const provenanceWidths=await provenance.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
+ if(page.viewportSize().width<700)expect(provenanceWidths.content).toBeGreaterThan(provenanceWidths.viewport);
+ await expect(page.locator('#ml-fuentes').locator('..')).toContainText(/no reemplaza el.*fuente_url/);
  const pageWidth=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
  expect(pageWidth.document,`desbordamiento horizontal en ${pageWidth.viewport}px`).toBeLessThanOrEqual(pageWidth.viewport);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();

@@ -12,6 +12,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT.parents[1]
@@ -20,6 +21,7 @@ LAST_ROUND = SITE / "analisis" / "real-zaragoza" / "datos" / "entrada" / "grupo2
 OUTPUT = ROOT / "datos" / "salida"
 PUBLIC = SITE / "proyectos" / "ml-tabla"
 PROSPECTIVE_INPUT = ROOT / "datos" / "entrada" / "pronosticos_prospectivos.json"
+RESULTS_CROSSCHECKS = ROOT / "datos" / "entrada" / "contrastes_resultados.json"
 K = 20.0
 VENTAJA_LOCAL = 65.0
 ELO_INICIAL = 1500.0
@@ -49,6 +51,10 @@ def cargar_partidos() -> list[dict]:
         if r["sede"].strip().casefold() != "casa":
             continue
         home, away = r["equipo"].strip(), r["rival"].strip()
+        source_url = r.get("fuente_url", "").strip()
+        parsed_source = urlsplit(source_url)
+        if parsed_source.scheme != "https" or not parsed_source.hostname:
+            raise ValueError(f"La fuente HTTPS falta o es inválida en J{r['jornada']}: {home}–{away}")
         names[key(home)] = home
         names[key(away)] = away
         matches.append({
@@ -56,7 +62,7 @@ def cargar_partidos() -> list[dict]:
             "local": key(home), "visitante": key(away),
             "goles_local": int(float(r["goles_favor"])),
             "goles_visitante": int(float(r["goles_contra"])),
-            "fuente": "Flashscore · ficha enlazada en la base de Línea de Pase",
+            "fuente_url": source_url,
         })
     latest = leer_csv(LAST_ROUND)
     for r in latest:
@@ -65,12 +71,16 @@ def cargar_partidos() -> list[dict]:
             continue
         base_games.add(game_key)
         home, away = r["local"].strip(), r["visitante"].strip()
+        source_url = r.get("fuente_url", "").strip()
+        parsed_source = urlsplit(source_url)
+        if parsed_source.scheme != "https" or not parsed_source.hostname:
+            raise ValueError(f"La fuente HTTPS falta o es inválida en J{r['jornada']}: {home}–{away}")
         names.setdefault(key(home), home)
         names.setdefault(key(away), away)
         matches.append({
             "jornada": int(r["jornada"]), "fecha": r["fecha"], "local": key(home), "visitante": key(away),
             "goles_local": int(r["goles_local"]), "goles_visitante": int(r["goles_visitante"]),
-            "fuente": r["fuente_url"],
+            "fuente_url": source_url,
         })
     matches.sort(key=lambda m: (m["jornada"], m["fecha"], m["local"], m["visitante"]))
     seen = set()
@@ -93,6 +103,62 @@ def cargar_partidos() -> list[dict]:
         m["local_nombre"] = names[m["local"]]
         m["visitante_nombre"] = names[m["visitante"]]
     return matches
+
+
+def resumen_procedencia(matches: list[dict]) -> dict:
+    """Cuenta enlaces de origen y conserva las referencias concretas por jornada."""
+    grouped = defaultdict(list)
+    domains = Counter()
+    for match in matches:
+        source = str(match.get("fuente_url", "")).strip()
+        parsed = urlsplit(source)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError(f"Fuente HTTPS ausente o inválida: {match.get('jornada')} {match.get('local')}–{match.get('visitante')}")
+        domain = parsed.hostname.lower()
+        if domain.startswith("www."):
+            domain = domain[4:]
+        domains[domain] += 1
+        grouped[match["jornada"]].append({
+            "local": match["local_nombre"],
+            "visitante": match["visitante_nombre"],
+            "url": source,
+        })
+    by_round = []
+    for round_no in sorted(grouped):
+        references = sorted(grouped[round_no], key=lambda row: (key(row["local"]), key(row["visitante"])))
+        urls = [row["url"] for row in references]
+        by_round.append({
+            "jornada": round_no,
+            "partidos": len(urls),
+            "partidos_con_url_https": len(urls),
+            "urls_unicas": len(set(urls)),
+            "dominios": dict(sorted(Counter(urlsplit(url).hostname.lower().removeprefix("www.")
+                                               for url in urls).items())),
+            "referencias_por_partido": references,
+        })
+    unique_urls = {match["fuente_url"] for match in matches}
+    crosschecks = json.loads(RESULTS_CROSSCHECKS.read_text(encoding="utf-8"))
+    documented_crosschecks = []
+    for item in crosschecks:
+        parsed = urlsplit(str(item.get("url", "")).strip())
+        round_matches = [m for m in matches if m["jornada"] == int(item["jornada"])]
+        if parsed.scheme != "https" or not parsed.hostname or int(item["partidos_cubiertos"]) != len(round_matches):
+            raise ValueError(f"El contraste documentado no cubre una jornada completa: {item.get('jornada')}")
+        documented_crosschecks.append({
+            **item,
+            "dominio": parsed.hostname.lower().removeprefix("www."),
+            "partidos_cubiertos": len(round_matches),
+        })
+    return {
+        "partidos": len(matches),
+        "partidos_con_url_https": sum(len(urls) for urls in grouped.values()),
+        "partidos_sin_fuente": len(matches) - sum(len(urls) for urls in grouped.values()),
+        "urls_unicas": len(unique_urls),
+        "referencias_por_dominio": dict(sorted(domains.items())),
+        "por_jornada": by_round,
+        "contrastes_documentados": documented_crosschecks,
+        "control": "Comprueba presencia de URL HTTPS y registra el enlace; no verifica automáticamente el contenido ni la disponibilidad remota de la página.",
+    }
 
 
 def esperado(r_local: float, r_visitante: float, ventaja_local: float = VENTAJA_LOCAL) -> float:
@@ -579,6 +645,7 @@ def ejecutar() -> dict:
     prospective = pronosticos_prospectivos(matches)
     early_window = evaluar_ventana_temprana(matches)
     influence = influencia_jornada(matches)
+    provenance = resumen_procedencia(matches)
     crear_grafico_ventana_temprana(early_window)
     ranking = tabla_actual(matches)
     output = {
@@ -586,6 +653,7 @@ def ejecutar() -> dict:
         "partidos": len(matches), "equipos": 20,
         "elo": {"inicial": ELO_INICIAL, "k": K, "ventaja_local": VENTAJA_LOCAL, "empate_probabilidad_fija": PROB_EMPATE},
         "evaluacion": evaluation,
+        "procedencia": provenance,
         "influencia_jornada": influence,
         "evaluacion_ventana_temprana": early_window,
         "sensibilidad": sensitivity,
