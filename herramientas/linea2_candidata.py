@@ -137,7 +137,7 @@ def apply_unlicensed_project_quarantine(destination):
             '<a href="/condiciones-de-uso/">Condiciones de uso</a> · '
             '<a href="/aviso-legal/">Aviso legal</a> '
             '<button type="button" data-preferencias-cookies hidden>Preferencias de cookies</button></div></footer>'
-            '<script src="/assets/linea2-navigation.js?v=20261209single-open" defer></script>'
+            '<script src="/assets/linea2-navigation.js?v=20261209chartdesc1" defer></script>'
             '<a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a></body></html>',
             encoding='utf-8')
 
@@ -555,9 +555,9 @@ def apply_shared_navigation(destination):
                 r'(<script\b[^>]*\bsrc=["\'][^"\']*linea2-navigation\.js)'
                 r'(?:\?[^"\']*)?(["\'][^>]*>\s*</script>)', re.I)
             if script_pattern.search(result):
-                result = script_pattern.sub(r'\1?v=20261209single-open\2', result, count=1)
+                result = script_pattern.sub(r'\1?v=20261209chartdesc1\2', result, count=1)
             else:
-                script = '<script src="/assets/linea2-navigation.js?v=20261209single-open" defer></script>'
+                script = '<script src="/assets/linea2-navigation.js?v=20261209chartdesc1" defer></script>'
                 result, inserted = re.subn(
                     r'</body\s*>',
                     script + '</body>',

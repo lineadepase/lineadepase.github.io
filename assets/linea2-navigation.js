@@ -45,24 +45,53 @@
   function addChartCaptions() {
     document.querySelectorAll('svg[role="img"],canvas[role="img"]').forEach((chart) => {
       const owner = chart.closest('figure');
-      if (owner?.querySelector('figcaption')) return;
-      const description = chartCaption(chart);
-      if (!description) return;
       let figure = owner;
-      if (!figure) {
-        figure = document.createElement('figure');
-        figure.className = 'ldp-chart-figure';
-        chart.parentNode.insertBefore(figure, chart);
-        figure.append(chart);
+      let caption = figure?.querySelector('figcaption');
+      if (!caption) {
+        const description = chartCaption(chart);
+        if (!description) return;
+        if (!figure) {
+          figure = document.createElement('figure');
+          figure.className = 'ldp-chart-figure';
+          chart.parentNode.insertBefore(figure, chart);
+          figure.append(chart);
+        }
+        caption = document.createElement('figcaption');
+        caption.className = 'ldp-chart-caption';
+        caption.textContent = description;
+        figure.append(caption);
       }
-      const caption = document.createElement('figcaption');
-      caption.className = 'ldp-chart-caption';
-      caption.textContent = description;
-      figure.append(caption);
+
+      if (!caption.id) {
+        let index = 1;
+        while (document.getElementById(`ldp-chart-caption-${index}`)) index += 1;
+        caption.id = `ldp-chart-caption-${index}`;
+      }
+      const describedBy = new Set((chart.getAttribute('aria-describedby') || '')
+        .split(/\s+/).filter(Boolean));
+      describedBy.add(caption.id);
+      chart.setAttribute('aria-describedby', [...describedBy].join(' '));
+
+      const labelledBy = (chart.getAttribute('aria-labelledby') || '').split(/\s+/)
+        .filter(Boolean).map((id) => document.getElementById(id)?.textContent.trim())
+        .filter(Boolean).join(' ');
+      const hasName = Boolean((chart.getAttribute('aria-label') || '').trim() || labelledBy
+        || chart.querySelector('title,desc')?.textContent.trim());
+      if (!hasName && caption.textContent.trim()) {
+        chart.setAttribute('aria-label', caption.textContent.trim());
+      }
     });
   }
 
   addChartCaptions();
+  if (document.documentElement) {
+    const chartObserver = new MutationObserver((records) => {
+      if (records.some((record) => [...record.addedNodes].some((node) => node.nodeType === 1))) {
+        addChartCaptions();
+      }
+    });
+    chartObserver.observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   document.addEventListener('click', (event) => {
     const summary = event.target.closest('details.nav-group > summary');

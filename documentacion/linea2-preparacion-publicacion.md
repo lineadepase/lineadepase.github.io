@@ -355,3 +355,14 @@ Revisé los pies gráficos de toda la candidata: **55 figuras con imágenes de g
 Verificación v106: **113 pruebas Python aprobadas**; las pruebas visuales de galerías pasan en cuatro vistas (escritorio 1440 px, tablet simulada 820 px, móvil 390 px y móvil estrecho 320 px). La batería completa de candidata —52/52— había pasado antes de este ajuste editorial; tras actualizar las leyendas, volví a ejecutar el recorrido responsive específico y pasó 4/4. La auditoría de publicación mantiene `ok: true`, sin incidencias, y ahora incluye la regla de pies explicativos.
 
 La candidata sigue en revisión local y no se publica ni se fusiona con `main`. La comprobación de accesibilidad automatizada no reemplaza la revisión manual con TalkBack/NVDA; esa sigue pendiente, igual que la confirmación final del titular. Los proyectos que requieren autorización de StatsBomb continúan en cuarentena.
+
+
+## Paquete de gráficas vinculadas a sus explicaciones · candidata v110 · 9 de diciembre de 2026
+
+Se conectó cada `svg[role="img"]` y `canvas[role="img"]` con el pie de figura visible mediante `aria-describedby`, conservando las descripciones existentes y evitando IDs duplicados. Si un gráfico no tenía nombre accesible, recibe el texto del pie como nombre. Un observador también aplica la relación cuando DataLab u otra herramienta crea el gráfico después de la carga inicial. Se cambió la versión del script en las páginas públicas para que los navegadores no reutilicen la copia anterior.
+
+La prueba de navegador recorre las áreas con gráficos y comprueba que cada uno tenga nombre, que su pie visible esté anunciado y que `aria-describedby` no apunte a IDs inexistentes. La auditoría revisó 100 páginas HTML, 55 figuras de gráficas y tres rutas en cuarentena; terminó sin incidencias. La estimación de imágenes indica que la mayor página queda en 905 KiB al ancho de 800 px, dentro del límite de 1.200 KiB; es una estimación por atributos y no una medición de Web Vitals en una conexión real.
+
+Verificación v110: **113 pruebas Python, 12 pruebas Node del Aula, 44 pruebas Playwright del Aula y 52 pruebas Playwright de la candidata** aprobadas. Las pruebas del Aula cubren Chromium, Firefox y WebKit; la candidata cubre escritorio, tablet simulada, móvil y móvil estrecho.
+
+La comprobación manual con TalkBack/NVDA queda como siguiente verificación especializada. Esta candidata se prepara en una rama y no se fusiona con `main` sin aprobación.
