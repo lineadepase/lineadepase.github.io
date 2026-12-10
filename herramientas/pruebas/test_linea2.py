@@ -367,7 +367,7 @@ class CandidateTests(unittest.TestCase):
             same_nav.write_text('<!doctype html><html><body>' + navigation_html('/studio/') + '</body></html>',encoding='utf-8')
             apply_shared_navigation(root)
             html = page.read_text(encoding='utf-8')
-            self.assertIn('src="/assets/linea2-navigation.js?v=20261209single-open"', html)
+            self.assertIn('src="/assets/linea2-navigation.js?v=20261209chartdesc1"', html)
             self.assertIn('linea2-navigation.js', same_nav.read_text(encoding='utf-8'))
             apply_shared_navigation(root)
             self.assertEqual(page.read_text(encoding='utf-8').count('linea2-navigation.js'), 1)
