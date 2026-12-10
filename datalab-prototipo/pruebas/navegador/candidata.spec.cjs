@@ -19,6 +19,10 @@ test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({
  await expect(page.locator('section#elo-prospectiva')).toContainText('38,5 %');
  await expect(page.locator('section#elo-prospectiva')).toContainText('resultado verificado queda pendiente');
  await expect(page.locator('a[href="/proyectos/ml-tabla/pronosticos-prospectivos.json"]')).toBeVisible();
+ const influence=page.locator('#elo-influencia');
+ await expect(influence).toContainText('en las siete exclusiones');
+ await expect(influence.locator('tbody tr')).toHaveCount(7);
+ await expect(influence).toContainText('−0,0089');
  const early=page.locator('#elo-ventana-temprana');
  await expect(early).toContainText('100 PARTIDOS');
  await expect(early).toContainText('J6–J15');

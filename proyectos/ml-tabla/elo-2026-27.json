@@ -18,6 +18,108 @@
     "logloss_elo": 1.0515793418773276,
     "logloss_frecuencias_previas": 1.0923911985132757
   },
+  "influencia_jornada": {
+    "partidos_completos": 70,
+    "jornadas_evaluadas": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "partidos_por_exclusion": 60,
+    "reevaluacion_del_modelo": false,
+    "exclusiones": [
+      {
+        "jornada_excluida": 9,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6312697697372455,
+        "brier_frecuencias_previas": 0.6679497308926313,
+        "logloss_elo": 1.0479756092715238,
+        "logloss_frecuencias_previas": 1.1069454721208467,
+        "diferencia_brier_elo_menos_referencia": -0.036679961155385854,
+        "diferencia_logloss_elo_menos_referencia": -0.05896986284932293
+      },
+      {
+        "jornada_excluida": 10,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6447394231033285,
+        "brier_frecuencias_previas": 0.6742515207617181,
+        "logloss_elo": 1.0664519372877093,
+        "logloss_frecuencias_previas": 1.1157357755236623,
+        "diferencia_brier_elo_menos_referencia": -0.02951209765838958,
+        "diferencia_logloss_elo_menos_referencia": -0.04928383823595306
+      },
+      {
+        "jornada_excluida": 11,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6238004026137581,
+        "brier_frecuencias_previas": 0.6670685225283689,
+        "logloss_elo": 1.038056484552126,
+        "logloss_frecuencias_previas": 1.109376690869065,
+        "diferencia_brier_elo_menos_referencia": -0.04326811991461077,
+        "diferencia_logloss_elo_menos_referencia": -0.07132020631693892
+      },
+      {
+        "jornada_excluida": 12,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6270885718233461,
+        "brier_frecuencias_previas": 0.6359979653921294,
+        "logloss_elo": 1.04381434615252,
+        "logloss_frecuencias_previas": 1.0510863105760941,
+        "diferencia_brier_elo_menos_referencia": -0.008909393568783286,
+        "diferencia_logloss_elo_menos_referencia": -0.00727196442357414
+      },
+      {
+        "jornada_excluida": 13,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6353679991955945,
+        "brier_frecuencias_previas": 0.6508616297728868,
+        "logloss_elo": 1.0556763056398153,
+        "logloss_frecuencias_previas": 1.0776748564949103,
+        "diferencia_brier_elo_menos_referencia": -0.01549363057729225,
+        "diferencia_logloss_elo_menos_referencia": -0.021998550855095056
+      },
+      {
+        "jornada_excluida": 14,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6205998846140471,
+        "brier_frecuencias_previas": 0.6434665245291334,
+        "logloss_elo": 1.0334788320681403,
+        "logloss_frecuencias_previas": 1.069682636973314,
+        "diferencia_brier_elo_menos_referencia": -0.022866639915086306,
+        "diferencia_logloss_elo_menos_referencia": -0.03620380490517361
+      },
+      {
+        "jornada_excluida": 15,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6514787257156054,
+        "brier_frecuencias_previas": 0.6753894707211899,
+        "logloss_elo": 1.0756018781694585,
+        "logloss_frecuencias_previas": 1.1162366470350384,
+        "diferencia_brier_elo_menos_referencia": -0.023910745005584544,
+        "diferencia_logloss_elo_menos_referencia": -0.04063476886557993
+      }
+    ],
+    "resumen": {
+      "diferencia_brier_minima": -0.04326811991461077,
+      "diferencia_brier_maxima": -0.008909393568783286,
+      "diferencia_logloss_minima": -0.07132020631693892,
+      "diferencia_logloss_maxima": -0.00727196442357414,
+      "exclusiones_elo_mejor_brier": 7,
+      "exclusiones_elo_mejor_logloss": 7
+    },
+    "lectura": "Cada fila excluye una jornada completa del resumen de métricas; las predicciones y la referencia restantes no se recalculan. Los siete análisis comparten casi todos sus partidos y no son validaciones independientes."
+  },
   "evaluacion_ventana_temprana": {
     "calentamiento_jornadas": 5,
     "por_jornada": [

@@ -6,6 +6,7 @@ Proyecto de machine learning para estimar la fortaleza competitiva del Grupo 2 d
 
 - Elo: 150 partidos disputados en el Grupo 2 hasta J15 de 2026/27. El rating se actualiza tras cada partido y tiene en cuenta el rating del rival y la localía.
 - Evaluación Elo: pronóstico previo a cada partido de J9–J15 (70 partidos), frente a una referencia basada en frecuencias anteriores de local/empate/visitante.
+- Influencia por jornada: recalcula las métricas agrupadas de J9–J15 retirando una jornada entera cada vez. Las probabilidades no se ajustan; las siete filas comparten seis jornadas y solo diagnostican si una semana domina el agregado.
 - Ventana temprana: evaluación adicional de J6–J15 (100 partidos) después de reservar cinco jornadas completas para inicializar los ratings; separa J6–J8 y J9–J15, y muestra métricas por jornada. Es un diagnóstico de arranque de temporada; las ventanas se solapan y siguen perteneciendo a una sola temporada.
 - Sensibilidad: 27 combinaciones de K (10/20/30), ventaja local (0/65/100) y empate (20/25/30 %) se comparan sobre los mismos 70 partidos. Describe cuánto dependen las métricas de los supuestos; no escoge el resultado que mejor se ajusta.
 - Calibración: compara, por resultado 1X2 y bandas de probabilidad del 20 %, lo que el Elo pronosticó con la frecuencia observada en esos mismos 70 partidos. Las bandas pequeñas se muestran con sus tamaños y no se usan para ajustar el modelo.
