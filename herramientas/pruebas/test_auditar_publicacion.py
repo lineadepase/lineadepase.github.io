@@ -7,10 +7,17 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from auditar_publicacion import (audit_chart_captions, audit_names, audit_quarantine,
-                                 audit_visual_records, audit_zaragoza_area)
+                                 audit_visual_records, audit_zaragoza_area,
+                                 latest_result_publication)
 
 
 class AuditoriaPublicacion(unittest.TestCase):
+    def test_la_previa_futura_no_desplaza_el_ultimo_resultado_destacado(self):
+        preview = ({"jornada": 16, "fecha_publicacion": "2026-12-10"}, Path("previa.html"), Path("previa.webp"))
+        result = ({"jornada": 15, "fecha_actualizacion": "2026-12-08", "resultado_confirmado": {}},
+                  Path("resultado.html"), Path("resultado.webp"))
+        self.assertEqual(latest_result_publication([preview, result]), result)
+
     def test_pies_de_graficas_son_explicativos_y_no_genericos(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

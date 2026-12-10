@@ -335,7 +335,10 @@ def audit_match_publications(root: Path, source_root: Path) -> tuple[int, list[s
     if not valid_entries:
         return 0, issues
     latest, page, image = max(valid_entries, key=lambda row: row[0].get("fecha_publicacion", ""))
-    issues.extend(audit_zaragoza_area(root, latest, image))
+    latest_result = latest_result_publication(valid_entries)
+    if latest_result:
+        result_entry, _, result_image = latest_result
+        issues.extend(audit_zaragoza_area(root, result_entry, result_image))
     source = page.read_text(encoding="utf-8")
     parser = PageMedia()
     parser.feed(source)
@@ -362,6 +365,12 @@ def audit_match_publications(root: Path, source_root: Path) -> tuple[int, list[s
     except Exception as error:
         issues.append(f"{latest['pagina']}: no se pudieron comprobar las dimensiones de {latest['imagen']}: {error}")
     return len(valid_entries), issues
+
+
+def latest_result_publication(entries: list[tuple[dict[str, object], Path, Path]]) -> tuple[dict[str, object], Path, Path] | None:
+    """Return the latest finished match; a newer upcoming preview is not a result."""
+    results = [row for row in entries if isinstance(row[0].get("resultado_confirmado"), dict)]
+    return max(results, key=lambda row: row[0].get("fecha_actualizacion", row[0].get("fecha_publicacion", "")), default=None)
 
 
 def audit_zaragoza_area(root: Path, latest: dict[str, object], image: Path) -> list[str]:
