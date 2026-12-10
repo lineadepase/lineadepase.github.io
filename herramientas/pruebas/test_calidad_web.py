@@ -1,10 +1,26 @@
 from pathlib import Path
+import re
 import sys,tempfile,unittest
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from calidad_web import metadata,imagenes,PAGE_IMAGE_MIN_BYTES,PAGE_IMAGE_SIZES
+from calidad_web import attrs,metadata,imagenes,PAGE_IMAGE_MIN_BYTES,PAGE_IMAGE_SIZES
 
 class CalidadWeb(unittest.TestCase):
+    def test_portada_usa_variantes_responsive_para_la_ultima_publicacion(self):
+        root=Path(__file__).resolve().parents[2]
+        raw=(root/'index.html').read_text(encoding='utf-8')
+        tags=[raw[m.start():raw.find('>',m.start())+1] for m in re.finditer(r'<img\b',raw)]
+        image=next(attrs(tag) for tag in tags if 'resultado-zaragoza-aguilas.webp' in attrs(tag).get('src',''))
+        self.assertEqual(image.get('loading'),'eager')
+        self.assertEqual(image.get('fetchpriority'),'high')
+        self.assertEqual(image.get('width'),'1672')
+        candidates=image.get('srcset','').split(',')
+        self.assertTrue(any(item.strip().endswith('480w') for item in candidates))
+        self.assertTrue(any(item.strip().endswith('800w') for item in candidates))
+        for item in candidates:
+            path=item.strip().rsplit(' ',1)[0]
+            self.assertTrue((root/path).is_file(),path)
+
     def test_no_registra_recursos_de_proyectos_retirados_por_licencia(self):
         retired=('proyectos/espana-eurocopa-redes','proyectos/liga-f-perfiles','proyectos/liga-f-xt')
         configured=' '.join(PAGE_IMAGE_MIN_BYTES)+ ' ' + ' '.join(PAGE_IMAGE_SIZES)
