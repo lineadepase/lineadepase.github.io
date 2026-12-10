@@ -17,10 +17,12 @@ test('inicio y ocho áreas funcionan aisladas y con navegación de retorno',asyn
  const menuTitle=await page.locator('.area-directory h3').first().boundingBox();expect(menuTitle.width).toBeGreaterThan(100);
  await page.screenshot({path:info.outputPath('inicio.png'),fullPage:true,animations:'disabled'});
  for(const area of ['datalab','museo','play','zaragoza','pro','studio','media','pasaporte']){
-  await page.getByRole('navigation',{name:'Áreas de Línea de Pase'}).getByRole('link',{name:new RegExp('^'+(area==='play'?'Juegos':area==='pasaporte'?'Mi recorrido':area)+'$','i')}).click();
+  const navLabel={datalab:'DataLab',museo:'Museo',play:'Juegos',zaragoza:'Real Zaragoza',pro:'Pro',studio:'Studio',media:'Media',pasaporte:'Mi recorrido'}[area];
+  await page.getByRole('navigation',{name:'Áreas de Línea de Pase'}).getByRole('link',{name:navLabel,exact:true}).click();
   await expect(page).toHaveURL(new RegExp('/'+area+'/$'));
   await expect(page.locator('nav [aria-current="page"]')).toHaveCount(1);
-  await expect(page.locator('main .area-page-title')).toHaveText(area==='play'?'Juegos':area==='pasaporte'?'Mi recorrido':new RegExp('^'+area+'$','i'));
+  const title=area==='play'?'Juegos':area==='pasaporte'?'Mi recorrido':area==='zaragoza'?'Real Zaragoza':new RegExp('^'+area+'$','i');
+  await expect(page.locator('main .area-page-title')).toHaveText(title);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');
   const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,elements:[...document.querySelectorAll('body *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(({el,rect})=>rect.width>0&&(rect.right>innerWidth+1||rect.left< -1)).map(({el,rect})=>`${el.tagName.toLowerCase()}${el.id?'#'+el.id:''}.${String(el.className?.baseVal||el.className||'').trim().replace(/\s+/g,'.')} [${Math.round(rect.left)},${Math.round(rect.right)}]`).slice(0,12)}));
   expect(overflow.width<=overflow.viewport+1,`${area} overflow ${JSON.stringify(overflow)}`).toBe(true);
@@ -196,17 +198,17 @@ test('DataLab descarga fichas reproducibles con los valores actuales de los cinc
 
 test('Zaragoza pasa dos identificadores a Studio y sus fuentes conservan la ruta',async({page},info)=>{
  await page.goto(entry+'zaragoza/');
- expect(await page.locator('#temporada-datos').evaluate(el=>JSON.parse(el.textContent).corte)).toBe('2026-11-28');
+ expect(await page.locator('#temporada-datos').evaluate(el=>JSON.parse(el.textContent).corte)).toBe('2026-12-07');
  await expect(page.locator('#jugador-mes')).toContainText('Jaume Jardí');
  await page.locator('#jugador-mes img').scrollIntoViewIfNeeded();
  await expect(page.locator('#jugador-mes img')).toHaveJSProperty('complete',true);
  await expect(page.locator('#jugador-mes img')).not.toHaveJSProperty('naturalWidth',0);
- await expect(page.locator('#zaragoza-forma-grafico rect')).toHaveCount(14);
+ await expect(page.locator('#zaragoza-forma-grafico rect')).toHaveCount(15);
  await page.locator('#zaragoza-forma-metrica').selectOption('puntos_acumulados');
  await expect(page.locator('#zaragoza-forma-resumen')).toContainText('acumulado:');
  await page.locator('#zaragoza-forma details').first().locator('summary').click();
- await expect(page.locator('#zaragoza-forma tbody tr')).toHaveCount(14);
- await expect(page.locator('#zaragoza-forma tbody a[href^="https://"]')).toHaveCount(14);
+ await expect(page.locator('#zaragoza-forma tbody tr')).toHaveCount(15);
+ await expect(page.locator('#zaragoza-forma tbody a[href^="https://"]')).toHaveCount(15);
  await page.screenshot({path:info.outputPath('zaragoza-actualidad.png'),fullPage:true,animations:'disabled'});
  const boxes=page.locator('[data-compare-id]');await boxes.nth(1).check();await boxes.nth(2).check();
  const compare=new URL(await page.locator('#temporada-studio').getAttribute('href'));
@@ -240,23 +242,15 @@ test('Studio conserva la previa y muestra el resultado final de Copa',async({pag
  await page.screenshot({path:info.outputPath('studio-plantillas.png'),fullPage:true,animations:'disabled'});
 });
 
-test('la previa J15 separa liga y Copa y ofrece horario, fuente y calendario',async({page,request},info)=>{
+test('la publicación histórica de J15 conserva el resultado y la plantilla editorial',async({page})=>{
  await page.goto('/proyectos/real-zaragoza/previa-jornada-15.html');
- await expect(page.locator('h1')).toHaveText('Real Zaragoza–Águilas: el líder vuelve a casa');
+ await expect(page.locator('h1')).toHaveText('Real Zaragoza 1–0 CDA Águilas FC: un córner en el minuto 8 y seis puntos de ventaja');
  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://lineadepase.com/proyectos/real-zaragoza/previa-jornada-15.html');
- await expect(page.locator('.ficha-previa')).toContainText('Lunes 07 de diciembre de 2026, 19:30 h');
- await expect(page.locator('.ficha-previa')).toContainText('Ibercaja Estadio');
- await expect(page.locator('table').first()).toContainText('31');
- await expect(page.locator('table').first()).toContainText('17.º');
- await expect(page.locator('#forma-zaragoza-j15').locator('..')).toContainText('Once puntos de quince');
- await expect(page.locator('#forma-zaragoza-j15').locator('..')).toContainText('5–0 al Burgos');
- await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',/previa-zaragoza-aguilas-j15\.webp$/);
- const calendar=await request.get('/calendario/previa-jornada-15.ics');
- expect(calendar.ok()).toBe(true);
- const event=await calendar.text();expect(event).toContain('DTSTART:20261207T183000Z');expect(event).toContain('LOCATION:Ibercaja Estadio');
- const dimensions=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth}));
- expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport+1);
- if(info.project.name==='escritorio')await page.screenshot({path:info.outputPath('previa-j15.png'),fullPage:true,animations:'disabled'});
+ await expect(page.locator('.imagen-editorial-previa img')).toHaveAttribute('src','graficos/jornada-15/resultado-zaragoza-aguilas.webp');
+ await expect(page.locator('.imagen-editorial-previa img')).toHaveAttribute('alt',/marcador 1-0/);
+ await expect(page.locator('main')).toContainText('07 de diciembre de 2026');
+ await expect(page.locator('main')).toContainText('González');
+ await expect(page.locator('main')).toContainText('1–0');
 });
 
 test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas',async({page})=>{
@@ -266,11 +260,11 @@ test('vistas compartidas y cuaderno de Museo conservan enlaces desde las áreas'
  const link=await page.locator('#laboratorios-url').inputValue();expect(new URL(link).pathname).toBe(entry+'datalab/');
  await page.goto(link);await expect(page.locator('#resultado')).toHaveText('75 %');
  await page.getByRole('navigation').getByRole('link',{name:'Museo',exact:true}).click();
- const crest=page.locator('img[alt*="1951"]');
+ const crest=page.locator('img[alt*="1955–56"]');
  await crest.scrollIntoViewIfNeeded();
  await expect(crest).toHaveJSProperty('complete',true);
  await expect(crest).not.toHaveJSProperty('naturalWidth',0);
- const stadium=page.locator('img[alt*="2016"]');
+ const stadium=page.locator('#museo .history-gallery img[alt*="Vista exterior"]');
  await stadium.scrollIntoViewIfNeeded();
  await expect(stadium).toHaveJSProperty('complete',true);
  await expect(stadium).not.toHaveJSProperty('naturalWidth',0);

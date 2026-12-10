@@ -63,7 +63,11 @@ test('pasaporte persistente, descarga e importación con confirmación',async({p
   await page.reload();
   await expect(page.locator('#nota')).toHaveValue('Nota de prueba del navegador');
   await expect(page.locator('#sello-datalab')).toHaveAttribute('aria-pressed','true');
-  await page.getByText('Llevar mi pasaporte a otro navegador',{exact:true}).click();
+  const transfer=page.locator('details.passport-transfer');
+  const transferSummary=transfer.locator('summary');
+  await transferSummary.scrollIntoViewIfNeeded();
+  await transferSummary.click();
+  await expect(transfer).toHaveAttribute('open','');
   const downloadEvent=page.waitForEvent('download');
   await page.locator('#pasaporte-json').click();
   const download=await downloadEvent;
@@ -193,21 +197,17 @@ test('trivial cambia de tema, explica respuestas y enlaza al pasaporte',async({p
  await expect(page.locator('#detective-historial li')).toHaveCount(0);
 });
 
-test('el reto de peligro comprueba una comparación explicable sin azar',async({page})=>{
+test('Detective de datos evalúa una lectura con explicación y sin azar',async({page})=>{
  await page.goto(entry+'play/');
- await expect(page.locator('#danger-question')).toBeVisible();
- for(let i=0;i<3;i++){
-  await expect(page.locator('#danger-matchup')).toBeVisible();
-  await page.locator('#danger-answers button').nth(i===1?1:0).click();
-  await expect(page.locator('#danger-feedback')).toContainText('xG');
-  await expect(page.locator('#danger-feedback')).toContainText('Marcador:');
-  await page.locator('#danger-next').click();
- }
- await expect(page.locator('#danger-summary')).toContainText('ficticias, fijas y didácticas');
- await expect(page.locator('#danger-summary')).toContainText('no evalúa conocimiento táctico');
- await page.locator('#danger-reset').click();
- await expect(page.locator('#danger-progress')).toContainText('Comparación 1');
- await expect(page.locator('#danger-answers button')).toHaveCount(2);
+ const question=page.locator('#detective-pregunta');
+ await expect(question).toContainText('más posesión, pero menos xG');
+ await expect(page.locator('#detective-opciones button')).toHaveCount(3);
+ await page.locator('#detective-opciones button').first().click();
+ await expect(page.locator('#detective-respuesta')).toContainText('La posesión describe quién tuvo más balón');
+ await expect(page.locator('#detective-respuesta')).toContainText('calidad estimada');
+ await page.locator('#detective-siguiente').click();
+ await expect(question).toContainText('4 goles con 1,5 xG');
+ await expect(page.locator('#detective-opciones button')).toHaveCount(3);
 });
 
 
@@ -275,7 +275,7 @@ test('índice permite encontrar las herramientas sin JavaScript',async({browser,
  const page=await context.newPage();await page.goto(entry);
  await page.locator('#indice-experiencias summary').click();
  const index=page.locator('#indice-experiencias');
- await expect(index.locator('a')).toHaveCount(19);
+ await expect(index.locator('a')).toHaveCount(18);
  await index.screenshot({path:info.outputPath('indice.png')});
  await index.getByRole('link',{name:'Redactar una publicación',exact:true}).click();
  await expect(page).toHaveURL(/#editorial-titulo$/);
