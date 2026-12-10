@@ -19,6 +19,7 @@ BASE_RESULTS = SITE / "analisis" / "real-zaragoza" / "datos" / "entrada" / "grup
 LAST_ROUND = SITE / "analisis" / "real-zaragoza" / "datos" / "entrada" / "grupo2_resultados.csv"
 OUTPUT = ROOT / "datos" / "salida"
 PUBLIC = SITE / "proyectos" / "ml-tabla"
+PROSPECTIVE_INPUT = ROOT / "datos" / "entrada" / "pronosticos_prospectivos.json"
 K = 20.0
 VENTAJA_LOCAL = 65.0
 ELO_INICIAL = 1500.0
@@ -40,6 +41,10 @@ def cargar_partidos() -> list[dict]:
     paired = leer_csv(BASE_RESULTS)
     matches = []
     names = {}
+    base_games = {
+        (int(r["jornada"]), tuple(sorted([key(r["equipo"]), key(r["rival"])])))
+        for r in paired
+    }
     for r in paired:
         if r["sede"].strip().casefold() != "casa":
             continue
@@ -55,13 +60,15 @@ def cargar_partidos() -> list[dict]:
         })
     latest = leer_csv(LAST_ROUND)
     for r in latest:
-        if int(r["jornada"]) != 15:
+        game_key = (int(r["jornada"]), tuple(sorted([key(r["local"]), key(r["visitante"])])))
+        if game_key in base_games:
             continue
+        base_games.add(game_key)
         home, away = r["local"].strip(), r["visitante"].strip()
         names.setdefault(key(home), home)
         names.setdefault(key(away), away)
         matches.append({
-            "jornada": 15, "fecha": r["fecha"], "local": key(home), "visitante": key(away),
+            "jornada": int(r["jornada"]), "fecha": r["fecha"], "local": key(home), "visitante": key(away),
             "goles_local": int(r["goles_local"]), "goles_visitante": int(r["goles_visitante"]),
             "fuente": r["fuente_url"],
         })
@@ -76,9 +83,9 @@ def cargar_partidos() -> list[dict]:
             raise ValueError(f"Marcador o equipos inválidos: {game}")
         seen.add(game)
         counts[m["jornada"]] += 1
-    expected_rounds = set(range(1, 16))
+    expected_rounds = set(range(1, max(counts, default=0) + 1))
     if set(counts) != expected_rounds or any(counts[j] != 10 for j in expected_rounds):
-        raise ValueError(f"Se esperaban diez resultados en J1–J15; recuento: {dict(counts)}")
+        raise ValueError(f"Se esperaban diez resultados por jornada; recuento: {dict(counts)}")
     teams = {m["local"] for m in matches} | {m["visitante"] for m in matches}
     if len(teams) != 20:
         raise ValueError(f"Se esperaban 20 equipos, hay {len(teams)}: {sorted(teams)}")
@@ -138,6 +145,89 @@ def metricas(predictions: list[dict]) -> dict:
     baseline_logloss = -sum(math.log(max(1e-12, r["baseline_prob"][r["actual"]])) for r in predictions) / n
     return {"partidos": n, "brier_elo": brier, "brier_frecuencias_previas": baseline,
             "logloss_elo": logloss, "logloss_frecuencias_previas": baseline_logloss}
+
+
+def calibracion(predictions: list[dict], ancho: float = 0.2) -> dict:
+    """Resume probabilidad media y frecuencia observada por clase y banda fija."""
+    if not 0 < ancho <= 1:
+        raise ValueError("El ancho de banda debe estar entre 0 y 1")
+    labels = ((0, "Local"), (1, "Empate"), (2, "Visitante"))
+    bands = []
+    count = math.ceil(1 / ancho)
+    for outcome, label in labels:
+        for index in range(count):
+            low = index * ancho
+            high = min(1.0, low + ancho)
+            rows = [r for r in predictions
+                    if low <= r["elo_prob"][outcome] < high
+                    or (high == 1.0 and r["elo_prob"][outcome] == 1.0)]
+            if not rows:
+                continue
+            bands.append({
+                "clase": label,
+                "desde": round(low, 4),
+                "hasta": round(high, 4),
+                "partidos": len(rows),
+                "probabilidad_media": sum(r["elo_prob"][outcome] for r in rows) / len(rows),
+                "frecuencia_observada": sum(r["actual"] == outcome for r in rows) / len(rows),
+            })
+    return {"partidos": len(predictions), "ancho_banda": ancho, "bandas": bands}
+
+
+def pronosticos_prospectivos(matches: list[dict]) -> dict:
+    """Genera predicciones selladas desde el corte declarado en el registro."""
+    fixtures = json.loads(PROSPECTIVE_INPUT.read_text(encoding="utf-8"))
+    forecasts = []
+    for fixture in fixtures:
+        round_no = int(fixture["jornada"])
+        cutoff_round = int(fixture["corte_jornada"])
+        captured = date.fromisoformat(fixture["fecha_captura"])
+        kickoff = date.fromisoformat(fixture["inicio"][:10])
+        cutoff_date = date.fromisoformat(fixture["corte_fecha"])
+        history = [m for m in matches if m["jornada"] <= cutoff_round]
+        if captured >= kickoff or cutoff_date > captured or cutoff_round >= round_no or len(history) != cutoff_round * 10:
+            raise ValueError(f"Corte histórico incompleto para {fixture['id']}")
+        if any(m["jornada"] > cutoff_round or date.fromisoformat(m["fecha"]) > cutoff_date for m in history):
+            raise ValueError(f"El corte contiene resultados posteriores para {fixture['id']}")
+        ratings = {r["equipo"]: r["elo"] for r in tabla_actual(history)}
+        home, away = fixture["local"], fixture["visitante"]
+        if home not in ratings or away not in ratings:
+            raise ValueError(f"Equipo ausente al calcular {fixture['id']}")
+        probs = probabilidades(ratings[home], ratings[away])
+        if not math.isclose(sum(probs), 1.0, abs_tol=1e-12):
+            raise ValueError(f"Probabilidades no normalizadas en {fixture['id']}")
+        forecast = {
+            **fixture,
+            "elo_local": ratings[home],
+            "elo_visitante": ratings[away],
+            "probabilidad_local": probs[0],
+            "probabilidad_empate": probs[1],
+            "probabilidad_visitante": probs[2],
+            "goles_local": None,
+            "goles_visitante": None,
+            "estado_evaluacion": "Pendiente de resultado verificado",
+        }
+        played = [m for m in matches if m["jornada"] == round_no
+                  and m["local"] == key(home) and m["visitante"] == key(away)]
+        if len(played) > 1:
+            raise ValueError(f"Resultado duplicado para {fixture['id']}")
+        if played:
+            match = played[0]
+            outcome = resultado(match)
+            forecast.update({
+                "goles_local": match["goles_local"],
+                "goles_visitante": match["goles_visitante"],
+                "resultado": ("Victoria local", "Empate", "Victoria visitante")[outcome],
+                "brier_multiclase": sum((probs[i] - (1 if outcome == i else 0)) ** 2 for i in range(3)),
+                "logloss": -math.log(max(1e-12, probs[outcome])),
+                "estado_evaluacion": "Evaluado tras incorporar el resultado",
+            })
+        else:
+            forecast["resultado"] = None
+            forecast["brier_multiclase"] = None
+            forecast["logloss"] = None
+        forecasts.append(forecast)
+    return {"modelo": "elo-v1", "pronosticos": forecasts}
 
 
 def evaluar(matches: list[dict], k: float = K, ventaja_local: float = VENTAJA_LOCAL,
@@ -210,7 +300,7 @@ def sensibilidad(matches: list[dict]) -> dict:
     positions = [r["puesto_elo_real_zaragoza"] for r in cases]
     ratings = [r["rating_real_zaragoza"] for r in cases]
     return {
-        "partidos_evaluados": sum(m["jornada"] >= PRIMERA_JORNADA_EVALUADA for m in matches),
+        "partidos_evaluados": sum(PRIMERA_JORNADA_EVALUADA <= m["jornada"] <= 15 for m in matches),
         "configuraciones": len(cases),
         "valores_k": list(k_values),
         "ventajas_locales": list(home_values),
@@ -271,18 +361,83 @@ def crear_grafico_sensibilidad(data: dict) -> None:
     (PUBLIC / "sensibilidad-elo.svg").write_text("\n".join(chunks) + "\n", encoding="utf-8")
 
 
+def crear_grafico_calibracion(data: dict) -> None:
+    """Dibuja un diagrama de fiabilidad con escala común y símbolo por clase."""
+    width, height = 900, 520
+    left, right, top, bottom = 105, 840, 70, 380
+    maximum = min(1.0, max(0.5, math.ceil(max(
+        max(r["probabilidad_media"], r["frecuencia_observada"]) for r in data["bandas"]
+    ) * 10) / 10))
+    x = lambda value: left + value / maximum * (right - left)
+    y = lambda value: bottom - value / maximum * (bottom - top)
+    colors = {"Local": "#166b72", "Empate": "#d85c38", "Visitante": "#65568d"}
+    labels = {"Local": "1 · gana el local", "Empate": "X · empate", "Visitante": "2 · gana el visitante"}
+    summary = "; ".join(
+        f'{label.lower()}: {sum(r["partidos"] for r in data["bandas"] if r["clase"] == label)} observaciones'
+        for label in labels
+    )
+    chunks = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        '<title id="title">Calibración por resultado del modelo Elo</title>',
+        f'<desc id="desc">Cada punto compara probabilidad media y frecuencia observada por bandas del 20 por ciento, sobre {data["partidos"]} partidos. La diagonal representa coincidencia ideal. {summary}. Las bandas pequeñas son descriptivas y tienen alta incertidumbre.</desc>',
+        '<rect width="100%" height="100%" fill="#f5f0e5"/>',
+        '<g font-family="Arial, sans-serif" fill="#17232b">',
+        '<text x="105" y="34" font-size="18" font-weight="700">Frecuencia observada frente a probabilidad media</text>',
+    ]
+    for tick in range(0, int(maximum * 100) + 1, 10):
+        value = tick / 100
+        px, py = x(value), y(value)
+        chunks.extend([
+            f'<path d="M{px:.1f} {top}V{bottom}" stroke="#d7d0c3" stroke-width="1"/>',
+            f'<path d="M{left} {py:.1f}H{right}" stroke="#d7d0c3" stroke-width="1"/>',
+            f'<text x="{px:.1f}" y="{bottom+24}" text-anchor="middle" font-size="13">{tick}%</text>',
+            f'<text x="{left-12}" y="{py+4:.1f}" text-anchor="end" font-size="13">{tick}%</text>',
+        ])
+    chunks.extend([
+        f'<path d="M{left} {bottom}L{right} {top}" stroke="#17232b" stroke-width="2" stroke-dasharray="7 6"/>',
+        f'<text x="{(left+right)/2:.1f}" y="{height-26}" text-anchor="middle" font-size="14">Probabilidad media predicha</text>',
+        f'<text transform="translate(24 {(top+bottom)/2:.1f}) rotate(-90)" text-anchor="middle" font-size="14">Frecuencia observada</text>',
+    ])
+    for band in data["bandas"]:
+        px, py = x(band["probabilidad_media"]), y(band["frecuencia_observada"])
+        color = colors[band["clase"]]
+        if band["clase"] == "Empate":
+            chunks.append(f'<rect x="{px-6:.1f}" y="{py-6:.1f}" width="12" height="12" fill="{color}" stroke="#fff" stroke-width="2"/>')
+        elif band["clase"] == "Visitante":
+            chunks.append(f'<path d="M{px:.1f} {py-7:.1f}l7 13h-14z" fill="{color}" stroke="#fff" stroke-width="2"/>')
+        else:
+            chunks.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7" fill="{color}" stroke="#fff" stroke-width="2"/>')
+    for index, (label, legend) in enumerate(labels.items()):
+        lx = left + index * 235
+        color = colors[label]
+        if label == "Empate":
+            chunks.append(f'<rect x="{lx}" y="{height-78}" width="12" height="12" fill="{color}"/>')
+        elif label == "Visitante":
+            chunks.append(f'<path d="M{lx+6} {height-80}l7 13h-14z" fill="{color}"/>')
+        else:
+            chunks.append(f'<circle cx="{lx+6}" cy="{height-72}" r="6" fill="{color}"/>')
+        chunks.append(f'<text x="{lx+20}" y="{height-68}" font-size="13">{legend}</text>')
+    chunks.extend(['</g></svg>'])
+    (PUBLIC / "calibracion-elo.svg").write_text("\n".join(chunks) + "\n", encoding="utf-8")
+
+
 def ejecutar() -> dict:
     matches = cargar_partidos()
-    evaluation, _ = evaluar(matches)
+    evaluation, predictions = evaluar(matches)
     sensitivity = sensibilidad(matches)
     crear_grafico_sensibilidad(sensitivity)
+    calibration = calibracion(predictions)
+    crear_grafico_calibracion(calibration)
+    prospective = pronosticos_prospectivos(matches)
     ranking = tabla_actual(matches)
     output = {
-        "temporada": "2026/27", "grupo": 2, "corte_jornada": 15,
+        "temporada": "2026/27", "grupo": 2, "corte_jornada": max(m["jornada"] for m in matches),
         "partidos": len(matches), "equipos": 20,
         "elo": {"inicial": ELO_INICIAL, "k": K, "ventaja_local": VENTAJA_LOCAL, "empate_probabilidad_fija": PROB_EMPATE},
         "evaluacion": evaluation,
         "sensibilidad": sensitivity,
+        "calibracion": calibration,
+        "pronosticos_prospectivos": prospective,
         "real_zaragoza": next((r for r in ranking if r["equipo"] == "Real Zaragoza"), None),
         "ranking_elo": ranking,
         "nota": "Evaluación exploratoria en una sola temporada. Las probabilidades de empate son fijas; no son cuotas ni una previsión validada para apuestas. Elo y tabla resumen resultados distintos: Elo añade una memoria ponderada de rivales y localía.",
@@ -290,6 +445,9 @@ def ejecutar() -> dict:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "elo_2026_27.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (PUBLIC / "elo-2026-27.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    forecast_json = json.dumps(prospective, ensure_ascii=False, indent=2) + "\n"
+    (OUTPUT / "pronosticos_prospectivos.json").write_text(forecast_json, encoding="utf-8")
+    (PUBLIC / "pronosticos-prospectivos.json").write_text(forecast_json, encoding="utf-8")
     return output
 
 

@@ -35,6 +35,8 @@ SUPPLEMENTAL_RELEASE_FILES = (
     'proyectos/ml-tabla/index.html',
     'proyectos/ml-tabla/probabilidad-top5.svg',
     'proyectos/ml-tabla/sensibilidad-elo.svg',
+    'proyectos/ml-tabla/calibracion-elo.svg',
+    'proyectos/ml-tabla/pronosticos-prospectivos.json',
     'proyectos/ml-tabla/elo-2026-27.json',
     'assets/linea2-experiencias.js',
     'assets/linea2-laboratorios.js',
