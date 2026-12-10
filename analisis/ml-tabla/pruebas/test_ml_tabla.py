@@ -59,6 +59,28 @@ class EloTests(unittest.TestCase):
         self.assertEqual({p["jornada"] for p in predictions}, set(range(9, 16)))
         self.assertLess(result["brier_elo"], 1.0)
 
+    def test_jornada_influence_excludes_whole_round_without_recomputing_forecasts(self):
+        result = elo.influencia_jornada(elo.cargar_partidos())
+        self.assertEqual(result["partidos_completos"], 70)
+        self.assertEqual(result["jornadas_evaluadas"], list(range(9, 16)))
+        self.assertFalse(result["reevaluacion_del_modelo"])
+        self.assertEqual(len(result["exclusiones"]), 7)
+        self.assertTrue(all(row["partidos_restantes"] == 60 for row in result["exclusiones"]))
+        self.assertTrue(all(row["diferencia_brier_elo_menos_referencia"] < 0
+                            for row in result["exclusiones"]))
+        self.assertTrue(all(row["diferencia_logloss_elo_menos_referencia"] < 0
+                            for row in result["exclusiones"]))
+        self.assertEqual(result["resumen"]["exclusiones_elo_mejor_brier"], 7)
+        self.assertEqual(result["resumen"]["exclusiones_elo_mejor_logloss"], 7)
+        page = (elo.PUBLIC / "index.html").read_text(encoding="utf-8")
+        self.assertIn("id=\"elo-influencia\"", page)
+        for row in result["exclusiones"]:
+            for field in ("diferencia_brier_elo_menos_referencia",
+                          "diferencia_logloss_elo_menos_referencia"):
+                value = row[field]
+                rendered = ("−" if value < 0 else "+") + f"{abs(value):.4f}".replace(".", ",")
+                self.assertIn(rendered, page)
+
     def test_early_window_uses_only_prior_rounds_and_preserves_primary_backtest(self):
         matches = elo.cargar_partidos()
         early = elo.evaluar_ventana_temprana(matches)
@@ -136,6 +158,7 @@ class EloTests(unittest.TestCase):
     def test_reproducible_outputs_and_public_page_use_stable_main_links(self):
         result = elo.ejecutar()
         self.assertEqual(result["sensibilidad"]["configuraciones"], 27)
+        self.assertEqual(result["influencia_jornada"]["resumen"]["exclusiones_elo_mejor_brier"], 7)
         self.assertEqual(result["evaluacion_ventana_temprana"]["ventanas"][-1]["partidos"], 100)
         self.assertTrue((elo.PUBLIC / "brier-por-jornada.svg").is_file())
         graph = (elo.PUBLIC / "brier-por-jornada.svg").read_text(encoding="utf-8")

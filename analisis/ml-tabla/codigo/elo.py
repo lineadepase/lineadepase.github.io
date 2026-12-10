@@ -247,6 +247,43 @@ def evaluar(matches: list[dict], k: float = K, ventaja_local: float = VENTAJA_LO
     return {"corte": "J9–J15, pronóstico antes de cada jornada", **metricas(predictions)}, predictions
 
 
+def influencia_jornada(matches: list[dict]) -> dict:
+    """Recalcula métricas pooled omitiendo una jornada, sin reentrenar ni repronosticar."""
+    _, predictions = evaluar(matches)
+    rounds = sorted({row["jornada"] for row in predictions})
+    if len(rounds) < 2:
+        raise ValueError("La prueba necesita al menos dos jornadas evaluadas")
+    omissions = []
+    for excluded in rounds:
+        remaining = [row for row in predictions if row["jornada"] != excluded]
+        scores = metricas(remaining)
+        omissions.append({
+            "jornada_excluida": excluded,
+            "partidos_restantes": scores["partidos"],
+            **scores,
+            "diferencia_brier_elo_menos_referencia": scores["brier_elo"] - scores["brier_frecuencias_previas"],
+            "diferencia_logloss_elo_menos_referencia": scores["logloss_elo"] - scores["logloss_frecuencias_previas"],
+        })
+    brier_deltas = [row["diferencia_brier_elo_menos_referencia"] for row in omissions]
+    logloss_deltas = [row["diferencia_logloss_elo_menos_referencia"] for row in omissions]
+    return {
+        "partidos_completos": len(predictions),
+        "jornadas_evaluadas": rounds,
+        "partidos_por_exclusion": len(predictions) - len(predictions) // len(rounds),
+        "reevaluacion_del_modelo": False,
+        "exclusiones": omissions,
+        "resumen": {
+            "diferencia_brier_minima": min(brier_deltas),
+            "diferencia_brier_maxima": max(brier_deltas),
+            "diferencia_logloss_minima": min(logloss_deltas),
+            "diferencia_logloss_maxima": max(logloss_deltas),
+            "exclusiones_elo_mejor_brier": sum(delta < 0 for delta in brier_deltas),
+            "exclusiones_elo_mejor_logloss": sum(delta < 0 for delta in logloss_deltas),
+        },
+        "lectura": "Cada fila excluye una jornada completa del resumen de métricas; las predicciones y la referencia restantes no se recalculan. Los siete análisis comparten casi todos sus partidos y no son validaciones independientes.",
+    }
+
+
 def evaluar_ventana_temprana(matches: list[dict]) -> dict:
     """Compara ventanas fijas tras cinco jornadas completas de calentamiento."""
     available_rounds = {m["jornada"] for m in matches}
@@ -541,6 +578,7 @@ def ejecutar() -> dict:
     crear_grafico_calibracion(calibration)
     prospective = pronosticos_prospectivos(matches)
     early_window = evaluar_ventana_temprana(matches)
+    influence = influencia_jornada(matches)
     crear_grafico_ventana_temprana(early_window)
     ranking = tabla_actual(matches)
     output = {
@@ -548,6 +586,7 @@ def ejecutar() -> dict:
         "partidos": len(matches), "equipos": 20,
         "elo": {"inicial": ELO_INICIAL, "k": K, "ventaja_local": VENTAJA_LOCAL, "empate_probabilidad_fija": PROB_EMPATE},
         "evaluacion": evaluation,
+        "influencia_jornada": influence,
         "evaluacion_ventana_temprana": early_window,
         "sensibilidad": sensitivity,
         "calibracion": calibration,
