@@ -247,6 +247,117 @@ def evaluar(matches: list[dict], k: float = K, ventaja_local: float = VENTAJA_LO
     return {"corte": "J9–J15, pronóstico antes de cada jornada", **metricas(predictions)}, predictions
 
 
+def evaluar_ventana_temprana(matches: list[dict]) -> dict:
+    """Compara ventanas fijas tras cinco jornadas completas de calentamiento."""
+    available_rounds = {m["jornada"] for m in matches}
+    if not set(range(1, 16)).issubset(available_rounds):
+        raise ValueError("La ventana comparativa necesita resultados completos de J1–J15")
+    predictions = []
+    per_round = []
+    for round_no in range(6, 16):
+        history = [m for m in matches if m["jornada"] < round_no]
+        ratings = defaultdict(lambda: ELO_INICIAL)
+        for j in range(1, round_no):
+            actualizar(ratings, [m for m in history if m["jornada"] == j])
+        prior = Counter(resultado(m) for m in history)
+        baseline = [(prior[i] + 1) / (len(history) + 3) for i in range(3)]
+        round_predictions = []
+        for match in (m for m in matches if m["jornada"] == round_no):
+            round_predictions.append({
+                "jornada": round_no,
+                "actual": resultado(match),
+                "elo_prob": probabilidades(ratings[match["local"]], ratings[match["visitante"]]),
+                "baseline_prob": baseline,
+            })
+        if len(round_predictions) != 10:
+            raise ValueError(f"La jornada {round_no} debe tener diez partidos completos")
+        predictions.extend(round_predictions)
+        per_round.append({
+            "jornada": round_no,
+            "partidos": len(round_predictions),
+            "resultados_previos": len(history),
+            **metricas(round_predictions),
+        })
+
+    def window(name: str, start: int, end: int) -> dict:
+        selected = [p for p in predictions if start <= p["jornada"] <= end]
+        return {"nombre": name, "desde": start, "hasta": end, **metricas(selected)}
+
+    return {
+        "calentamiento_jornadas": 5,
+        "por_jornada": per_round,
+        "ventanas": [
+            window("Arranque evaluado", 6, 8),
+            window("Backtest principal", 9, 15),
+            window("J6–J15 combinado", 6, 15),
+        ],
+        "lectura": "Las tres ventanas reutilizan partidos entre sí y pertenecen a una única temporada; son un diagnóstico del arranque, no una validación independiente.",
+    }
+
+
+def crear_grafico_ventana_temprana(data: dict) -> None:
+    """Compara el Brier por jornada sin ocultar la variación entre cortes."""
+    rows = data["por_jornada"]
+    width, height = 900, 360
+    left, right, top, bottom = 90, 840, 55, 265
+    values = [r[k] for r in rows for k in ("brier_elo", "brier_frecuencias_previas")]
+    low = max(0.0, math.floor(min(values) * 20) / 20 - 0.05)
+    high = min(1.0, math.ceil(max(values) * 20) / 20 + 0.05)
+    if high <= low:
+        high = min(1.0, low + 0.2)
+    x = lambda index: left + index / max(1, len(rows) - 1) * (right - left)
+    y = lambda value: bottom - (value - low) / (high - low) * (bottom - top)
+    series = (
+        ("brier_elo", "Elo", "#197277", "circle"),
+        ("brier_frecuencias_previas", "Frecuencias previas", "#d85c38", "square"),
+    )
+    summary = "; ".join(
+        f'{label}: Brier {min(r[field] for r in rows):.3f}–{max(r[field] for r in rows):.3f}'
+        for field, label, _, _ in series
+    )
+    chunks = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        '<title id="title">Brier por jornada: Elo y referencia de frecuencias anteriores</title>',
+        f'<desc id="desc">Cada punto corresponde a diez partidos de una jornada, pronosticados antes de jugarse. Menor Brier es mejor. {summary}. La variación por jornada es amplia y procede de una sola temporada.</desc>',
+        '<rect width="100%" height="100%" fill="#f5f0e5"/>',
+        '<g font-family="Arial, sans-serif" fill="#17232b">',
+        '<text x="90" y="30" font-size="18" font-weight="700">Brier multiclase por jornada · menor es mejor</text>',
+    ]
+    steps = 6
+    for i in range(steps + 1):
+        value = low + (high - low) * i / steps
+        py = y(value)
+        chunks.extend([
+            f'<path d="M{left} {py:.1f}H{right}" stroke="#d7d0c3" stroke-width="1"/>',
+            f'<text x="{left-12}" y="{py+4:.1f}" text-anchor="end" font-size="13">{value:.2f}</text>',
+        ])
+    for index, row in enumerate(rows):
+        px = x(index)
+        chunks.extend([
+            f'<path d="M{px:.1f} {top}V{bottom}" stroke="#e3ddd2" stroke-width="1"/>',
+            f'<text x="{px:.1f}" y="{bottom+22}" text-anchor="middle" font-size="12">J{row["jornada"]}</text>',
+        ])
+    for field, label, color, marker in series:
+        points = " ".join(f'{x(i):.1f},{y(row[field]):.1f}' for i, row in enumerate(rows))
+        chunks.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="3"/>')
+        for index, row in enumerate(rows):
+            px, py = x(index), y(row[field])
+            if marker == "square":
+                chunks.append(f'<rect x="{px-4:.1f}" y="{py-4:.1f}" width="8" height="8" fill="{color}" stroke="#fff" stroke-width="1"/>')
+            else:
+                chunks.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{color}" stroke="#fff" stroke-width="1"/>')
+    for index, (field, label, color, marker) in enumerate(series):
+        lx = 300 + index * 250
+        if marker == "square":
+            chunks.append(f'<rect x="{lx}" y="{height-50}" width="12" height="12" fill="{color}"/>')
+        else:
+            chunks.append(f'<circle cx="{lx+6}" cy="{height-44}" r="6" fill="{color}"/>')
+        chunks.append(f'<text x="{lx+20}" y="{height-40}" font-size="14">{label}</text>')
+    chunks.extend(['</g></svg>'])
+    PUBLIC.mkdir(parents=True, exist_ok=True)
+    (PUBLIC / "brier-por-jornada.svg").write_text("\n".join(chunks) + "\n", encoding="utf-8")
+
+
 def tabla_actual(matches: list[dict], k: float = K,
                  ventaja_local: float = VENTAJA_LOCAL) -> list[dict]:
     ratings = defaultdict(lambda: ELO_INICIAL)
@@ -429,12 +540,15 @@ def ejecutar() -> dict:
     calibration = calibracion(predictions)
     crear_grafico_calibracion(calibration)
     prospective = pronosticos_prospectivos(matches)
+    early_window = evaluar_ventana_temprana(matches)
+    crear_grafico_ventana_temprana(early_window)
     ranking = tabla_actual(matches)
     output = {
         "temporada": "2026/27", "grupo": 2, "corte_jornada": max(m["jornada"] for m in matches),
         "partidos": len(matches), "equipos": 20,
         "elo": {"inicial": ELO_INICIAL, "k": K, "ventaja_local": VENTAJA_LOCAL, "empate_probabilidad_fija": PROB_EMPATE},
         "evaluacion": evaluation,
+        "evaluacion_ventana_temprana": early_window,
         "sensibilidad": sensitivity,
         "calibracion": calibration,
         "pronosticos_prospectivos": prospective,

@@ -19,6 +19,18 @@ test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({
  await expect(page.locator('section#elo-prospectiva')).toContainText('38,5 %');
  await expect(page.locator('section#elo-prospectiva')).toContainText('resultado verificado queda pendiente');
  await expect(page.locator('a[href="/proyectos/ml-tabla/pronosticos-prospectivos.json"]')).toBeVisible();
+ const early=page.locator('#elo-ventana-temprana');
+ await expect(early).toContainText('100 PARTIDOS');
+ await expect(early).toContainText('J6–J15');
+ await expect(early).toContainText('0,626');
+ const earlyChart=early.locator('figure img');
+ await expect(earlyChart).toHaveAttribute('alt',/varían notablemente/);
+ await earlyChart.scrollIntoViewIfNeeded();
+ await expect.poll(()=>earlyChart.evaluate(el=>el.complete&&el.naturalWidth===900),{timeout:10000}).toBeTruthy();
+ const earlyChartViewport=early.locator('.ml-chart-scroll');
+ await expect(earlyChartViewport).toHaveAttribute('aria-label',/desplázate horizontalmente/);
+ const earlyChartWidths=await earlyChartViewport.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
+ if(page.viewportSize().width<700)expect(earlyChartWidths.content).toBeGreaterThan(earlyChartWidths.viewport);
  await expect(page.locator('section#elo-calibracion')).toContainText('bandas del 20 %');
  const calibration=page.locator('#elo-calibracion figure img');
  await expect(calibration).toHaveAttribute('alt',/seis puntos/);
