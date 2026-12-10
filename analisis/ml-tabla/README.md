@@ -11,6 +11,7 @@ Proyecto de machine learning para estimar la fortaleza competitiva del Grupo 2 d
 - Sensibilidad: 27 combinaciones de K (10/20/30), ventaja local (0/65/100) y empate (20/25/30 %) se comparan sobre los mismos 70 partidos. Describe cuánto dependen las métricas de los supuestos; no escoge el resultado que mejor se ajusta.
 - Calibración: compara, por resultado 1X2 y bandas de probabilidad del 20 %, lo que el Elo pronosticó con la frecuencia observada en esos mismos 70 partidos. Las bandas pequeñas se muestran con sus tamaños y no se usan para ajustar el modelo.
 - Seguimiento prospectivo: conserva el primer pronóstico fechado antes del Real Madrid Castilla–Real Zaragoza (J16, 12/12/2026). Al incorporar una jornada completa nueva y volver a generar los resultados, el script conserva las probabilidades originales y calcula su Brier y log-loss frente al marcador verificado.
+- Trazabilidad de marcadores: el Elo exige un enlace HTTPS por partido y publica en JSON cada cruce con su URL y el dominio agrupados por jornada. J1–J14 enlaza a fichas individuales de Flashscore; el campo fuente de J15 registra una página común de Futbolme, y AS figura por separado como contraste editorial documentado. La comprobación no valida automáticamente el contenido ni la disponibilidad de las páginas externas.
 - El Real Zaragoza aparece primero en las 27 combinaciones probadas; el rating numérico cambia entre 1541,3 y 1610,5. Esta estabilidad solo vale en la rejilla y muestra examinadas.
 - Referencia histórica de clasificación: 5 temporadas completas (2021/22–2025/26), 10 grupos-temporada y 200 equipos por corte.
 - En cada corte histórico se reserva una temporada completa y se ajusta con las otras cuatro.
@@ -24,13 +25,13 @@ python analisis/ml-tabla/codigo/elo.py
 python analisis/ml-tabla/codigo/modelo.py
 ```
 
-Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe los ratings, el ranking, las métricas principal y ampliada, las 27 combinaciones, las bandas de calibración y el seguimiento prospectivo en JSON, y regenera las figuras `sensibilidad-elo.svg`, `brier-por-jornada.svg` y `calibracion-elo.svg`. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
+Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada, resultados no duplicados y una URL HTTPS por encuentro; escribe los ratings, el ranking, la procedencia por jornada, las métricas principal y ampliada, las 27 combinaciones, las bandas de calibración y el seguimiento prospectivo en JSON, y regenera las figuras `sensibilidad-elo.svg`, `brier-por-jornada.svg` y `calibracion-elo.svg`. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
 
 ## Datos y atribución
 
 `datos/historico_top5.csv` contiene posiciones en las jornadas 15, 19 y 28 y el puesto final. Se deriva de las tablas de clasificación y evolución de Wikipedia en español. Las fuentes y revisiones consultadas están enumeradas en [`documentacion/fuentes.md`](documentacion/fuentes.md). Este conjunto derivado se distribuye bajo CC BY-SA 4.0, con atribución a sus autores y enlace a las versiones citadas.
 
-El Elo lee los ficheros de resultados del Grupo 2 que ya mantiene el análisis del Real Zaragoza en este repositorio. Los marcadores de J1–J14 enlazan a fichas de Flashscore en la base original; los diez resultados de J15 proceden de [AS, jornada 15](https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/). El modelo usa solo equipos, marcadores, fecha y sede. No utiliza datos de StatsBomb, cuotas ni imágenes de terceros.
+El Elo lee los ficheros de resultados del Grupo 2 que ya mantiene el análisis del Real Zaragoza en este repositorio. Los marcadores de J1–J14 enlazan a fichas individuales de Flashscore. El campo `fuente_url` de los diez resultados de J15 apunta a una página de jornada de [Futbolme](https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/); el contraste adicional con [AS, jornada 15](https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/) se registra aparte en `datos/entrada/contrastes_resultados.json`. El JSON de resultados conserva las 141 URL únicas y su jornada. El generador comprueba presencia y esquema HTTPS, pero no rastrea ni valida el contenido remoto. El modelo usa solo equipos, marcadores, fecha y sede. No utiliza datos de StatsBomb, cuotas ni imágenes de terceros.
 
 ## Método
 

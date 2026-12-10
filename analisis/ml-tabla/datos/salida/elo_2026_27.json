@@ -18,6 +18,945 @@
     "logloss_elo": 1.0515793418773276,
     "logloss_frecuencias_previas": 1.0923911985132757
   },
+  "procedencia": {
+    "partidos": 150,
+    "partidos_con_url_https": 150,
+    "partidos_sin_fuente": 0,
+    "urls_unicas": 141,
+    "referencias_por_dominio": {
+      "flashscore.com": 140,
+      "futbolme.com": 10
+    },
+    "por_jornada": [
+      {
+        "jornada": 1,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Algeciras",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/GdZwuHx9/"
+          },
+          {
+            "local": "Antequera",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/UL4JKnif/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/Me1BM8Ms/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/Qko7V35C/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/O2nhHDp2/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/2Z2RIQL6/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/KhraXPz0/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/lj1ZG4jJ/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/CSviZo6m/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/GdgLv8rQ/"
+          }
+        ]
+      },
+      {
+        "jornada": 2,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/b3qFTszP/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/lSOOmoLt/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/dhSWoPkg/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/2XwnrskI/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/Sx41pXVo/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/AcsftLJU/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/ED8PvTaN/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/z379rB0b/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/U5Qvp3K5/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/t0AHtkVA/"
+          }
+        ]
+      },
+      {
+        "jornada": 3,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/pGkkelp4/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/C2iscAFi/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/YgD9mcre/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/pdaeZ6Np/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/WWmcgSEG/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/QT91kJDr/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/xj6Od1L8/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/UcOVfujL/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/xWFUzKbk/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/AqExZcT1/"
+          }
+        ]
+      },
+      {
+        "jornada": 4,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/tKGHoyD7/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/YD339v5E/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/KU1B7IZQ/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/WjfcbEdD/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/OQjk0zS0/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/dUoqMHlK/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/8jvVCDB6/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/h0XEGeCs/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/jDhs2dcl/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/0QzNEZtf/"
+          }
+        ]
+      },
+      {
+        "jornada": 5,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/4fVgTYem/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/YBvOYfYP/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/x8T1RCQa/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/U1jiPs1T/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/t4xwBitJ/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/pYW9PjeC/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/lOlyTP14/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/tboTUoXi/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/dlhqR3WG/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/l4bs7ruo/"
+          }
+        ]
+      },
+      {
+        "jornada": 6,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/vyxNJLOj/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/6sU8sPGc/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/veSGu3oA/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/nLVOwsGM/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/25Rmf203/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/zaZ1Wb8d/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/hIEZpbNk/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/AVUehtVF/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/2oyfYKwp/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/rqT3jKaS/"
+          }
+        ]
+      },
+      {
+        "jornada": 7,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/028y5JEL/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/hx5T6up9/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/j9IgsyvC/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/0rIsqxh2/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/UHb7acxq/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/2VdFcy7e/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/AH1voJvm/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/rqFoqc9a/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/vVv73RfE/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/Ae0NeFy8/"
+          }
+        ]
+      },
+      {
+        "jornada": 8,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/OMG1uF8O/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/KraJcdOh/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/hdcRezg5/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/EodBaIgt/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/ObviCewn/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/0M0ZgENH/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/AFxaAZ7b/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/8n4shhhU/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/Iut78DxB/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/jgvF6i7N/"
+          }
+        ]
+      },
+      {
+        "jornada": 9,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/MyVp1VUp/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/YPyWOYMi/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/6wzvNCi4/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/29uiHsLr/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/E3wnLjMG/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/WMIJZkyA/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/IaSPD8Ej/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/OdFByC6c/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/MTtfJUjT/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/AZraFLke/"
+          }
+        ]
+      },
+      {
+        "jornada": 10,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/8QYhy3CE/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/GWo7DaK7/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/Gjx1ZtsR/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/KKWXmtdK/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/hEvnQx4D/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/GjI3rKJs/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/UDOJvxJ6/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/OGLBtblf/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/nZSWTK4l/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/KnRvSbZ0/"
+          }
+        ]
+      },
+      {
+        "jornada": 11,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/2RMRxGmJ/"
+          },
+          {
+            "local": "Antequera",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/0G5qec3m/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/YT3igyYa/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/jmqP7zmg/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/UXED0JuQ/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/Kp2aiF2C/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/rNuH9dIt/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/SA57kgXO/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/G8av4hnI/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/re1W5EH5/"
+          }
+        ]
+      },
+      {
+        "jornada": 12,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Algeciras",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/M7RBopWj/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/lEJc9mOc/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/MRH57RhA/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/j7yNdVek/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/8rGD55NM/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/tEqy6ZY2/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/nBnq4D3F/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/Cv5ibNFd/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/KOpi2iYR/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/vR6q0qop/"
+          }
+        ]
+      },
+      {
+        "jornada": 13,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/bXvVf9Q1/"
+          },
+          {
+            "local": "Antequera",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/OhuOGjmL/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/fyWgBUAr/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/0hPeVk2E/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/jRRGICI8/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/zFX97nA7/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/CEHsMoP0/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/Y5N3TTWQ/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/SlU198ue/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/4lEZN7fl/"
+          }
+        ]
+      },
+      {
+        "jornada": 14,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/pSFkKPgD/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/lbR0Rt1t/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/dOU8PKVh/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/YPT3YFEN/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/UyTGNb05/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/pMOuvKpn/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/hnSmxbFb/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/U9lWJGaU/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/0CVezxpB/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/x2WOLxVH/"
+          }
+        ]
+      },
+      {
+        "jornada": 15,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 1,
+        "dominios": {
+          "futbolme.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "CE Europa",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Hércules",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Real Jaén",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "CDA Águilas FC",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Algeciras",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Real Murcia",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Gimnàstic",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Alcorcón",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          }
+        ]
+      }
+    ],
+    "contrastes_documentados": [
+      {
+        "jornada": 15,
+        "fecha_consulta": "2026-12-10",
+        "fuente": "AS",
+        "url": "https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/",
+        "partidos_cubiertos": 10,
+        "naturaleza": "Contraste editorial de los resultados y la clasificación de J15; no es la fuente_url registrada en el CSV de resultados.",
+        "dominio": "as.com"
+      }
+    ],
+    "control": "Comprueba presencia de URL HTTPS y registra el enlace; no verifica automáticamente el contenido ni la disponibilidad remota de la página."
+  },
   "influencia_jornada": {
     "partidos_completos": 70,
     "jornadas_evaluadas": [
