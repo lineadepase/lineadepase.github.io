@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from html.parser import HTMLParser
 import json
 from time import perf_counter
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
@@ -124,7 +125,8 @@ def _check_routes(urls: list[str], host: str, port: int, timeout: float, workers
 
 
 def audit_domain(base_url: str, *, timeout: float = 12.0, check_routes: bool = False,
-                 route_workers: int = 4, fetcher=fetch) -> dict[str, object]:
+                 route_workers: int = 4, candidate_sitemap: Path | str | None = None,
+                 fetcher=fetch) -> dict[str, object]:
     base = base_url.rstrip("/") + "/"
     parsed_base = urlsplit(base)
     host = (parsed_base.hostname or "").lower()
@@ -206,6 +208,39 @@ def audit_domain(base_url: str, *, timeout: float = 12.0, check_routes: bool = F
     if not checks["robots_sitemap"]:
         issues.append("robots.txt no declara el sitemap HTTPS esperado.")
 
+    candidate_metrics: dict[str, object] = {}
+    if candidate_sitemap is not None:
+        candidate_path = Path(candidate_sitemap)
+        candidate_urls: list[str] = []
+        try:
+            candidate_root = ET.parse(candidate_path).getroot()
+            candidate_urls = [node.text.strip() for node in candidate_root.iter()
+                              if node.tag.endswith("}loc") and node.text and node.text.strip()]
+            candidate_routes = {urlsplit(url).path.rstrip("/") or "/" for url in candidate_urls}
+            live_routes = {urlsplit(url).path.rstrip("/") or "/" for url in urls}
+            missing_routes = sorted(live_routes - candidate_routes)
+            candidate_https = bool(candidate_urls) and all(_same_origin(url, host, port) for url in candidate_urls)
+            checks["candidate_sitemap_https"] = candidate_https
+            checks["candidate_sitemap_unique"] = len(candidate_urls) == len(candidate_routes)
+            checks["candidate_preserves_live_routes"] = not missing_routes
+            candidate_metrics = {
+                "candidate_sitemap": str(candidate_path.resolve()),
+                "candidate_sitemap_urls": len(candidate_urls),
+                "live_routes_missing_from_candidate": missing_routes,
+            }
+            if not candidate_https:
+                issues.append("El sitemap de la candidata contiene URLs vacías o ajenas al host HTTPS.")
+            if not checks["candidate_sitemap_unique"]:
+                issues.append("El sitemap de la candidata contiene rutas duplicadas.")
+            if missing_routes:
+                issues.append("La candidata no conserva estas rutas públicas: " + ", ".join(missing_routes))
+        except (OSError, ET.ParseError) as error:
+            checks["candidate_sitemap_https"] = False
+            checks["candidate_sitemap_unique"] = False
+            checks["candidate_preserves_live_routes"] = False
+            candidate_metrics = {"candidate_sitemap": str(candidate_path), "live_routes_missing_from_candidate": []}
+            issues.append(f"No se pudo leer el sitemap de la candidata: {error}")
+
     route_results = _check_routes(urls, host, port, timeout, route_workers, fetcher) if check_routes and checks["sitemap_ok"] else []
     if check_routes:
         checks["sitemap_routes_200"] = len(route_results) == len(urls) and all(item.get("status") == 200 and item.get("same_origin") for item in route_results)
@@ -225,6 +260,7 @@ def audit_domain(base_url: str, *, timeout: float = 12.0, check_routes: bool = F
         "h1": metadata.h1.strip(),
         "og_image": urljoin(base, og_image) if og_image else "",
     }
+    metrics.update(candidate_metrics)
     if check_routes:
         metrics["route_results"] = route_results
     return {"base_url": base, "ok": all(checks.values()), "checks": checks, "metrics": metrics, "issues": issues}
@@ -235,13 +271,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("dominio", nargs="?", default="https://lineadepase.com/", help="origen HTTPS del sitio")
     parser.add_argument("--timeout", type=float, default=12.0, help="tiempo máximo por petición")
     parser.add_argument("--rutas", action="store_true", help="comprueba también cada URL del sitemap")
+    parser.add_argument("--candidata", type=Path, help="directorio local con el sitemap.xml de la candidata; comprueba que conserve todas las rutas actuales")
     parser.add_argument("--hilos", type=int, default=4, help="peticiones simultáneas al comprobar rutas (1–8)")
     parser.add_argument("--json", dest="json_path", help="guarda el resultado completo en un archivo JSON")
     options = parser.parse_args(argv)
     if options.timeout <= 0 or not 1 <= options.hilos <= 8:
         parser.error("--timeout debe ser positivo y --hilos debe estar entre 1 y 8.")
     report = audit_domain(options.dominio, timeout=options.timeout, check_routes=options.rutas,
-                          route_workers=options.hilos)
+                          route_workers=options.hilos,
+                          candidate_sitemap=options.candidata / "sitemap.xml" if options.candidata else None)
     if options.json_path:
         with open(options.json_path, "w", encoding="utf-8") as output:
             json.dump(report, output, ensure_ascii=False, indent=2)

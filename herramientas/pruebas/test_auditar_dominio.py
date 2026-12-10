@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -76,6 +77,23 @@ class AuditorDominioTests(unittest.TestCase):
         fixture[BASE + "museo/"] = FetchResult(404, BASE + "museo/", "text/html", b"no", 3.0)
         report = audit_domain(BASE, check_routes=True, fetcher=lambda url, timeout: fixture[url])
         self.assertFalse(report["checks"]["sitemap_routes_200"])
+
+    def test_compara_sitemap_de_candidata_y_detecta_rutas_publicas_ausentes(self):
+        fixture = responses()
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "sitemap.xml"
+            path.write_text("""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+              <url><loc>https://example.test/</loc></url>
+              <url><loc>https://example.test/museo/</loc></url>
+            </urlset>""", encoding="utf-8")
+            report = audit_domain(BASE, candidate_sitemap=path, fetcher=lambda url, timeout: fixture[url])
+            self.assertTrue(report["checks"]["candidate_preserves_live_routes"], report["issues"])
+            path.write_text("""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+              <url><loc>https://example.test/</loc></url>
+            </urlset>""", encoding="utf-8")
+            report = audit_domain(BASE, candidate_sitemap=path, fetcher=lambda url, timeout: fixture[url])
+            self.assertFalse(report["checks"]["candidate_preserves_live_routes"])
+            self.assertEqual(report["metrics"]["live_routes_missing_from_candidate"], ["/museo"])
 
     def test_exige_https(self):
         report = audit_domain("http://example.test/")
