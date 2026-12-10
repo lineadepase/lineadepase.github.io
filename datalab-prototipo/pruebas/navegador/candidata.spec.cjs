@@ -143,6 +143,8 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
    await page.locator('#cronologia-opciones button').first().click();
    await expect(page.locator('#cronologia-feedback')).toContainText('1932');
    await expect(page.locator('#cronologia-feedback')).toContainText('1941');
+   await expect(page.locator('#cronologia-fuente')).toBeVisible();
+   await expect(page.locator('#cronologia-fuente a')).toHaveAttribute('href','/museo/#historia-cronologia');
   }
   if(area==='museo'){
    await expect(page.locator('main')).toContainText('equipo de Ricardo Arribas, fundado en 1921');
