@@ -57,6 +57,31 @@ class EloTests(unittest.TestCase):
         self.assertEqual({p["jornada"] for p in predictions}, set(range(9, 16)))
         self.assertLess(result["brier_elo"], 1.0)
 
+    def test_sensitivity_is_descriptive_and_keeps_all_parameters_visible(self):
+        matches = elo.cargar_partidos()
+        result = elo.sensibilidad(matches)
+        self.assertEqual(result["configuraciones"], 27)
+        self.assertEqual(result["partidos_evaluados"], 70)
+        self.assertEqual(len(result["casos"]), 27)
+        self.assertEqual(sum(r["parametros_publicados"] for r in result["casos"]), 1)
+        published = next(r for r in result["casos"] if r["parametros_publicados"])
+        default, _ = elo.evaluar(matches)
+        self.assertAlmostEqual(published["brier"], default["brier_elo"])
+        self.assertAlmostEqual(published["logloss"], default["logloss_elo"])
+        self.assertEqual(result["resumen"]["configuraciones_que_superan_la_referencia_en_brier"], 26)
+        self.assertEqual(result["resumen"]["puesto_elo_real_zaragoza_minimo"], 1)
+        self.assertEqual(result["resumen"]["puesto_elo_real_zaragoza_maximo"], 1)
+        self.assertIn("no para escoger", result["lectura"])
+
+    def test_reproducible_outputs_and_public_page_use_stable_main_links(self):
+        result = elo.ejecutar()
+        self.assertEqual(result["sensibilidad"]["configuraciones"], 27)
+        self.assertTrue((elo.PUBLIC / "sensibilidad-elo.svg").is_file())
+        page = (elo.PUBLIC / "index.html").read_text(encoding="utf-8")
+        self.assertIn("/proyectos/ml-tabla/sensibilidad-elo.svg", page)
+        self.assertIn("/blob/main/analisis/ml-tabla/codigo/elo.py", page)
+        self.assertNotIn("/blob/mejora/investigacion-ml-top5/", page)
+
 
 if __name__ == "__main__":
     unittest.main()

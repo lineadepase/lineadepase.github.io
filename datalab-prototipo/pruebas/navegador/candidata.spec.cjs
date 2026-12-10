@@ -4,6 +4,25 @@ const fs=require('node:fs/promises');
 // El WebKit de Windows no recorre enlaces con Tab en esta configuración; CI sí prueba la secuencia real.
 const avanzarFoco=(page,destino)=>process.env.LDP_ENGINE==='webkit'&&process.platform==='win32'?destino.focus():page.keyboard.press('Tab');
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());});
+test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ await page.goto('/proyectos/ml-tabla/');
+ await expect(page.locator('h1')).toHaveText('Los puntos engañan');
+ await expect(page.locator('section#elo-sensibilidad')).toContainText('27 configuraciones');
+ await expect(page.locator('section#elo-sensibilidad')).toContainText('1541,3–1610,5');
+ const chart=page.locator('#elo-sensibilidad figure img');
+ await expect(chart).toHaveAttribute('alt',/27 combinaciones/);
+ await expect(chart).toBeVisible();
+ await chart.scrollIntoViewIfNeeded();
+ await expect.poll(()=>chart.evaluate(el=>el.complete&&el.naturalWidth===900),{timeout:10000}).toBeTruthy();
+ await expect(page.locator('[data-ldp-share] a[data-share-network]')).toHaveCount(6);
+ await expect(page.locator('[data-ldp-share]')).toHaveAttribute('aria-label','Compartir este contenido');
+ await expect(page.locator('a[href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/ml-tabla"]')).toBeVisible();
+ const pageWidth=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
+ expect(pageWidth.document,`desbordamiento horizontal en ${pageWidth.viewport}px`).toBeLessThanOrEqual(pageWidth.viewport);
+ const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+ expect(results.violations.map(({id,impact,nodes})=>({id,impact,targets:nodes.map(n=>n.target)}))).toEqual([]);
+});
 test('títulos comunes, accesos de Real Zaragoza e imagen de resultado sincronizada con Inicio',async({page})=>{
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  await page.goto('/');

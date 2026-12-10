@@ -18,6 +18,336 @@
     "logloss_elo": 1.0515793418773276,
     "logloss_frecuencias_previas": 1.0923911985132757
   },
+  "sensibilidad": {
+    "partidos_evaluados": 70,
+    "configuraciones": 27,
+    "valores_k": [
+      10.0,
+      20.0,
+      30.0
+    ],
+    "ventajas_locales": [
+      0.0,
+      65.0,
+      100.0
+    ],
+    "probabilidades_empate": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "resumen": {
+      "brier_minimo": 0.6293701977962763,
+      "brier_maximo": 0.6626609830406751,
+      "logloss_minimo": 1.0435191766319611,
+      "logloss_maximo": 1.0995076908131858,
+      "puesto_elo_real_zaragoza_minimo": 1,
+      "puesto_elo_real_zaragoza_maximo": 1,
+      "rating_real_zaragoza_minimo": 1541.3,
+      "rating_real_zaragoza_maximo": 1610.5,
+      "configuraciones_que_superan_la_referencia_en_brier": 26
+    },
+    "lectura": "Las 27 combinaciones se evalúan sobre los mismos 70 partidos. Sirven para medir sensibilidad, no para escoger parámetros ni afirmar generalización.",
+    "casos": [
+      {
+        "k": 10.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6626609830406751,
+        "logloss": 1.0995076908131858,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1541.3,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6535538401835321,
+        "logloss": 1.080991031409124,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1541.3,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6519466973263893,
+        "logloss": 1.0772152334026066,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1541.3,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6486278037619947,
+        "logloss": 1.0790653897549465,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6395206609048518,
+        "logloss": 1.0605475201693915,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6379135180477089,
+        "logloss": 1.0569876571986037,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6552179733292084,
+        "logloss": 1.0841573709136416,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.7,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6461108304720654,
+        "logloss": 1.0679688143711,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.7,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6445036876149226,
+        "logloss": 1.0674610864579204,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.7,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6562809064734334,
+        "logloss": 1.090589477574206,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1576.0,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6471737636162905,
+        "logloss": 1.0717618378120113,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1576.0,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6455666207591476,
+        "logloss": 1.067672084434547,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1576.0,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6425849681147037,
+        "logloss": 1.0703777146930564,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1577.8,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6334778252575607,
+        "logloss": 1.0515793418773276,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1577.8,
+        "parametros_publicados": true
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6318706824004179,
+        "logloss": 1.0477522991665338,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1577.8,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6494620673919385,
+        "logloss": 1.075811938986913,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1579.1,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6403549245347956,
+        "logloss": 1.0594323687891538,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1579.1,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6387477816776527,
+        "logloss": 1.0588058661163935,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1579.1,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6536478780693075,
+        "logloss": 1.0859154152033752,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1605.4,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6445407352121646,
+        "logloss": 1.0671392010791276,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1605.4,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6429335923550217,
+        "logloss": 1.0631657235746776,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1605.4,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6400844835105621,
+        "logloss": 1.0658677927931708,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1608.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6309773406534193,
+        "logloss": 1.0471614820870085,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1608.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6293701977962763,
+        "logloss": 1.0435191766319611,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1608.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6469383871067441,
+        "logloss": 1.071686730747203,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1610.5,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6378312442496011,
+        "logloss": 1.0555712211300174,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1610.5,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6362241013924583,
+        "logloss": 1.0554166376990064,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1610.5,
+        "parametros_publicados": false
+      }
+    ]
+  },
   "real_zaragoza": {
     "puesto_elo": 1,
     "equipo": "Real Zaragoza",

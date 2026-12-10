@@ -6,6 +6,8 @@ Proyecto de machine learning para estimar la fortaleza competitiva del Grupo 2 d
 
 - Elo: 150 partidos disputados en el Grupo 2 hasta J15 de 2026/27. El rating se actualiza tras cada partido y tiene en cuenta el rating del rival y la localía.
 - Evaluación Elo: pronóstico previo a cada partido de J9–J15 (70 partidos), frente a una referencia basada en frecuencias anteriores de local/empate/visitante.
+- Sensibilidad: 27 combinaciones de K (10/20/30), ventaja local (0/65/100) y empate (20/25/30 %) se comparan sobre los mismos 70 partidos. Describe cuánto dependen las métricas de los supuestos; no escoge el resultado que mejor se ajusta.
+- El Real Zaragoza aparece primero en las 27 combinaciones probadas; el rating numérico cambia entre 1541,3 y 1610,5. Esta estabilidad solo vale en la rejilla y muestra examinadas.
 - Referencia histórica de clasificación: 5 temporadas completas (2021/22–2025/26), 10 grupos-temporada y 200 equipos por corte.
 - En cada corte histórico se reserva una temporada completa y se ajusta con las otras cuatro.
 - La referencia histórica usa únicamente posición de tabla para estimar acabar en top-5; no equivale a ascender ni a ganar el grupo.
@@ -18,7 +20,7 @@ python analisis/ml-tabla/codigo/elo.py
 python analisis/ml-tabla/codigo/modelo.py
 ```
 
-Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe el rating, el ranking y las métricas de evaluación en JSON. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
+Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez marcadores por jornada y resultados no duplicados; escribe los ratings, el ranking, las métricas de evaluación y las 27 combinaciones en JSON, y regenera `sensibilidad-elo.svg`. El segundo módulo valida las filas y los grupos históricos; escribe `datos/salida/resultados.json` y regenera la figura SVG de la web.
 
 ## Datos y atribución
 
@@ -36,6 +38,6 @@ La referencia histórica ajusta una regresión logística con regularización L2
 
 ## Límites
 
-La evaluación Elo contiene una sola temporada y 70 partidos de prueba; no basta para afirmar que el modelo generalice. Los valores K=20, ventaja local=65 y empate fijo del 25 % aún necesitan análisis de sensibilidad. Elo es una estimación relativa, sensible al orden de actualización. La fuente de marcadores y las actas deben revisarse antes de presentar la evaluación como estudio cerrado.
+La evaluación Elo contiene una sola temporada y 70 partidos de prueba; no basta para afirmar que el modelo generalice. La rejilla de sensibilidad muestra cambios de Brier entre 0,629 y 0,663; el Elo publicado obtiene 0,633 y la referencia 0,659. Como los parámetros se prueban sobre los mismos 70 encuentros, esta comparación no es una validación independiente ni una razón para elegir la combinación con menor error. Elo es una estimación relativa, sensible al orden de actualización. La fuente de marcadores y las actas deben revisarse antes de presentar la evaluación como estudio cerrado.
 
 En la referencia histórica hay diez grupos-temporada por corte; los equipos de un mismo grupo no son observaciones independientes. Las posiciones dependen de puntos, calendario y desempates. El top-5 no equivale a ascender, las probabilidades no son cuotas de apuestas y las discrepancias detectadas en otras jornadas de Wikipedia siguen pendientes de contraste oficial.
