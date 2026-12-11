@@ -34,7 +34,6 @@ def copiar_recursos():
         shutil.copy(ESTUDIO / "graficos" / f"{nombre}.png", destino / f"{nombre}.png")
     shutil.copy(ESTUDIO / "graficos" / "05_puesto_zaragoza_facebook.png", destino / "compartir.png")
     shutil.copy(ESTUDIO / "datos" / "salida" / "probabilidades.csv", destino / "probabilidades.csv")
-    shutil.copy(ESTUDIO / "recursos" / "portada_ia.jpg", destino / "portada_ia.jpg")
 
 
 def tabla_html(tabla):
@@ -146,8 +145,6 @@ def main():
       <div><dt>Herramientas</dt><dd>Python (pandas, NumPy, SciPy) · <a href="{CODIGO_GITHUB}">código y datos</a></dd></div>
     </dl>
   </section>
-
-  <figure class="figura foto foto-cabecera"><img src="graficos/simulacion/portada_ia.jpg" width="1122" height="1402" alt="Un león con la camiseta azul y blanca sube una escalera de 20 peldaños numerados hacia la cima, rodeado de dados." loading="lazy" style="max-width:min(560px,100%);margin-inline:auto"><figcaption>Imagen recreada con IA.</figcaption></figure>
 
   <section class="seccion lectura">
     <p class="etiqueta">Resultados</p>
