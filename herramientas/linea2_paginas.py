@@ -30,7 +30,7 @@ PAGE_SUMMARIES = {
     'datalab': 'Prueba una idea con datos y mira cómo cambia el resultado al mover una variable.',
     'museo': 'Fechas, equipos y objetos de la historia del Real Zaragoza, con fuentes y licencias.',
     'play': 'Triviales y retos para poner a prueba lo que sabes de fútbol.',
-    'zaragoza': 'Resultados y evolución de temporada, con el corte y las fuentes a la vista.',
+    'zaragoza': 'Resultados y evolución de temporada, con la fecha de corte y las fuentes de cada dato.',
     'pro': 'Proyectos de análisis: qué se preguntó, cómo se estudió y hasta dónde llegan los datos.',
     'studio': 'Plantillas para convertir datos revisados en gráficas y publicaciones.',
     'media': 'Vídeos y artículos sobre fútbol, análisis y cultura de datos.',

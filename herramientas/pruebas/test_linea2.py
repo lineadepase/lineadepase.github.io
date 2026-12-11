@@ -178,7 +178,7 @@ class CurrentEditorialTests(unittest.TestCase):
         self.assertIn('El proyecto de La Romareda llegaría después',html)
         self.assertIn('empató 0–0 con el Celta en la final de 1994 y ganó 5–4',html)
         self.assertEqual(html.count('class="history-visual"'),12)
-        self.assertIn('Ficha gráfica original de Línea de pase; no es una fotografía histórica.',html)
+        self.assertIn('Ficha gráfica de Línea de pase (no es una fotografía de la época).',html)
 
         registry=json.loads((module.R/'documentacion/museo-imagenes.json').read_text(encoding='utf-8'))
         self.assertEqual(len(registry['imagenes']),6)

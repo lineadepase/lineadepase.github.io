@@ -10,7 +10,7 @@ sections={
 'datalab':('DataLab', 'Experimentos con datos de fútbol', 'Experimenta, comprende e investiga. Cambia una variable antes de sacar conclusiones.', []),
 'museo':('Museo', 'Una ciudad. Un escudo. Muchas generaciones.', 'La historia del Real Zaragoza en sus equipos, títulos, estadios e imágenes de archivo con procedencia y licencia visibles.', []),
 'play':('Juegos', 'Retos de fútbol con su explicación', 'Resuelve triviales y retos de fútbol; al terminar verás la explicación y las fuentes.', []),
-'zaragoza':('Real Zaragoza', 'La temporada, jornada a jornada.', 'Resultados, evolución del equipo y análisis de cada jornada, con el corte y las fuentes a la vista.', []),
+'zaragoza':('Real Zaragoza', 'La temporada, jornada a jornada.', 'Resultados, evolución del equipo y análisis de cada jornada, con la fecha de corte y las fuentes de cada dato.', []),
 'pro':('Pro', 'Proyectos, método y fuentes.', 'Consulta cómo se preparó cada análisis, qué datos entraron y dónde están sus límites.', []),
 'studio':('Studio', 'De la idea a la publicación.', 'Prepara gráficas y piezas con las plantillas del proyecto. Revisa los datos antes de descargar o compartir.', []),
 'media':('Media', 'Vídeos y textos para entender el juego.', 'Explicaciones de fútbol y análisis que puedes ver o leer a tu ritmo.', []),
