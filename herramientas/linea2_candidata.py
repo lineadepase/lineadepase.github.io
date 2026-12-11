@@ -33,6 +33,7 @@ SUPPLEMENTAL_RELEASE_FILES = (
     'assets/linea2-scrolltop.css',
     'assets/ficha-evidencia.css',
     'assets/fotos/historia-zaragoza/fundacion-1932.png',
+    'proyectos/real-zaragoza/graficos/simulacion/modelo-montecarlo.svg',
     'assets/linea2-print.js',
     'assets/ml-tabla.css',
     'proyectos/ml-tabla/index.html',

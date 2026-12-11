@@ -568,12 +568,12 @@ def escribir_pagina(t, jornada):
   </section>
   <section class="seccion lectura" aria-labelledby="t-graficos">
     <p class="etiqueta">Gráficos</p><h2 id="t-graficos">El grupo, en seis gráficos · J{jornada}</h2>
-    {figura("dominio.png", "Dispersión de xG a favor y en contra por partido de los 20 equipos", "Cada punto es un equipo. Arriba a la derecha, los que generan mucho y conceden poco. Las líneas discontinuas son la media del grupo.")}
-    {figura("puntos_esperados.png", "Puntos reales y puntos esperados de cada equipo", "Círculo hueco: puntos esperados. Círculo lleno: puntos reales de los mismos encuentros con xG. Los equipos con cobertura incompleta indican sus partidos entre paréntesis; sus totales no representan toda la temporada.")}
-    {figura("eficacia.png", "Goles marcados menos xG y xG en contra menos goles encajados por equipo", "Izquierda: acierto de cara a puerta. Derecha: acierto del portero y la defensa. Positivo, mejor de lo esperado.")}
-    {figura("evolucion_xg.png", "Diferencia de xG acumulada por jornada de los equipos de arriba", "El Zaragoza y los cinco primeros de la tabla; el resto, en gris.")}
-    {figura("tiros_calidad.png", "Tiros por partido y xG por tiro de cada equipo", "Volumen (eje horizontal) frente a calidad media de cada tiro (eje vertical).")}
-    {figura("posesion_peligro.png", "Posesión media y xG por partido de cada equipo", "La línea azul claro es la tendencia del grupo.")}
+    {figura("dominio.png", "Dispersión de xG a favor y en contra por partido de los 20 equipos", "Cada punto representa un equipo: el eje horizontal muestra el xG a favor y el vertical, el xG concedido por partido. La zona superior derecha combina más creación con más ocasiones recibidas; las líneas discontinuas marcan las medias del grupo.")}
+    {figura("puntos_esperados.png", "Puntos reales y puntos esperados de cada equipo", "Cada círculo hueco marca los puntos esperados y el círculo lleno, los puntos reales en esos mismos partidos con xG. Los equipos con cobertura incompleta muestran el número de partidos analizados; sus totales no describen toda la temporada.")}
+    {figura("eficacia.png", "Goles marcados menos xG y xG en contra menos goles encajados por equipo", "A la izquierda, goles marcados menos xG; a la derecha, xG concedido menos goles recibidos. Un valor positivo indica más goles a favor o menos goles encajados de lo que sugería el modelo.")}
+    {figura("evolucion_xg.png", "Diferencia de xG acumulada por jornada de los equipos de arriba", "La línea muestra el xG acumulado a favor menos el xG concedido por jornada. El Real Zaragoza y los cinco primeros aparecen en color; el resto, en gris.")}
+    {figura("tiros_calidad.png", "Tiros por partido y xG por tiro de cada equipo", "Cada punto es un equipo: el eje horizontal compara tiros por partido y el vertical, xG medio por tiro. Más remates y mayor calidad media son dimensiones distintas.")}
+    {figura("posesion_peligro.png", "Posesión media y xG por partido de cada equipo", "Cada punto representa un equipo y compara su posesión media con el xG a favor por partido. La línea celeste indica la tendencia del grupo; la asociación no demuestra que más posesión cause más ocasiones.")}
   </section>
   <section class="seccion lectura" id="metodo-grupo" aria-labelledby="t-metodo-grupo">
     <p class="etiqueta">Cómo está hecho</p><h2 id="t-metodo-grupo">Método y límites</h2>

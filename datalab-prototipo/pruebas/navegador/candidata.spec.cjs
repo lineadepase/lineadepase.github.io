@@ -438,6 +438,37 @@ test('DataLab, Pro, Juegos y Studio muestran piezas visuales propias',async({pag
  }
 });
 
+test('gráficas del análisis, simulación y ML cargan con pies explicativos',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ for(const route of [
+  '/proyectos/real-zaragoza/grupo-2.html',
+  '/proyectos/real-zaragoza/simulacion.html',
+  '/proyectos/ml-tabla/',
+  '/proyectos/futbol-femenino/'
+ ]) {
+  await page.goto(route);
+  const figures=page.locator('main figure').filter({has:page.locator('img')});
+  expect(await figures.count(),route).toBeGreaterThan(0);
+  for(const figure of await figures.all()) {
+   const image=figure.locator('img').first();
+   await image.scrollIntoViewIfNeeded();
+   await expect(image,route).toHaveAttribute('alt',/.{12,}/);
+   const source=await image.evaluate(node=>`${node.getAttribute('src')} [${node.currentSrc}]`);
+   await expect.poll(()=>image.evaluate(node=>node.complete&&node.naturalWidth>100),{timeout:15000,message:`imagen visible y cargada: ${route} (${source})`}).toBeTruthy();
+   await expect(figure.locator('figcaption'),route).toBeVisible();
+   await expect(figure.locator('figcaption'),route).toHaveText(/.{12,}/);
+  }
+ }
+ await page.goto('/proyectos/real-zaragoza/evolucion.html');
+ for(const id of ['g-puntos','g-goles','g-tramos','g-tiros']) {
+  const chart=page.locator(`#${id}`);
+  await expect(chart).toBeVisible();
+  const descriptionId=await chart.getAttribute('aria-describedby');
+  expect(descriptionId,`descripción enlazada para ${id}`).toBeTruthy();
+  await expect(page.locator(`#${descriptionId}`)).toHaveText(/.{20,}/);
+ }
+});
+
 test('la ficha de Copa conserva la previa y presenta el resultado contrastado',async({page})=>{
  const path='/proyectos/real-zaragoza/previa-copa-burgos-20261203.html';
  const response=await page.goto(path);expect(response.status()).toBe(200);

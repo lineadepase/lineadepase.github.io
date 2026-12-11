@@ -15,9 +15,27 @@ Actualizado el 11 de diciembre de 2026. El registro separa fotografías identifi
 
 Las adaptaciones que incluyen estas fotografías deben mantener su atribución y compartir bajo los términos de la licencia correspondiente. El retrato del autor se conserva en la página de firma y no se trata como fotografía de agencia.
 
-## Ilustraciones y gráficos
+## Ilustraciones, gráficos y marcas
 
-Las cabeceras de proyectos, esquemas y visualizaciones se componen con recursos editoriales propios o con vectores y datos documentados en cada análisis. Las piezas con escenas creadas digitalmente se identifican en su contexto cuando corresponde; no se presentan como fotografías de un partido.
+| Recurso | Procedencia y estado editorial | Dónde se registra |
+| --- | --- | --- |
+| Gráficas estadísticas y diagramas de método | Generados por código a partir de los datos y supuestos descritos en el análisis. La figura incluye texto alternativo y un pie que explica variables o lectura; el pie no sustituye la ficha de datos del estudio. | Cada proyecto y su carpeta `analisis/`; inventario de rutas en `documentacion/linea2-inventario.json`. |
+| Esquema de Monte Carlo | Vector original de Línea de Pase; representa el flujo del cálculo, no una captura ni un resultado adicional. | `analisis/grupo2-simulacion/recursos/modelo-montecarlo.svg`. |
+| Escudos de clubes | Marcas de sus titulares. `equipos.json` conserva procedencia, archivo y huella cuando consta; esa ficha no equivale a una licencia abierta ni a una autorización escrita. No se retocan ni recrean con IA. | `analisis/real-zaragoza/plantilla-resultado/equipos.json`; fuente del escudo local en `assets/real-zaragoza-escudo-origen.txt`. |
+| Siluetas de Zaragoza y estadios | Procedencia y condiciones registradas por recurso; algunas derivan de fotografías CC BY-SA y otras son material aportado o propio. | `equipos.json`, entradas `monumentos`, `skyline` y `estadios`. |
+| Logo y piezas de marca | El autor proporcionó las intros y autorizó su uso. Las versiones web se derivan de esos originales, sin redibujar el logo. | `assets/marca/README.md`. |
+| Retrato del autor | Material personal facilitado para la página «Sobre mí». | `assets/angel-marqueta.webp`. |
+| Iconos de redes sociales | Marcas de cada plataforma, usadas como enlaces de servicio; no son ilustraciones propias ni recursos de libre reutilización general. | Componentes de compartir y enlaces sociales de la web. |
+| Previas y resultados ya publicados | Se conservan sin rehacer. Las composiciones y plantillas son de Línea de Pase; la imagen del resultado de la J15 fue aportada por el autor. La procedencia/licencia de cada elemento integrado en las piezas antiguas no está documentada de forma separada, así que no se ofrecen como recursos reutilizables ni se afirma que cada fondo sea de licencia abierta. Los escudos siguen siendo marcas de sus titulares. Las piezas con escena creada con IA lo indican en su contexto. | Archivos de `proyectos/real-zaragoza/graficos/jornada-*/` y páginas de partido; J15: `proyectos/real-zaragoza/graficos/jornada-15/resultado-zaragoza-aguilas.webp`. |
+| Imagen de Liga F / análisis StatsBomb | La fotografía de Graham Hansen tiene ficha CC BY-SA 4.0, pero la página y análisis asociados se excluyen de la candidata mientras no haya autorización para los datos StatsBomb. La licencia de la foto no habilita esos datos. | `analisis/liga-f-xt/recursos/foto.json`; exclusiones en `herramientas/linea2_candidata.py`. |
+
+La candidata incorpora un esquema original de Monte Carlo en lugar de la portada genérica generada por IA. Las ilustraciones editoriales no se presentan como fotografías de partidos. Las marcas de clubes quedan documentadas como marcas, sin afirmar que sean recursos libres ni que exista una autorización escrita.
+
+## Pendientes de procedencia
+
+- La fuente registrada de cada escudo permite rastrear el archivo, pero el repositorio no contiene permisos escritos de sus titulares. Si se busca una autorización documental, debe solicitarse al titular; hasta entonces se mantienen solo como identificación editorial y se evita afirmar que están bajo licencia abierta.
+- En futuras piezas fotográficas, registrar persona autora, URL de origen, licencia concreta, fecha de consulta y modificaciones antes de incorporar la imagen. Si falta uno de esos datos, usar una ilustración propia o dejar la foto fuera.
+- La geometría del mapa de España en el estudio femenino tiene su propia atribución en el repositorio de análisis. Comprobar y mantener esa licencia junto al archivo si se vuelve a publicar el estudio.
 
 ## Revisión antes de publicar
 
