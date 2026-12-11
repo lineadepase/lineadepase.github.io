@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 R=Path(__file__).resolve().parents[1]
 D=R/'datalab-prototipo'
 sections={
-'datalab':('DataLab', 'Experimentos con datos de fútbol', 'Experimenta, comprende e investiga. Cambia una variable antes de sacar conclusiones.', []),
+'datalab':('DataLab', 'Experimentos con datos de fútbol', 'Experimentos con datos: cambia una variable y mira qué pasa con el resultado.', []),
 'museo':('Museo', 'La historia del Real Zaragoza, temporada a temporada', 'La historia del Real Zaragoza en sus equipos, títulos, estadios e imágenes de archivo con procedencia y licencia visibles.', []),
 'play':('Juegos', 'Retos de fútbol con su explicación', 'Resuelve triviales y retos de fútbol; al terminar verás la explicación y las fuentes.', []),
 'zaragoza':('Real Zaragoza', 'La temporada, jornada a jornada.', 'Resultados, evolución del equipo y análisis de cada jornada, con la fecha de corte y las fuentes de cada dato.', []),
@@ -137,7 +137,7 @@ def build():
   if k=='media':
    extra=media()
   if k=='pro':
-   extra='''<div class="method"><h3>De una pregunta a una conclusión verificable</h3><ol><li><strong>Formula:</strong> define qué quieres saber y qué evidencia cambiaría tu opinión.</li><li><strong>Audita:</strong> comprueba origen, licencia, fecha y cobertura de los datos.</li><li><strong>Contrasta:</strong> compara con una referencia y valida fuera de la muestra usada para ajustar.</li><li><strong>Comunica:</strong> muestra la incertidumbre, las limitaciones y el código reproducible.</li></ol><p><a href="../seleccion/">Explora los proyectos y sus métodos</a></p></div>'''
+   extra='''<div class="method"><h3>Cómo se prepara cada análisis</h3><ol><li><strong>La pregunta:</strong> qué se quiere saber y qué dato haría cambiar la respuesta.</li><li><strong>Los datos:</strong> de dónde salen, con qué licencia, hasta qué fecha llegan y qué partidos cubren.</li><li><strong>El contraste:</strong> comparación con una referencia sencilla y prueba con datos que no se usaron para ajustar el modelo.</li><li><strong>La publicación:</strong> el resultado con su margen de error, sus límites y el código para reproducirlo.</li></ol><p><a href="../seleccion/">Explora los proyectos y sus métodos</a></p></div>'''
    from linea2_cuaderno import research_form
    from linea2_recorridos import professional_routes
    extra=professional_routes()+extra+research_form()

@@ -75,7 +75,7 @@ def page(title, description, body, extra_head='', canonical=None):
     header = re.search(r'<header class="cabecera">[\s\S]*?</header>', template)[0]
     header = header.replace(' aria-current="page"', '')
     footer = re.search(r'<footer class="pie">[\s\S]*?</footer>', template)[0]
-    return head + '<body>' + header + '<main class="envoltorio"><section class="seccion primera"><p class="etiqueta">Explora Línea de pase</p><h1>' + escape(title) + '</h1><p class="entradilla">' + escape(description) + '</p>' + body + '</section></main>' + footer + '</body></html>'
+    return head + '<body>' + header + '<main class="envoltorio"><section class="seccion primera"><p class="etiqueta">Línea de pase</p><h1>' + escape(title) + '</h1><p class="entradilla">' + escape(description) + '</p>' + body + '</section></main>' + footer + '</body></html>'
 
 
 def generate_archive():

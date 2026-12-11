@@ -286,7 +286,8 @@ def ensure_social_metadata(html, route):
     if not re.search(r'<meta\s+property=["\']og:image:alt["\']', html, re.I):
         additions.append(f'<meta property="og:image:alt" content="{escape(title, quote=True)} · Línea de pase">')
     if not re.search(r'<meta\s+name=["\']twitter:image:alt["\']', html, re.I):
-        additions.append(f'<meta name="twitter:image:alt" content="{escape(title, quote=True)} · Línea de pase">')
+        alt = title if 'Línea de pase' in title else f'{title} · Línea de pase'
+        additions.append(f'<meta name="twitter:image:alt" content="{escape(alt, quote=True)}">')
     if additions:
         html = re.sub(r'</head\s*>', ''.join(additions) + '</head>', html, count=1, flags=re.I)
     return html
@@ -835,7 +836,7 @@ def latest_updates_html(root):
             '</article>')
     return (
         '<section class="home-updates" aria-labelledby="home-updates-title">'
-        '<div class="home-updates-heading"><div><p class="eyebrow">EN LA CANCHA / ACTUALIDAD</p>'
+        '<div class="home-updates-heading"><div><p class="eyebrow">ACTUALIDAD</p>'
         '<h2 id="home-updates-title">Lo último</h2></div>'
         '<a href="/novedades/">Toda la actualidad →</a></div>'
         '<div class="home-updates-grid">' + ''.join(cards) + '</div></section>')
@@ -880,7 +881,7 @@ def render_release(root, destination):
     from linea2 import sections
     from google_analytics import incorporar_etiqueta
     descriptions = {key: values[2] for key, values in sections.items()}
-    descriptions['inicio'] = 'Análisis de fútbol con datos y Real Zaragoza. Explora la historia, prueba experimentos y sigue la actualidad del club en Línea de pase.'
+    descriptions['inicio'] = 'El Real Zaragoza partido a partido con datos públicos: resultados, previas, simulación de la temporada e historia del club. Por Ángel Marqueta Alonso.'
     for area in ['inicio', *AREAS]:
         html = (root / 'datalab-prototipo' / area / 'index.html').read_text(encoding='utf-8')
         target = destination / ('index.html' if area == 'inicio' else f'{area}/index.html')

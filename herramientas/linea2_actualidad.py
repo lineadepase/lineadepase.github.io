@@ -1,7 +1,13 @@
+import re
 """Novedades verificadas de la temporada y sus piezas editoriales."""
 import json
 import csv
 from html import escape
+
+def _fecha_es(value):
+    found = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(value))
+    return f'{found[3]}/{found[2]}/{found[1]}' if found else str(value)
+
 
 
 def team_context(root):
@@ -29,7 +35,7 @@ def team_context(root):
     overall = aggregate(matches)
     home = aggregate([row for row in matches if row['sede'] == 'Casa'])
     away = aggregate([row for row in matches if row['sede'] == 'Fuera'])
-    cutoff = escape(data['corte'])
+    cutoff = escape(_fecha_es(data['corte']))
     from linea2_datos import freshness
     freshness_state = freshness(data['corte'])
     freshness_copy = escape(freshness_state['aviso'])
@@ -114,13 +120,13 @@ def player_of_month(root):
         for index, row in enumerate(ranking[:3], 1)
     )
     return f'''<section class="zaragoza-month" id="jugador-mes" aria-labelledby="jugador-mes-titulo">
-<div class="zaragoza-month-head"><p class="eyebrow">EDICIÓN HISTÓRICA · NOVIEMBRE DE 2026</p><h3 id="jugador-mes-titulo">Jaume Jardí lidera el índice ofensivo observable</h3>
-<p>{leader['goles']} gol, {leader['asistencias']} asistencia, {leader['partidos']} partidos y {int(round(float(leader["minutos"])))} minutos. Sumó <strong>{decimal(leader['por90'])} puntos por 90 minutos</strong> en el índice descriptivo publicado para noviembre.</p></div>
-<figure class="zaragoza-month-art"><a href="../proyectos/real-zaragoza/jugador-del-mes.html"><img src="../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" alt="Jaume Jardí encabeza el índice ofensivo observable de noviembre con 2,62 puntos por 90 minutos."></a><figcaption>En noviembre, Jaume Jardí lidera el índice observable con 2,62 puntos por 90 minutos. La ficha detalla las variables y los límites.</figcaption></figure>
+<div class="zaragoza-month-head"><p class="eyebrow">JUGADOR DEL MES · NOVIEMBRE DE 2026</p><h3 id="jugador-mes-titulo">Jaume Jardí, jugador del mes de noviembre</h3>
+<p>{leader['goles']} gol, {leader['asistencias']} asistencia, {leader['partidos']} partidos y {int(round(float(leader["minutos"])))} minutos. Sumó <strong>{decimal(leader['por90'])} puntos por 90 minutos</strong> en el índice de noviembre.</p></div>
+<figure class="zaragoza-month-art"><a href="../proyectos/real-zaragoza/jugador-del-mes.html"><img src="../proyectos/real-zaragoza/graficos/jugador-del-mes/jugador-mes-2026-11-web.webp" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" alt="Jaume Jardí encabeza el índice ofensivo observable de noviembre con 2,62 puntos por 90 minutos."></a><figcaption>Jaume Jardí, 2,62 puntos por 90 minutos en noviembre.</figcaption></figure>
 <p class="zaragoza-month-games"><strong>Partidos incluidos:</strong> {games}.</p>
-<div class="table-scroll" role="region" aria-label="Clasificación del índice ofensivo observable" tabindex="0"><table><caption>Índice ofensivo observable por 90 minutos · liga · noviembre</caption><thead><tr><th scope="col">Puesto</th><th scope="col">Jugador</th><th scope="col">Puntos/90′</th><th scope="col">Goles</th><th scope="col">Asistencias</th><th scope="col">Partidos</th><th scope="col">Minutos</th></tr></thead><tbody>{rows}</tbody></table></div>
-<aside class="zaragoza-award-limit"><strong>No equivale al mejor jugador global.</strong> El cálculo publicado solo observa goles, asistencias, minutos y tarjetas. No puntúa de forma comparable defensa, creación, presión ni rendimiento de portería; por eso esta edición no puede decidir de forma justa si un defensa fue el mejor. Pau Sans, por ejemplo, marcó dos goles en 138 minutos y quedó fuera por el umbral de 180.</aside>
-<details class="zaragoza-month-method"><summary>Qué mide el índice de noviembre y cómo será la siguiente versión</summary><p>El índice histórico suma 3 puntos por gol, 2 por asistencia y 0,5 por cada 90 minutos; añade 1 al portero por portería a cero y resta 0,3 por amarilla y 2 por roja. Divide el total por minutos y lo expresa por 90. El componente de minutos se convierte en los mismos 0,5 puntos por 90 para todos: no distingue quién rindió mejor. El umbral de 180 minutos reduce, pero no elimina, el efecto de muestras cortas.</p><p>La próxima versión solo dará un premio global cuando haya datos individuales comparables para las cuatro áreas: ataque (incluida calidad de ocasión), creación/progresión, defensa/presión y portería. Comparará cada jugador con su rol, ajustará por minutos y oportunidades, exigirá cobertura mínima y publicará las variables, fuentes y límites. Así un defensa o un portero sí podrán ganar por su rendimiento. Con las fichas actuales no es posible recalcular noviembre con ese criterio.</p><p><a href="../proyectos/real-zaragoza/jugador-del-mes.html">Consultar la publicación original →</a> · <a href="../proyectos/real-zaragoza/jornada-14.html">Ver la jornada 14 y sus fuentes →</a></p></details>
+<div class="table-scroll" role="region" aria-label="Clasificación del jugador del mes" tabindex="0"><table><caption>Puntos por 90 minutos · liga · noviembre</caption><thead><tr><th scope="col">Puesto</th><th scope="col">Jugador</th><th scope="col">Puntos/90′</th><th scope="col">Goles</th><th scope="col">Asistencias</th><th scope="col">Partidos</th><th scope="col">Minutos</th></tr></thead><tbody>{rows}</tbody></table></div>
+<aside class="zaragoza-award-limit"><strong>Favorece a los atacantes.</strong> El índice solo cuenta goles, asistencias, minutos y tarjetas; no hay datos individuales de defensa, creación, presión ni portería comparables para toda la plantilla. Pau Sans, por ejemplo, marcó dos goles en 138 minutos y quedó fuera por el umbral de 180.</aside>
+<details class="zaragoza-month-method"><summary>Cómo se calcula</summary><p>El índice histórico suma 3 puntos por gol, 2 por asistencia y 0,5 por cada 90 minutos; añade 1 al portero por portería a cero y resta 0,3 por amarilla y 2 por roja. Divide el total por minutos y lo expresa por 90. El componente de minutos se convierte en los mismos 0,5 puntos por 90 para todos: no distingue quién rindió mejor. El umbral de 180 minutos reduce, pero no elimina, el efecto de muestras cortas.</p><p>La próxima versión solo dará un premio global cuando haya datos individuales comparables para las cuatro áreas: ataque (incluida calidad de ocasión), creación/progresión, defensa/presión y portería. Comparará cada jugador con su rol, ajustará por minutos y oportunidades, exigirá cobertura mínima y publicará las variables, fuentes y límites. Así un defensa o un portero sí podrán ganar por su rendimiento. Con las fichas actuales no es posible recalcular noviembre con ese criterio.</p><p><a href="../proyectos/real-zaragoza/jugador-del-mes.html">Consultar la publicación original →</a> · <a href="../proyectos/real-zaragoza/jornada-14.html">Ver la jornada 14 y sus fuentes →</a></p></details>
 <p class="zaragoza-month-sources"><strong>Registro para contrastar:</strong> <a href="../proyectos/real-zaragoza/jornada-11.html">J11</a> · <a href="../proyectos/real-zaragoza/jornada-12.html">J12</a> · <a href="../proyectos/real-zaragoza/jornada-13.html">J13</a> · <a href="../proyectos/real-zaragoza/jornada-14.html">J14</a>.</p>
 </section>'''
 

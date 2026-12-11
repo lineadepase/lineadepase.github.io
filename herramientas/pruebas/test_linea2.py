@@ -128,9 +128,9 @@ class CurrentEditorialTests(unittest.TestCase):
         self.assertIn('2,62',html)
         self.assertIn('180 minutos',html)
         self.assertIn('jugador-del-mes.html',html)
-        self.assertIn('<caption>Índice ofensivo observable por 90 minutos',html)
-        self.assertIn('No equivale al mejor jugador global',html)
-        self.assertIn('En noviembre, Jaume Jardí lidera el índice observable',html)
+        self.assertIn('<caption>Puntos por 90 minutos',html)
+        self.assertIn('Favorece a los atacantes',html)
+        self.assertIn('Jaume Jardí, jugador del mes de noviembre',html)
         self.assertNotIn('Gráfico original de la edición',html)
 
     def test_pies_de_datalab_explican_ejes_y_asociacion(self):
