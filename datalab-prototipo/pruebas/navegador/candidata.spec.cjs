@@ -251,7 +251,7 @@ test('la navegación común explica y agrupa las áreas sin ocultar las rutas',a
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  const nav=page.getByRole('navigation',{name:'Navegación principal'});
  await page.goto('/');
- await expect(nav.locator(':scope > a')).toHaveText(['Inicio','DataLab','Real Zaragoza','Sobre mí']);
+ await expect(nav.locator(':scope > a')).toHaveText(['Inicio','Real Zaragoza','Proyectos','Sobre mí']);
  await expect(page.locator('.directory-zaragoza h3 a')).toHaveText('Real Zaragoza →');
  await expect(page.locator('body')).not.toContainText('Real Real Zaragoza');
  await expect(nav.getByRole('link',{name:'Sobre mí',exact:true})).toHaveAttribute('href','/sobre-mi/');

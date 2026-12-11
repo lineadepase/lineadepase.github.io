@@ -185,7 +185,8 @@ def navigation_html(path):
     elif path.startswith('/aula/'): current = 'Aula de datos'
     elif path.startswith('/pasaporte/'): current = 'Mi recorrido'
     elif path.startswith('/sobre-mi/'): current = 'Sobre mí'
-    elif path.startswith(('/proyectos/', '/analisis/', '/herramientas/', '/conceptos/')): current = 'DataLab'
+    elif path.startswith('/proyectos/'): current = 'Proyectos'
+    elif path.startswith(('/analisis/', '/herramientas/', '/conceptos/')): current = 'DataLab'
 
     def link(label, href, active=False, description=None):
         current_attr = ' aria-current="page"' if active else ''
@@ -198,17 +199,18 @@ def navigation_html(path):
                 f'<div class="nav-submenu">{"".join(entries)}</div></details>')
 
     discover = current in {'Museo', 'Juegos', 'Media'}
-    resources = current in {'Pro', 'Studio', 'Aula de datos'}
+    resources = current in {'DataLab', 'Pro', 'Studio', 'Aula de datos'}
     items = [
         link('Inicio', '/', current == 'Inicio'),
-        link('DataLab', '/datalab/', current == 'DataLab'),
         link('Real Zaragoza', '/zaragoza/', current == 'Real Zaragoza'),
+        link('Proyectos', '/proyectos/', current == 'Proyectos'),
         menu('Descubrir', discover, [
             link('Museo', '/museo/', current == 'Museo', 'Historia y archivo del fútbol'),
             link('Juegos', '/play/', current == 'Juegos', 'Retos y trivial interactivos'),
             link('Media', '/media/', current == 'Media', 'Vídeos, artículos y explicaciones'),
         ]),
         menu('Recursos', resources, [
+            link('DataLab', '/datalab/', current == 'DataLab', 'Experimentos con datos'),
             link('Pro', '/pro/', current == 'Pro', 'Método y proyectos de análisis'),
             link('Studio', '/studio/', current == 'Studio', 'Crear láminas y publicaciones'),
             link('Aula de datos', '/aula/', current == 'Aula de datos', 'Machine learning para aficionados'),
