@@ -266,7 +266,7 @@ def con_imagen(html, entry):
     if entry.get('competicion'):
         details.append('<li><strong>Competición:</strong> '+escape(entry['competicion'])+'</li>')
     if details:
-        block = '<!-- ficha-previa --><section class="seccion lectura ficha-previa" aria-labelledby="ficha-previa"><p class="etiqueta">La cita</p><h2 id="ficha-previa">'+escape(entry['titulo'])+'</h2>'
+        block = '<!-- ficha-previa --><section class="seccion lectura ficha-previa" aria-labelledby="ficha-previa"><p class="etiqueta">La cita</p><h2 id="ficha-previa">Datos del partido</h2>'
         if entry.get('fecha_partido'):
             today = datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
             date = entry['fecha_partido']
