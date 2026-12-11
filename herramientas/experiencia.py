@@ -79,6 +79,12 @@ def summaries():
     return items
 
 
+def fecha_es(value):
+    """2026-12-07 -> 07/12/2026; otros formatos se devuelven igual."""
+    found = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(value))
+    return f'{found[3]}/{found[2]}/{found[1]}' if found else str(value)
+
+
 def enrich(raw, file):
     relative = file.relative_to(ROOT).as_posix()
     for asset, tag in [('assets/experiencia.css', 'css'), ('assets/experiencia.js', 'js')]:
@@ -95,7 +101,7 @@ def enrich(raw, file):
     context = None
     if relative == 'index.html':
         data = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
-        context = 'Liga 2026/27 · Datos hasta '+data['corte']+' · Goles del Real Zaragoza, contrastados con las fuentes públicas del seguimiento. Elaboración propia.'
+        context = 'Liga 2026/27 · Datos hasta '+fecha_es(data['corte'])+' · Goles del Real Zaragoza, contrastados con las fuentes públicas del seguimiento. Elaboración propia.'
     elif relative.startswith('proyectos/real-zaragoza/'):
         data = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
         date = data['corte']
@@ -105,9 +111,9 @@ def enrich(raw, file):
             if match:
                 date = match['fecha']
         if file.name == 'grupo-2.html':
-            context = 'Datos hasta '+date+' · Estadísticas de FlashScore; cobertura y método en el análisis.'
+            context = 'Datos hasta '+fecha_es(date)+' · Estadísticas de FlashScore; cobertura y método en el análisis.'
         else:
-            context = 'Datos hasta '+date+' · Estadísticas de FlashScore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
+            context = 'Datos hasta '+fecha_es(date)+' · Estadísticas de FlashScore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
     elif relative == 'proyectos/futbol-femenino/index.html':
         context = 'Fuentes: CSD, licencias 2023 y 2025; INE, población a 1 de enero de 2025. Elaboración propia.'
     if context:

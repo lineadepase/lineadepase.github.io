@@ -1,7 +1,13 @@
+import re
 """Novedades verificadas de la temporada y sus piezas editoriales."""
 import json
 import csv
 from html import escape
+
+def _fecha_es(value):
+    found = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(value))
+    return f'{found[3]}/{found[2]}/{found[1]}' if found else str(value)
+
 
 
 def team_context(root):
@@ -29,7 +35,7 @@ def team_context(root):
     overall = aggregate(matches)
     home = aggregate([row for row in matches if row['sede'] == 'Casa'])
     away = aggregate([row for row in matches if row['sede'] == 'Fuera'])
-    cutoff = escape(data['corte'])
+    cutoff = escape(_fecha_es(data['corte']))
     from linea2_datos import freshness
     freshness_state = freshness(data['corte'])
     freshness_copy = escape(freshness_state['aviso'])
