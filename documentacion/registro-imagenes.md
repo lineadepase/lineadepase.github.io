@@ -35,7 +35,7 @@ La candidata incorpora un esquema original de Monte Carlo en lugar de la portada
 
 - La fuente registrada de cada escudo permite rastrear el archivo, pero el repositorio no contiene permisos escritos de sus titulares. Si se busca una autorización documental, debe solicitarse al titular; hasta entonces se mantienen solo como identificación editorial y se evita afirmar que están bajo licencia abierta.
 - En futuras piezas fotográficas, registrar persona autora, URL de origen, licencia concreta, fecha de consulta y modificaciones antes de incorporar la imagen. Si falta uno de esos datos, usar una ilustración propia o dejar la foto fuera.
-- La geometría del mapa de España en el estudio femenino tiene su propia atribución en el repositorio de análisis. Comprobar y mantener esa licencia junto al archivo si se vuelve a publicar el estudio.
+- La geometría del mapa de comunidades autónomas del estudio femenino procede de [spain-communities.geojson](https://github.com/codeforgermany/click_that_hood/blob/main/public/data/spain-communities.geojson). La licencia MIT del código de click_that_hood no se ha usado como sustituto de una licencia específica del conjunto geográfico; la procedencia está visible y su condición de reutilización queda pendiente de aclaración.
 
 ## Revisión antes de publicar
 
