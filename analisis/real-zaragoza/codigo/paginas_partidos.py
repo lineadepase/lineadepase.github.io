@@ -224,16 +224,17 @@ def bloque_marcador(p):
 
 
 def bloque_kpis(p, liga, sofa):
-    """Cuatro cifras rápidas: puntos, puntos acumulados, y el xG de cada equipo."""
+    """Cifras rápidas: puntos, puntos acumulados y, si existe, el xG de cada equipo."""
     puntos = {"victoria": 3, "empate": 1, "derrota": 0}[resultado(p)[1]]
     # Puntos acumulados hasta esta jornada incluida
     acumulados = sum({"victoria": 3, "empate": 1, "derrota": 0}[resultado(x)[1]]
                      for x in liga.itertuples() if x.jornada <= p.jornada)
     s = sofa.get(p.partido_id, {})
     xg = s.get("xg")
-    cifras = [("Puntos", puntos), ("Puntos acumulados", acumulados),
-              ("xG Zaragoza", numero(xg[0], 2) if xg else "—"),
-              ("xG rival", numero(xg[1], 2) if xg else "—")]
+    cifras = [("Puntos", puntos), ("Puntos acumulados", acumulados)]
+    # Sin xG publicado no se pintan casillas vacías
+    if xg:
+        cifras += [("xG Zaragoza", numero(xg[0], 2)), ("xG rival", numero(xg[1], 2))]
     return '<div class="kpis">' + "".join(f'<div class="kpi"><span>{k}</span><b>{v}</b></div>' for k, v in cifras) + "</div>"
 
 
