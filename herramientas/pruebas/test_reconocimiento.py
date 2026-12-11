@@ -13,7 +13,7 @@ class ReconocimientoTests(unittest.TestCase):
     def test_balance_de_liga_separa_casa_y_fuera(self):
         html = linea2_actualidad.team_context(ROOT)
         self.assertIn('34 de 45 puntos', html)
-        self.assertIn('2.27 por partido', html)
+        self.assertIn('2,27 por partido', html)
         self.assertIn('29 goles a favor y 13 en contra (+16)', html)
         self.assertIn('19 puntos', html)
         self.assertIn('13–3 goles · 6V 1E 0D', html)
@@ -26,7 +26,7 @@ class ReconocimientoTests(unittest.TestCase):
         self.assertIn('índice ofensivo observable', html)
         self.assertIn('No equivale al mejor jugador global', html)
         self.assertIn('un defensa o un portero sí podrán ganar', html)
-        self.assertIn('no se puede recalcular noviembre de forma honesta', html)
+        self.assertIn('no es posible recalcular noviembre con ese criterio', html)
 
     def test_comparador_no_retrocede_si_tiene_un_corte_completo_mas_reciente(self):
         fields = ['jornada', 'fecha', 'equipo', 'rival', 'sede', 'goles_favor', 'goles_contra',

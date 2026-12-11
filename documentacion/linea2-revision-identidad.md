@@ -1,4 +1,4 @@
-# Línea de Pase 2.0: revisión de identidad y Museo
+# Línea de pase 2.0: revisión de identidad y Museo
 
 28 de noviembre de 2026. Candidata de desarrollo; no publicada.
 

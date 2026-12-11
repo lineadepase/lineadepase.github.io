@@ -1,4 +1,4 @@
-# Revisión de publicación — Línea de Pase
+# Revisión de publicación — Línea de pase
 
 Entrega 10.18.0 · 9 de diciembre de 2026.
 

@@ -26,7 +26,7 @@
     const sequenceDistribution = globalThis.LDP2.variedDistribution(sequence);
     return {
       version: 1,
-      proyecto: 'Línea de Pase · DataLab',
+      proyecto: 'Línea de pase · DataLab',
       generado: new Date().toISOString(),
       aviso: 'Fichas didácticas con parámetros elegidos en esta sesión. No contienen datos de partidos ni valores de un proveedor.',
       experimentos: [

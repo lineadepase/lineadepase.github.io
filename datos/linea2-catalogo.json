@@ -10,7 +10,7 @@
       ],
       "tipo": "Divulgación",
       "instruccion": "Lee la explicación y contrasta el ejemplo con los experimentos de DataLab.",
-      "contexto": "Vídeo y explicación escrita de Línea de Pase; fuentes indicadas en la pieza.",
+      "contexto": "Vídeo y explicación escrita de Línea de pase; fuentes indicadas en la pieza.",
       "limite": "Explica una métrica: no es un modelo nuevo entrenado ni una predicción del marcador."
     },
     {
@@ -49,7 +49,7 @@
       ],
       "tipo": "Colección",
       "instruccion": "Abre una pieza y vuelve a su proyecto para conocer el contexto.",
-      "contexto": "Gráficos existentes de los proyectos de Línea de Pase.",
+      "contexto": "Gráficos existentes de los proyectos de Línea de pase.",
       "limite": "Una imagen aislada no sustituye sus fuentes, periodo y notas metodológicas."
     },
     {
@@ -110,7 +110,7 @@
       ],
       "tipo": "Esquema interactivo",
       "instruccion": "Activa amplitud, presión y transición para comparar las tres ideas.",
-      "contexto": "Dibujos didácticos de Línea de Pase.",
+      "contexto": "Dibujos didácticos de Línea de pase.",
       "limite": "Las posiciones y trayectorias son ilustrativas; no son datos de seguimiento de un equipo."
     },
     {
@@ -182,7 +182,7 @@
       ],
       "tipo": "Lectura previa",
       "instruccion": "Comprueba la fecha del encuentro y la información disponible antes del partido.",
-      "contexto": "Alias de la previa vigente; las previas históricas conservan sus páginas.",
+      "contexto": "Las previas anteriores siguen disponibles en el archivo.",
       "limite": "Una previa es anterior al partido; no es su análisis posterior."
     },
     {
@@ -293,7 +293,7 @@
       ],
       "tipo": "Investigaciones",
       "instruccion": "Encuentra el análisis completo y su código cuando esté disponible.",
-      "contexto": "Catálogo existente de Línea de Pase.",
+      "contexto": "Catálogo existente de Línea de pase.",
       "limite": "Distingue divulgación, descripción y modelos validados en cada ficha."
     },
     {
@@ -347,7 +347,7 @@
     },
     {
       "id": "video-modelo",
-      "titulo": "Construyo un modelo de xG desde cero",
+      "titulo": "Un modelo de xG desde cero",
       "url": "videos/#modelo-xg",
       "areas": [
         "media"
@@ -355,7 +355,7 @@
       "tipo": "Vídeo · 13 min",
       "instruccion": "Abre la explicación audiovisual y su guía escrita.",
       "contexto": "Vídeo alojado en YouTube y guía del catálogo existente.",
-      "limite": "La explicación no acredita que el xG universal propuesto para 2.0 esté entrenado y validado."
+      "limite": "El modelo de xG propio todavía está en desarrollo."
     },
     {
       "id": "video-fvs",

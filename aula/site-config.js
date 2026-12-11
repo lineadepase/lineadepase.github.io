@@ -1,7 +1,7 @@
 // Mantiene juntos el nombre, el titular, el contacto y la versión del Aula.
 (function (root) {
   root.SITE_CONFIG = {
-    name: "Línea de Pase",
+    name: "Línea de pase",
     owner: "Ángel Marqueta Alonso",
     email: "contacto@lineadepase.com",
     siteUrl: "https://lineadepase.com/aula/",

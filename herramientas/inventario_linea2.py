@@ -1,4 +1,4 @@
-"""Inventario de rutas existentes para cerrar Línea de Pase 2.0, sin modificar la web."""
+"""Inventario de rutas existentes para cerrar Línea de pase 2.0, sin modificar la web."""
 from collections import Counter
 import csv
 from html.parser import HTMLParser
@@ -99,7 +99,7 @@ def build():
     writer.writeheader()
     writer.writerows(records)
     (OUT / 'linea2-inventario.csv').write_text(buffer.getvalue(), encoding='utf-8-sig')
-    lines = ['# Inventario de rutas para Línea de Pase 2.0', '',
+    lines = ['# Inventario de rutas para Línea de pase 2.0', '',
              'Generado con `python herramientas/inventario_linea2.py`. Clasificación editorial de archivos locales; no certifica vigencia, datos ni publicación.', '',
              f'**{len(records)} páginas HTML · {len(sitemap)} URLs en sitemap.** Se excluyen fragmentos de análisis, dependencias e informes de pruebas.', '',
              'Cada ruta se asigna a un área principal para planificar; puede aparecer enlazada desde otras. Todas se conservan. El prototipo queda separado del catálogo público.', '',

@@ -66,7 +66,7 @@ AREA_ART = {
     ],
     'pro': [
         ('proyectos/real-zaragoza/graficos/simulacion/04_veinte_equipos_web.png', 'Probabilidades de ascenso directo, playoff, zona media y descenso para los veinte equipos después de la jornada 15.', 'Cada barra reparte la probabilidad estimada entre ascenso directo, playoff, zona media y descenso; 10.000 simulaciones del modelo de Poisson tras la jornada 15.'),
-        ('proyectos/real-zaragoza/graficos/simulacion/05_puesto_zaragoza_web.png', 'Probabilidad de cada puesto final del Real Zaragoza en 10.000 simulaciones; el primer puesto aparece en el 53 % de ellas.', 'El modelo sitúa al Real Zaragoza primero en el 53 % de las simulaciones y entre los cinco primeros en el 93 %. La estimación depende de los resultados observados, los supuestos y la jornada de corte.'),
+        ('proyectos/real-zaragoza/graficos/simulacion/05_puesto_zaragoza_web.png', 'Probabilidad de cada puesto final del Real Zaragoza en 10.000 simulaciones; el primer puesto aparece en el 53 % de ellas.', 'El modelo sitúa al Real Zaragoza primero en el 53 % de las simulaciones y entre los cinco primeros en el 95 %. La estimación depende de los resultados observados, los supuestos y la jornada de corte.'),
     ],
     'play': [
         ('assets/linea2-previews/escudo-1932-card.webp', 'Escudo histórico del Real Zaragoza, imagen que acompaña el trivial de historia.', 'Trivial histórico: reconocer etapas del club a partir de sus fuentes.'),
@@ -120,14 +120,14 @@ def apply_unlicensed_project_quarantine(destination):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow">'
             '<meta name="theme-color" content="#102344">'
-            '<title>Contenido en revisión · Línea de Pase</title>'
+            '<title>Contenido en revisión · Línea de pase</title>'
             '<link rel="stylesheet" href="/assets/consentimiento.css?v=20261205contrast1">'
             '<script src="/assets/consentimiento.js?v=20261029keyboard2" defer></script>'
             f'<link rel="canonical" href="{escape(canonical, quote=True)}">'
             '<link rel="stylesheet" href="/assets/linea2.css">'
             '<link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1">'
             '</head><body id="top"><a class="skip" href="#contenido">Saltar al contenido</a>'
-            '<header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>'
+            '<header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de pase · Inicio"></a>'
             + navigation + '</header>'
             '<main id="contenido" class="envoltorio" tabindex="-1"><section class="page-intro">'
             '<p class="eyebrow">CONTENIDO EN REVISIÓN</p>'
@@ -185,7 +185,8 @@ def navigation_html(path):
     elif path.startswith('/aula/'): current = 'Aula de datos'
     elif path.startswith('/pasaporte/'): current = 'Mi recorrido'
     elif path.startswith('/sobre-mi/'): current = 'Sobre mí'
-    elif path.startswith(('/proyectos/', '/analisis/', '/herramientas/', '/conceptos/')): current = 'DataLab'
+    elif path.startswith('/proyectos/'): current = 'Proyectos'
+    elif path.startswith(('/analisis/', '/herramientas/', '/conceptos/')): current = 'DataLab'
 
     def link(label, href, active=False, description=None):
         current_attr = ' aria-current="page"' if active else ''
@@ -198,17 +199,18 @@ def navigation_html(path):
                 f'<div class="nav-submenu">{"".join(entries)}</div></details>')
 
     discover = current in {'Museo', 'Juegos', 'Media'}
-    resources = current in {'Pro', 'Studio', 'Aula de datos'}
+    resources = current in {'DataLab', 'Pro', 'Studio', 'Aula de datos'}
     items = [
         link('Inicio', '/', current == 'Inicio'),
-        link('DataLab', '/datalab/', current == 'DataLab'),
         link('Real Zaragoza', '/zaragoza/', current == 'Real Zaragoza'),
+        link('Proyectos', '/proyectos/', current == 'Proyectos'),
         menu('Descubrir', discover, [
             link('Museo', '/museo/', current == 'Museo', 'Historia y archivo del fútbol'),
             link('Juegos', '/play/', current == 'Juegos', 'Retos y trivial interactivos'),
             link('Media', '/media/', current == 'Media', 'Vídeos, artículos y explicaciones'),
         ]),
         menu('Recursos', resources, [
+            link('DataLab', '/datalab/', current == 'DataLab', 'Experimentos con datos'),
             link('Pro', '/pro/', current == 'Pro', 'Método y proyectos de análisis'),
             link('Studio', '/studio/', current == 'Studio', 'Crear láminas y publicaciones'),
             link('Aula de datos', '/aula/', current == 'Aula de datos', 'Machine learning para aficionados'),
@@ -235,7 +237,7 @@ def normalize_global_navigation(html):
     html = re.sub(r'(<main\b[^>]*?)\s+tabindex=["\']-1["\']', r'\1', html, flags=re.I)
     pattern = re.compile(r'<nav\b[^>]*>.*?</nav>', re.I | re.S)
     return pattern.sub(lambda m: '<!-- GLOBAL_NAV -->' if (
-        'aria-label="Áreas de Línea de Pase"' in m.group(0)
+        'aria-label="Áreas de Línea de pase"' in m.group(0)
         or ('class="nav"' in m.group(0) and 'aria-label="Principal"' in m.group(0))
         or 'aria-label="Navegación principal"' in m.group(0)
     ) else m.group(0), html)
@@ -251,7 +253,7 @@ def ensure_social_metadata(html, route):
     title_match = re.search(r'<title>(.*?)</title>', html, re.I | re.S)
     description_match = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']', html, re.I)
     canonical_match = re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']', html, re.I)
-    title = unescape(re.sub(r'<[^>]+>', '', title_match.group(1))).strip() if title_match else 'Línea de Pase'
+    title = unescape(re.sub(r'<[^>]+>', '', title_match.group(1))).strip() if title_match else 'Línea de pase'
     description = unescape(description_match.group(1)).strip() if description_match else ''
     canonical = canonical_match.group(1) if canonical_match else BASE + route
     image_match = re.search(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)["\']', html, re.I)
@@ -264,7 +266,7 @@ def ensure_social_metadata(html, route):
     defaults = [
         ('property', 'og:type', 'article' if og_article else 'website'),
         ('property', 'og:locale', 'es_ES'),
-        ('property', 'og:site_name', 'Línea de Pase'),
+        ('property', 'og:site_name', 'Línea de pase'),
         ('property', 'og:title', title),
         ('property', 'og:description', description),
         ('property', 'og:url', canonical),
@@ -282,9 +284,9 @@ def ensure_social_metadata(html, route):
         if not re.search(pattern, html, re.I):
             additions.append(f'<meta {kind}="{escape(name, quote=True)}" content="{escape(value, quote=True)}">')
     if not re.search(r'<meta\s+property=["\']og:image:alt["\']', html, re.I):
-        additions.append(f'<meta property="og:image:alt" content="{escape(title, quote=True)} · Línea de Pase">')
+        additions.append(f'<meta property="og:image:alt" content="{escape(title, quote=True)} · Línea de pase">')
     if not re.search(r'<meta\s+name=["\']twitter:image:alt["\']', html, re.I):
-        additions.append(f'<meta name="twitter:image:alt" content="{escape(title, quote=True)} · Línea de Pase">')
+        additions.append(f'<meta name="twitter:image:alt" content="{escape(title, quote=True)} · Línea de pase">')
     if additions:
         html = re.sub(r'</head\s*>', ''.join(additions) + '</head>', html, count=1, flags=re.I)
     return html
@@ -307,7 +309,7 @@ def apply_social_sharing(destination):
         route = canonical_match.group(1) if canonical_match else (
             '/' if relative == 'index.html' else '/' + relative.removesuffix('index.html').removesuffix('.html'))
         title_match = re.search(r'<title>(.*?)</title>', source, re.I | re.S)
-        title = re.sub(r'\s*[|·]\s*Línea de [Pp]ase.*$', '', title_match.group(1)).strip() if title_match else 'Línea de Pase'
+        title = re.sub(r'\s*[|·]\s*Línea de [Pp]ase.*$', '', title_match.group(1)).strip() if title_match else 'Línea de pase'
         result = source
 
         # The DataLab state panel is initially hidden by its parent. Keep the
@@ -548,7 +550,7 @@ def apply_shared_navigation(destination):
         replacement = navigation_html(route)
         def update(match):
             tag = match.group(0)
-            if ('aria-label="Áreas de Línea de Pase"' in tag
+            if ('aria-label="Áreas de Línea de pase"' in tag
                 or ('class="nav"' in tag and 'aria-label="Principal"' in tag)
                 or 'aria-label="Navegación principal"' in tag):
                 return replacement
@@ -679,24 +681,24 @@ def public_html(html, area, description):
     route = '/' if area == 'inicio' else f'/{area}/'
     html = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{BASE}{route}">', html)
     html = html.replace('noindex,nofollow', 'noindex,follow' if area == 'pasaporte' else 'index,follow')
-    html = html.replace(' · Línea de Pase 2.0 · Prototipo</title>', ' · Línea de Pase</title>')
+    html = html.replace(' · Línea de pase 2.0 · Prototipo</title>', ' · Línea de pase</title>')
     if area == 'inicio':
         html = re.sub(r'<title>.*?</title>',
-                      '<title>Análisis de fútbol con datos y Real Zaragoza | Línea de Pase</title>',
+                      '<title>Análisis de fútbol con datos y Real Zaragoza | Línea de pase</title>',
                       html, count=1, flags=re.I | re.S)
     html = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{escape(description, quote=True)}">', html)
     html = html.replace('data-area-root="../" data-site-root="../../"',
                         'data-area-root="/" data-site-root="/" data-release="2"')
-    html = html.replace('Prototipo de desarrollo · sin publicar', 'Línea de Pase · Del campo al dato.')
+    html = html.replace('Prototipo de desarrollo · sin publicar', 'Línea de pase · Fútbol y datos')
     html = html.replace('Inicio del prototipo', 'Inicio').replace('Vista continua anterior', 'Sobre el proyecto').replace('Web actual', 'Inicio')
     html = html.replace('Las páginas y datos históricos conservan sus direcciones.', 'Fútbol, datos y preguntas con fuentes y límites explícitos.')
     title=re.search(r'<title>(.*?)</title>',html,re.S)[1]
     card_slug = 'inicio' if area == 'inicio' else f'{area}-index'
-    card_alt = f'{title} · Línea de Pase'
+    card_alt = f'{title} · Línea de pase'
     card_url = f'{BASE}/assets/compartir/{card_slug}.png'
     metadata = (f'<meta property="og:title" content="{escape(title,quote=True)}">'
                 f'<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">'
-                f'<meta property="og:site_name" content="Línea de Pase">'
+                f'<meta property="og:site_name" content="Línea de pase">'
                 f'<meta property="og:url" content="{BASE}{route}">'
                 f'<meta property="og:description" content="{escape(description, quote=True)}">'
                 f'<meta property="og:image" content="{card_url}"><meta property="og:image:type" content="image/png">'
@@ -876,7 +878,7 @@ def render_release(root, destination):
     from linea2 import sections
     from google_analytics import incorporar_etiqueta
     descriptions = {key: values[2] for key, values in sections.items()}
-    descriptions['inicio'] = 'Análisis de fútbol con datos y Real Zaragoza. Explora la historia, prueba experimentos y sigue la actualidad del club en Línea de Pase.'
+    descriptions['inicio'] = 'Análisis de fútbol con datos y Real Zaragoza. Explora la historia, prueba experimentos y sigue la actualidad del club en Línea de pase.'
     for area in ['inicio', *AREAS]:
         html = (root / 'datalab-prototipo' / area / 'index.html').read_text(encoding='utf-8')
         target = destination / ('index.html' if area == 'inicio' else f'{area}/index.html')

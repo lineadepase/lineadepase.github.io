@@ -206,8 +206,13 @@ def bloque_marcador(p):
         if nombre == ZARAGOZA:
             escudo = '<img src="../../assets/real-zaragoza-escudo.png" alt="" width="42" height="42">'
             return f'<span class="mp-equipo zgz"><span class="mp-escudo" aria-hidden="true">{escudo}</span>{e(nombre)}</span>'
-        palabras = [w for w in nombre.split() if w not in {"CD", "CF", "UD", "FC", "SD", "CE", "de"}]
-        iniciales = "".join(w[0] for w in palabras[:2]).upper()
+        palabras = [w for w in nombre.split() if w not in {"CD", "CDA", "AD", "CF", "UD", "FC", "SD", "CE", "de"}]
+        if len(palabras) == 1:
+            import unicodedata
+            base = unicodedata.normalize("NFD", palabras[0])
+            iniciales = "".join(c for c in base if unicodedata.category(c) != "Mn")[:3].upper()
+        else:
+            iniciales = "".join(w[0] for w in palabras[:2]).upper()
         return f'<span class="mp-equipo"><span class="mp-escudo" aria-hidden="true">{e(iniciales)}</span>{e(nombre)}</span>'
 
     texto, clase = resultado(p)

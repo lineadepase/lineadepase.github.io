@@ -1,10 +1,10 @@
-# Revisión de Línea de Pase 2.0
+# Revisión de Línea de pase 2.0
 
 Revisión editorial, de procedencia y de preparación para publicación. Actualizada el 4 de diciembre de 2026.
 
 ## Estructura acordada
 
-- **Inicio** es la portada de Línea de Pase 2.0 y orienta a quien llega por primera vez.
+- **Inicio** es la portada de Línea de pase 2.0 y orienta a quien llega por primera vez.
 - **DataLab** es una pestaña independiente para experimentar y entender métodos y datos.
 - **Museo** reúne historia del fútbol, archivo y piezas con procedencia visible.
 - **Juegos** aloja el trivial histórico y las actividades interactivas. El Museo invita a jugar, pero no duplica el juego.

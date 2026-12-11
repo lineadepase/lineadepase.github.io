@@ -1,6 +1,6 @@
 """Elo de resultados del Grupo 2, temporada 2026/27, con evaluación por jornada.
 
-Usa marcadores de los archivos ya mantenidos por Línea de Pase. Los partidos del corte
+Usa marcadores de los archivos ya mantenidos por Línea de pase. Los partidos del corte
 se predicen antes de cada jornada; después se actualizan los ratings con el marcador.
 """
 from __future__ import annotations

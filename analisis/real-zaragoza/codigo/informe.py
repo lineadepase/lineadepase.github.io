@@ -118,7 +118,7 @@ def generar(ruta, partidos, goles, jugadores, clasificacion, sede, incidencias, 
     incidencias = incidencias.assign(
         jornada_texto=incidencias["jornada"].map(lambda j: "General" if j == 0 else f"J{j}"))
     tabla_incidencias_html = tabla_html(
-        incidencias, {"jornada_texto": "Partido", "campo": "Dato", "problema": "Problema", "decision": "Qué hago"})
+        incidencias, {"jornada_texto": "Partido", "campo": "Dato", "problema": "Problema", "decision": "Decisión"})
 
     lista_fuentes = "".join(
         f'<li><a href="{escape(u)}" rel="noopener" target="_blank">{escape(u)}</a></li>' for u in fuentes)

@@ -8,6 +8,7 @@ PURPOSES = {
 }
 
 def purpose(area):
+    return ''  # Bloque retirado en la revisión editorial.
     if area not in PURPOSES: return ''
     label,question,action,output,boundary = PURPOSES[area]
     return f'<aside class="area-purpose" aria-label="Para qué sirve esta área"><div><p class="eyebrow">{label}</p><h3>{question}</h3><p>{action}</p></div><div><p class="purpose-output">{output}</p><p class="purpose-boundary">{boundary}</p></div></aside>'
@@ -18,7 +19,7 @@ def professional_routes():
       ('01 / TEMPORADA', 'Leer una simulación de liga', 'Real Zaragoza · Primera Federación', 'Comprueba cómo las hipótesis, la muestra y los resultados observados condicionan una simulación de temporada.', 'Separar escenarios modelados, probabilidades y resultados ya disputados.', 'proyectos/real-zaragoza/simulacion.html'),
       ('02 / PARTIDO', 'Separar contexto de marcador', 'Real Zaragoza · análisis de jornada', 'Contrasta la pregunta, el corte estadístico y la cobertura antes de interpretar una ficha de partido.', 'Distinguir datos completos, datos ausentes y conclusiones que el diseño no permite afirmar.', 'proyectos/real-zaragoza/jornada-15.html'),
       ('03 / TERRITORIO', 'Plantear un estudio de oportunidad', 'Fútbol femenino · territorio', 'Examina las tasas y fuentes territoriales. Anota qué información local necesitarías antes de tomar una decisión.', 'Diferenciar un indicador territorial de una demanda comprobada con clubes y participantes.', 'proyectos/futbol-femenino/'),
-      ('04 / PUBLICACIONES', 'Separar contexto de marcador', 'Real Zaragoza · J14 y Copa', 'Compara la previa de Copa con el resultado de liga: cada plantilla responde a un momento distinto y necesita controles distintos.', 'Contrastar fecha, competición, sede, fuente y disponibilidad estadística antes de cerrar una pieza.', 'proyectos/real-zaragoza/jornada-14.html'),
+      ('04 / PUBLICACIONES', 'Preparar una previa y un resultado', 'Real Zaragoza · J14 y Copa', 'Compara la previa de Copa con el resultado de liga: cada plantilla responde a un momento distinto y necesita controles distintos.', 'Contrastar fecha, competición, sede, fuente y disponibilidad estadística antes de cerrar una pieza.', 'proyectos/real-zaragoza/jornada-14.html'),
     ]
     cards=''
     for number,title,context,task,learning,path in cases:

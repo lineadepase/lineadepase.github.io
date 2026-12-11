@@ -1,6 +1,6 @@
 # Marca procedente de las intros del autor
 
-El usuario facilitó las cuatro intros de Línea de Pase y autorizó extraer su logo y usar las intros el 27/11/2026.
+El usuario facilitó las cuatro intros de Línea de pase y autorizó extraer su logo y usar las intros el 27/11/2026.
 
 - `logo-intro.webp`: fotograma de la intro corta horizontal en 3,3 s, recorte del logo con el futbolista y el nombre. Se conserva el fondo original. No se redibuja ni se reconstruye con IA.
 - `intro-poster.webp`: fotograma completo de esa misma intro para la vista previa del vídeo.

@@ -71,8 +71,8 @@ class SnapshotTests(unittest.TestCase):
     def test_escapa_nombre_y_muestra_fecha(self):
         text = self.render([match()])
         self.assertIn('Rival &lt;A&gt;', text)
-        self.assertIn('2026-11-20', text)
-        self.assertIn('CORTE 2026-11-21', text)
+        self.assertIn('20/11/2026', text)
+        self.assertIn('ÚLTIMO PARTIDO DE LIGA', text)
 
     def test_separa_copa_de_liga(self):
         text = module.snapshot({'corte':'2026-11-21', 'partidos':[], 'copa':[match()]})
@@ -144,7 +144,7 @@ class CurrentEditorialTests(unittest.TestCase):
         from linea2_candidata import AREA_ART
         captions=[piece[2] for piece in AREA_ART['pro']]
         self.assertIn('ascenso directo, playoff, zona media y descenso',captions[0])
-        self.assertIn('93 %',captions[1])
+        self.assertIn('95 %',captions[1])
         self.assertIn('jornada de corte',captions[1])
 
     def test_estudio_muestra_plantillas_distintas_y_fuentes_del_horario(self):
@@ -154,7 +154,7 @@ class CurrentEditorialTests(unittest.TestCase):
         self.assertIn('real-zaragoza-burgos-copa-2026-12-03-plantilla.webp',html)
         self.assertEqual(IMAGE_PREVIEWS['../../proyectos/real-zaragoza/graficos/resultado/real-zaragoza-burgos-copa-2026-12-03-plantilla.webp'],
                          '../../assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-resultado-plantilla-card.webp')
-        self.assertIn('Gr\u00e1fico de resultado de L\u00ednea de Pase: Real Zaragoza 5\u20130 Burgos CF',html)
+        self.assertIn('Gr\u00e1fico de resultado de L\u00ednea de pase: Real Zaragoza 5\u20130 Burgos CF',html)
         self.assertIn('RESULTADO \u00b7 COPA DEL REY \u00b7 5\u20130',html)
         self.assertIn('assets/linea2-previews/real-zaragoza-burgos-copa-2026-12-03-card.webp',html)
         self.assertNotIn('Horario confirmado:',html)
@@ -178,7 +178,7 @@ class CurrentEditorialTests(unittest.TestCase):
         self.assertIn('El proyecto de La Romareda llegaría después',html)
         self.assertIn('empató 0–0 con el Celta en la final de 1994 y ganó 5–4',html)
         self.assertEqual(html.count('class="history-visual"'),12)
-        self.assertIn('Ficha gráfica original de Línea de Pase; no es una fotografía histórica.',html)
+        self.assertIn('Ficha gráfica de Línea de pase (no es una fotografía de la época).',html)
 
         registry=json.loads((module.R/'documentacion/museo-imagenes.json').read_text(encoding='utf-8'))
         self.assertEqual(len(registry['imagenes']),6)
@@ -211,7 +211,7 @@ class CurrentEditorialTests(unittest.TestCase):
         html=team_context(module.R)
         expected=linea2_datos.freshness('2026-12-07',date.today())['estado']
         self.assertIn(f'class="team-context-freshness freshness-{expected}"',html)
-        self.assertIn('Último corte: 2026-12-07',html)
+        self.assertIn('Datos hasta el 07/12/2026',html)
         self.assertIn('Los encuentros posteriores no están incluidos.',html)
 
 class PackageTests(unittest.TestCase):
@@ -303,10 +303,10 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(next(r for r in play if r['id']=='balance')['tipo'],'Registro editorial')
         html=catalog.catalogue('media',resources)
         self.assertIn('ldp_origen=media#modelo-xg',html)
-        self.assertIn('Contexto y límites',html)
+        self.assertNotIn('Contexto y límites',html)
         self.assertNotIn('liga-f-perfiles',catalog.catalogue('datalab',resources))
         self.assertNotIn('espana-eurocopa-redes',catalog.catalogue('museo',resources))
-        self.assertIn('pendientes de investigación',catalog.catalogue('datalab',resources))
+        self.assertIn('sigue en desarrollo',catalog.catalogue('datalab',resources))
 
     def test_catalogo_rechaza_rutas_inexistentes_y_escapa_textos(self):
         import linea2_catalogo as catalog
@@ -383,9 +383,9 @@ class CandidateTests(unittest.TestCase):
             root = Path(temp)
             article = root / 'proyectos/real-zaragoza/analisis.html'
             article.parent.mkdir(parents=True)
-            article.write_text('<html><head><title>Análisis · Línea de Pase</title><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/analisis.html"><meta name="description" content="Lectura del partido"><meta property="og:image" content="https://lineadepase.com/assets/compartir/inicio.png"></head><body><main><nav class="acciones-articulo"><button data-compartir-pagina>Compartir</button><button data-imprimir-pagina>Imprimir</button></nav><article><h1>Análisis</h1></article></main></body></html>', encoding='utf-8')
+            article.write_text('<html><head><title>Análisis · Línea de pase</title><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/analisis.html"><meta name="description" content="Lectura del partido"><meta property="og:image" content="https://lineadepase.com/assets/compartir/inicio.png"></head><body><main><nav class="acciones-articulo"><button data-compartir-pagina>Compartir</button><button data-imprimir-pagina>Imprimir</button></nav><article><h1>Análisis</h1></article></main></body></html>', encoding='utf-8')
             preview = root / 'proyectos/real-zaragoza/previa-test.html'
-            preview.write_text('<html><head><title>Previa · Línea de Pase</title><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/previa-test.html"><meta name="description" content="Previa"><meta property="og:image" content="https://lineadepase.com/assets/compartir/inicio.png"></head><body><main><div><!-- compartir-previa --><button data-compartir-previa>Compartir</button><!-- /compartir-previa --></div><article><h1>Previa</h1></article></main></body></html>', encoding='utf-8')
+            preview.write_text('<html><head><title>Previa · Línea de pase</title><link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/previa-test.html"><meta name="description" content="Previa"><meta property="og:image" content="https://lineadepase.com/assets/compartir/inicio.png"></head><body><main><div><!-- compartir-previa --><button data-compartir-previa>Compartir</button><!-- /compartir-previa --></div><article><h1>Previa</h1></article></main></body></html>', encoding='utf-8')
             museum = root / 'museo/index.html'
             museum.parent.mkdir()
             museum.write_text('<html><head><title>Museo</title></head><body><main><h1>Historia</h1><p>Archivo</p></main></body></html>', encoding='utf-8')
@@ -484,7 +484,7 @@ class CandidateTests(unittest.TestCase):
         from linea2_candidata import apply_real_zaragoza_naming
         with TemporaryDirectory() as temp:
             root=Path(temp); page=root/'index.html'
-            page.write_text('<head><title>Zaragoza · Línea de Pase</title><meta name="description" content="Zaragoza: seguimiento de temporada."><meta property="og:title" content="Zaragoza · Línea de Pase"><meta name="twitter:title" content="Zaragoza · Línea de Pase"><meta property="og:image:alt" content="Zaragoza · Línea de Pase"></head><h1>Zaragoza</h1><p>04 / ZARAGOZA</p><p>Marcador de liga en orden Zaragoza–rival</p><p>Marcadores en orden Zaragoza–rival</p><p>Guardar Zaragoza en mi pasaporte</p><p>El Zaragoza ganó en Zaragoza.</p><p>El Real Real Zaragoza ganó en casa.</p><p>El Zaragoza Foot-Ball Club compitió.</p><p>El Zaragoza Club Deportivo se constituyó en 1925.</p><p>Seguir hacia Zaragoza</p><p>Real Zaragoza 5–0 Burgos CF</p><p>Zaragoza–Burgos</p><img src="/assets/real-zaragoza-burgos-copa-card.webp"><nav><a href="../zaragoza/">Zaragoza</a><a href="/zaragoza/">Zaragoza</a></nav><article class="directory-zaragoza"><h3><a href="/zaragoza/">Zaragoza →</a></h3></article><div><h3>Zaragoza</h3><ul><li><a href="/zaragoza/#titulo-explorador">Filtrar</a></li></ul></div><h2>Sigo al Zaragoza</h2>',encoding='utf-8')
+            page.write_text('<head><title>Zaragoza · Línea de pase</title><meta name="description" content="Zaragoza: seguimiento de temporada."><meta property="og:title" content="Zaragoza · Línea de pase"><meta name="twitter:title" content="Zaragoza · Línea de pase"><meta property="og:image:alt" content="Zaragoza · Línea de pase"></head><h1>Zaragoza</h1><p>04 / ZARAGOZA</p><p>Marcador de liga en orden Zaragoza–rival</p><p>Marcadores en orden Zaragoza–rival</p><p>Guardar Zaragoza en mi pasaporte</p><p>El Zaragoza ganó en Zaragoza.</p><p>El Real Real Zaragoza ganó en casa.</p><p>El Zaragoza Foot-Ball Club compitió.</p><p>El Zaragoza Club Deportivo se constituyó en 1925.</p><p>Seguir hacia Zaragoza</p><p>Real Zaragoza 5–0 Burgos CF</p><p>Zaragoza–Burgos</p><img src="/assets/real-zaragoza-burgos-copa-card.webp"><nav><a href="../zaragoza/">Zaragoza</a><a href="/zaragoza/">Zaragoza</a></nav><article class="directory-zaragoza"><h3><a href="/zaragoza/">Zaragoza →</a></h3></article><div><h3>Zaragoza</h3><ul><li><a href="/zaragoza/#titulo-explorador">Filtrar</a></li></ul></div><h2>Sigo al Zaragoza</h2>',encoding='utf-8')
             apply_real_zaragoza_naming(root)
             html=page.read_text(encoding='utf-8')
             self.assertIn('El Real Zaragoza ganó en Zaragoza.',html)
@@ -496,11 +496,11 @@ class CandidateTests(unittest.TestCase):
             self.assertIn('Zaragoza–Burgos',html)
             self.assertIn('src="/assets/real-zaragoza-burgos-copa-card.webp"',html)
             self.assertNotIn('real-Real Zaragoza-burgos',html)
-            self.assertIn('<title>Real Zaragoza · Línea de Pase</title>',html)
+            self.assertIn('<title>Real Zaragoza · Línea de pase</title>',html)
             self.assertIn('content="Real Zaragoza: seguimiento de temporada."',html)
-            self.assertIn('property="og:title" content="Real Zaragoza · Línea de Pase"',html)
-            self.assertIn('name="twitter:title" content="Real Zaragoza · Línea de Pase"',html)
-            self.assertIn('property="og:image:alt" content="Real Zaragoza · Línea de Pase"',html)
+            self.assertIn('property="og:title" content="Real Zaragoza · Línea de pase"',html)
+            self.assertIn('name="twitter:title" content="Real Zaragoza · Línea de pase"',html)
+            self.assertIn('property="og:image:alt" content="Real Zaragoza · Línea de pase"',html)
             self.assertIn('<h1>Real Zaragoza</h1>',html)
             self.assertIn('04 / REAL ZARAGOZA',html)
             self.assertIn('Marcador de liga en orden Real Zaragoza–rival',html)
@@ -540,12 +540,12 @@ class CandidateTests(unittest.TestCase):
 
     def test_portada_publica_conserva_titulo_seo_descriptivo(self):
         from linea2_candidata import public_html
-        source = ('<html><head><title>Elige tu recorrido · Línea de Pase 2.0 · Prototipo</title>'
+        source = ('<html><head><title>Elige tu recorrido · Línea de pase 2.0 · Prototipo</title>'
                   '<link rel="canonical" href="https://lineadepase.com/datalab-prototipo/inicio/">'
                   '</head><body data-area-root="../" data-site-root="../../">'
                   'Prototipo de desarrollo · sin publicar</body></html>')
         result = public_html(source, 'inicio', 'Análisis de fútbol y Real Zaragoza.')
-        self.assertIn('<title>Análisis de fútbol con datos y Real Zaragoza | Línea de Pase</title>', result)
+        self.assertIn('<title>Análisis de fútbol con datos y Real Zaragoza | Línea de pase</title>', result)
         self.assertIn('content="Análisis de fútbol y Real Zaragoza."', result)
 
     def test_actualidad_de_portada_se_genera_desde_la_lista_editorial_vigente(self):

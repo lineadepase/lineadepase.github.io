@@ -16,7 +16,7 @@ La extracción y el recorte de datos son propios. No se han utilizado escudos, f
 
 ## Resultados del Grupo 2 de 2026/27
 
-- J1–J14: resultados y fichas individuales ya archivados por Línea de Pase; cada partido conserva su URL de fuente en `analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv` (fichas de Flashscore).
+- J1–J14: resultados y fichas individuales ya archivados por Línea de pase; cada partido conserva su URL de fuente en `analisis/real-zaragoza/datos/entrada/grupo2_partidos.csv` (fichas de Flashscore).
 - J15: el campo `fuente_url` de las diez filas añadidas al CSV de resultados apunta a una página de jornada de [Futbolme](https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/). Como contraste editorial, la página de [AS, resultados y clasificación de la jornada 15](https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/) fue consultada el 10 de diciembre de 2026; el registro separado está en `datos/entrada/contrastes_resultados.json`. No se debe confundir este contraste con el enlace guardado como fuente original en el CSV.
 - El cálculo Elo solo usa equipo local, visitante, marcador, fecha y jornada. Las métricas avanzadas de los CSV de seguimiento no entran en el modelo.
 - El Elo y sus métricas son cálculos propios a partir de esos resultados; no se republica la base completa de un proveedor.

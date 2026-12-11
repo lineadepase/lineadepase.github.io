@@ -1,4 +1,4 @@
-# Ficha de investigación de Línea de Pase
+# Ficha de investigación de Línea de pase
 
 PLANTILLA SIN RESULTADOS. No es una investigación ejecutada ni una preinscripción externa.
 

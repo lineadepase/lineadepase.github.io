@@ -1,4 +1,4 @@
-# Línea de Pase 2.0 — estado y mantenimiento
+# Línea de pase 2.0 — estado y mantenimiento
 
 El trabajo está en `desarrollo/linea-de-pase-2`. La entrada es `/datalab-prototipo/`, con `noindex,nofollow`. No se ha sustituido la portada, publicado la web ni fusionado main. El origen se ha puesto al día con la web actual: conserva 60 URLs indexables y las dos páginas nuevas de J14 y del jugador de noviembre.
 
@@ -103,7 +103,7 @@ A petición del usuario, se sustituye la estética de panel tecnológico oscuro 
 
 ## Logo e intros facilitados por el autor
 
-Se incorpora el logotipo original extraído de la intro corta horizontal: futbolista, denominación y texto de especialidad, conservando el fondo original sin reconstrucción generativa. La cabecera usa esta marca y el lema «Del campo al dato». Media ofrece la intro corta de forma opcional y una descarga vertical. Se mantienen intactos los cuatro originales; las versiones web cortas pesan aproximadamente 375 y 388 KB, frente a unos 15 MB por original, y no se precargan ni se reproducen automáticamente. La procedencia y el proceso están registrados en `assets/marca/README.md`.
+Se incorpora el logotipo original extraído de la intro corta horizontal: futbolista, denominación y texto de especialidad, conservando el fondo original sin reconstrucción generativa. La cabecera usa esta marca y el lema «Fútbol y datos». Media ofrece la intro corta de forma opcional y una descarga vertical. Se mantienen intactos los cuatro originales; las versiones web cortas pesan aproximadamente 375 y 388 KB, frente a unos 15 MB por original, y no se precargan ni se reproducen automáticamente. La procedencia y el proceso están registrados en `assets/marca/README.md`.
 
 ## Validación de la dirección editorial y marca original
 

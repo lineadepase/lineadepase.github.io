@@ -45,10 +45,10 @@ def catalogue(area, resources):
         href = '../' + parts.path + '?' + urlencode({'ldp_origen': area})
         if parts.fragment:
             href += '#' + parts.fragment
-        cards += f'''<article class="resource-entry" data-resource="{escape(item['id'])}"><p class="resource-kind">{escape(item['tipo'])}</p><h4>{escape(item['titulo'])}</h4><p>{escape(item['instruccion'])}</p><details><summary>Contexto y límites</summary><p><strong>Contexto:</strong> {escape(item['contexto'])}</p><p><strong>Límite:</strong> {escape(item['limite'])}</p></details><a href="{escape(href, quote=True)}">Abrir {escape(item['titulo'])} →</a></article>'''
+        cards += f'''<article class="resource-entry" data-resource="{escape(item['id'])}"><p class="resource-kind">{escape(item['tipo'])}</p><h4>{escape(item['titulo'])}</h4><p>{escape(item['instruccion'])}</p><a href="{escape(href, quote=True)}">Abrir {escape(item['titulo'])} →</a></article>'''
     notes = ''
     if area == 'datalab':
-        notes = '<p class="catalogue-note">Los experimentos de esta área son modelos didácticos. Los proyectos de abajo tienen sus propios datos, fuentes y métodos. «Los puntos engañan» y el xG universal entrenado siguen pendientes de investigación y validación; no se presentan como resultados disponibles.</p>'
+        notes = '<p class="catalogue-note">Los experimentos de esta área son modelos didácticos. Los proyectos de abajo tienen sus propios datos, fuentes y métodos. El modelo de xG propio sigue en desarrollo y todavía no se presenta como resultado.</p>'
     if area == 'play':
         notes = '<p class="catalogue-note">El trivial y Marcador a ciegas ofrecen respuestas que comprobar. Los comparadores y esquemas permiten explorar; las lecturas y registros editoriales no asignan puntuación.</p>'
     if area == 'pro':

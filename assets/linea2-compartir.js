@@ -66,7 +66,7 @@
       const url = currentUrl();
       const safeUrl = /^https:\/\//i.test(url) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(url);
       if (!url || !safeUrl) return;
-      const text = `${pageTitle} · Línea de Pase`;
+      const text = `${pageTitle} · Línea de pase`;
       const links = {
         whatsapp: `https://wa.me/?text=${enc(`${text} ${url}`)}`,
         telegram: `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`,

@@ -2,7 +2,7 @@
 
 
 def history_exhibition():
-    markup = '''<div class="history-cover"><p class="eyebrow">EXPOSICIÓN 01 / ARCHIVO ZARAGOCISTA</p><p class="history-deck">Una ciudad. Un escudo. Muchas generaciones.</p><p>Sigue el recorrido desde la fundación del club hasta el último partido en La Romareda. Las fechas, los objetos y las imágenes llevan su fuente y su contexto.</p><a href="#historia-cronologia">Entrar en el archivo ↓</a></div>
+    markup = '''<div class="history-cover"><p class="eyebrow">EXPOSICIÓN 01 / ARCHIVO ZARAGOCISTA</p><p class="history-deck">La historia del Real Zaragoza, temporada a temporada</p><p>Sigue el recorrido desde la fundación del club hasta el último partido en La Romareda. Las fechas, los objetos y las imágenes llevan su fuente y su contexto.</p><a href="#historia-cronologia">Entrar en el archivo ↓</a></div>
 <section class="history-gallery" aria-labelledby="archivo-visual-titulo"><div><p class="eyebrow">VITRINA / IMÁGENES CON PROCEDENCIA</p><h3 id="archivo-visual-titulo">Un archivo que también deja ver sus fuentes</h3><p>Fotografías y documentos con licencia identificada. Abre cada crédito para consultar el archivo original y sus condiciones.</p></div><div class="history-objects">
 <figure class="history-object"><a href="../assets/fotos/historia-zaragoza/escudo-1932.png"><img src="../assets/fotos/historia-zaragoza/escudo-1932.webp" alt="Emblema histórico atribuido al Real Zaragoza de 1932: león rampante dorado sobre fondo rojo, con corona mural." width="600" height="600" loading="lazy" decoding="async"></a><figcaption><strong>Un escudo para un club nuevo · 1932</strong><span>Emblema histórico del club. Autor desconocido · Wikimedia Commons · dominio público por obra anónima en la UE. Versión WebP optimizada, sin retoque visual. <a href="https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png">Ficha y procedencia</a>.</span></figcaption></figure>
 <figure class="history-object"><a href="../assets/fotos/historia-zaragoza/la-romareda-2016.jpg"><img src="../assets/fotos/historia-zaragoza/la-romareda-2016.webp" alt="Vista exterior del Estadio de La Romareda fotografiada el 8 de septiembre de 2016." width="2048" height="1536" loading="lazy" decoding="async"></a><figcaption><strong>La Romareda, en 2016 · una tarde en el estadio</strong><span>Fotografía del estadio tomada el 8 de septiembre de 2016; no corresponde a su inauguración. Zarateman · CC0 1.0, dedicación al dominio público mundial · <a href="https://commons.wikimedia.org/wiki/File:Zaragoza_-_Estadio_de_La_Romareda_1.jpg">archivo y licencia originales</a>. Conversión técnica a WebP, sin recorte ni retoque.</span></figcaption></figure>
@@ -75,7 +75,7 @@ def add_timeline_visuals(markup):
             image = (f'<figure class="history-visual"><div class="history-artifact {visual_type}" '
                      f'role="img" aria-label="{label}"><span class="artifact-kicker">{first}</span>'
                      f'<strong>{second}</strong><span class="artifact-detail">{third}</span></div>'
-                     f'<figcaption>Ficha gráfica original de Línea de Pase; no es una fotografía histórica.</figcaption></figure>')
+                     f'<figcaption>Ficha gráfica de Línea de pase (no es una fotografía de la época).</figcaption></figure>')
         content = re.sub(r'<div>', '<div class="history-entry">', content, count=1)
         return opening + image + content + closing
 

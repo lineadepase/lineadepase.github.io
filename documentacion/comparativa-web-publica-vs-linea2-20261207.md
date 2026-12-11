@@ -1,4 +1,4 @@
-# Comparativa de contenidos: web pública y Línea de Pase 2.0
+# Comparativa de contenidos: web pública y Línea de pase 2.0
 
 Auditoría de solo lectura generada con `python herramientas/comparar_publicada_candidata.py --candidata RUTA --informe RUTA`.
 El recuento de palabras y su cobertura sirve para localizar posibles pérdidas; no prueba por sí solo que el significado o la vigencia editorial sean equivalentes.

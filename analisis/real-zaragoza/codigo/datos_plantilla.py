@@ -235,7 +235,7 @@ def texto_alternativo_previa(p, datos):
          f"{p['estadio']}, {p['fecha'][8:10]}/{p['fecha'][5:7]}" + (f" a las {p['hora']}" if p.get("hora") else "") + ".")
     m = datos.get("modelo")
     if m:
-        t += (f" Según el modelo de Línea de Pase: gana {p['local']} {round(m['local'] * 100)} %, "
+        t += (f" Según el modelo de Línea de pase: gana {p['local']} {round(m['local'] * 100)} %, "
               f"empate {round(m['empate'] * 100)} %, gana {p['visitante']} {round(m['visitante'] * 100)} %.")
     if p.get("dato_clave"):
         t += f" El dato: {p['dato_clave']}"

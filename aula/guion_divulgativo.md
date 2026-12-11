@@ -1,4 +1,4 @@
-# Guion de divulgación — Línea de Pase
+# Guion de divulgación — Línea de pase
 
 Propuesta de guion para charla, vídeo o pódcast. No se ha producido audio ni vídeo. Contenido original; los ejemplos son inventados. Para publicar otros materiales, conservar las fuentes y ofrecer transcripción/subtítulos.
 
@@ -26,7 +26,7 @@ Si se citan Liverpool/TacticAI y Barça, mostrar fecha y enlace a la fuente de l
 
 ## Cierre
 
-«Antes de creer una cifra, pregunta de dónde sale, cuándo estaba disponible la información, contra qué se comparó y dónde falla. Estos ejemplos enseñan el método; no permiten recomendar un fichaje real. Las fuentes y los datos inventados están identificados en Línea de Pase».
+«Antes de creer una cifra, pregunta de dónde sale, cuándo estaba disponible la información, contra qué se comparó y dónde falla. Estos ejemplos enseñan el método; no permiten recomendar un fichaje real. Las fuentes y los datos inventados están identificados en Línea de pase».
 
 ## Comprobación antes de grabar
 
