@@ -1,6 +1,6 @@
 # Plantilla oficial de resultados del Real Zaragoza
 
-Estándar gráfico de **todas** las publicaciones de resultados del Real Zaragoza en Línea de Pase (liga, Copa del Rey, eliminatorias, amistosos y cualquier otra competición). No es una pieza puntual: no se sustituye ni se rediseña sin que lo pida Ángel.
+Estándar gráfico de **todas** las publicaciones de resultados del Real Zaragoza en Línea de pase (liga, Copa del Rey, eliminatorias, amistosos y cualquier otra competición). No es una pieza puntual: no se sustituye ni se rediseña sin que lo pida Ángel.
 
 | Qué | Dónde |
 |---|---|
@@ -38,7 +38,7 @@ Coordenadas del medallón con el centro en (0, 0) y radio 505.
 9. **Goleadores y expulsados** bajo el escudo de su equipo: nombre corto y minuto («Sangalli 37'», «Pau Sans (p) 45+5'»; varios goles del mismo jugador en una línea), y las rojas con un rectángulo rojo delante. Máximo tres líneas por lado («+N más»). Las amarillas no se muestran: no caben sin recargar la imagen.
 10. **Escudos oficiales** a ambos lados, con la misma superficie visible y centros reflejados. Nunca se deforman.
 10. **Franja** con calendario y fecha (DD/MM/AAAA), trofeo y competición, balón y jornada o fase. Los amistosos pueden no tener fase.
-11. **Firma** «Línea de Pase» en Big Shoulders Display 800, color cal `#f4f7f1`, con un trazo naranja `#ff6a2b` (el acento de la web). Solo texto: no se inventa ni se rediseña un logotipo.
+11. **Firma** «Línea de pase» en Big Shoulders Display 800, color cal `#f4f7f1`, con un trazo naranja `#ff6a2b` (el acento de la web). Solo texto: no se inventa ni se rediseña un logotipo.
 
 Tipografía: Big Shoulders Display (licencia OFL, `../codigo/recursos/fuentes/`), la de los titulares de lineadepase.com. Dorado de la franja `#ffd23f`. Sin efectos metálicos, brillos ni adornos añadidos.
 

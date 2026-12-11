@@ -1,4 +1,4 @@
-# Revisión de Línea de Pase 2.0 y ruta de paquetes
+# Revisión de Línea de pase 2.0 y ruta de paquetes
 
 Revisión de la web pública y de una candidata local del 9 de diciembre de 2026. La candidata permanece sin publicar y sin fusionar en `main`.
 

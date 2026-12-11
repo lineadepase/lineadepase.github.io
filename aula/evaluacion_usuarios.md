@@ -1,4 +1,4 @@
-# Evaluación con lectores — Aula de Línea de Pase
+# Evaluación con lectores — Aula de Línea de pase
 
 PRUEBA PENDIENTE. Esta hoja es una propuesta para comprobar comprensión, no una evaluación ya realizada. No recojas datos personales innecesarios. No hay envío automático de respuestas.
 

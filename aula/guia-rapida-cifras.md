@@ -1,6 +1,6 @@
 # Antes de creer una cifra, haz estas cinco preguntas
 
-Hoja rápida imprimible · Línea de Pase · Versión beta
+Hoja rápida imprimible · Línea de pase · Versión beta
 
 Usa esta guía con una cifra de fútbol para entender qué resume y qué no te permite concluir.
 

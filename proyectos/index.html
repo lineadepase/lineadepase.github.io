@@ -95,7 +95,7 @@
             </div>
             <div class="tarjeta-texto">
               <p class="tipo-texto">Investigación</p>
-              <p class="etiqueta">Primera Federación · Grupo 2 · Tras la jornada 10</p>
+              <p class="etiqueta">Primera Federación · Grupo 2 · Tras la jornada 15</p>
               <h2>¿Y si el grupo 2 se jugara 10.000 veces?</h2>
               <p>Una simulación Monte Carlo de lo que queda de temporada, con las probabilidades de ascenso, playoff y descenso de los 20 equipos.</p>
               <dl class="ficha-proyecto"><dt>Pregunta</dt><dd>¿Qué probabilidad tiene cada equipo de ascender, jugar el playoff o descender?</dd><dt>Método</dt><dd>Modelo de Poisson con ataque, defensa y ventaja local, validación cruzada por jornadas y 10.000 temporadas simuladas.</dd><dt>Resultado</dt><dd>Probabilidades por equipo y puesto, con su evolución jornada a jornada.</dd><dt>Aportación</dt><dd>Preparación de datos, modelo en Python, comprobaciones y comunicación del análisis.</dd></dl><span class="ver">Leer la investigación</span>
@@ -111,9 +111,9 @@
               <div class="mini mini-real-zaragoza mini-marcador" aria-hidden="true">
               <span class="mini-titulo"><img class="escudo-mini" src="../assets/real-zaragoza-escudo-96.png" alt="" aria-hidden="true" width="32" height="32" loading="lazy">Real Zaragoza<small>Primera Federación · 2026/27</small></span>
               <div class="mini-cifras">
-                <span><b id="zgz-pos">2.º</b>puesto</span>
-                <span><b id="zgz-pts">17</b>puntos</span>
-                <span><b id="zgz-goles">16–10</b>goles</span>
+                <span><b id="zgz-pos">1.º</b>puesto</span>
+                <span><b id="zgz-pts">34</b>puntos</span>
+                <span><b id="zgz-goles">29–13</b>goles</span>
               </div>
             </div>
               <span class="sello-portada sello-temporada" aria-hidden="true"><b>03</b><svg viewBox="0 0 36 26"><path d="M2 3h32v20H2zM18 3v20M2 13h7M27 13h7"/><circle cx="18" cy="13" r="4"/></svg><small>TEMPORADA</small></span>
@@ -121,7 +121,7 @@
             </div>
             <div class="tarjeta-texto">
               <p class="tipo-texto">Seguimiento de temporada</p>
-              <p class="etiqueta"><span id="zgz-cuando">Resultados y clasificación tras la J10 · métricas avanzadas hasta la J8</span></p>
+              <p class="etiqueta"><span id="zgz-cuando">Resultados y clasificación tras la J15 · métricas avanzadas hasta la J14</span></p>
               <h2>Real Zaragoza 2026/27, jornada a jornada</h2>
               <p>Resultados, goles, tiros, minutos y clasificación en Primera Federación, con panel interactivo, informe y previa de cada partido.</p>
               <dl class="ficha-proyecto"><dt>Pregunta</dt><dd>¿Cómo evoluciona el equipo y qué explica sus resultados?</dd><dt>Método</dt><dd>Seguimiento por jornada, contraste de fuentes y comparación con el grupo.</dd><dt>Resultado</dt><dd>Panel, fichas de partido y gráficos de evolución.</dd><dt>Aportación</dt><dd>Recopilación, preparación de datos, visualización y análisis editorial.</dd></dl>
@@ -218,7 +218,7 @@
       document.getElementById('zgz-pts').textContent = zgz.puntos;
       document.getElementById('zgz-goles').textContent = zgz.gf + '–' + zgz.gc;
     }
-    document.getElementById('zgz-cuando').textContent = 'Resultados y clasificación tras la J' + d.jornada + ' · métricas avanzadas hasta la J8';
+    document.getElementById('zgz-cuando').textContent = 'Resultados y clasificación tras la J' + d.jornada + ' · métricas avanzadas hasta la J' + (d.jornada_metricas || 14);
   }).catch(() => {});
 })();
 </script>

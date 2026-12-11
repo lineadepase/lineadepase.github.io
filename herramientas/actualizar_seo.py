@@ -50,6 +50,15 @@ class Head(HTMLParser):
             self.title += value
 
 
+PERSONA = {
+    '@type': 'Person', '@id': 'https://lineadepase.com/sobre-mi/#autor',
+    'name': 'Ángel Marqueta Alonso', 'url': 'https://lineadepase.com/sobre-mi/',
+    'knowsAbout': ['Análisis de datos de fútbol', 'Python', 'R', 'Visualización de datos'],
+    'alumniOf': 'CFGS Desarrollo de Productos Electrónicos',
+    'sameAs': ['https://www.linkedin.com/in/angel-marqueta-alonso-a8831164',
+               'https://www.youtube.com/@lineadepasefutbol',
+               'https://www.instagram.com/lineadepasefutbol/']}
+
 def font(size, bold=False):
     names = (['C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
              if bold else ['C:/Windows/Fonts/arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'])
@@ -275,6 +284,8 @@ def build():
                     'inLanguage': 'es', 'mainEntityOfPage': url,
                     'author': {'@type': 'Person', 'name': 'Ángel Marqueta Alonso',
                                'url': BASE + '/sobre-mi/'}})
+            if path == 'sobre-mi/index.html':
+                graph.append(PERSONA)
             tags.insert(-1, '<script type="application/ld+json">' + json.dumps(
                 {'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>')
         raw = brand_icons(raw)

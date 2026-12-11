@@ -31,7 +31,7 @@ def generate_delivery(page):
     info=latest_delivery()
     if info is None:
         # La web no conserva como actual una entrega anterior sin revisión.
-        body='<p>La próxima entrega breve está pendiente de revisión editorial.</p><a class="boton" href="../proyectos/real-zaragoza/jornadas.html">Consultar los partidos publicados</a>'
+        body='<p>Mientras se prepara la próxima entrega, el análisis más reciente está en la ficha del último partido.</p><a class="boton lleno" href="../proyectos/real-zaragoza/ultimo-partido.html">Leer el último análisis</a> <a class="boton" href="../proyectos/real-zaragoza/jornadas.html">Ver todas las jornadas</a>'
     else:
         data,match,editorial,clues=info
         j=match['jornada']
@@ -95,5 +95,5 @@ def draw_chart(match,row,editorial,clues,path):
     fig.text(.07,.105,'Fuente: Sofascore · Elaboración propia con los datos documentados del encuentro.',size=11,color='#4d6356')
     fig.text(.07,.055,'Línea de pase · lineadepase.com',size=15,weight='bold',color='#1f6b3e')
     path.parent.mkdir(exist_ok=True)
-    fig.savefig(path,dpi=100,metadata={'Title':f'Tras la jornada · J{j}','Author':'Ángel G. Marqueta Alonso'})
+    fig.savefig(path,dpi=100,metadata={'Title':f'Tras la jornada · J{j}','Author':'Ángel Marqueta Alonso'})
     plt.close(fig)

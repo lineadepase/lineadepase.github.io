@@ -1,4 +1,4 @@
-"""Read-only smoke audit for the public Línea de Pase domain."""
+"""Read-only smoke audit for the public Línea de pase domain."""
 from __future__ import annotations
 
 import argparse

@@ -1,6 +1,6 @@
 # Manual de uso
 
-Aula de machine learning · Línea de Pase · edición 1.7 · 9 de diciembre de 2026
+Aula de machine learning · Línea de pase · edición 1.7 · 9 de diciembre de 2026
 
 Guía para aficionados, participantes de una prueba de uso y personas que facilitan la sesión. La aplicación no requiere cuenta ni instalación. Los ejemplos incluidos son inventados.
 
@@ -168,4 +168,4 @@ La página se puede utilizar como **material didáctico en beta**. Los resultado
 
 Antes de presentar una investigación deportiva real, hacen falta datos autorizados, una pregunta y protocolo definidos antes del examen, una referencia sencilla, evaluación temporal y revisión independiente. Si el modelo no mejora la referencia, ese resultado también debe comunicarse.
 
-**Ángel Marqueta Alonso · Línea de Pase** · Manual de uso para el aula de machine learning · Edición 1.7 · 9 de diciembre de 2026.
+**Ángel Marqueta Alonso · Línea de pase** · Manual de uso para el aula de machine learning · Edición 1.7 · 9 de diciembre de 2026.

@@ -1,5 +1,5 @@
 """
-Plantilla oficial de PREVIAS del Real Zaragoza en Línea de Pase.
+Plantilla oficial de PREVIAS del Real Zaragoza en Línea de pase.
 
 Cartel de partido con el estilo de la web (fondo cal, azul marino, acento naranja y Big Shoulders):
 cabecera con «PREVIA», fecha y hora; el duelo con los dos escudos y los skylines de las dos
@@ -87,7 +87,7 @@ SIMULACION = PROYECTO.parent / "grupo2-simulacion"
 
 
 def modelo(registro, local, visitante):
-    """Probabilidades 1X2 del modelo de Línea de Pase (simulación del grupo 2) para este partido."""
+    """Probabilidades 1X2 del modelo de Línea de pase (simulación del grupo 2) para este partido."""
     ruta = SIMULACION / "datos" / "salida" / "partidos_zaragoza.csv"
     if not ruta.exists():
         return None
@@ -311,7 +311,7 @@ def componer(p, rec, datos, formato, prueba, estilo="noche"):
       <div class="extras">{tv}{_tiempo_html(datos.get("tiempo"))}</div>
     </div>"""
 
-    pie = '<div class="pie"><span class="firma">Línea de Pase</span><span class="web">lineadepase.com</span></div>'
+    pie = '<div class="pie"><span class="firma">Línea de pase</span><span class="web">lineadepase.com</span></div>'
 
     filas_extra = []
     if datos.get("a_seguir"):

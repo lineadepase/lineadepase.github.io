@@ -1,4 +1,4 @@
-# Inventario de rutas para Línea de Pase 2.0
+# Inventario de rutas para Línea de pase 2.0
 
 Generado con `python herramientas/inventario_linea2.py`. Clasificación editorial de archivos locales; no certifica vigencia, datos ni publicación.
 
@@ -23,54 +23,54 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/404.html` | Transversal | Página no encontrada · Línea de pase | No |
 | `/archivo/` | Media | Archivo de análisis · Línea de pase | Sí |
 | `/archivo-visual/` | Studio | Archivo visual por jornada · Línea de pase | Sí |
-| `/aula/correcciones.html` | Transversal | Correcciones y versiones · Línea de Pase | Sí |
-| `/aula/glosario.html` | Transversal | Glosario de datos y fútbol · Línea de Pase | Sí |
-| `/aula/` | Transversal | Machine learning para entender el fútbol · Línea de Pase | Sí |
-| `/aula/laboratorio.html` | Transversal | Línea de Pase · laboratorio público | Sí |
-| `/aula/practicas.html` | Transversal | Prueba las ideas · Línea de Pase | Sí |
-| `/aula/privacidad.html` | Transversal | Privacidad y datos del aula · Línea de Pase | Sí |
-| `/aula/recorrido-completo.html` | Transversal | Recorrido completo · Línea de Pase | Sí |
-| `/aula/recorrido.html` | Transversal | Machine learning en el fútbol · Línea de Pase | Sí |
-| `/aviso-legal/` | Transversal | Aviso legal · Línea de Pase | No |
+| `/aula/correcciones.html` | Transversal | Correcciones y versiones · Línea de pase | Sí |
+| `/aula/glosario.html` | Transversal | Glosario de datos y fútbol · Línea de pase | Sí |
+| `/aula/` | Transversal | Machine learning para entender el fútbol · Línea de pase | Sí |
+| `/aula/laboratorio.html` | Transversal | Línea de pase · laboratorio público | Sí |
+| `/aula/practicas.html` | Transversal | Prueba las ideas · Línea de pase | Sí |
+| `/aula/privacidad.html` | Transversal | Privacidad y datos del aula · Línea de pase | Sí |
+| `/aula/recorrido-completo.html` | Transversal | Recorrido completo · Línea de pase | Sí |
+| `/aula/recorrido.html` | Transversal | Machine learning en el fútbol · Línea de pase | Sí |
+| `/aviso-legal/` | Transversal | Aviso legal · Línea de pase | No |
 | `/balance-de-preguntas/` | Play | Balance de preguntas · Línea de pase | Sí |
 | `/comparador/` | Zaragoza | Compara dos equipos del Grupo 2 · Línea de pase | Sí |
 | `/conceptos/` | DataLab | Conceptos para leer el fútbol con datos · Línea de pase | Sí |
-| `/condiciones-de-uso/` | Transversal | Condiciones de uso · Línea de Pase | Sí |
+| `/condiciones-de-uso/` | Transversal | Condiciones de uso · Línea de pase | Sí |
 | `/contacto/` | Transversal | Contacto · Línea de pase | No |
-| `/datalab/` | Transversal | DataLab · Línea de Pase | Sí |
-| `/datalab-prototipo/datalab/` | Prototipo | DataLab · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/` | Prototipo | Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/inicio/` | Prototipo | Elige tu recorrido · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/media/` | Prototipo | Media · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/museo/` | Prototipo | Museo · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/pasaporte/` | Prototipo | Mi recorrido · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/play/` | Prototipo | Juegos · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/pro/` | Prototipo | Pro · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/studio/` | Prototipo | Studio · Línea de Pase 2.0 · Prototipo | No |
-| `/datalab-prototipo/zaragoza/` | Prototipo | Real Zaragoza · Línea de Pase 2.0 · Prototipo | No |
+| `/datalab/` | Transversal | DataLab · Línea de pase | Sí |
+| `/datalab-prototipo/datalab/` | Prototipo | DataLab · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/` | Prototipo | Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/inicio/` | Prototipo | Elige tu recorrido · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/media/` | Prototipo | Media · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/museo/` | Prototipo | Museo · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/pasaporte/` | Prototipo | Mi recorrido · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/play/` | Prototipo | Juegos · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/pro/` | Prototipo | Pro · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/studio/` | Prototipo | Studio · Línea de pase 2.0 · Prototipo | No |
+| `/datalab-prototipo/zaragoza/` | Prototipo | Real Zaragoza · Línea de pase 2.0 · Prototipo | No |
 | `/datos-en-revision/` | Zaragoza | Cuando las cifras no coinciden · Línea de pase | Sí |
 | `/esquemas-del-juego/` | Play | El juego en esquema · Línea de pase | Sí |
 | `/galeria-visual/` | Museo | Galería visual de Línea de pase · Línea de pase | Sí |
 | `/herramientas/` | Pro | Herramientas para explorar el Grupo 2 · Línea de pase | Sí |
-| `/` | Transversal | Análisis de fútbol con datos y Real Zaragoza &#124; Línea de Pase | Sí |
+| `/` | Transversal | Análisis de fútbol con datos y Real Zaragoza &#124; Línea de pase | Sí |
 | `/mapa-de-lo-que-cambio/` | Play | El mapa de lo que cambió · Línea de pase | Sí |
 | `/mapa-grupo/` | Zaragoza | El mapa del Grupo 2 · Línea de pase | Sí |
 | `/marcador-a-ciegas/` | Play | El marcador a ciegas · Línea de pase | Sí |
-| `/media/` | Transversal | Media · Línea de Pase | Sí |
-| `/museo/` | Transversal | Museo · Línea de Pase | Sí |
+| `/media/` | Transversal | Media · Línea de pase | Sí |
+| `/museo/` | Transversal | Museo · Línea de pase | Sí |
 | `/novedades/` | Media | Qué hay de nuevo · Línea de pase | Sí |
 | `/partidos-espejo/` | Play | Partidos espejo · Línea de pase | Sí |
-| `/pasaporte/` | Transversal | Mi recorrido · Línea de Pase | No |
+| `/pasaporte/` | Transversal | Mi recorrido · Línea de pase | No |
 | `/pizarron-de-una-jugada/` | Studio | El pizarrón de una jugada · Línea de pase | Sí |
-| `/play/` | Transversal | Juegos · Línea de Pase | Sí |
+| `/play/` | Transversal | Juegos · Línea de pase | Sí |
 | `/preguntas-del-partido/` | Play | Las preguntas del partido · Línea de pase | Sí |
 | `/privacidad/` | Transversal | Privacidad y cookies · Línea de pase | Sí |
-| `/pro/` | Transversal | Pro · Línea de Pase | Sí |
-| `/proyectos/espana-eurocopa-redes/` | Museo | Contenido en revisión · Línea de Pase | No |
+| `/pro/` | Transversal | Pro · Línea de pase | Sí |
+| `/proyectos/espana-eurocopa-redes/` | Museo | Contenido en revisión · Línea de pase | No |
 | `/proyectos/futbol-femenino/` | DataLab | Fútbol femenino en datos · Línea de pase | Sí |
 | `/proyectos/` | Pro | Proyectos de análisis de datos de fútbol · Línea de pase | Sí |
-| `/proyectos/liga-f-perfiles/` | DataLab | Contenido en revisión · Línea de Pase | No |
-| `/proyectos/liga-f-xt/` | DataLab | Contenido en revisión · Línea de Pase | No |
+| `/proyectos/liga-f-perfiles/` | DataLab | Contenido en revisión · Línea de pase | No |
+| `/proyectos/liga-f-xt/` | DataLab | Contenido en revisión · Línea de pase | No |
 | `/proyectos/real-zaragoza/evolucion.html` | Zaragoza | Real Zaragoza 2026/27: puntos, goles y tiros · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/goles-en-video.html` | Zaragoza | Los goles del Real Zaragoza, vistos uno a uno · Línea de pase | Sí |
 | `/proyectos/real-zaragoza/grupo-2.html` | Zaragoza | Grupo 2 de Primera Federación: resultados J15 y datos avanzados J14 · Línea de pase | Sí |
@@ -110,7 +110,7 @@ Cada ruta se asigna a un área principal para planificar; puede aparecer enlazad
 | `/reloj-del-marcador/` | Play | El reloj del marcador · Línea de pase | Sí |
 | `/seleccion/` | Pro | Una selección de trabajos · Línea de pase | Sí |
 | `/sobre-mi/` | Transversal | Ángel Marqueta Alonso: analítica de fútbol · Línea de pase | Sí |
-| `/studio/` | Transversal | Studio · Línea de Pase | Sí |
+| `/studio/` | Transversal | Studio · Línea de pase | Sí |
 | `/tras-la-jornada/` | Zaragoza | Tras la jornada · Línea de pase | Sí |
 | `/videos/` | Media | Vídeos de análisis de fútbol: xG y FVS · Línea de pase | Sí |
-| `/zaragoza/` | Transversal | Real Zaragoza · Línea de Pase | Sí |
+| `/zaragoza/` | Transversal | Real Zaragoza · Línea de pase | Sí |

@@ -75,7 +75,7 @@ def add_timeline_visuals(markup):
             image = (f'<figure class="history-visual"><div class="history-artifact {visual_type}" '
                      f'role="img" aria-label="{label}"><span class="artifact-kicker">{first}</span>'
                      f'<strong>{second}</strong><span class="artifact-detail">{third}</span></div>'
-                     f'<figcaption>Ficha gráfica original de Línea de Pase; no es una fotografía histórica.</figcaption></figure>')
+                     f'<figcaption>Ficha gráfica original de Línea de pase; no es una fotografía histórica.</figcaption></figure>')
         content = re.sub(r'<div>', '<div class="history-entry">', content, count=1)
         return opening + image + content + closing
 
