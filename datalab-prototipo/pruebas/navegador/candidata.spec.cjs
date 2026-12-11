@@ -20,8 +20,13 @@ test('museo mantiene separados los años y el texto; Machine Learning muestra im
  await expect.poll(()=>page.evaluate(()=>window.__printCalled===true)).toBeTruthy();
  await page.emulateMedia({media:'print'});
  await expect(page.locator('.ml-page-actions')).toBeHidden();
+ await expect(page.locator('header.page-intro h1')).toBeVisible();
  await expect(page.locator('.ml-hero')).toBeVisible();
  await expect(page.locator('.ml-chart img').first()).toBeVisible();
+ await page.goto('/pro/');
+ await page.emulateMedia({media:'print'});
+ await expect(page.locator('main h1')).toBeVisible();
+ await expect(page.locator('main .pro-workbench')).toBeVisible();
  const dimensions=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
  expect(dimensions.document,`desbordamiento horizontal en ${dimensions.viewport}px`).toBeLessThanOrEqual(dimensions.viewport);
 });
