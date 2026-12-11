@@ -1,9 +1,9 @@
 {
-  "corte_zaragoza": "2026-11-28",
+  "corte_zaragoza": "2026-12-07",
   "corte_grupo": "2026-11-29",
-  "jornada_zaragoza": 14,
+  "jornada_zaragoza": 15,
   "jornada_grupo": 14,
-  "resultados": 14,
+  "resultados": 15,
   "fichas_completas": 6,
   "fichas_pendientes": [
     1,
@@ -13,14 +13,15 @@
     11,
     12,
     13,
-    14
+    14,
+    15
   ],
   "vigencia": {
-    "corte": "2026-11-28",
-    "revision": "2026-12-03",
-    "dias": 5,
-    "estado": "revisar",
-    "aviso": "Conviene comprobar y actualizar los datos tras el siguiente encuentro."
+    "corte": "2026-12-07",
+    "revision": "2026-12-10",
+    "dias": 3,
+    "estado": "reciente",
+    "aviso": "Corte reciente."
   },
   "alcance": "Consistencia con archivos de origen locales; no certifica todas las fuentes externas ni actualiza el corte.",
   "errores": [],
@@ -121,6 +122,13 @@
       "fecha": "2026-11-28",
       "rival": "Alcorcón",
       "fuente": "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-14-ad-alcorcon-vs-real-zaragoza-4038",
+      "metricas_validadas": false
+    },
+    {
+      "jornada": 15,
+      "fecha": "2026-12-07",
+      "rival": "CDA Águilas FC",
+      "fuente": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/aqui-ahora-real-zaragoza-aguilas-lider/20261207222637164304.html",
       "metricas_validadas": false
     }
   ]

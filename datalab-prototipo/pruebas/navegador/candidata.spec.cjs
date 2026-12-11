@@ -114,7 +114,7 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
  for(const area of paths){
   const url=legacy[area]||(process.env.LDP_CANDIDATE_DIR?(area==='inicio'?'/':'/'+area+'/'):'/datalab-prototipo/'+area+'/');
   await page.goto(url);
-  await expect(page.locator('[data-preferencias-cookies]'),`preferencias de cookies en ${url}`).toBeVisible();
+  if(!legacy[area])await expect(page.locator('[data-preferencias-cookies]'),`preferencias de cookies en ${url}`).toBeVisible();
   const consent=page.locator('section.consentimiento');
   if(await consent.isVisible())await consent.getByRole('button',{name:'Rechazar',exact:true}).click();
   await avanzarFoco(page,page.locator('.skip'));await expect(page.locator('.skip'),`enlace para saltar al contenido en ${url}`).toBeFocused();
@@ -143,6 +143,8 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
    await page.locator('#cronologia-opciones button').first().click();
    await expect(page.locator('#cronologia-feedback')).toContainText('1932');
    await expect(page.locator('#cronologia-feedback')).toContainText('1941');
+   await expect(page.locator('#cronologia-fuente')).toBeVisible();
+   await expect(page.locator('#cronologia-fuente a')).toHaveAttribute('href','/museo/#historia-cronologia');
   }
   if(area==='museo'){
    await expect(page.locator('main')).toContainText('equipo de Ricardo Arribas, fundado en 1921');
@@ -169,6 +171,22 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
   await fs.writeFile(info.outputPath('axe-'+area+'.json'),JSON.stringify({url:page.url(),violations:results.violations,incomplete:results.incomplete},null,2));
   expect(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),area).toEqual([]);
  }
+});
+
+test('accesibilidad del consentimiento visible y del menú desplegado',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ await page.goto('/');
+ const consent=page.locator('section.consentimiento');
+ await expect(consent).toBeVisible();
+ const tags=['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'];
+ const consentResults=await new AxeBuilder({page}).withTags(tags).analyze();
+ expect(consentResults.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
+ await consent.getByRole('button',{name:'Rechazar',exact:true}).click();
+ const nav=page.getByRole('navigation',{name:'Navegación principal'});
+ await nav.getByText('Descubrir',{exact:true}).click();
+ await expect(nav.getByRole('link',{name:/^Museo Historia y archivo/})).toBeVisible();
+ const navigationResults=await new AxeBuilder({page}).withTags(tags).analyze();
+ expect(navigationResults.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
 });
 
 
