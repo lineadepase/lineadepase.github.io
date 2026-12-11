@@ -542,7 +542,7 @@ def apply_shared_navigation(destination):
     pattern = re.compile(r'<nav\b[^>]*>.*?</nav>', re.I | re.S)
     changed = 0
     for file in destination.rglob('*.html'):
-        if 'datalab-prototipo' in file.parts:
+        if 'datalab-prototipo' in file.parts or file.parts[-2:-1] == ('en',):
             continue
         source = file.read_text(encoding='utf-8')
         route = '/' + file.parent.relative_to(destination).as_posix().strip('/') + '/'
