@@ -393,7 +393,7 @@ test('DataLab, Pro, Juegos y Studio muestran piezas visuales propias',async({pag
   }
   if(route==='/pro/') {
    expect(captions[0]).toContain('ascenso directo, playoff, zona media y descenso');
-   expect(captions[1]).toContain('93 %');
+   expect(captions[1]).toContain('95 %');
   }
   if(await page.locator('.page-index').count()) {
    const galleryBox=await gallery.boundingBox();

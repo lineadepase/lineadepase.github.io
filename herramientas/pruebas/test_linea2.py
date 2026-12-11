@@ -556,11 +556,14 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(feed.count('home-update--secondary'), 2)
         self.assertIn('loading="eager" fetchpriority="high"', feed)
         self.assertLess(feed.index('home-update--featured'), feed.index('home-update--secondary'))
-        self.assertIn('/proyectos/real-zaragoza/previa-jornada-16.html', feed)
-        self.assertIn('/proyectos/ml-tabla/index.html', feed)
-        self.assertIn('/aula/index.html', feed)
-        self.assertIn('10/12/2026', feed)
-        self.assertIn('09/12/2026', feed)
+        self.assertIn('/proyectos/real-zaragoza/jornada-15.html', feed)
+        self.assertIn('/proyectos/real-zaragoza/previa-copa-burgos-20261203.html', feed)
+        self.assertIn('/proyectos/real-zaragoza/jugador-del-mes.html', feed)
+        self.assertIn('/proyectos/real-zaragoza/graficos/jornada-15/resultado-zaragoza-aguilas.webp', feed)
+        self.assertIn('alt="Imagen del resultado: medallón azul y blanco', feed)
+        self.assertIn('/assets/compartir/jugador-mes-2026-11-social.jpg', feed)
+        self.assertIn('04/12/2026', feed)
+        self.assertIn('30/11/2026', feed)
 
     def test_portada_reemplaza_el_campo_decorativo_por_accesos_reales_y_marca_actualidad(self):
         from linea2_candidata import prepare_home_orientation
