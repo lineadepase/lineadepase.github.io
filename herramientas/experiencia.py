@@ -244,13 +244,13 @@ def generate_selection(page):
          'Panel de temporada, fichas de partido, comparación del grupo y materiales descargables.',
          'El registro de incidencias documenta decisiones; el método identifica las fuentes de xG y los límites de la muestra.',
          '../proyectos/real-zaragoza/index.html', '../analisis/real-zaragoza/datos/entrada/incidencias.csv', 'Registro de decisiones (CSV)'),
-        ('modelo', 'Simulación de temporada', 'Escenarios de clasificación con el Real Zaragoza en Primera Federación.',
-         'Entender cómo cambian las probabilidades cuando varían los marcadores y las hipótesis del modelo.',
-         'Separar probabilidades de resultados observados y comprobar el corte de datos utilizado.',
-         'Preparación de datos, simulación Monte Carlo y comprobaciones reproducibles.',
-         'Distribución de puestos y escenarios de competición para los veinte equipos del grupo.',
-         'La simulación no predice un resultado concreto; sus estimaciones dependen de la muestra y los supuestos.',
-         '../proyectos/real-zaragoza/simulacion.html', '../proyectos/real-zaragoza/graficos/simulacion/probabilidades.csv', 'Probabilidades por puesto (CSV)'),
+        ('modelo', 'Simulación de la temporada del Real Zaragoza', 'Un modelo de escenarios para entender qué puede cambiar en la clasificación.',
+         '¿Qué posiciones y puntuaciones aparecen al simular el resto de la temporada?',
+         'Traducir resultados observados y partidos pendientes en escenarios comparables, haciendo visibles los supuestos.',
+         'Preparación del calendario y de los resultados del grupo; simulación de 10.000 temporadas con un modelo de goles calibrado con el corte disponible.',
+         'Distribución de puntos y posiciones posibles para el Real Zaragoza y los equipos del Grupo 2.',
+         'Se informa del número de simulaciones, la fecha de corte y el método. Es un ejercicio de escenarios, no una predicción garantizada.',
+         '../proyectos/real-zaragoza/simulacion.html', '../proyectos/real-zaragoza/', 'Explorar el seguimiento'),
         ('territorio', 'Dónde ampliar la base del fútbol femenino', 'Datos públicos para orientar una decisión territorial.',
          'Elegir dónde estudiar un programa piloto de iniciación con criterios comparables y explícitos.',
          'Relacionar licencias del CSD y población del INE, evitando confundir el tamaño de una comunidad con su tasa de participación.',
@@ -258,15 +258,15 @@ def generate_selection(page):
          'Propuesta inicial para Andalucía y la Comunidad Valenciana, acompañada de indicadores y materiales de consulta.',
          'Comprobación de totales nacionales y distinción entre una propuesta basada en tasas y la demanda real por contrastar.',
          '../proyectos/futbol-femenino/index.html', '../analisis/futbol-femenino/datos/salida/indicadores.csv', 'Indicadores territoriales (CSV)')]
-    body = '<div class="enlaces descargas-profesionales"><a class="boton lleno" href="../assets/documentos/dossier-linea-de-pase.pdf">Dossier de proyectos (PDF)</a><a class="boton" href="../assets/documentos/cv-angel-marqueta.pdf">CV (PDF)</a><a class="boton" href="#english-profile">English profile</a></div><nav class="enlaces" aria-label="Selección de casos">'+''.join('<a class="boton" href="#'+c[0]+'">'+e(c[1])+'</a>' for c in cases)+'</nav>'
+    body = '<div class="enlaces descargas-profesionales"><a class="boton lleno" href="../assets/documentos/dossier-linea-de-pase.pdf">Dossier de proyectos (PDF)</a><a class="boton" href="../assets/documentos/cv-angel-marqueta.pdf">CV (PDF)</a><a class="boton" href="../en/" hreflang="en">English profile</a></div><nav class="enlaces" aria-label="Selección de casos">'+''.join('<a class="boton" href="#'+c[0]+'">'+e(c[1])+'</a>' for c in cases)+'</nav>'
     for anchor, title, subtitle, question, challenge, method, output, proof, href, data, label in cases:
         body += '<article class="caso-seleccion" id="'+anchor+'"><p class="etiqueta">Caso de trabajo</p><h2>'+e(title)+'</h2><p class="entradilla">'+e(subtitle)+'</p><dl>'
         for key,value in [('Pregunta',question),('Problema resuelto',challenge),('Trabajo desarrollado',method),('Resultado',output),('Cómo se comprueba',proof)]:
             body += '<dt>'+key+'</dt><dd>'+e(value)+'</dd>'
-        application={'seguimiento':'Un cuerpo técnico o un medio puede contrastar la evolución del equipo, preparar preguntas sobre el próximo rival y consultar el origen de cada cifra.','modelo':'Un área de análisis puede explorar la progresión del balón antes del tiro y detectar perfiles para revisar en vídeo; el modelo no constituye por sí solo una recomendación de fichaje.','territorio':'Una entidad deportiva puede justificar dónde estudiar un piloto y definir qué debe comprobarse sobre el terreno antes de ampliar el programa.'}[anchor]
+        application={'seguimiento':'Un cuerpo técnico o un medio puede contrastar la evolución del equipo, preparar preguntas sobre el próximo rival y consultar el origen de cada cifra.','modelo':'Un club o un medio puede medir cuánto cambian las opciones de ascenso y de playoff con cada resultado y explicarlo con probabilidades.','territorio':'Una entidad deportiva puede justificar dónde estudiar un piloto y definir qué debe comprobarse sobre el terreno antes de ampliar el programa.'}[anchor]
         body += '<dt>Aplicación práctica</dt><dd>'+application+'</dd>'
         body += '</dl><div class="enlaces"><a class="boton lleno" href="'+href+'">Explorar el proyecto</a><a class="boton" href="'+data+'">'+label+'</a></div></article>'
-    body += '<section class="seccion" id="english-profile" lang="en"><p class="etiqueta">English profile</p><h2>Football analysis, with the evidence in view</h2><p>Ángel Marqueta Alonso is studying for a Master’s in Sports Big Data at Sports Data Campus. His work combines public football data, documented checks and visual explanations.</p><p>His portfolio covers season monitoring for Real Zaragoza, a Monte Carlo simulation of Primera Federación Group 2, and a regional participation study using Spanish public statistics. Each project distinguishes the findings from the limits of the available data.</p><p>His earlier technical and administrative roles involved incident management, data entry and regular reporting. The portfolio shows how that background is being developed towards sports analytics.</p></section><section class="seccion"><h2>Contacto profesional</h2><p>Ángel Marqueta cursa el Máster en Big Data Deportivo de Sports Data Campus. La selección reúne trabajos de preparación de datos, documentación de decisiones y comunicación de resultados.</p><a class="boton lleno" href="https://www.linkedin.com/in/angel-marqueta-alonso-a8831164" target="_blank" rel="noopener">Contactar por LinkedIn</a> <a class="boton" href="../sobre-mi/index.html">Formación y trayectoria</a></section>'
+    body += '<section class="seccion"><h2>Contacto profesional</h2><p>Ángel Marqueta cursa el Máster en Big Data Deportivo de Sports Data Campus. La selección reúne trabajos de preparación de datos, documentación de decisiones y comunicación de resultados.</p><a class="boton lleno" href="https://www.linkedin.com/in/angel-marqueta-alonso-a8831164" target="_blank" rel="noopener">Contactar por LinkedIn</a> <a class="boton" href="../sobre-mi/index.html">Formación y trayectoria</a></section>'
     (ROOT/'seleccion').mkdir(exist_ok=True)
     (ROOT/'seleccion/index.html').write_text(page('Una selección de trabajos', 'Tres proyectos de Ángel Marqueta: de la pregunta deportiva a los datos comprobables, el informe y su aplicación.',body), encoding='utf-8')
 

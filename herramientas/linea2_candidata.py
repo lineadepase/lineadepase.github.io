@@ -397,6 +397,8 @@ def apply_back_to_top(destination):
             else:
                 result = re.sub(r'</body\s*>', fallback + '</body>', result, count=1, flags=re.I)
             result = re.sub(r'</body\s*>', floating + '</body>', result, count=1, flags=re.I)
+        # Regenerated pages can carry the fallback twice; keep a single copy.
+        result = re.sub('(?:' + re.escape(fallback) + r'\s*){2,}', fallback, result)
         css = '<link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261207top1">'
         js = '<script src="/assets/linea2-scrolltop.js?v=20261207top1" defer></script>'
         if 'linea2-scrolltop.css' not in result:
@@ -540,7 +542,7 @@ def apply_shared_navigation(destination):
     pattern = re.compile(r'<nav\b[^>]*>.*?</nav>', re.I | re.S)
     changed = 0
     for file in destination.rglob('*.html'):
-        if 'datalab-prototipo' in file.parts:
+        if 'datalab-prototipo' in file.parts or file.parts[-2:-1] == ('en',):
             continue
         source = file.read_text(encoding='utf-8')
         route = '/' + file.parent.relative_to(destination).as_posix().strip('/') + '/'
