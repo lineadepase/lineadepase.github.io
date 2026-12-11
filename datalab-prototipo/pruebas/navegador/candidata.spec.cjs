@@ -1,6 +1,30 @@
 const {test,expect}=require('@playwright/test');
 const AxeBuilder=require('@axe-core/playwright').default;
 const fs=require('node:fs/promises');
+test('museo mantiene separados los años y el texto; Machine Learning muestra impresión funcional',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ await page.goto('/museo/');
+ const rows=page.locator('.history-timeline>article');
+ expect(await rows.count()).toBeGreaterThan(10);
+ for(const row of await rows.all()){
+  const bounds=await row.evaluate(el=>{const year=el.querySelector('.history-year').getBoundingClientRect(),entry=el.querySelector('.history-entry').getBoundingClientRect();return {yearRight:year.right,textLeft:entry.left};});
+  expect(bounds.textLeft,`el año ${await row.locator('.history-year').textContent()} no debe invadir el texto`).toBeGreaterThanOrEqual(bounds.yearRight);
+ }
+ await page.goto('/proyectos/ml-tabla/');
+ const print=page.locator('[data-imprimir-pagina]');
+ await expect(print).toBeVisible();
+ await expect(print).toHaveText('Imprimir / Guardar en PDF');
+ await expect(print).toHaveCSS('min-height','44px');
+ await page.evaluate(()=>window.print=()=>window.__printCalled=true);
+ await print.click();
+ await expect.poll(()=>page.evaluate(()=>window.__printCalled===true)).toBeTruthy();
+ await page.emulateMedia({media:'print'});
+ await expect(page.locator('.ml-page-actions')).toBeHidden();
+ await expect(page.locator('.ml-hero')).toBeVisible();
+ await expect(page.locator('.ml-chart img').first()).toBeVisible();
+ const dimensions=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
+ expect(dimensions.document,`desbordamiento horizontal en ${dimensions.viewport}px`).toBeLessThanOrEqual(dimensions.viewport);
+});
 // El WebKit de Windows no recorre enlaces con Tab en esta configuración; CI sí prueba la secuencia real.
 const avanzarFoco=(page,destino)=>process.env.LDP_ENGINE==='webkit'&&process.platform==='win32'?destino.focus():page.keyboard.press('Tab');
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());});

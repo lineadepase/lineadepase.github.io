@@ -214,8 +214,8 @@ body.aula-page .hero .area-page-title{font:700 clamp(3.1rem,5.7vw,5rem)/.98 var(
 @media(max-width:360px){body.aula-page .hero .area-page-title{font-size:2rem;line-height:1.06}}
 
 /* El archivo histórico distingue la fotografía de época de los objetos y fichas editoriales. */
-.history-timeline>article{grid-template-columns:100px minmax(0,1.2fr) minmax(190px,.8fr);gap:clamp(14px,2.4vw,30px);align-items:start}
-.history-timeline .history-year{grid-column:1;grid-row:1}
+.history-timeline>article{grid-template-columns:minmax(132px,11vw) minmax(0,1.2fr) minmax(190px,.8fr);gap:clamp(14px,2.1vw,26px);align-items:start}
+.history-timeline .history-year{grid-column:1;grid-row:1;min-width:0;font-size:clamp(2rem,3.8vw,3rem);font-variant-numeric:tabular-nums;white-space:nowrap}
 .history-timeline .history-entry{grid-column:2;grid-row:1}
 .history-timeline .history-visual{grid-column:3;grid-row:1;margin:4px 0 0;min-width:0;background:#f1e7d4;border:1px solid #bcae93;box-shadow:4px 4px 0 #e2d4bd}
 .history-timeline .history-visual img{display:block;width:100%;height:170px;object-fit:cover;background:#e6dcc9}
@@ -227,4 +227,4 @@ body.aula-page .hero .area-page-title{font:700 clamp(3.1rem,5.7vw,5rem)/.98 var(
 .history-artifact--paper{background:#e8dfcd;color:#242b33;border-bottom-color:#b25131}
 .history-artifact--paper .artifact-kicker{color:#754128}
 .history-artifact--paper .artifact-detail{color:#343b42}
-@media(max-width:700px){.history-timeline>article{grid-template-columns:72px minmax(0,1fr);gap:8px 14px}.history-timeline .history-year{grid-column:1;grid-row:1}.history-timeline .history-entry{grid-column:2;grid-row:1}.history-timeline .history-visual{grid-column:2;grid-row:2;width:min(100%,520px);margin:12px 0 4px}.history-timeline .history-visual img{height:clamp(180px,55vw,270px)}.history-artifact{min-height:142px}}
+@media(max-width:700px){.history-timeline>article{grid-template-columns:minmax(90px,5.7rem) minmax(0,1fr);gap:8px 12px}.history-timeline .history-year{grid-column:1;grid-row:1;font-size:clamp(1.7rem,6vw,2.15rem);letter-spacing:-.04em}.history-timeline .history-entry{grid-column:2;grid-row:1;min-width:0}.history-timeline .history-visual{grid-column:2;grid-row:2;width:min(100%,520px);margin:12px 0 4px}.history-timeline .history-visual img{height:clamp(180px,55vw,270px)}.history-artifact{min-height:142px}}

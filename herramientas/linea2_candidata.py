@@ -31,6 +31,7 @@ SUPPLEMENTAL_RELEASE_FILES = (
     'assets/linea2-compartir.css',
     'assets/linea2-scrolltop.js',
     'assets/linea2-scrolltop.css',
+    'assets/linea2-print.js',
     'assets/ml-tabla.css',
     'proyectos/ml-tabla/index.html',
     'proyectos/ml-tabla/probabilidad-top5.svg',
