@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/assets/ml-tabla.css?v=20261211print1">
 <link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261207top1">
 <script src="/assets/linea2-scrolltop.js?v=20261207top1" defer></script>
-</head>
+<link rel="stylesheet" href="/assets/ficha-evidencia.css?v=20261211sources1"></head>
 <body data-section="pro" data-area-root="/" data-site-root="/" data-release="2" id="top">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header>
@@ -138,8 +138,8 @@
     <ol><li><strong>Elo 2026/27:</strong> actualiza un rating a partir del marcador, la valoración previa del rival y la localía.</li><li><strong>Validación del Elo:</strong> pronóstico 1X2 de J9–J15 antes de cada jornada; cada ajuste usa solo partidos previos. Se compara con frecuencias previas de resultados.</li><li><strong>Regresión histórica:</strong> regresión logística con regularización L2 ligera para estimar top-5 final a partir de la posición en J15, J19 o J28.</li><li><strong>Validación histórica:</strong> leave-one-season-out; nunca se entrena con la temporada que se está prediciendo.</li><li><strong>Integridad:</strong> el Elo requiere 20 equipos y diez marcadores por jornada; el conjunto histórico comprueba que cada clasificación usada tenga los puestos 1–20.</li></ol>
     <p>El Elo cubre una temporada y 150 partidos disputados; su evaluación temporal abarca 70 encuentros. La referencia de top-5 incluye 600 filas: 200 equipos en cada uno de tres cortes. En ambas, los equipos de un mismo grupo están relacionados y reducen el tamaño efectivo de la muestra.</p>
   </section>
-  <section class="seccion" aria-labelledby="ml-fuentes">
-    <p class="eyebrow">DATOS, FUENTES Y LÍMITES</p><h2 id="ml-fuentes">La fuente importa tanto como el algoritmo</h2>
+  <section class="seccion evidence-panel" aria-labelledby="ml-fuentes">
+    <p class="eyebrow">DATOS, FUENTES Y LÍMITES</p><h2 id="ml-fuentes">Datos, fuentes y límites del análisis</h2>
     <p>La posición histórica y el top-5 proceden de tablas de Wikipedia en español, consultadas el 7 de diciembre de 2026. Los resultados del Grupo 2 2026/27 proceden de las fichas de partido enlazadas en la base de Línea de Pase; J15 se contrastó con <a href="https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/" rel="noopener noreferrer">AS, resultados y clasificación de la jornada</a>. Las revisiones históricas, la atribución CC BY-SA 4.0 y el detalle de las fuentes están en <a href="https://github.com/lineadepase/lineadepase.github.io/blob/main/analisis/ml-tabla/documentacion/fuentes.md" rel="noopener noreferrer">la ficha de fuentes</a>. Las discrepancias detectadas en otros datos históricos justifican mantener el proyecto como exploratorio hasta completar el contraste oficial.</p>
     <p class="ml-sources">En móvil, desliza la tabla en horizontal para ver la granularidad y los enlaces.</p>
     <div id="elo-procedencia" class="ml-table-wrap" tabindex="0" role="region" aria-label="Referencias de origen de los resultados Elo; desplazamiento horizontal disponible"><table><caption>Enlaces de origen conservados en el conjunto Elo · corte J15</caption><thead><tr><th scope="col">Tramo</th><th scope="col">Partidos con enlace</th><th scope="col">URLs únicas</th><th scope="col">Granularidad de la fuente registrada</th></tr></thead><tbody><tr><th scope="row">J1–J14</th><td>140 de 140</td><td>140</td><td>140 fichas individuales de Flashscore, con URL por partido en el conjunto <a href="/proyectos/ml-tabla/elo-2026-27.json">descargable</a></td></tr><tr><th scope="row">J15</th><td>10 de 10</td><td>1</td><td><a href="https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/" rel="noopener noreferrer">Futbolme · página de jornada</a></td></tr><tr><th scope="row">Total</th><td>150 de 150</td><td>141</td><td>Referencias concretas en el JSON reproducible</td></tr></tbody></table></div>

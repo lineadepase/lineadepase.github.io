@@ -4,7 +4,7 @@ import csv
 from html import escape
 
 
-def team_context(root):
+def team_context(root, today=None):
     """Resume resultados de liga con cálculos replicables, sin imputar métricas."""
     data = json.loads((root / 'datos/zaragoza.json').read_text(encoding='utf-8'))
     matches = data.get('partidos', [])
@@ -31,7 +31,7 @@ def team_context(root):
     away = aggregate([row for row in matches if row['sede'] == 'Fuera'])
     cutoff = escape(data['corte'])
     from linea2_datos import freshness
-    freshness_state = freshness(data['corte'])
+    freshness_state = freshness(data['corte'], today)
     freshness_copy = escape(freshness_state['aviso'])
     freshness_age = freshness_state['dias']
     freshness_date = escape(freshness_state['revision'])

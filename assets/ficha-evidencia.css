@@ -1,0 +1,8 @@
+/* Panel editorial común para datos, fuentes, método y límites. */
+.evidence-panel{margin-block:2rem;padding:clamp(1.1rem,3vw,2rem);border:1px solid #c7d2df;border-left:5px solid #ff642d;border-radius:14px;background:#f7f8fa;color:#17233d}
+.evidence-panel> :first-child{margin-top:0}
+.evidence-panel h2,.evidence-heading{margin-top:.25rem;color:#13264a}
+.evidence-panel p:last-child{margin-bottom:0}
+.evidence-panel a,.evidence-heading a{overflow-wrap:anywhere}
+@media(max-width:600px){.evidence-panel{padding:1rem;border-radius:10px}}
+@media print{.evidence-panel{break-inside:avoid;border-color:#777;background:#fff}}

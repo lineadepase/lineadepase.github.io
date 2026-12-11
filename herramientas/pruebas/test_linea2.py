@@ -167,14 +167,17 @@ class CurrentEditorialTests(unittest.TestCase):
         for item in ('18 de marzo de 1932','1957','Los Cinco Magníficos','Los Zaraguayos','1995','2004','2025'):
             with self.subTest(item=item):
                 self.assertIn(item,html)
-        for license_name in ('CC BY 4.0','CC BY-SA 2.0','CC BY-SA 3.0','dominio público'):
+        for license_name in ('CC BY 4.0','CC BY-SA 2.0','CC BY-SA 3.0'):
             with self.subTest(license=license_name):
                 self.assertIn(license_name,html)
-        for image in ('escudo-1932.png','plantilla-1955-56.jpg','la-romareda-2006.jpg','la-romareda-2016.jpg','trofeo-recopa.jpg'):
+        for image in ('plantilla-1955-56.jpg','la-romareda-2006.jpg','la-romareda-2016.jpg','trofeo-recopa.jpg'):
             with self.subTest(image=image):
                 self.assertTrue((module.R/'assets/fotos/historia-zaragoza'/image).is_file())
                 self.assertIn(image,html)
         self.assertIn('CC0 1.0, dedicación al dominio público mundial',html)
+        self.assertIn('fundacion-1932.png',html)
+        self.assertIn('90-aniversario-del-real-zaragoza',html)
+        self.assertNotIn('escudo-1932',html)
         self.assertIn('El proyecto de La Romareda llegaría después',html)
         self.assertIn('empató 0–0 con el Celta en la final de 1994 y ganó 5–4',html)
         self.assertEqual(html.count('class="history-visual"'),12)
@@ -182,6 +185,8 @@ class CurrentEditorialTests(unittest.TestCase):
 
         registry=json.loads((module.R/'documentacion/museo-imagenes.json').read_text(encoding='utf-8'))
         self.assertEqual(len(registry['imagenes']),6)
+        self.assertEqual(registry['imagenes_retiradas'][0]['id'],'escudo-1932')
+        self.assertEqual(registry['imagenes'][-1]['id'],'fundacion-1932')
         for item in registry['imagenes']:
             with self.subTest(image=item['id']):
                 self.assertTrue(item['fuente'].startswith('https://'))
@@ -208,7 +213,7 @@ class CurrentEditorialTests(unittest.TestCase):
                 result=linea2_datos.freshness(cutoff,date(2026,12,3))
                 self.assertEqual((result['estado'],result['dias']),(state,age))
         from linea2_actualidad import team_context
-        html=team_context(module.R)
+        html=team_context(module.R,date(2026,12,9))
         expected=linea2_datos.freshness('2026-12-07',date(2026,12,9))['estado']
         self.assertIn(f'class="team-context-freshness freshness-{expected}"',html)
         self.assertIn('Último corte: 2026-12-07',html)
