@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title desc">
+  <title id="title">La fundación del Real Zaragoza en 1932</title>
+  <desc id="desc">Infografía editorial original: Iberia Sport Club y Zaragoza Club Deportivo confluyen en la fundación del Real Zaragoza el 18 de marzo de 1932.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8dfe8" stroke-width="1"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ff642d"/></marker>
+  </defs>
+  <rect width="720" height="560" rx="26" fill="#f7f5ef"/>
+  <rect x="18" y="18" width="684" height="524" rx="18" fill="url(#grid)" stroke="#13264a" stroke-width="2"/>
+  <text x="52" y="76" fill="#ff642d" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">ARCHIVO · ACTA DE FUNDACIÓN</text>
+  <text x="52" y="122" fill="#13264a" font-family="Arial,sans-serif" font-size="34" font-weight="800">Dos clubes, una nueva entidad</text>
+  <g font-family="Arial,sans-serif" fill="#13264a">
+    <rect x="52" y="168" width="254" height="86" rx="12" fill="#fff" stroke="#244a93" stroke-width="3"/>
+    <text x="179" y="205" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1">IBERIA SPORT CLUB</text>
+    <text x="179" y="230" text-anchor="middle" font-size="13" fill="#52627c">Zaragoza</text>
+    <rect x="414" y="168" width="254" height="86" rx="12" fill="#fff" stroke="#244a93" stroke-width="3"/>
+    <text x="541" y="205" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1">ZARAGOZA C. D.</text>
+    <text x="541" y="230" text-anchor="middle" font-size="13" fill="#52627c">Zaragoza</text>
+  </g>
+  <path d="M180 268v32h180m180-32v32H360v26" fill="none" stroke="#ff642d" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="92" y="368" width="536" height="106" rx="16" fill="#13264a"/>
+  <text x="360" y="409" text-anchor="middle" fill="#ffcf3d" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3">18 MARZO 1932</text>
+  <text x="360" y="449" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="800">Nace el Real Zaragoza</text>
+  <text x="52" y="510" fill="#52627c" font-family="Arial,sans-serif" font-size="12">Esquema editorial propio · no reproduce escudos históricos</text>
+</svg>

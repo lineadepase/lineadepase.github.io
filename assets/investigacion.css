@@ -23,3 +23,5 @@ code{overflow-wrap:anywhere}
 }
 
 .foto-cabecera img{width:100%;max-height:520px;object-fit:cover}
+.figura.diagrama-metodo{max-width:60rem;margin:1.5rem auto;padding:1rem}
+.figura.diagrama-metodo img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;margin-inline:auto}

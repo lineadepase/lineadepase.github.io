@@ -31,6 +31,10 @@ SUPPLEMENTAL_RELEASE_FILES = (
     'assets/linea2-compartir.css',
     'assets/linea2-scrolltop.js',
     'assets/linea2-scrolltop.css',
+    'assets/ficha-evidencia.css',
+    'assets/fotos/historia-zaragoza/fundacion-1932.png',
+    'proyectos/real-zaragoza/graficos/simulacion/modelo-montecarlo.svg',
+    'assets/linea2-print.js',
     'assets/ml-tabla.css',
     'proyectos/ml-tabla/index.html',
     'proyectos/ml-tabla/probabilidad-top5.svg',
@@ -69,7 +73,7 @@ AREA_ART = {
         ('proyectos/real-zaragoza/graficos/simulacion/05_puesto_zaragoza_web.png', 'Probabilidad de cada puesto final del Real Zaragoza en 10.000 simulaciones; el primer puesto aparece en el 53 % de ellas.', 'El modelo sitúa al Real Zaragoza primero en el 53 % de las simulaciones y entre los cinco primeros en el 93 %. La estimación depende de los resultados observados, los supuestos y la jornada de corte.'),
     ],
     'play': [
-        ('assets/linea2-previews/escudo-1932-card.webp', 'Escudo histórico del Real Zaragoza, imagen que acompaña el trivial de historia.', 'Trivial histórico: reconocer etapas del club a partir de sus fuentes.'),
+        ('assets/fotos/historia-zaragoza/fundacion-1932.png', 'Infografía editorial sobre la fundación del Real Zaragoza el 18 de marzo de 1932.', 'Trivial histórico: reconocer etapas del club a partir de sus fuentes.'),
         ('assets/linea2-previews/trofeo-recopa-card.webp', 'Trofeo de la Recopa, pieza visual ligada a la cronología histórica.', '¿Qué ocurrió antes?: ordenar hechos del fútbol sin ver las fechas.'),
     ],
     'studio': [

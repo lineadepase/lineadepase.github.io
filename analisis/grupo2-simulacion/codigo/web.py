@@ -34,7 +34,7 @@ def copiar_recursos():
         shutil.copy(ESTUDIO / "graficos" / f"{nombre}.png", destino / f"{nombre}.png")
     shutil.copy(ESTUDIO / "graficos" / "05_puesto_zaragoza_facebook.png", destino / "compartir.png")
     shutil.copy(ESTUDIO / "datos" / "salida" / "probabilidades.csv", destino / "probabilidades.csv")
-    shutil.copy(ESTUDIO / "recursos" / "portada_ia.jpg", destino / "portada_ia.jpg")
+    shutil.copy(ESTUDIO / "recursos" / "modelo-montecarlo.svg", destino / "modelo-montecarlo.svg")
 
 
 def tabla_html(tabla):
@@ -147,7 +147,7 @@ def main():
     </dl>
   </section>
 
-  <figure class="figura foto foto-cabecera"><img src="graficos/simulacion/portada_ia.jpg" width="1122" height="1402" alt="Un león con la camiseta azul y blanca sube una escalera de 20 peldaños numerados hacia la cima, rodeado de dados." loading="lazy" style="max-width:min(560px,100%);margin-inline:auto"><figcaption>Imagen recreada con IA.</figcaption></figure>
+  <figure class="figura diagrama-metodo"><img src="graficos/simulacion/modelo-montecarlo.svg" width="1120" height="700" alt="Esquema de la simulación: 150 marcadores hasta la J15 alimentan un modelo de goles de Poisson; se simulan 230 partidos pendientes en diez mil temporadas y se calcula la clasificación con el reglamento." loading="lazy"><figcaption>Esquema editorial original: resultados disputados, modelo de goles y temporadas simuladas. El método y los límites están detallados más abajo.</figcaption></figure>
 
   <section class="seccion lectura">
     <p class="etiqueta">Resultados</p>
@@ -156,16 +156,16 @@ def main():
     <p>En 8 de cada 10 simulaciones acaba con entre {z.puntos_p10:.0f} y {z.puntos_p90:.0f} puntos. Quedan {38 - jornada} jornadas: la tabla de hoy cuenta, pero todavía queda casi toda la temporada.</p>
   </section>
 
-  <figure class="figura"><img src="graficos/simulacion/05_puesto_zaragoza_web.png" width="1600" height="900" alt="Probabilidad de cada puesto final del Real Zaragoza. El más probable es el {puesto_probable}.º, con un {pct(p_puesto)}."><figcaption>Probabilidad de cada puesto final del Real Zaragoza.</figcaption></figure>
+  <figure class="figura"><img src="graficos/simulacion/05_puesto_zaragoza_web.png" width="1600" height="900" alt="Probabilidad de cada puesto final del Real Zaragoza. El más probable es el {puesto_probable}.º, con un {pct(p_puesto)}."><figcaption>Cada barra muestra la probabilidad estimada de acabar en una posición. La primera es la más probable ({pct(p_puesto)}), pero el gráfico también recoge opciones fuera de los cinco primeros.</figcaption></figure>
 
   <section class="seccion lectura">
     <h2>Cómo ha cambiado</h2>
     <p>Con los datos de la jornada {int(inicio.jornada)}, la probabilidad de acabar entre los cinco primeros era del {pct(inicio.ascenso_o_playoff)}. Los resultados desde entonces la han llevado al {pct(z.ascenso_o_playoff)}.</p>
   </section>
 
-  <figure class="figura"><img loading="lazy" src="graficos/simulacion/03_evolucion_zaragoza_instagram.png" width="1080" height="1350" alt="Evolución jornada a jornada de la probabilidad del Real Zaragoza de ascender directamente y de acabar entre los cinco primeros." style="max-width:min(560px,100%);margin-inline:auto"></figure>
+  <figure class="figura"><img loading="lazy" src="graficos/simulacion/03_evolucion_zaragoza_instagram.png" width="1080" height="1350" alt="Evolución jornada a jornada de la probabilidad del Real Zaragoza de ascender directamente y de acabar entre los cinco primeros." style="max-width:min(560px,100%);margin-inline:auto"><figcaption>La curva muestra cómo cambian ambas probabilidades al incorporar cada jornada. Cada corte usa solo la información disponible entonces; los valores no son una certeza sobre el desenlace.</figcaption></figure>
 
-  <figure class="figura"><img loading="lazy" src="graficos/simulacion/04_veinte_equipos_web.png" width="1600" height="900" alt="Probabilidades de ascenso directo, playoff, zona media y descenso de los 20 equipos del grupo 2."><figcaption>Los 20 equipos, ordenados por los puntos medios al final de la temporada.</figcaption></figure>
+  <figure class="figura"><img loading="lazy" src="graficos/simulacion/04_veinte_equipos_web.png" width="1600" height="900" alt="Probabilidades de ascenso directo, playoff, zona media y descenso de los 20 equipos del grupo 2."><figcaption>Las barras reparten la probabilidad de cada equipo entre ascenso directo, playoff, zona media y descenso; el orden sigue los puntos medios simulados.</figcaption></figure>
 
   {tabla_html(tabla)}
 

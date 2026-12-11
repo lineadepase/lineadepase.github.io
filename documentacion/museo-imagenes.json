@@ -1,20 +1,9 @@
 {
   "version": 1,
   "proposito": "Registro de procedencia, licencias y adaptaciones de las imágenes del Museo de Línea de Pase 2.0.",
-  "revisado": "2026-12-09",
+  "revisado": "2026-12-11",
   "regla": "Conservar autoría, ficha original y licencia junto a cada pieza. Las obras marcadas como dominio público se limitan a los territorios indicados por su ficha; no se presume dominio público mundial.",
   "imagenes": [
-    {
-      "id": "escudo-1932",
-      "titulo": "Emblema histórico atribuido a 1932",
-      "autor": "Desconocido",
-      "licencia": "Dominio público por expiración del plazo de obra anónima",
-      "alcance": "Unión Europea y países con plazo equivalente según la ficha de Commons; no se asume cobertura mundial.",
-      "archivo_original": "assets/fotos/historia-zaragoza/escudo-1932.png",
-      "archivo_web": "assets/fotos/historia-zaragoza/escudo-1932.webp",
-      "adaptacion": "Conversión técnica a WebP, sin retoque visual.",
-      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png"
-    },
     {
       "id": "plantilla-1955-56",
       "titulo": "Plantilla del Real Zaragoza 1955–56",
@@ -74,6 +63,26 @@
       "adaptacion": "Distribución del SVG sin cambios; la exposición aclara que representa categorías por temporada y no resultados de partidos.",
       "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_league_performance_1929-present.svg",
       "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "fundacion-1932",
+      "titulo": "Fundación del Real Zaragoza, 18 de marzo de 1932",
+      "autor": "Línea de Pase",
+      "licencia": "Recurso editorial original de Línea de Pase; no se concede una licencia abierta mediante esta ficha.",
+      "alcance": "Uso editorial propio en el sitio. El esquema no reproduce escudos ni documentos históricos.",
+      "archivo_web": "assets/fotos/historia-zaragoza/fundacion-1932.png",
+      "adaptacion": "SVG original, sin adaptación de obra de terceros.",
+      "fuente": "https://www.realzaragoza.com/noticias/90-aniversario-del-real-zaragoza",
+      "archivo_vectorial": "assets/fotos/historia-zaragoza/fundacion-1932.svg",
+      "archivo_original": "assets/fotos/historia-zaragoza/fundacion-1932.svg"
+    }
+  ],
+  "imagenes_retiradas": [
+    {
+      "id": "escudo-1932",
+      "titulo": "Emblema histórico atribuido a 1932",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Real_Zaragoza_emblem_1932.png",
+      "motivo": "Retirado de la candidata pública: la ficha limita la declaración de dominio público a la UE y países con condiciones equivalentes, y remite a una fuente secundaria sin fecha de primera publicación verificada. Se sustituye por una infografía editorial propia."
     }
   ]
 }

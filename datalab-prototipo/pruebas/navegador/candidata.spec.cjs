@@ -1,6 +1,35 @@
 const {test,expect}=require('@playwright/test');
 const AxeBuilder=require('@axe-core/playwright').default;
 const fs=require('node:fs/promises');
+test('museo mantiene separados los años y el texto; Machine Learning muestra impresión funcional',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ await page.goto('/museo/');
+ const rows=page.locator('.history-timeline>article');
+ expect(await rows.count()).toBeGreaterThan(10);
+ for(const row of await rows.all()){
+  const bounds=await row.evaluate(el=>{const year=el.querySelector('.history-year').getBoundingClientRect(),entry=el.querySelector('.history-entry').getBoundingClientRect();return {yearRight:year.right,textLeft:entry.left};});
+  expect(bounds.textLeft,`el año ${await row.locator('.history-year').textContent()} no debe invadir el texto`).toBeGreaterThanOrEqual(bounds.yearRight);
+ }
+ await page.goto('/proyectos/ml-tabla/');
+ const print=page.locator('[data-imprimir-pagina]');
+ await expect(print).toBeVisible();
+ await expect(print).toHaveText('Imprimir / Guardar en PDF');
+ await expect(print).toHaveCSS('min-height','44px');
+ await page.evaluate(()=>window.print=()=>window.__printCalled=true);
+ await print.click();
+ await expect.poll(()=>page.evaluate(()=>window.__printCalled===true)).toBeTruthy();
+ await page.emulateMedia({media:'print'});
+ await expect(page.locator('.ml-page-actions')).toBeHidden();
+ await expect(page.locator('header.page-intro h1')).toBeVisible();
+ await expect(page.locator('.ml-hero')).toBeVisible();
+ await expect(page.locator('.ml-chart img').first()).toBeVisible();
+ await page.goto('/pro/');
+ await page.emulateMedia({media:'print'});
+ await expect(page.locator('main h1')).toBeVisible();
+ await expect(page.locator('main .pro-workbench')).toBeVisible();
+ const dimensions=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
+ expect(dimensions.document,`desbordamiento horizontal en ${dimensions.viewport}px`).toBeLessThanOrEqual(dimensions.viewport);
+});
 // El WebKit de Windows no recorre enlaces con Tab en esta configuración; CI sí prueba la secuencia real.
 const avanzarFoco=(page,destino)=>process.env.LDP_ENGINE==='webkit'&&process.platform==='win32'?destino.focus():page.keyboard.press('Tab');
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());});
@@ -406,6 +435,37 @@ test('DataLab, Pro, Juegos y Studio muestran piezas visuales propias',async({pag
    await expect(image).toHaveJSProperty('complete',true);
    expect(await image.evaluate(node=>node.naturalWidth)).toBeGreaterThan(100);
   }
+ }
+});
+
+test('gráficas del análisis, simulación y ML cargan con pies explicativos',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ for(const route of [
+  '/proyectos/real-zaragoza/grupo-2.html',
+  '/proyectos/real-zaragoza/simulacion.html',
+  '/proyectos/ml-tabla/',
+  '/proyectos/futbol-femenino/'
+ ]) {
+  await page.goto(route);
+  const figures=page.locator('main figure').filter({has:page.locator('img')});
+  expect(await figures.count(),route).toBeGreaterThan(0);
+  for(const figure of await figures.all()) {
+   const image=figure.locator('img').first();
+   await image.scrollIntoViewIfNeeded();
+   await expect(image,route).toHaveAttribute('alt',/.{12,}/);
+   const source=await image.evaluate(node=>`${node.getAttribute('src')} [${node.currentSrc}]`);
+   await expect.poll(()=>image.evaluate(node=>node.complete&&node.naturalWidth>100),{timeout:15000,message:`imagen visible y cargada: ${route} (${source})`}).toBeTruthy();
+   await expect(figure.locator('figcaption'),route).toBeVisible();
+   await expect(figure.locator('figcaption'),route).toHaveText(/.{12,}/);
+  }
+ }
+ await page.goto('/proyectos/real-zaragoza/evolucion.html');
+ for(const id of ['g-puntos','g-goles','g-tramos','g-tiros']) {
+  const chart=page.locator(`#${id}`);
+  await expect(chart).toBeVisible();
+  const descriptionId=await chart.getAttribute('aria-describedby');
+  expect(descriptionId,`descripción enlazada para ${id}`).toBeTruthy();
+  await expect(page.locator(`#${descriptionId}`)).toHaveText(/.{20,}/);
  }
 });
 
