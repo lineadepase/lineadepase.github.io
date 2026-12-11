@@ -400,8 +400,8 @@ def apply_back_to_top(destination):
             result = re.sub(r'</body\s*>', floating + '</body>', result, count=1, flags=re.I)
         # Regenerated pages can carry the fallback twice; keep a single copy.
         result = re.sub('(?:' + re.escape(fallback) + r'\s*){2,}', fallback, result)
-        css = '<link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261207top1">'
-        js = '<script src="/assets/linea2-scrolltop.js?v=20261207top1" defer></script>'
+        css = '<link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261211pie1">'
+        js = '<script src="/assets/linea2-scrolltop.js?v=20261211pie1" defer></script>'
         if 'linea2-scrolltop.css' not in result:
             result = re.sub(r'</head\s*>', css + '</head>', result, count=1, flags=re.I)
         if 'linea2-scrolltop.js' not in result:
