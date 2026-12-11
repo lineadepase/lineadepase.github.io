@@ -36,4 +36,3 @@
 .p81-method :focus-visible{outline:3px solid #805800;outline-offset:3px}
 @media(max-width:700px){.p81-cards{grid-template-columns:1fr}.p81-match{grid-template-columns:1fr;gap:.6rem;text-align:center}.p81-match>div,.p81-match>div:last-child{justify-items:center;text-align:center}.p81-score{order:2}.p81-match>div:last-child{order:3}.p81-table-wrap{overscroll-behavior-inline:contain}}
 @media print{.p81-method .ldp-share,.p81-synthetic a[href^="/proyectos/ml-tabla/"]{display:none!important}.p81-section{break-inside:avoid}.p81-cards article,.p81-callout,.p81-match{break-inside:avoid}}
-
