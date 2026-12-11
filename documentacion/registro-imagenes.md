@@ -31,6 +31,12 @@ Las adaptaciones que incluyen estas fotografías deben mantener su atribución y
 
 La candidata incorpora un esquema original de Monte Carlo en lugar de la portada genérica generada por IA. Las ilustraciones editoriales no se presentan como fotografías de partidos. Las marcas de clubes quedan documentadas como marcas, sin afirmar que sean recursos libres ni que exista una autorización escrita.
 
+## Barrido automático de la candidata · 11/12/2026
+
+El inventario `herramientas/auditar_recursos_visuales.py` recorre las páginas HTML y las referencias locales en HTML y CSS, comprueba los archivos y señala textos alternativos, pies de figura y recursos aún sin clasificar. En la candidata revisada encontró 299 recursos únicos y 588 referencias: no detectó archivos ausentes, imágenes sin texto alternativo, figuras sin pie ni recursos sin clasificar. La clasificación sirve para orientar la revisión editorial; no certifica por sí sola la autoría, la licencia ni el permiso de publicación de ningún archivo.
+
+Para repetir el control después de regenerar la candidata: `python herramientas/auditar_recursos_visuales.py --raiz RUTA_DE_LA_CANDIDATA --salida informe-recursos-visuales.json`.
+
 ## Pendientes de procedencia
 
 - La fuente registrada de cada escudo permite rastrear el archivo, pero el repositorio no contiene permisos escritos de sus titulares. Si se busca una autorización documental, debe solicitarse al titular; hasta entonces se mantienen solo como identificación editorial y se evita afirmar que están bajo licencia abierta.
