@@ -306,7 +306,7 @@ class CatalogueTests(unittest.TestCase):
         self.assertNotIn('Contexto y límites',html)
         self.assertNotIn('liga-f-perfiles',catalog.catalogue('datalab',resources))
         self.assertNotIn('espana-eurocopa-redes',catalog.catalogue('museo',resources))
-        self.assertIn('pendientes de investigación',catalog.catalogue('datalab',resources))
+        self.assertIn('sigue en desarrollo',catalog.catalogue('datalab',resources))
 
     def test_catalogo_rechaza_rutas_inexistentes_y_escapa_textos(self):
         import linea2_catalogo as catalog
