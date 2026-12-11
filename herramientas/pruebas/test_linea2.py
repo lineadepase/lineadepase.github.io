@@ -209,7 +209,7 @@ class CurrentEditorialTests(unittest.TestCase):
                 self.assertEqual((result['estado'],result['dias']),(state,age))
         from linea2_actualidad import team_context
         html=team_context(module.R)
-        expected=linea2_datos.freshness('2026-12-07',date(2026,12,9))['estado']
+        expected=linea2_datos.freshness('2026-12-07',date.today())['estado']
         self.assertIn(f'class="team-context-freshness freshness-{expected}"',html)
         self.assertIn('Último corte: 2026-12-07',html)
         self.assertIn('Los encuentros posteriores no están incluidos.',html)

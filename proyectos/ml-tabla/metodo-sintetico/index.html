@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Preferencias de cookies de Línea de Pase -->
+<link rel="stylesheet" href="/assets/consentimiento.css?v=20261205contrast1">
+<script src="/assets/consentimiento.js?v=20261029keyboard2" defer></script>
+<!-- Fin de preferencias de cookies -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lineadepase.com/proyectos/ml-tabla/metodo-sintetico/">
+<title>Cómo se construye una predicción · Los puntos engañan · Línea de Pase</title>
+<meta name="description" content="Guía didáctica de Elo, Brier y disponibilidad de jugadores. Los ejemplos son ficticios y no representan pronósticos ni datos reales del Real Zaragoza.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Línea de Pase">
+<meta property="og:url" content="https://lineadepase.com/proyectos/ml-tabla/metodo-sintetico/">
+<meta property="og:title" content="Cómo se construye una predicción · Línea de Pase">
+<meta property="og:description" content="Una explicación sencilla de Elo, evaluación de probabilidades y cómo tratar lesiones y sanciones sin adelantar información.">
+<meta property="og:image" content="https://lineadepase.com/proyectos/ml-tabla/metodo-sintetico/tarjeta-social.png">
+<meta property="og:image:alt" content="Los puntos engañan · guía metodológica con datos ficticios">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo se construye una predicción · Línea de Pase">
+<meta name="twitter:description" content="Elo, probabilidades y disponibilidad de jugadores; ejemplo exclusivamente ficticio.">
+<meta name="twitter:image" content="https://lineadepase.com/proyectos/ml-tabla/metodo-sintetico/tarjeta-social.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/marca/linea-de-pase-icon-32.png">
+<link rel="stylesheet" href="/assets/linea2.css">
+<link rel="stylesheet" href="/assets/linea2-areas.css">
+<link rel="stylesheet" href="/assets/linea2-identidad.css?v=20261209header5">
+<link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261207social4">
+<link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1">
+<link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261207top1">
+<link rel="stylesheet" href="/proyectos/ml-tabla/metodo-sintetico/metodo-sintetico.css?v=20261211p81">
+<script src="/assets/linea2-scrolltop.js?v=20261207top1" defer></script>
+</head>
+<body data-section="pro" data-area-root="/" data-site-root="/" data-release="2" id="top">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+  <span class="edition">Del campo al dato.</span>
+  <a href="/pasaporte/">Mi recorrido ↗</a>
+</header>
+<nav class="nav site-nav" aria-label="Navegación principal">
+  <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a>
+  <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+  <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/" aria-current="page">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  <a href="/sobre-mi/">Sobre mí</a>
+</nav>
+<header class="page-intro">
+  <div class="envoltorio">
+    <p class="prototype">Material didáctico · Investigación 1 · Solo datos sintéticos</p>
+    <div class="page-intro-title-line"><h1 class="area-page-title">Los puntos engañan</h1><p class="area-page-summary">Cómo se comparan los métodos y qué haría falta para tener en cuenta las bajas antes de un partido.</p></div>
+  </div>
+</header>
+<main id="contenido" class="envoltorio ml-study p81-method" tabindex="-1">
+  <div class="p81-synthetic" role="note"><strong>Esta guía usa solo datos ficticios.</strong> No contiene resultados, bajas, ratings ni pronósticos reales del Real Zaragoza o de otros clubes. Es material complementario: el <a href="/proyectos/ml-tabla/">análisis publicado</a> está en otra página y sus cifras no se derivan de estos ejemplos.</div>
+  <div class="ldp-share" data-ldp-share data-share-title="Cómo se construye una predicción · ejemplo sintético" data-share-url="https://lineadepase.com/proyectos/ml-tabla/metodo-sintetico/" role="group" aria-label="Compartir este contenido"><a class="ldp-share-link ldp-share-whatsapp" href="https://wa.me/?text=Los%20puntos%20enga%C3%B1an%20%C2%B7%20L%C3%ADnea%20de%20Pase%20https%3A%2F%2Flineadepase.com%2Fproyectos%2Fml-tabla%2Fmetodo-sintetico%2F" data-share-network="whatsapp" data-label="WhatsApp" aria-label="Compartir en WhatsApp" title="Compartir en WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.4 21l4.3-1.1A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.5.7.7-2.4-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1-.5.7-.7.8-.2.2-.4.1a6.4 6.4 0 0 1-1.7-1 6.8 6.8 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.4c0-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3a2.5 2.5 0 0 0-.8 1.8 4.3 4.3 0 0 0 .9 2.3 10 10 0 0 0 3.8 3.3c.5.2.9.4 1.2.5.5.1.9.1 1.2.1.4-.1 1.2-.5 1.4-1s.2-1 .2-1.1-.2-.2-.4-.3Z"/></svg></a><a class="ldp-share-link ldp-share-telegram" href="https://t.me/share/url?url=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fml-tabla%2Fmetodo-sintetico%2F&amp;text=Los%20puntos%20enga%C3%B1an%20%C2%B7%20L%C3%ADnea%20de%20Pase" data-share-network="telegram" data-label="Telegram" aria-label="Compartir en Telegram" title="Compartir en Telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.4 3.2 19 20.5c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.8c.4-.4-.1-.6-.6-.2L5.7 14 0.5 12.4c-1.1-.4-1.1-1.1.2-1.6L21 2.9c.9-.3 1.7.2 1.4.3Z"/></svg></a><a class="ldp-share-link ldp-share-x" href="https://x.com/intent/tweet?text=Los%20puntos%20enga%C3%B1an%20%C2%B7%20L%C3%ADnea%20de%20Pase&amp;url=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fml-tabla%2Fmetodo-sintetico%2F" data-share-network="x" data-label="X" aria-label="Compartir en X" title="Compartir en X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8.1 9.3 9.5 12.3h-7.4l-5.8-7.6-6.7 7.6H.4l8.6-9.9L0 1.2h7.6l5.2 7 6.1-7Zm-1.3 19.4h2L6.5 3.3H4.4l13.2 17.3Z"/></svg></a><a class="ldp-share-link ldp-share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fml-tabla%2Fmetodo-sintetico%2F" data-share-network="linkedin" data-label="LinkedIn" aria-label="Compartir en LinkedIn" title="Compartir en LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.5v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.7 0 4.4 2.4 4.4 5.5v6.3ZM5.2 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7 20.5H3.4V9H7v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.8v20.4c0 1 .8 1.8 1.8 1.8h20.4c1 0 1.8-.8 1.8-1.8V1.8c0-1-.8-1.8-1.8-1.8Z"/></svg></a><a class="ldp-share-link ldp-share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fml-tabla%2Fmetodo-sintetico%2F" data-share-network="facebook" data-label="Facebook" aria-label="Compartir en Facebook" title="Compartir en Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12H17l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg></a><a class="ldp-share-link ldp-share-instagram" href="https://www.instagram.com/" data-share-network="instagram" data-label="Instagram" aria-label="Compartir en Instagram" title="Compartir en Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7Z"/><path fill-rule="evenodd" d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/><circle cx="17.5" cy="6.7" r="1.25"/></svg></a><button class="ldp-share-link ldp-share-native" type="button" data-share-native data-label="Compartir desde el dispositivo" aria-label="Compartir desde el dispositivo" title="Compartir desde el dispositivo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 16a3 3 0 0 0-2.6 1.5l-6.8-4a3 3 0 0 0 0-3l6.8-4A3 3 0 1 0 14.5 5l-6.8 4a3 3 0 1 0 0 6l6.8 4A3 3 0 1 0 18 16Z"/></svg></button><button class="ldp-share-link ldp-share-copy" type="button" data-share-copy data-label="Copiar enlace" aria-label="Copiar enlace" title="Copiar enlace" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11V1Zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H9V7h10v14Z"/></svg></button><span class="ldp-share-status" data-share-status role="status" aria-live="polite"></span></div>
+
+  <section class="p81-section" aria-labelledby="p81-pregunta">
+    <p class="eyebrow">01 / LA PREGUNTA</p><h2 id="p81-pregunta">¿Los puntos resumen toda la fuerza de un equipo?</h2>
+    <p>La clasificación cuenta los puntos obtenidos. Un modelo puede añadir contexto —por ejemplo, a quién se enfrentó cada equipo y dónde jugó—, pero su valor solo se conoce cuando pronostica partidos que aún no han ocurrido y se compara con una referencia sencilla.</p>
+    <p>El título «Los puntos engañan» plantea una pregunta; no anticipa que los puntos sean inútiles ni que un modelo vaya a superarlos.</p>
+  </section>
+
+  <section class="p81-section" aria-labelledby="p81-elo">
+    <p class="eyebrow">02 / UNA MEDIDA QUE CAMBIA CON LOS PARTIDOS</p><h2 id="p81-elo">Qué significa Elo</h2>
+    <p><strong>Elo</strong> es una puntuación que se actualiza después de cada partido. Antes del encuentro calcula qué resultado cabría esperar según las puntuaciones de ambos equipos y la localía. Después compara la expectativa con el resultado: una sorpresa mueve más la puntuación que un resultado esperado.</p>
+    <div class="p81-callout"><strong>Qué representa:</strong> una forma compacta de resumir resultados anteriores y fuerza relativa dentro del modelo. <strong>Qué no representa:</strong> una medida directa de calidad real ni una probabilidad por sí sola. Para convertir la diferencia entre dos ratings en probabilidades hace falta una regla adicional, que también debe evaluarse.</div>
+  </section>
+
+  <section class="p81-section" aria-labelledby="p81-evaluacion">
+    <p class="eyebrow">03 / CÓMO SE MIDE UN PRONÓSTICO</p><h2 id="p81-evaluacion">Aciertar no basta: las probabilidades también cuentan</h2>
+    <div class="p81-cards">
+      <article><h3>Pérdida logarítmica</h3><p>Penaliza mucho cuando el resultado real había recibido una probabilidad muy pequeña. Castiga especialmente la seguridad mal puesta.</p></article>
+      <article><h3>Puntuación de Brier</h3><p>Compara las probabilidades anunciadas con lo que ocurrió y suma el error cuadrático. Aquí se usa la suma de las categorías; en otra convención se puede dividir por el número de resultados.</p></article>
+      <article><h3>Calibración</h3><p>Comprueba si, entre los casos anunciados al 60 %, ocurre aproximadamente el resultado en seis de cada diez. Se revisa por grupos y con incertidumbre.</p></article>
+    </div>
+    <p>La evaluación debe respetar el calendario: para cada partido se usan solo datos conocidos antes de su inicio. La selección y el ajuste se hacen con el pasado; la evaluación queda para partidos posteriores. Comparar métodos sobre los mismos encuentros permite una comparación más justa.</p>
+  </section>
+
+  <section class="p81-section" aria-labelledby="p81-ejemplo">
+    <p class="eyebrow">04 / EJEMPLO DE CÁLCULO</p><h2 id="p81-ejemplo">Un partido completamente inventado</h2>
+    <p class="p81-synthetic-label">Equipo_Ficticio_01 · Equipo_Ficticio_02 · marcador y probabilidades ficticios</p>
+    <div class="p81-match"><div><span>LOCAL FICTICIO</span><strong>Equipo_Ficticio_01</strong></div><div class="p81-score"><span>MARCADOR FICTICIO</span><strong>0 — 0</strong></div><div><span>VISITANTE FICTICIO</span><strong>Equipo_Ficticio_02</strong></div></div>
+    <p>Supongamos que, antes de jugar, el modelo asigna 50 % a la victoria local, 25 % al empate y 25 % a la victoria visitante. En el resultado inventado hay empate.</p>
+    <ul class="p81-results"><li><strong>Pérdida logarítmica: 1,3863.</strong> Se calcula −ln(0,25), porque la probabilidad asignada al empate era 0,25.</li><li><strong>Brier multiclase: 0,875.</strong> Se comparan (0,50; 0,25; 0,25) con (0; 1; 0) y se suman los cuadrados de sus diferencias.</li></ul>
+    <p class="p81-callout">Los números solo sirven para mostrar las cuentas. No proceden de partidos, de una plantilla real ni de un modelo ajustado; no permiten decir si una predicción funciona.</p>
+  </section>
+
+  <section class="p81-section" aria-labelledby="p81-bajas">
+    <p class="eyebrow">05 / LESIONES, SANCIONES Y ALINEACIONES</p><h2 id="p81-bajas">Cómo se podrían incorporar las bajas sin adelantar información</h2>
+    <p>La versión Elo que aparece en el análisis actual no incorpora lesiones, sanciones ni calidad individual. Para estudiarlas habría que crear un registro nuevo y comprobar, partido a partido, qué se sabía y cuándo se sabía. Los CSV de resultados usados hasta ahora no bastan para reconstruir esa información.</p>
+    <div class="p81-cards">
+      <article><h3>1. Separar causas y confirmar el estado</h3><p>Una suspensión se confirma con la resolución disciplinaria vigente y la competición afectada. Una baja médica solo se registra como indisponibilidad cuando la comunica una fuente oficial del club; no se infiere un diagnóstico desde rumores o desde la ausencia en una alineación.</p></article>
+      <article><h3>2. Guardar la hora de corte</h3><p>Cada registro necesita fecha y hora de publicación, enlace, categoría del estado y momento del pronóstico. Una versión «día anterior» y otra «alineación confirmada» son pronósticos distintos; no se mezclan en la misma evaluación.</p></article>
+      <article><h3>3. Estimar quién le sustituye</h3><p>No se resta lo mismo por cualquier jugador. La posible contribución se compara con la del recambio esperado, usando minutos, posición y estadísticas anteriores al corte. Como esas muestras son pequeñas, la estimación debe acercarse a una media prudente y mostrar su incertidumbre.</p></article>
+      <article><h3>4. Tratar la duda como duda</h3><p>Si un jugador es duda, se calculan escenarios «disponible» y «no disponible» con probabilidades justificadas por fuentes previas. Se promedian los escenarios; no se presenta una baja probable como segura.</p></article>
+    </div>
+    <div class="p81-table-wrap" role="region" tabindex="0" aria-label="Campos propuestos para registrar disponibilidad de jugadores; desplazamiento horizontal disponible"><table><caption>Registro mínimo propuesto · no contiene casos reales</caption><thead><tr><th scope="col">Campo</th><th scope="col">Qué guarda</th><th scope="col">Ejemplo ficticio</th></tr></thead><tbody><tr><th scope="row">jugador_id</th><td>Identificador interno no ambiguo</td><td>Jugador_Ficticio_01</td></tr><tr><th scope="row">estado</th><td>Disponible, duda, baja confirmada o sancionado</td><td>duda</td></tr><tr><th scope="row">publicado_en</th><td>Fecha y hora en que la información estuvo disponible</td><td>solo se acepta un valor si queda documentado</td></tr><tr><th scope="row">fuente_url</th><td>Resolución federativa o comunicado oficial</td><td>enlace verificable, nunca inventado</td></tr><tr><th scope="row">impacto_relativo</th><td>Contribución estimada frente al recambio, con incertidumbre</td><td>no se asigna hasta validar datos de jugadores</td></tr></tbody></table></div>
+    <p>En una variante de goles esperados, la disponibilidad podría modificar por separado la capacidad ofensiva y defensiva previstas. En el Elo actual no se añadirá un descuento manual: primero se comparará Elo base con una versión ajustada, y se conservará el cambio solo si mejora los pronósticos fuera del periodo usado para estimar el efecto.</p>
+    <p>Una expulsión durante el partido es otro caso: solo puede cambiar una predicción en directo desde el minuto en que ocurre. La suspensión posterior se usa en los partidos siguientes cuando la resolución esté vigente. No se debe confundir una tarjeta roja con un gol ni con una baja médica.</p>
+    <p class="p81-callout"><strong>Fuentes y cuidado:</strong> la RFEF publica resoluciones disciplinarias; los clubes son la fuente preferente para confirmar disponibilidad por lesión. Una lesión es información de salud: no se publicarán diagnósticos ni conjeturas, y antes de almacenar o tratar ese detalle habría que revisar la base legal y la minimización de datos. La página solo propone un método; no contiene nombres ni casos reales.</p>
+  </section>
+
+  <section class="p81-section" aria-labelledby="p81-limites">
+    <p class="eyebrow">06 / ESTADO Y LÍMITES</p><h2 id="p81-limites">Qué hay hoy y qué falta para probar el efecto de las bajas</h2>
+    <ul class="p81-status"><li>El análisis público actual muestra Elo sin variables de alineación o disponibilidad.</li><li>Esta guía es una explicación con equipos y datos ficticios; no cambia los ratings publicados.</li><li>No hay aún un archivo histórico auditado con lesiones, suspensiones y sus horas de publicación para toda la muestra.</li><li>Sin esa serie histórica no se puede medir honestamente cuánto mejora una predicción al añadir las bajas.</li></ul>
+    <p>El primer análisis real debería empezar por las suspensiones oficiales, que tienen resoluciones verificables. Las lesiones solo entrarían si se logra una cobertura pública consistente y fechada; los huecos no se rellenarían suponiendo que todos estaban disponibles.</p>
+    <p><a class="p81-main-link" href="/proyectos/ml-tabla/">Volver al análisis de Elo y sus resultados reales →</a></p>
+  </section>
+
+  <section class="p81-section p81-sources" aria-labelledby="p81-fuentes">
+    <p class="eyebrow">LECTURAS Y FUENTES</p><h2 id="p81-fuentes">Referencias para continuar</h2>
+    <ul>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/23645832/" rel="noopener noreferrer">Hägglund et al. (2013)</a>, estudio prospectivo sobre lesiones, disponibilidad y rendimiento de equipos en fútbol profesional europeo. Sus resultados no se trasladan automáticamente a Primera Federación.</li>
+      <li><a href="https://rfef.es/es/federacion/normativas-y-circulares/sanciones" rel="noopener noreferrer">Resoluciones disciplinarias de la RFEF</a>, fuente para contrastar sanciones publicadas y su alcance.</li>
+      <li><a href="https://rfef.es/es/federacion/actas-arbitrales" rel="noopener noreferrer">Actas arbitrales de la RFEF</a>, fuente para revisar expulsiones y hechos consignados en los partidos.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/" rel="noopener noreferrer">Reglamento General de Protección de Datos, artículo 9</a>, que incluye los datos relativos a la salud entre las categorías especiales. Esta guía no es asesoramiento jurídico.</li>
+      <li>Bradley y Terry (1952), Davidson (1970), Maher (1982), Brier (1950) y Dixon y Coles (1997): referencias metodológicas enlazadas desde <a href="/proyectos/ml-tabla/">el análisis complementario</a>.</li>
+    </ul>
+    <p>La evidencia sobre lesiones procede de otros niveles y contextos competitivos. Sirve para justificar una pregunta de investigación, no para asignar un efecto numérico a un jugador o a un club de esta muestra.</p>
+  </section>
+  <nav class="visit-actions" aria-label="Seguir explorando"><a href="/proyectos/ml-tabla/">Análisis de Elo →</a><a href="/pro/">Volver a Pro →</a><a href="/aula/">Aprender conceptos de datos →</a></nav>
+</main>
+<footer><a href="/">Inicio</a> · <a href="/sobre-mi/">Sobre mí</a> · <a href="/privacidad/">Privacidad</a> · <a href="/condiciones-de-uso/">Condiciones de uso</a> · <a href="/aviso-legal/">Aviso legal</a><p>Ángel Marqueta Alonso · Línea de Pase · Fútbol, datos y preguntas con fuentes visibles.</p><p class="site-contact-email"><span>Correo de contacto:</span> <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a></p><!-- Preferencias de cookies --><div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a> · <a href="/condiciones-de-uso/">Condiciones de uso</a> · <a href="/aviso-legal/">Aviso legal</a> <button type="button" data-preferencias-cookies hidden>Preferencias de cookies</button></div><!-- Fin de preferencias de cookies --></footer>
+<script src="/assets/linea2-core.js" defer></script>
+<script src="/assets/linea2-compartir.js?v=20261207social4" defer></script>
+<script src="/assets/linea2-navigation.js?v=20261209chartdesc1" defer></script>
+<a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+</body>
+</html>
