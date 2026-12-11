@@ -480,12 +480,29 @@ def pagina_jornadas(d, sofa):
         encoding="utf-8")
 
 
+def descripcion_partido(p, d):
+    """Descripción para buscadores: resultado, fecha, campo y goleadores del Zaragoza."""
+    marcador = (f"{ZARAGOZA} {p.goles_favor}-{p.goles_contra} {p.rival}" if p.sede == "Casa"
+                else f"{p.rival} {p.goles_contra}-{p.goles_favor} {ZARAGOZA}")
+    sede = "en casa" if p.sede == "Casa" else "a domicilio"
+    texto = f"Jornada {p.jornada} de {LIGA}, {p.fecha.strftime('%d/%m/%Y')} {sede}: {marcador}."
+    propios = {}
+    for g in goles_ordenados(p, d["goles"]):
+        if g["sentido"] == "Favor" and not g["propia"]:
+            propios[g["jugador"]] = propios.get(g["jugador"], 0) + 1
+    if propios:
+        nombres = [f"{j} ({n})" if n > 1 else j for j, n in propios.items()]
+        lista = nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + " y " + nombres[-1]
+        texto += f" Goles del Zaragoza: {lista}."
+    return texto + " Estadísticas y alineación del partido."
+
+
 def pagina_partido(p, d, sofa):
     cuerpo = ficha(p, d, sofa, "jornadas")
     titulo = f"J{p.jornada}: {ZARAGOZA} {p.goles_favor}-{p.goles_contra} {p.rival}" if p.sede == "Casa" \
         else f"J{p.jornada}: {p.rival} {p.goles_contra}-{p.goles_favor} {ZARAGOZA}"
     (CARPETA_PAGINAS / f"jornada-{p.jornada}.html").write_text(
-        pagina(titulo, f"Ficha de la jornada {p.jornada} del Real Zaragoza 2026/27 ante {p.rival}.", cuerpo),
+        pagina(titulo, descripcion_partido(p, d), cuerpo),
         encoding="utf-8")
 
 
