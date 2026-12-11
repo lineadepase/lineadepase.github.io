@@ -836,7 +836,7 @@ def latest_updates_html(root):
             '</article>')
     return (
         '<section class="home-updates" aria-labelledby="home-updates-title">'
-        '<div class="home-updates-heading"><div><p class="eyebrow">EN LA CANCHA / ACTUALIDAD</p>'
+        '<div class="home-updates-heading"><div><p class="eyebrow">ACTUALIDAD</p>'
         '<h2 id="home-updates-title">Lo último</h2></div>'
         '<a href="/novedades/">Toda la actualidad →</a></div>'
         '<div class="home-updates-grid">' + ''.join(cards) + '</div></section>')

@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 R=Path(__file__).resolve().parents[1]
 D=R/'datalab-prototipo'
 sections={
-'datalab':('DataLab', 'Experimentos con datos de fútbol', 'Experimenta, comprende e investiga. Cambia una variable antes de sacar conclusiones.', []),
+'datalab':('DataLab', 'Experimentos con datos de fútbol', 'Experimentos con datos: cambia una variable y mira qué pasa con el resultado.', []),
 'museo':('Museo', 'La historia del Real Zaragoza, temporada a temporada', 'La historia del Real Zaragoza en sus equipos, títulos, estadios e imágenes de archivo con procedencia y licencia visibles.', []),
 'play':('Juegos', 'Retos de fútbol con su explicación', 'Resuelve triviales y retos de fútbol; al terminar verás la explicación y las fuentes.', []),
 'zaragoza':('Real Zaragoza', 'La temporada, jornada a jornada.', 'Resultados, evolución del equipo y análisis de cada jornada, con la fecha de corte y las fuentes de cada dato.', []),
