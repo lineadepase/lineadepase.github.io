@@ -12,7 +12,9 @@ El fútbol femenino crece, pero sigue siendo una de cada diez licencias. Si una 
 |---|---|
 | `datos/entrada/licencias_futbol_csd.csv` | CSD, Estadística de Deporte Federado. Edición 2025 (tablas 4, 4.1 y 4.2) y edición 2023 (tabla 8.4.2): licencias de fútbol por sexo y comunidad |
 | `datos/entrada/poblacion_mujeres_ine_2025.csv` | INE, tabla 67988: mujeres a 1 de enero de 2025 por comunidad, con el código de cada serie |
-| `datos/entrada/comunidades.geojson` | Límites de las comunidades autónomas; fuente: [spain-communities.geojson](https://github.com/codeforgermany/click_that_hood/blob/main/public/data/spain-communities.geojson), proyecto *click_that_hood* de Code for Germany. La licencia del código del repositorio no se toma como prueba automática de la licencia de los datos geográficos. |
+| `datos/entrada/comunidades.geojson` | Unidades administrativas del [IGN-CNIG](https://api-features.ign.es/collections/administrativeunit?f=html), colección `administrativeunit`; [licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geometrías simplificadas para la lámina; se excluyen componentes menores de 0,4 km² por legibilidad. Registro de fuente y parámetros en el propio GeoJSON. |
+
+La lámina y su pie atribuyen los límites al IGN-CNIG. Para actualizar la geometría, instala `analisis/futbol-femenino/requirements.txt` y ejecuta `python analisis/futbol-femenino/codigo/actualizar_geometria_ign.py`; el generador valida y guarda una copia simplificada con la atribución y la fecha de consulta.
 
 Las cifras del CSD las he copiado de los PDF. Por eso el script comprueba antes de nada que cada serie suma el total de España.
 

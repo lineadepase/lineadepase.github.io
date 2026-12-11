@@ -224,7 +224,7 @@ def dibujar_mapa(indicadores, elegidas, ruta):
     fig.text(0.04, 0.95, "Licencias femeninas de fútbol por cada 1.000 mujeres",
              fontsize=19, fontweight="bold", color="#1f3a5a")
     fig.text(0.04, 0.915, "Comunidades autónomas, 2025", fontsize=12, color="#6b7783")
-    fig.text(0.04, 0.03, "Fuente: CSD (Estadística de Deporte Federado 2025) e INE. "
+    fig.text(0.04, 0.03, "Datos: CSD e INE · Límites: IGN-CNIG (CC BY 4.0) · "
              "Elaboración propia: Ángel Marqueta Alonso.", fontsize=8.5, color="#6b7783")
 
     fig.savefig(ruta, dpi=150, facecolor="white")
