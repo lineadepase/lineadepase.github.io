@@ -742,6 +742,14 @@ class CandidateTests(unittest.TestCase):
             '<div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a></div></footer>')
         self.assertEqual(normalize_global_navigation(original),normalize_global_navigation(prepared))
 
+    def test_revision_historica_solo_excluye_las_paginas_editoriales_versionadas_del_aula(self):
+        from linea2_candidata import EDITORIAL_RELEASE_PAGES
+        self.assertEqual(EDITORIAL_RELEASE_PAGES, {
+            'aula/correcciones.html', 'aula/glosario.html', 'aula/index.html',
+            'aula/laboratorio.html', 'aula/practicas.html', 'aula/privacidad.html',
+            'aula/recorrido-completo.html', 'aula/recorrido.html',
+        })
+
     def test_datos_coinciden_con_su_origen_y_los_cortes_se_explican(self):
         import linea2_datos
         report=linea2_datos.audit(module.R)
