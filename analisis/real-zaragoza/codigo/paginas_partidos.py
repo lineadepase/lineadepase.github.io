@@ -653,7 +653,8 @@ def comparativa_temporada(p, sofa):
     for clave, nombre, lado, dec, pct in filas_metricas:
         if clave not in este:
             continue
-        valores = [v[clave][lado] for v in sofa.values() if clave in v]
+        # Solo liga: la Copa usa partido_id desde 101 y no entra en la media.
+        valores = [v[clave][lado] for k, v in sofa.items() if clave in v and int(k) < 101]
         media = sum(valores) / len(valores)
         valor = este[clave][lado]
         # Flecha según si está por encima o por debajo de la media (con un margen
@@ -779,7 +780,7 @@ def pagina_ultimo(d, sofa):
 def main():
     d = cargar()
     # Desde el 30/11/2026 las estadísticas por partido salen de FlashScore
-    # (flashscore.csv, J1-J14); sofascore.csv se conserva como archivo de la J1-J8.
+    # (flashscore.csv, liga y Copa); sofascore.csv se conserva como archivo de la J1-J8.
     estadisticas = d["flashscore"] if len(d["flashscore"]) else d["sofascore"]
     sofa = sofascore_por_partido(estadisticas) if len(estadisticas) else {}
     pagina_jornadas(d, sofa)

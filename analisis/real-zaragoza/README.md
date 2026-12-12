@@ -67,12 +67,27 @@ Las páginas y sus plantillas conservan el selector de tema, los gráficos ampli
 | `proximos.csv` | Próximos partidos |
 | `partidos_rivales.csv` | Resultados del próximo rival, para la previa |
 | `incidencias.csv` | Diferencias entre fuentes y qué dato me quedo |
-| `sofascore.csv` | Estadísticas de cada partido en Sofascore, xG incluido (una fila por métrica) |
+| `sofascore.csv` | Estadísticas de cada partido en Sofascore, xG incluido (una fila por métrica; J1-J8, ya no se amplía) |
+| `flashscore.csv` | Estadísticas de cada partido de liga del Zaragoza en FlashScore, xG incluido (una fila por métrica) |
+| `grupo2_partidos.csv` | Todos los partidos terminados del grupo 2, dos filas por partido, con estadísticas y xG de FlashScore |
 | `video/goles_video.csv` | Cada gol de liga apuntado viendo los resúmenes de YouTube: tipo de jugada, carril, último pase, zona de remate… |
 | `video/resumenes_youtube.csv` | Los vídeos que he usado para cada jornada |
 | `avanzadas_j4_provisional.csv` | xG y otras métricas de un solo partido, de una fuente poco fiable (no se usan) |
 
 Fuentes, por este orden: web oficial del club, FotMob, futboltotal y BeSoccer. Cuando dos fuentes no coinciden lo apunto en `incidencias.csv`. Si un dato no aparece en ninguna fuente fiable, se queda vacío: nunca lo relleno con un cero.
+
+### FlashScore en lugar de Sofascore (desde el 12/12/2026)
+
+La API de Sofascore responde 403 desde el 19/11/2026. Las estadísticas, el xG, los resultados del grupo y el calendario salen ahora de FlashScore con `codigo/flashscore.py` (páginas públicas de resultados y calendario y el servicio de datos que carga la ficha del partido). Se validó con la J14: las 20 filas del grupo y las 34 métricas del Zaragoza coinciden con la descarga de FutPythonTrader.
+
+```
+python analisis/real-zaragoza/codigo/flashscore.py jornada <n> [--escribir]   # grupo 2 → grupo2_partidos.csv
+python analisis/real-zaragoza/codigo/flashscore.py validar <n>                # compara una jornada ya apuntada
+python analisis/real-zaragoza/codigo/flashscore.py zaragoza <id> <partido_id> [--escribir]  # → flashscore.csv
+python analisis/real-zaragoza/codigo/flashscore.py calendario                 # próximos partidos (liga y Copa), id y hora UTC
+```
+
+Los nombres de equipo se toman de las filas ya registradas en `grupo2_partidos.csv`. `entradas_ultimo_tercio` y `recuperaciones` no las publica FlashScore y se quedan vacías. En `datos/sofascore.json` (el nombre se conserva) los eventos nuevos llevan el identificador de FlashScore. La hora se contrasta con la web del club o FotMob, y la TV con dos fuentes, como siempre.
 
 ## Tablas para Excel y diccionario de datos
 
