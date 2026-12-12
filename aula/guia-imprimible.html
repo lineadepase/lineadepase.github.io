@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Guía breve e imprimible para entender qué es el machine learning en el fútbol, cómo se usa y qué límites tiene.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="keywords" content="machine learning, fútbol, guía, análisis de datos, scouting">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Guía rápida imprimible · Machine learning y fútbol · Línea de Pase</title>
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="guia-imprimible.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://lineadepase.com/aula/guia-imprimible.html">
+  <meta property="og:title" content="Guía rápida: machine learning y fútbol">
+  <meta property="og:description" content="Qué aprende un modelo, cómo se evalúa y qué puede aportar a un club.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lineadepase.com/aula/guia-imprimible.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+<meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"></head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header>
+  <nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a><details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details><details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details></nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>Guía educativa en revisión. Si encuentras un error o una explicación poco clara, escríbenos a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p></aside>
+  <main id="contenido" class="quick-guide">
+    <section class="quick-cover" aria-labelledby="titulo-guia">
+      <p class="eyebrow">AULA DE LÍNEA DE PASE · GUÍA DE CONSULTA</p>
+      <h1 id="titulo-guia">Machine learning en el fútbol</h1>
+      <p class="quick-deck">Qué aprende una máquina, cómo se usa y qué puede aportar a los clubes, explicado sin conocimientos de big data.</p>
+      <div class="quick-statement"><strong>La idea central</strong><p>Un modelo aprende relaciones a partir de ejemplos para estimar casos nuevos. Ayuda a ordenar preguntas y encontrar señales; no entiende el partido ni sustituye a las personas que lo analizan.</p></div>
+      <p class="quick-byline">Línea de Pase · Titular editorial: Ángel Marqueta Alonso · Versión 10.24.0</p>
+      <div class="quick-actions"><a class="button" href="guia-imprimible.pdf" download="Guia-rapida-machine-learning-futbol-Linea-de-Pase.pdf">Descargar PDF directamente</a><button class="button secondary" type="button" data-print-page hidden>Imprimir o guardar como PDF</button><a class="button secondary" href="index.html">Abrir la guía completa</a></div>
+    </section>
+
+    <section class="quick-section" aria-labelledby="como-funciona">
+      <p class="eyebrow">01 · DEL PARTIDO A UNA ESTIMACIÓN</p>
+      <h2 id="como-funciona">Cómo trabaja un modelo</h2>
+      <p>El proceso empieza con una pregunta concreta. Por ejemplo: «¿Qué perfiles completan más pases progresivos en un rol parecido?». El modelo no busca una respuesta universal: trabaja con los datos que le damos y con el objetivo que elegimos.</p>
+      <ol class="quick-steps">
+        <li><strong>Definir la pregunta</strong><span>Precisar qué queremos estimar y en qué momento usaríamos esa información.</span></li>
+        <li><strong>Preparar ejemplos</strong><span>Reunir casos comparables, elegir señales registradas y revisar errores o ausencias.</span></li>
+        <li><strong>Ajustar el modelo</strong><span>El método encuentra relaciones entre las señales de entrada y el resultado conocido.</span></li>
+        <li><strong>Hacer un examen</strong><span>Se prueba con partidos que no participaron en el ajuste y se compara con una referencia sencilla.</span></li>
+        <li><strong>Interpretar con contexto</strong><span>Analistas y técnicos revisan vídeo, rol, rival y límites antes de decidir qué hacer.</span></li>
+      </ol>
+      <p class="quick-callout"><strong>Entrenar no es «enseñarle fútbol».</strong> Es ajustar una regla matemática con ejemplos. La calidad depende de la pregunta, los datos, el examen y la interpretación.</p>
+    </section>
+
+    <section class="quick-section" aria-labelledby="quien-lo-usa">
+      <p class="eyebrow">02 · PERSONAS Y TAREAS</p>
+      <h2 id="quien-lo-usa">Quién lo utiliza y para qué</h2>
+      <div class="quick-cards">
+        <article><h3>Scouting</h3><p>Ordenar una lista de perfiles que encajan con una función o detectar jugadores que merecen una revisión más detallada.</p><p><strong>El scout comprueba:</strong> minutos, competición, vídeo, coste, rol y adaptación al equipo.</p></article>
+        <article><h3>Análisis táctico</h3><p>Localizar secuencias parecidas, estudiar cómo progresa una jugada o explorar alternativas ante una situación repetida.</p><p><strong>El analista comprueba:</strong> rival, fase de juego, espacio disponible y si la alternativa se puede ejecutar.</p></article>
+        <article><h3>Vídeo y rendimiento</h3><p>Proponer etiquetas, encontrar acciones o resumir grandes colecciones de vídeo para reducir trabajo repetitivo.</p><p><strong>El equipo revisa:</strong> errores de detección, identidad, contexto y derechos del material.</p></article>
+      </div>
+      <p>En un club pueden participar analistas de datos, analistas de vídeo, scouts, entrenadores y especialistas de rendimiento. El modelo aporta una señal; la responsabilidad de interpretarla y utilizarla sigue siendo humana.</p>
+      <figure class="quick-qr"><img src="qr-guia.svg" width="148" height="148" alt="Código QR para abrir el Aula de machine learning de Línea de Pase"><figcaption>Escanea el código para abrir la guía interactiva y su laboratorio.</figcaption></figure>
+    </section>
+
+    <section class="quick-section" aria-labelledby="leer-resultados">
+      <p class="eyebrow">03 · ANTES DE CREER UNA CIFRA</p>
+      <h2 id="leer-resultados">Cómo leer el resultado</h2>
+      <dl class="quick-definitions">
+        <div><dt>Comparación</dt><dd>¿Supera una referencia sencilla en datos reservados? Si no la supera, su complejidad no demuestra una aportación.</dd></div>
+        <div><dt>Error</dt><dd>Un MAE de 4 pases por 90 representa una distancia media de cuatro pases por 90 en esa muestra; no es un 4 %.</dd></div>
+        <div><dt>Probabilidad</dt><dd>Un 70 % expresa una posibilidad estimada en muchos casos comparables. No garantiza siete aciertos en los diez siguientes.</dd></div>
+        <div><dt>Asociación</dt><dd>Que dos señales cambien juntas no demuestra que una cause la otra. Una predicción tampoco explica por sí sola el motivo.</dd></div>
+      </dl>
+      <p class="quick-callout quick-warning"><strong>Límite de esta demostración:</strong> los perfiles y resultados del Aula son sintéticos, es decir, inventados para enseñar el método. No describen a futbolistas, partidos ni clubes reales; tampoco prueban que el modelo mejore decisiones deportivas.</p>
+    </section>
+
+    <section class="quick-section quick-sources" aria-labelledby="fuentes-guia">
+      <p class="eyebrow">PARA SEGUIR APRENDIENDO</p>
+      <h2 id="fuentes-guia">Fuentes y siguiente paso</h2>
+      <ul>
+        <li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression" rel="noreferrer">Google for Developers: regresión lineal</a> · Cómo se ajusta un modelo para estimar una cantidad.</li>
+        <li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets" rel="noreferrer">Google for Developers: separar entrenamiento, validación y prueba</a> · Por qué necesitamos casos que el modelo no haya visto.</li>
+        <li><a href="https://deepmind.google/blog/tacticai-ai-assistant-for-football-tactics/" rel="noreferrer">Google DeepMind: TacticAI</a> · Ejemplo publicado de apoyo al análisis de saques de esquina con expertos del Liverpool.</li>
+        <li><a href="https://www.nature.com/articles/s41467-024-45965-x" rel="noreferrer">Wang y colaboradores, Nature Communications (2024)</a> · Artículo científico sobre TacticAI.</li>
+      </ul>
+      <p>Explora el <a href="laboratorio.html">laboratorio sintético</a>, consulta el <a href="glosario.html">glosario</a> o vuelve a la <a href="index.html">guía completa</a>. Las fuentes de datos de terceros requieren permisos de uso; el Aula no incorpora datos de StatsBomb.</p>
+      <p class="quick-contact">Línea de Pase · contacto: <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a> · Versión 10.24.0 · Recurso educativo en beta.</p>
+    </section>
+  </main>
+  <footer class="quick-footer"><a href="correcciones.html">Cambios y correcciones</a> · <a href="privacidad.html">Privacidad del Aula</a> · <a href="#top">Volver arriba</a></footer>
+  <script src="guia-imprimible.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

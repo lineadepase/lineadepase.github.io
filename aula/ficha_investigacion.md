@@ -1,45 +1,92 @@
-# Ficha de investigación de Línea de Pase
+# Hoja de planificación para una investigación con datos de fútbol
 
-PLANTILLA SIN RESULTADOS. No es una investigación ejecutada ni una preinscripción externa.
+**Estado:** plantilla vacía. No describe un estudio realizado, no es una preinscripción pública ni sustituye una revisión ética, legal o científica.
 
-## Pregunta y utilidad
+Rellena esta hoja antes de examinar los datos reservados. Si una pregunta todavía no puede responderse, anótala como pendiente y no presentes resultados como evidencia.
 
-- Pregunta futbolística concreta:
+## 1. Pregunta y decisión
+
+- Pregunta concreta que se quiere responder:
 - Población, competición, categoría y periodo:
-- Uso previsto y responsable de interpretar el resultado:
-- Decisión que este estudio NO permite tomar:
+- Unidad de análisis (jugador, partido, acción u otra):
+- Persona o equipo que usaría el resultado:
+- Tarea que podría facilitar:
+- Decisiones que el modelo no debe tomar:
+- Proceso actual con el que se comparará:
 
-## Datos y derechos
+## 2. Datos, permiso y privacidad
 
 - Fuente, versión y fecha de extracción:
-- Permiso o licencia para analizar, publicar derivados y redistribuir, según corresponda:
-- Qué material podrá aparecer en la web y qué permanecerá privado:
-- Definiciones de variables, ausencias, errores y criterios de inclusión/exclusión:
-- Cobertura por posición, competición y minutos; riesgos de identificación:
+- Titular de los datos y contacto responsable:
+- Permiso escrito para análisis, publicación de resultados derivados y uso de ejemplos:
+- Restricciones de almacenamiento, acceso, conservación y redistribución:
+- Definición de cada variable, unidad y momento en que se registra:
+- Faltantes, errores conocidos, criterios de inclusión y exclusión:
+- Cobertura por equipo, jugador, posición, competición y minutos:
+- Riesgos de identificación y medidas para reducirlos:
 
-## Plan antes de ver la prueba
+**Puerta de salida:** si el permiso no cubre el uso previsto, no importes, analices ni publiques esos datos.
 
-- Variable objetivo y momento de la predicción:
-- Entradas disponibles realmente en ese momento:
-- Ventanas temporales de entrenamiento, validación y prueba:
-- Separación de equipos/jugadores cuando la pregunta la requiera:
-- Referencia sencilla y justificación:
-- Modelos candidatos e hiperparámetros que se decidirán en validación:
-- Métricas, incertidumbre y mínimos de muestra; análisis por subgrupos:
-- Criterios de éxito y condiciones de retirada:
-- Fecha, versión del código, huella de datos y plan congelado:
-- Revisor y forma de comprobar identidad e independencia fuera de la aplicación:
+## 3. Predicción y disponibilidad de la información
 
-## Resultados, una vez ejecutado
+- Resultado objetivo y unidad:
+- Momento exacto en que se emitiría la estimación:
+- Entradas que estarían disponibles en ese momento:
+- Variables que se excluyen por conocerse después del evento:
+- Horizonte temporal de la predicción:
+- Riesgo de que una variable revele directa o indirectamente el resultado:
 
-- Tamaños de muestra y exclusiones reales:
-- Resultado del modelo y de la referencia en la misma prueba:
-- Errores, incertidumbre, subgrupos y resultados negativos:
-- Cambios respecto al plan y su justificación:
-- Contraste con vídeo o revisión profesional cuando proceda:
-- Qué demuestra, qué no demuestra y posibles explicaciones alternativas:
-- Material reproducible que se puede compartir con autorización:
+## 4. Diseño de evaluación antes de entrenar
 
-## Antes de publicar
+- Periodos para entrenamiento, validación y prueba final:
+- Regla para mantener juntos registros del mismo jugador, partido o equipo:
+- Número de casos previsto por cada periodo y grupo:
+- Referencia sencilla y por qué representa una comparación útil:
+- Métodos que se compararán y regla para seleccionarlos en validación:
+- Fecha en que quedará fijado el plan antes de abrir la prueba:
 
-Revisión editorial y técnica, autorización del material, enlaces a fuentes, fecha de corte y contacto para correcciones. Declarar financiación, relaciones y conflictos si existen. No convertir asociaciones en causas ni una evaluación retrospectiva en una predicción futura demostrada.
+## 5. Métricas, incertidumbre y grupos
+
+- Métrica principal y motivo de elección:
+- Métricas complementarias:
+- Forma de comunicar incertidumbre y tamaño de muestra:
+- Grupos que se revisarán y motivo:
+- Muestra mínima para interpretar cada grupo:
+- Errores más costosos y consecuencias de equivocarse:
+- Criterio previo para concluir que el modelo no aporta suficiente valor:
+
+## 6. Uso por personas y seguimiento
+
+- Quién revisará cada resultado:
+- Información adicional (vídeo, contexto, observaciones) que podrá consultar:
+- Cómo podrá discrepar, ignorar o anular la recomendación:
+- Tarea práctica para comparar con el proceso actual:
+- Medidas de utilidad: tiempo, errores, consistencia u otras:
+- Cuándo se revisará el rendimiento y qué cambios obligan a detenerlo:
+
+## 7. Resultados, una vez ejecutado
+
+- Número de registros recibido, excluido y evaluado, con motivos:
+- Resultado del modelo y de la referencia en los mismos casos:
+- Errores, incertidumbre y resultados por los grupos definidos:
+- Diferencias respecto al plan y explicación:
+- Hallazgos negativos, limitaciones y explicaciones alternativas:
+- Revisión técnica independiente y posibles conflictos de interés:
+- Material que se puede compartir de acuerdo con los permisos:
+
+## 8. Revisión antes de comunicar
+
+- [ ] El permiso cubre cada dato, imagen, tabla o ejemplo publicado.
+- [ ] La evaluación se hizo en casos que no se usaron para elegir el modelo.
+- [ ] Las cifras incluyen unidad, periodo, muestra y referencia.
+- [ ] No se presenta una asociación como causa ni una prueba retrospectiva como predicción futura.
+- [ ] Se explican fallos, incertidumbre y grupos con poca cobertura.
+- [ ] La conclusión distingue una mejora de métrica de una utilidad comprobada en el trabajo.
+- [ ] Se explica quién interpreta el resultado y qué decisiones siguen siendo humanas.
+
+**Responsable del análisis:**
+**Fecha y versión del plan:**
+**Revisor/a:**
+**Fecha de revisión:**
+
+> StatsBomb no ha autorizado el uso de sus datos para este proyecto. No se deben incluir datos de ese proveedor hasta contar con autorización escrita aplicable al uso previsto.

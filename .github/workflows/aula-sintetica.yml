@@ -10,9 +10,22 @@ on:
       - "aula/app.js"
       - "aula/*.css"
       - "aula/*.html"
+      - "aula/*.js"
       - "aula/*.md"
       - "aula/site-config.js"
       - "aula/MANIFIESTO.json"
+      - "aula/modelo-paso-a-paso.pdf"
+      - "aula/ficha-ejemplo-modelo.pdf"
+      - "aula/guia-docente.pdf"
+      - "aula/actividad-pregunta.pdf"
+      - "aula/conclusiones.pdf"
+      - "aula/investigacion-real/**"
+      - "aula/estudio-pases.html"
+      - "aula/estudio-pases.css"
+      - "aula/estudio-pases.pdf"
+      - "aula/validacion-dfl.pdf"
+      - "aula/share-card-dfl.png"
+      - "aula/validacion-competicion.pdf"
       - "aula/pruebas/**"
       - "assets/linea2.css"
       - "assets/linea2-compartir.css"
@@ -26,9 +39,22 @@ on:
       - "aula/app.js"
       - "aula/*.css"
       - "aula/*.html"
+      - "aula/*.js"
       - "aula/*.md"
       - "aula/site-config.js"
       - "aula/MANIFIESTO.json"
+      - "aula/modelo-paso-a-paso.pdf"
+      - "aula/ficha-ejemplo-modelo.pdf"
+      - "aula/guia-docente.pdf"
+      - "aula/actividad-pregunta.pdf"
+      - "aula/conclusiones.pdf"
+      - "aula/investigacion-real/**"
+      - "aula/estudio-pases.html"
+      - "aula/estudio-pases.css"
+      - "aula/estudio-pases.pdf"
+      - "aula/validacion-dfl.pdf"
+      - "aula/share-card-dfl.png"
+      - "aula/validacion-competicion.pdf"
       - "aula/pruebas/**"
       - "assets/linea2.css"
       - "assets/linea2-compartir.css"
@@ -63,6 +89,59 @@ jobs:
       - name: Instalar Chromium, Firefox, WebKit y dependencias del sistema
         working-directory: aula/pruebas/navegador
         run: npx playwright install --with-deps chromium firefox webkit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar herramientas para documentos y tarjeta social
+        run: python -m pip install pypdf pillow Markdown==3.11.4
+      - name: Regenerar las guías Markdown como PDF etiquetados
+        run: node aula/pruebas/navegador/generar-documentos-markdown-pdf.cjs
+      - name: Instalar dependencias del análisis reproducible
+        run: python -m pip install -r aula/investigacion-real/requirements.txt
+      - name: Probar las funciones del análisis con datos controlados
+        run: python -m unittest discover -s aula/investigacion-real -p "test_*.py"
+      - name: Revisar el PDF público ya versionado
+        run: python aula/pruebas/navegador/actualizar-metadatos-modelo-pdf.py --verificar aula/modelo-paso-a-paso.pdf
+      - name: Regenerar y validar la guía PDF desde el HTML
+        run: node aula/pruebas/navegador/generar-modelo-pdf.cjs
+      - name: Verificar la ficha de taller versionada
+        run: python aula/pruebas/navegador/actualizar-metadatos-ficha-ejemplo.py --verificar aula/ficha-ejemplo-modelo.pdf
+      - name: Regenerar y validar la ficha de taller desde el HTML
+        run: node aula/pruebas/navegador/generar-ficha-ejemplo-pdf.cjs
+      - name: Verificar la guía docente versionada
+        run: python aula/pruebas/navegador/actualizar-metadatos-guia-docente.py --verificar aula/guia-docente.pdf
+      - name: Regenerar y validar la guía docente desde el HTML
+        run: node aula/pruebas/navegador/generar-guia-docente-pdf.cjs
+      - name: Verificar la ficha táctica versionada
+        run: python aula/pruebas/navegador/actualizar-metadatos-actividad-pregunta.py --verificar aula/actividad-pregunta.pdf
+      - name: Regenerar y validar la ficha táctica desde el HTML
+        run: node aula/pruebas/navegador/generar-actividad-pregunta-pdf.cjs
+      - name: Verificar el informe de resultados versionado
+        run: python aula/pruebas/navegador/actualizar-metadatos-conclusiones.py --verificar aula/conclusiones.pdf
+      - name: Regenerar y validar el informe de resultados desde el HTML
+        run: node aula/pruebas/navegador/generar-conclusiones-pdf.cjs
+      - name: Verificar el informe exploratorio versionado
+        run: python aula/pruebas/navegador/actualizar-metadatos-estudio-pases.py --verificar aula/estudio-pases.pdf
+      - name: Regenerar y validar el informe exploratorio desde el HTML
+        run: node aula/pruebas/navegador/generar-estudio-pases-pdf.cjs
+      - name: Verificar el informe entre competiciones versionado
+        run: python aula/pruebas/navegador/actualizar-metadatos-validacion-competicion.py --verificar aula/validacion-competicion.pdf
+      - name: Regenerar y validar el informe entre competiciones desde el HTML
+        run: node aula/pruebas/navegador/generar-validacion-competicion-pdf.cjs
+      - name: Verificar el informe del piloto DFL versionado
+        run: python aula/pruebas/navegador/actualizar-metadatos-validacion-dfl.py --verificar aula/validacion-dfl.pdf
+      - name: Regenerar y validar el informe DFL desde el HTML
+        run: node aula/pruebas/navegador/generar-validacion-dfl-pdf.cjs
+      - name: Comprobar la tarjeta social del piloto DFL
+        run: python aula/pruebas/generar-share-card-dfl.py --verificar
+      - name: Verificar el informe de transparencia versionado
+        run: python aula/pruebas/navegador/actualizar-metadatos-transparencia.py --verificar aula/transparencia.pdf
+      - name: Regenerar el informe de transparencia desde la página pública
+        run: node aula/pruebas/navegador/generar-transparencia-pdf.cjs
+      - name: Contrastar cifras publicadas con resultados y PDF
+        run: python aula/pruebas/auditar-resultados-publicados.py
+      - name: Auditar estructura, idioma y contenido de todos los PDF
+        run: python aula/pruebas/auditar-pdfs.py --todos
       - name: Probar Chromium, Firefox y WebKit
         working-directory: aula/pruebas/navegador
         run: npm test

@@ -1,0 +1,35 @@
+const { test, expect } = require("@playwright/test");
+
+test("la prueba entre ligas publica cifras, límites, protocolo y descargas", async ({ page, request }) => {
+  const externos = [];
+  page.on("request", (solicitud) => { if (new URL(solicitud.url()).origin !== "http://127.0.0.1:" + (process.env.AULA_TEST_PORT || 4173)) externos.push(solicitud.url()); });
+  await page.goto("/aula/validacion-competicion.html");
+  await expect(page.getByRole("heading", { level: 1, name: "¿El patrón de LaLiga también ayuda en la Premier League?" })).toBeVisible();
+  await expect(page.getByText(/proceden del mismo conjunto de eventos/i)).toBeVisible();
+  await expect(page.getByText("0,1381", { exact: true })).toBeVisible();
+  await expect(page.getByText("0,1422", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Comprobación secundaria/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "El modelo estima cerca del porcentaje observado" })).toBeVisible();
+  await expect(page.getByText(/82,85 %/)).toBeVisible();
+  await expect(page.getByRole("table", { name: "Porcentaje previsto y observado por grupo de probabilidad" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "El Brier del modelo fue menor en la mayoría de los 380 partidos" })).toBeVisible();
+  await expect(page.getByText("368 de 380", { exact: true })).toBeVisible();
+  await expect(page.getByRole("table", { name: "Prueba externa: tasa de acierto inglesa y Brier por zona" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Brier del modelo y de la referencia española por zona" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Descargar informe en PDF" })).toHaveAttribute("download", "Validacion-entre-competiciones-Linea-de-Pase.pdf");
+  await expect(page.getByRole("link", { name: "Descargar resultados completos (JSON)" })).toHaveAttribute("download", "");
+  const resultado = await (await request.get("/aula/investigacion-real/resultados-validacion-externa.json")).json();
+  expect(resultado.hashProtocoloSHA256).toBe("7e5b40936082f635eeee595b1ba9c3f7987c5600defad406d0817b5c0ce69aac");
+  expect(resultado.protocoloFijadoAntesDeCalcularInglaterra).toBe(true);
+  expect(resultado.muestra.pruebaExterna.partidos).toBe(380);
+  expect(resultado.muestra.pruebaExterna.pases).toBe(328657);
+  expect(resultado.resultados.modelo.brier).toBeLessThan(resultado.resultados.referenciaPorZona.brier);
+  expect(resultado.resultados.diagnosticosComplementarios.variacionPorPartido.modeloMenorBrier).toBe(368);
+  await expect(page.getByText(resultado.hashProtocoloSHA256, { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Leer los diagnósticos complementarios" })).toHaveAttribute("download", "");
+  const pdf = await request.get("/aula/validacion-competicion.pdf");
+  expect(pdf.ok()).toBeTruthy();
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  expect(externos).toEqual([]);
+});

@@ -1,0 +1,179 @@
+{
+  "ficha": "Ficha técnica del modelo didáctico de Línea de Pase",
+  "version": "10.70.0",
+  "fecha": "2026-12-12",
+  "estado": "demostración educativa; no apta para decisiones sobre fútbol real",
+  "datos": {
+    "tipo": "sintéticos e inventados",
+    "perfiles": 240,
+    "procedencia": "generados de forma determinista por data.js; no proceden de partidos, jugadores, clubes ni proveedores",
+    "objetivo": "pases completados ficticios por 90 minutos",
+    "variables": [
+      "Precisión de pase ficticia",
+      "Pases progresivos ficticios",
+      "Conducciones ficticias",
+      "Pases de creación ficticios"
+    ]
+  },
+  "metodo": {
+    "algoritmo": "regresión lineal ordinaria",
+    "perfilesAjuste": 180,
+    "perfilesExamen": 60,
+    "separacion": "cada cuarto perfil se reserva para el examen; la prueba no es temporal ni representa una población real",
+    "referencia": "media del resultado en los 180 perfiles de ajuste",
+    "huellaModeloSha256": "85d5731008be5f1091e9949deaa93c9589b8be31091121ce7a56a81009d0b86e",
+    "variables": [
+      {
+        "nombre": "Precisión de pase ficticia",
+        "mediaAjuste": 76.33333333333333,
+        "escalaAjuste": 8.65383665716478,
+        "pesoEstandarizado": 4.727707788669747
+      },
+      {
+        "nombre": "Pases progresivos ficticios",
+        "mediaAjuste": 3.3333333333333335,
+        "escalaAjuste": 3.2998316455372194,
+        "pesoEstandarizado": 2.1867343780093633
+      },
+      {
+        "nombre": "Conducciones ficticias",
+        "mediaAjuste": 5,
+        "escalaAjuste": 2.556038601690775,
+        "pesoEstandarizado": 1.3043132158715673
+      },
+      {
+        "nombre": "Pases de creación ficticios",
+        "mediaAjuste": 1.4866666666666668,
+        "escalaAjuste": 0.8077678434357789,
+        "pesoEstandarizado": 1.3647078190445587
+      }
+    ],
+    "intercepto": 64.74444444444444
+  },
+  "ejemploPasoAPaso": {
+    "perfil": "perfil-005",
+    "rol": "Defensa",
+    "conjunto": "examen reservado; no se usó para ajustar el modelo",
+    "entradas": {
+      "Precisión de pase ficticia": 87,
+      "Pases progresivos ficticios": 8,
+      "Conducciones ficticias": 2,
+      "Pases de creación ficticios": 1
+    },
+    "puntoPartida": 64.74444444444444,
+    "aportes": [
+      {
+        "nombre": "Precisión de pase ficticia",
+        "pasesPor90": 5.827343995150677
+      },
+      {
+        "nombre": "Pases progresivos ficticios",
+        "pasesPor90": 3.0925094146883376
+      },
+      {
+        "nombre": "Conducciones ficticias",
+        "pasesPor90": -1.5308609365392059
+      },
+      {
+        "nombre": "Pases de creación ficticios",
+        "pasesPor90": -0.8222137222539183
+      }
+    ],
+    "estimacion": 71.31122319549033,
+    "valorRegistrado": 68,
+    "errorAbsoluto": 3.311223195490328,
+    "nota": "Un solo perfil ficticio sirve para recorrer el cálculo; no representa el rendimiento medio del conjunto ni el fútbol real."
+  },
+  "exploracionInteractiva": {
+    "perfilBase": "perfil-005",
+    "entradaVariable": "Precisión de pase ficticia",
+    "rangoSintetico": {
+      "minimo": 62,
+      "maximo": 91
+    },
+    "valorInicial": 87,
+    "otrasEntradasFijas": {
+      "Pases progresivos ficticios": 8,
+      "Conducciones ficticias": 2,
+      "Pases de creación ficticios": 1
+    },
+    "estimacionInicial": 71.31122319549033,
+    "estimacionConValorMinimo": 57.653385706855936,
+    "nota": "La variación ilustra la respuesta de la fórmula; no hay un resultado observado para el perfil modificado y no mide habilidad futbolística."
+  },
+  "resultados": {
+    "unidadError": "pases ficticios por 90 minutos",
+    "examen": {
+      "perfiles": 60,
+      "modelo": {
+        "mae": 3.8001270337043924,
+        "rmse": 4.677929954401767
+      },
+      "referencia": {
+        "mae": 5.618888888888891,
+        "rmse": 7.173313024892083
+      },
+      "diagnosticos": {
+        "modeloMasCerca": 34,
+        "referenciaMasCerca": 26,
+        "empate": 0,
+        "reduccionMaeRelativa": 0.3236871009820146,
+        "errorMedioConSigno": 0.03716202701018432,
+        "porRol": {
+          "Defensa": {
+            "n": 15,
+            "maeModelo": 4.337209358275534,
+            "maeReferencia": 6.754814814814819,
+            "modeloMasCerca": 9,
+            "empate": 0,
+            "errorMedioConSigno": -3.211925429608215
+          },
+          "Centrocampista": {
+            "n": 15,
+            "maeModelo": 3.1936537316953837,
+            "maeReferencia": 5.81851851851852,
+            "modeloMasCerca": 10,
+            "empate": 0,
+            "errorMedioConSigno": -0.4964837569482346
+          },
+          "Extremo": {
+            "n": 15,
+            "maeModelo": 3.226504610451706,
+            "maeReferencia": 5.2525925925925945,
+            "modeloMasCerca": 6,
+            "empate": 0,
+            "errorMedioConSigno": -0.12919218903139817
+          },
+          "Delantero": {
+            "n": 15,
+            "maeModelo": 4.443140434394949,
+            "maeReferencia": 4.649629629629629,
+            "modeloMasCerca": 9,
+            "empate": 0,
+            "errorMedioConSigno": 3.986249483628585
+          }
+        },
+        "nota": "Desglose descriptivo de un examen sintético. No identifica causas ni predice el rendimiento en fútbol real."
+      }
+    },
+    "bandaDescriptiva": {
+      "coberturaObservada": 0.75,
+      "casosDentro": 45,
+      "totalCasos": 60,
+      "nota": "La banda usa el percentil 80 de los errores absolutos del ajuste. La cobertura observada no es una garantía ni un intervalo de confianza."
+    },
+    "precisionPublicada": "La web redondea las métricas a dos decimales; este archivo conserva el resultado numérico completo."
+  },
+  "limites": [
+    "El generador incorpora de antemano una relación artificial entre entradas y resultado.",
+    "Los perfiles no describen fútbol real y el examen no evalúa generalización a otras temporadas, competiciones o equipos.",
+    "La comparación de errores no demuestra causalidad, utilidad para un club ni mejora de decisiones.",
+    "No usar esta demostración para valorar, seleccionar o fichar futbolistas.",
+    "No incluye datos ni derivados de StatsBomb ni de otros proveedores."
+  ],
+  "reproduccion": {
+    "comando": "node aula/pruebas/generar-ficha-modelo.cjs",
+    "datosYModelo": "aula/data.js",
+    "fichaExplicada": "aula/ficha-modelo.md"
+  }
+}

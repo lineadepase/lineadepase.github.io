@@ -1,0 +1,163 @@
+{
+  "titulo": "Probabilidad de completar un pase según su punto de inicio",
+  "estado": "análisis exploratorio con eventos abiertos; no es una herramienta de scouting validada",
+  "fuente": {
+    "autores": "Luca Pappalardo y Emanuele Massucco",
+    "titulo": "A public data set of spatio-temporal match events in soccer competitions",
+    "publicacion": "Scientific Data 6, 236 (2019)",
+    "doiEventos": "10.6084/m9.figshare.7770599.v1",
+    "doiPartidos": "10.6084/m9.figshare.7770422.v1",
+    "doiDiccionarioEtiquetas": "10.6084/m9.figshare.11743818.v1",
+    "proveedorAtribuidoPorAutores": "Wyscout",
+    "licencia": "CC BY 4.0; comprobada por DOI en DataCite antes de descargar",
+    "licenciaURL": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "atribucion": "Pappalardo, L. & Massucco, E. (2019). A public data set of spatio-temporal match events in soccer competitions. Scientific Data 6, 236. https://doi.org/10.1038/s41597-019-0247-7. Datos de eventos recopilados por Wyscout.",
+    "huellasSHA256": {
+      "events": "877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45",
+      "matches": "c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9",
+      "tags": "e0bc1bd8ff6ea5339586fdfc3e8e9b285a4a18f1ae2f5868ccc9ec9cecc8a922"
+    }
+  },
+  "pregunta": "¿Aporta una regresión logística información probabilística sobre el éxito del pase frente a predecir siempre la tasa de acierto del grupo de ajuste, usando solo la ubicación inicial?",
+  "muestra": {
+    "competicion": "LaLiga (Primera División española)",
+    "temporada": "2017/18",
+    "idCompeticionFuente": 795,
+    "idTemporadaFuente": 181144,
+    "partidosJugados": 380,
+    "pasesEtiquetados": 318722,
+    "pasesAjuste": 249749,
+    "pasesExamen": 68973,
+    "partidosAjuste": 299,
+    "partidosExamen": 81,
+    "primeraFechaAjuste": "2017-08-18 18:15:00",
+    "ultimaFechaAjuste": "2018-04-01 18:45:00",
+    "primeraFechaExamen": "2018-04-02 19:00:00",
+    "ultimaFechaExamen": "2018-05-20 18:45:00",
+    "fechaCorte": "2018-04-02",
+    "tasaAciertoAjuste": 0.8259132168697372,
+    "tasaAciertoExamen": 0.8380815681498558,
+    "sinEtiqueta": 0,
+    "etiquetasConflictivas": 0,
+    "posicionesInvalidas": 0
+  },
+  "metodo": {
+    "objetivo": "evento de pase con etiqueta 1801 (accurate) frente a 1802 (not accurate)",
+    "variables": [
+      "x inicial",
+      "y inicial",
+      "x²",
+      "y²",
+      "x·y"
+    ],
+    "coordenadas": "porcentajes 0–100 desde la perspectiva del equipo atacante; solo se usa el primer punto del evento",
+    "motivoSinDestino": "el destino anotado ocurre después del inicio y podría filtrar información del resultado del pase",
+    "modelo": "regresión logística con variables espaciales polinómicas de segundo grado y estandarización ajustada solo en entrenamiento",
+    "referencia": "tasa de acierto media de los pases de entrenamiento, constante para cada pase del examen",
+    "separacion": "cronológica por día de partido; todos los eventos de un partido permanecen en el mismo grupo; los últimos días forman el examen",
+    "metricas": "Brier y log loss: menor es mejor. AUC: 0,5 equivale a ordenar al azar; 1,0, a separar perfectamente.",
+    "incertidumbre": "bootstrap pareado de 5.000 remuestras de partidos del examen, semilla fijada; resume la diferencia media de Brier por partido",
+    "versionScikitLearn": "1.10.0"
+  },
+  "resultados": {
+    "modelo": {
+      "brier": 0.13010334587160327,
+      "logLoss": 0.4259552728776515,
+      "auc": 0.622961491914447
+    },
+    "referencia": {
+      "brier": 0.13584892205021082,
+      "logLoss": 0.4433621745114454,
+      "auc": 0.5
+    },
+    "mejoraRelativaBrierPct": 4.229386653862397,
+    "diferenciaBrierBootstrapPorPartido": {
+      "unidad": "partido",
+      "partidos": 81,
+      "diferenciaMediaBrierModeloMenosReferencia": -0.005785718757632728,
+      "intervalo95": [
+        -0.006480813862786584,
+        -0.005064816857549415
+      ],
+      "remuestras": 5000,
+      "semilla": 20261211,
+      "nota": "Intervalo descriptivo por partidos del examen; no cubre otras temporadas ni la elección del modelo."
+    },
+    "porZonaDeInicio": {
+      "defensiva": {
+        "pases": 20590,
+        "tasaAcierto": 0.8468188440990773,
+        "brierModelo": 0.12827246107138632,
+        "brierReferencia": 0.1301537346276321
+      },
+      "media": {
+        "pases": 31658,
+        "tasaAcierto": 0.8752290100448544,
+        "brierModelo": 0.10911406771995494,
+        "brierReferencia": 0.11163523747724952
+      },
+      "ataque": {
+        "pases": 16725,
+        "tasaAcierto": 0.7570104633781763,
+        "brierModelo": 0.17208699225494264,
+        "brierReferencia": 0.1886932111528539
+      }
+    },
+    "fiabilidad": [
+      {
+        "desde": 0.30000000000000004,
+        "hasta": 0.4,
+        "casos": 30,
+        "probabilidadMedia": 0.3824988308982869,
+        "aciertoObservado": 0.5
+      },
+      {
+        "desde": 0.4,
+        "hasta": 0.5,
+        "casos": 729,
+        "probabilidadMedia": 0.4631754098653726,
+        "aciertoObservado": 0.4567901234567901
+      },
+      {
+        "desde": 0.5,
+        "hasta": 0.6000000000000001,
+        "casos": 1594,
+        "probabilidadMedia": 0.5531508507114747,
+        "aciertoObservado": 0.5420326223337516
+      },
+      {
+        "desde": 0.6000000000000001,
+        "hasta": 0.7000000000000001,
+        "casos": 2956,
+        "probabilidadMedia": 0.6570612694252634,
+        "aciertoObservado": 0.6938430311231394
+      },
+      {
+        "desde": 0.7000000000000001,
+        "hasta": 0.8,
+        "casos": 11151,
+        "probabilidadMedia": 0.7634503279052482,
+        "aciertoObservado": 0.8034257017307864
+      },
+      {
+        "desde": 0.8,
+        "hasta": 0.9,
+        "casos": 52513,
+        "probabilidadMedia": 0.8592456377480638,
+        "aciertoObservado": 0.8680326776226839
+      }
+    ]
+  },
+  "conclusion": "En los 81 partidos posteriores de esta temporada, el modelo redujo el Brier del examen en 4.2% frente a la tasa constante. El AUC fue 0.623. La diferencia media de Brier por partido fue -0.0058 (intervalo bootstrap del 95%: -0.0065 a -0.0051). Es un resultado exploratorio de LaLiga 2017/18; el grupo de examen se revisó durante el desarrollo, no valida otras temporadas ni respalda recomendaciones de scouting.",
+  "limites": [
+    "Análisis exploratorio; la pregunta y la especificación no se registraron antes de explorar estos datos.",
+    "Los resultados del grupo de examen se revisaron durante el desarrollo; no es una validación confirmatoria con un conjunto que los analistas nunca hayan visto.",
+    "Un único torneo y una temporada; el examen cubre partidos posteriores de la misma competición, no una temporada futura ni otras ligas.",
+    "La etiqueta describe el registro de eventos y su convención de proveedor; no es una definición universal de pase completado.",
+    "La ubicación inicial es una señal limitada. No incluye presión, compañeros, rivales, intención del pase ni estado táctico.",
+    "El intervalo por partido no captura la incertidumbre de elegir otro modelo, otro corte temporal o una temporada distinta.",
+    "Un resultado predictivo no demuestra causalidad, utilidad para un club ni mejora de decisiones de scouting.",
+    "No se publican nombres, rankings ni estimaciones individuales de futbolistas.",
+    "La licencia de estos archivos no cubre marcas, escudos, imágenes u otros recursos de terceros."
+  ]
+}

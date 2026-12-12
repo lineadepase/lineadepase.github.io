@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
+const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const manifestPath = path.join(root, "MANIFIESTO.json");
@@ -10,10 +11,31 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const staged = (file) => execFileSync("git", ["show", `:aula/${file}`]);
 const config = staged("site-config.js").toString("utf8");
 const version = config.match(/version:\s*"([^"]+)"/)?.[1];
+const releaseDate = config.match(/releaseDate:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
+const dataSandbox = {};
+vm.runInNewContext(staged("data.js").toString("utf8"), dataSandbox);
+const data = dataSandbox.SCOUT_PUBLIC_DATA;
 
-if (!version) throw new Error("No se encontró la versión en site-config.js.");
+if (!version || !releaseDate) throw new Error("Faltan la versión o la fecha en site-config.js.");
+if (!data?.model?.sha256 || !Array.isArray(data.catalogs)) {
+  throw new Error("No se pudo leer el modelo sintético preparado para Git.");
+}
 manifest.version = version;
-manifest.date = new Date().toISOString().slice(0, 10);
+manifest.date = releaseDate;
+manifest.model_sha256 = data.model.sha256;
+manifest.profiles = data.catalogs.reduce((total, catalog) => total + catalog.players.length, 0);
+manifest.syntheticOnly = Boolean(
+  data.model.syntheticOnly &&
+  data.catalogs.every((catalog) => catalog.synthetic && catalog.players.every((player) => player.synthetic)),
+);
+if (!manifest.syntheticOnly) throw new Error("El manifiesto solo admite datos sintéticos en esta entrega.");
+
+// Añade al manifiesto los nuevos recursos didácticos y sus comprobaciones.
+for (const file of ["validador-csv-esquema.js", "esquema-eventos-csv.json", "pruebas/generar-esquema-csv.cjs", "ficha-modelo.json", "pruebas/generar-ficha-modelo.cjs", "pruebas/navegador/ficha-modelo.spec.cjs", "practicas-estabilidad.css", "pruebas/navegador/practicas-estabilidad.spec.cjs", "pruebas/navegador/practicas-muestra.spec.cjs", "modelo-paso-a-paso.html", "modelo-paso-a-paso.css", "modelo-paso-a-paso.js", "pruebas/navegador/modelo-paso-a-paso.spec.cjs", "modelo-paso-a-paso.pdf", "pruebas/navegador/modelo-paso-a-paso-pdf.spec.cjs", "pruebas/navegador/generar-modelo-pdf.cjs", "pruebas/navegador/actualizar-metadatos-modelo-pdf.py", "ficha-ejemplo-modelo.html", "ficha-ejemplo-modelo.css", "ficha-ejemplo-modelo.pdf", "pruebas/navegador/generar-ficha-ejemplo-pdf.cjs", "pruebas/navegador/actualizar-metadatos-ficha-ejemplo.py", "guia-docente.html", "guia-docente.css", "pregunta-tactica.js", "guia-docente.pdf", "actividad-pregunta.html", "actividad-pregunta.css", "actividad-pregunta.pdf", "pruebas/navegador/actividad-pregunta.spec.cjs", "pruebas/navegador/generar-actividad-pregunta-pdf.cjs", "pruebas/navegador/actualizar-metadatos-actividad-pregunta.py", "pruebas/navegador/guia-docente.spec.cjs", "pruebas/navegador/generar-guia-docente-pdf.cjs", "pruebas/navegador/actualizar-metadatos-guia-docente.py", "pruebas/navegador/autoevaluacion.spec.cjs", "autoevaluacion.html", "autoevaluacion.css", "autoevaluacion.js", "pruebas/navegador/accesibilidad.spec.cjs", "pruebas/navegador/contraste-cabeceras.spec.cjs", "pruebas/navegador/contraste-graficas.spec.cjs", "pruebas/navegador/navegacion-teclado.spec.cjs", "pruebas/publicacion-remota.cjs", "pruebas/actualizar-manifiesto.cjs", "pruebas/data.test.cjs", "pruebas/publicacion.test.cjs", "estudio-pases.html", "estudio-pases.css", "estudio-pases.pdf", "investigacion-real/README.md", "investigacion-real/analizar_pases.py", "investigacion-real/requirements.txt", "investigacion-real/resultados-laliga-2017-2018.json", "investigacion-real/test_analizar_pases.py", "pruebas/navegador/guia-publica.spec.cjs", "pruebas/navegador/generar-estudio-pases-pdf.cjs", "pruebas/navegador/actualizar-metadatos-estudio-pases.py", "validacion-dfl.html", "validacion-dfl.css", "validacion-dfl.pdf", "share-card-dfl.png", "pruebas/generar-share-card-dfl.py", "investigacion-real/protocolo-validacion-dfl.md", "investigacion-real/resultados-validacion-dfl.json", "investigacion-real/validar_dfl.py", "investigacion-real/test_validar_dfl.py", "pruebas/navegador/validacion-dfl.spec.cjs", "pruebas/navegador/generar-validacion-dfl-pdf.cjs", "pruebas/navegador/actualizar-metadatos-validacion-dfl.py", "validacion-competicion.html", "validacion-competicion.pdf", "investigacion-real/protocolo-validacion-externa.md", "investigacion-real/diagnosticos-validacion-externa.md", "investigacion-real/resultados-validacion-externa.json", "investigacion-real/validar_competicion.py", "investigacion-real/test_validar_competicion.py", "pruebas/navegador/validacion-competicion.spec.cjs", "pruebas/navegador/generar-validacion-competicion-pdf.cjs", "pruebas/navegador/actualizar-metadatos-validacion-competicion.py", "registro-revision-metodologica-licencias.md", "registro-revisiones-publicas.json", "pruebas/auditar-registro-revisiones.cjs", "pruebas/registro-revisiones-publicas.cjs", "pruebas/generar-registro-revisiones.cjs", "pruebas/registro-publico.test.cjs", "pruebas/auditar-resultados-publicados.py", "pruebas/auditar-pdfs.py", "pruebas/renderizar-markdown-pdf.py", "pruebas/navegador/generar-documentos-markdown-pdf.cjs", "transparencia.html", "transparencia.css", "transparencia.pdf", "pruebas/navegador/transparencia.spec.cjs", "revision-externa.html", "revision-externa.css", "revision-externa.js", "pruebas/navegador/revision-externa.spec.cjs", "consolidar-revisiones.html", "consolidar-revisiones.css", "consolidar-revisiones.js", "pruebas/navegador/consolidar-revisiones.spec.cjs", "pruebas/navegador/generar-transparencia-pdf.cjs", "pruebas/navegador/actualizar-metadatos-transparencia.py"]) {
+  manifest.files[file] ||= "";
+}
+
+for (const file of ["validacion-afriskaut.html", "validacion-afriskaut.css", "validacion-afriskaut.pdf", "share-card-afriskaut.png", "pruebas/generar-share-card-afriskaut.py", "investigacion-real/protocolo-validacion-afriskaut.md", "investigacion-real/resultados-validacion-afriskaut.json", "investigacion-real/validar_afriskaut.py", "investigacion-real/test_validar_afriskaut.py", "pruebas/navegador/validacion-afriskaut.spec.cjs", "pruebas/navegador/generar-validacion-afriskaut-pdf.cjs", "pruebas/navegador/actualizar-metadatos-validacion-afriskaut.py"]) { manifest.files[file] ||= ""; }
 
 for (const file of Object.keys(manifest.files)) {
   manifest.files[file] = crypto.createHash("sha256").update(staged(file)).digest("hex");

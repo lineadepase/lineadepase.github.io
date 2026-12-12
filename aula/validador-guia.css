@@ -1,0 +1,30 @@
+/* Evita imprimir la navegación del sitio en la guía descargable. */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 16mm 18mm;
+  }
+
+  body > header,
+  body > .site-nav,
+  body.aula-page > .beta-banner,
+  body > footer,
+  body > .ldp-back-to-top,
+  body > .ldp-back-to-top-fallback,
+  .quick-actions {
+    display: none !important;
+  }
+
+  .quick-guide {
+    max-width: none;
+    margin: 0;
+  }
+
+  .quick-cover {
+    break-after: page;
+  }
+
+  .quick-section {
+    break-before: page;
+  }
+}

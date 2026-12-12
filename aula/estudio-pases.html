@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Análisis exploratorio con eventos abiertos de LaLiga 2017/18: qué aprende una regresión logística usando solo la ubicación inicial del pase.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none">
+  <title>¿Se puede estimar el éxito de un pase? · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/estudio-pases.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="estudio-pases.css?v=10.70.0">
+  <meta property="og:title" content="¿Se puede estimar el éxito de un pase?">
+  <meta property="og:description" content="Un análisis exploratorio de 318.722 pases de LaLiga 2017/18, con separación temporal y límites claros.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/estudio-pases.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: análisis exploratorio de machine learning con datos de pases">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta name="twitter:image:alt" content="Línea de Pase: análisis exploratorio de machine learning con datos de pases">
+</head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de análisis exploratorio"><span class="beta-badge">ANÁLISIS EXPLORATORIO</span><p>Este estudio usa eventos históricos abiertos de LaLiga 2017/18. No usa datos de StatsBomb ni evalúa futbolistas. Si ves un error, escríbenos a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p></aside>
+
+  <main id="contenido" class="study-page">
+    <section class="hero study-hero">
+      <p class="eyebrow">PRIMER ANÁLISIS CON EVENTOS ABIERTOS · VERSIÓN 10.57.0</p>
+      <h1>¿Se puede estimar el éxito de un pase con su ubicación?</h1>
+      <p class="lead">Probamos una regresión logística que solo conoce el punto donde comienza cada pase. La comparamos con una regla sencilla y reservamos partidos posteriores para comprobarla.</p>
+      <p class="study-byline">Línea de Pase · Análisis exploratorio · 11 de diciembre de 2026</p>
+      <div class="study-actions"><a class="button" href="estudio-pases.pdf" download="Estudio-pases-LaLiga-2017-2018-Linea-de-Pase.pdf">Descargar informe en PDF</a><a class="button secondary" href="investigacion-real/resultados-laliga-2017-2018.json" download>Descargar resultados completos (JSON)</a><a class="button secondary" href="investigacion-real/README.md" download>Ver método y reproducir</a></div>
+    </section>
+
+    <section class="study-section" aria-labelledby="hallazgo">
+      <p class="eyebrow">EL RESULTADO PRINCIPAL</p>
+      <h2 id="hallazgo">La ubicación inicial aporta una señal pequeña, pero medible</h2>
+      <p>En los partidos reservados, la regresión logística asignó probabilidades algo más ajustadas que la referencia constante. La diferencia es modesta y solo describe la parte final de una temporada histórica.</p>
+      <div class="study-metrics">
+        <article class="study-metric"><h3>Brier · modelo</h3><p class="study-number">0,1301</p><p>Menor: probabilidades más cercanas al resultado registrado.</p></article>
+        <article class="study-metric reference"><h3>Brier · referencia</h3><p class="study-number">0,1358</p><p>Predice a todos la tasa de acierto del grupo de ajuste.</p></article>
+        <article class="study-metric"><h3>AUC · modelo</h3><p class="study-number">0,623</p><p>Ordena los pases mejor que el azar, aunque con capacidad limitada.</p></article>
+      </div>
+      <aside class="study-callout"><strong>¿Qué significa?</strong><p>El Brier bajó un 4,2 % frente a la referencia en este examen. El intervalo bootstrap por partido para la diferencia fue de −0,0065 a −0,0051. No equivale a acertar el 96 % de los pases ni demuestra que el modelo sirva para decidir sobre jugadores.</p></aside>
+    </section>
+
+    <section class="study-section" aria-labelledby="muestra">
+      <p class="eyebrow">LOS DATOS Y LA PRUEBA</p>
+      <h2 id="muestra">318.722 pases de una temporada, separados por fecha</h2>
+      <div class="study-split" aria-label="Separación cronológica de partidos">
+        <article><span class="study-step">AJUSTE</span><strong>299 partidos</strong><p>249.749 pases · 18 de agosto de 2017 a 1 de abril de 2018</p></article>
+        <span class="study-arrow" aria-hidden="true">→</span>
+        <article><span class="study-step exam">EXAMEN</span><strong>81 partidos</strong><p>68.973 pases · 2 de abril a 20 de mayo de 2018</p></article>
+      </div>
+      <p>Todos los eventos de un mismo partido permanecen juntos. El modelo no ve los resultados de los partidos reservados durante el ajuste.</p>
+      <p>La etiqueta del conjunto marca un pase como preciso (1801) o impreciso (1802). La tasa de éxito fue del 82,6 % en ajuste y del 83,8 % en examen; por eso una referencia constante ya acierta con frecuencia, aunque no distinga qué pase es más probable que se complete.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="zonas">
+      <p class="eyebrow">UNA MIRADA POR ZONA</p>
+      <h2 id="zonas">El error cambia según dónde empieza el pase</h2>
+      <p>Dividimos el campo en tres franjas según la coordenada horizontal de inicio, desde la portería propia hacia la rival. Un Brier menor indica probabilidades más ajustadas dentro de esa franja.</p>
+      <figure class="study-chart">
+        <figcaption>Brier por zona: las barras más cortas indican menor error probabilístico</figcaption>
+        <svg viewBox="0 0 760 300" role="img" aria-labelledby="brier-chart-title brier-chart-description">
+          <title id="brier-chart-title">Comparación del error de Brier por zona del campo</title>
+          <desc id="brier-chart-description">En defensa, el modelo obtiene 0,1283 frente a 0,1302 de la referencia. En el medio, 0,1091 frente a 0,1116. En ataque, 0,1721 frente a 0,1887. En las tres zonas el modelo tiene un error ligeramente menor.</desc>
+          <g class="chart-axis" aria-hidden="true"><line x1="190" y1="32" x2="190" y2="252"/><line x1="190" y1="252" x2="690" y2="252"/><line x1="315" y1="32" x2="315" y2="252"/><line x1="440" y1="32" x2="440" y2="252"/><line x1="565" y1="32" x2="565" y2="252"/><line x1="690" y1="32" x2="690" y2="252"/><text x="190" y="278">0,00</text><text x="315" y="278">0,05</text><text x="440" y="278">0,10</text><text x="565" y="278">0,15</text><text x="690" y="278">0,20</text></g>
+          <g class="chart-legend"><rect x="220" y="8" width="13" height="13" rx="2"/><text x="240" y="19">Modelo</text><rect class="reference-key" x="335" y="8" width="13" height="13" rx="2"/><text x="355" y="19">Referencia constante</text></g>
+          <g class="chart-group"><text class="zone-label" x="12" y="82">Defensa</text><rect x="190" y="59" width="320.75" height="20" rx="3"/><text class="value-label" x="520" y="75">0,1283</text><rect class="reference-bar" x="190" y="84" width="325.5" height="20" rx="3"/><text class="value-label" x="525" y="100">0,1302</text></g>
+          <g class="chart-group"><text class="zone-label" x="12" y="152">Medio</text><rect x="190" y="129" width="272.75" height="20" rx="3"/><text class="value-label" x="472" y="145">0,1091</text><rect class="reference-bar" x="190" y="154" width="279" height="20" rx="3"/><text class="value-label" x="478" y="170">0,1116</text></g>
+          <g class="chart-group"><text class="zone-label" x="12" y="222">Ataque</text><rect x="190" y="199" width="430.25" height="20" rx="3"/><text class="value-label" x="629" y="215">0,1721</text><rect class="reference-bar" x="190" y="224" width="471.75" height="20" rx="3"/><text class="value-label" x="670" y="240">0,1887</text></g>
+        </svg>
+        <p class="chart-note">La diferencia entre barras es pequeña; la escala parte de cero. Consulta la tabla para los recuentos y porcentajes de acierto.</p>
+      </figure>
+      <div class="study-table-scroll" role="region" aria-label="Brier por zona de inicio del pase" tabindex="0">
+        <table>
+          <caption>Examen reservado: resultados descriptivos por zona</caption>
+          <thead><tr><th scope="col">Zona de inicio</th><th scope="col">Pases</th><th scope="col">Acierto registrado</th><th scope="col">Brier del modelo</th><th scope="col">Brier de referencia</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Defensiva</th><td>20.590</td><td>84,7 %</td><td>0,1283</td><td>0,1302</td></tr>
+            <tr><th scope="row">Media</th><td>31.658</td><td>87,5 %</td><td>0,1091</td><td>0,1116</td></tr>
+            <tr><th scope="row">Ataque</th><td>16.725</td><td>75,7 %</td><td>0,1721</td><td>0,1887</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>En las tres franjas el Brier fue menor que el de la referencia. Los pases que empezaron en campo de ataque fueron los más difíciles de estimar con esta información limitada. La diferencia puede estar relacionada con situaciones que el modelo no observa, como presión, opciones de pase o intención.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="como-funciona">
+      <p class="eyebrow">QUÉ APRENDIÓ EL MODELO</p>
+      <h2 id="como-funciona">Solo utilizó el lugar de inicio, no el destino</h2>
+      <p>Las coordenadas se transformaron para que la fórmula pudiera representar relaciones curvas y combinaciones entre los ejes. La estandarización y el ajuste se hicieron solo con los partidos de entrenamiento.</p>
+      <aside class="study-callout"><strong>Una precaución importante</strong><p>El destino de un pase aparece después de que este comienza y puede reflejar dónde acabó la jugada. Incluirlo en una predicción hecha antes del pase podría filtrar parte del resultado. Por eso este análisis utiliza únicamente la posición inicial.</p></aside>
+    </section>
+
+    <section class="study-section limits" aria-labelledby="limites">
+      <p class="eyebrow">ALCANCE Y LÍMITES</p>
+      <h2 id="limites">Un resultado real, pero todavía exploratorio</h2>
+      <ul>
+        <li>Solo se estudió LaLiga 2017/18; el examen cubre partidos posteriores de la misma temporada, no una temporada futura.</li>
+        <li><strong>El resultado del examen se revisó durante el desarrollo de este análisis.</strong> Los partidos no se usaron para ajustar la fórmula, pero la muestra no quedó intacta para una confirmación independiente.</li>
+        <li>La señal espacial es limitada: no incluye presión, compañeros, rivales, intención del pase ni marcador.</li>
+        <li>Las etiquetas son las definiciones del conjunto Wyscout; otras fuentes pueden registrar el resultado de otra forma.</li>
+        <li>El intervalo resume diferencias entre los partidos examinados; no cubre todas las decisiones de modelado ni otras temporadas.</li>
+        <li>Un resultado predictivo no demuestra causalidad ni utilidad para un club. No se publican notas o rankings de futbolistas.</li>
+      </ul>
+      <p><strong>Conclusión:</strong> en este examen temporal, la ubicación inicial redujo ligeramente el error probabilístico frente a una tasa constante. Como el resultado se revisó durante el desarrollo, es una señal exploratoria que merece una prueba nueva y fijada de antemano en otra temporada; no es una herramienta validada de scouting.</p>
+    </section>
+
+    <section class="study-section source-section" aria-labelledby="fuente">
+      <p class="eyebrow">FUENTE Y REPRODUCCIÓN</p>
+      <h2 id="fuente">Datos abiertos con atribución</h2>
+      <p>Eventos, partidos y diccionario de etiquetas de Pappalardo y Massucco (2019), recopilados por Wyscout. Los tres archivos utilizados declaran CC BY 4.0 en sus registros DataCite. El análisis cita la fuente y no redistribuye los archivos brutos.</p>
+      <p class="source-links"><a href="https://doi.org/10.6084/m9.figshare.7770599.v1" rel="noreferrer">Eventos (DOI)</a> · <a href="https://doi.org/10.6084/m9.figshare.7770422.v1" rel="noreferrer">Partidos (DOI)</a> · <a href="https://doi.org/10.6084/m9.figshare.11743818.v1" rel="noreferrer">Diccionario de etiquetas (DOI)</a> · <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo de datos</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="noreferrer">Licencia CC BY 4.0</a></p>
+      <p>La primera ejecución del script vuelve a comprobar los registros de licencia y las huellas SHA-256 antes de procesar los archivos. El informe JSON conserva los recuentos, fechas, resultados, parámetros y semilla de remuestreo.</p>
+      <div class="study-actions"><a class="button" href="investigacion-real/analizar_pases.py" download>Descargar el código de análisis</a><a class="button secondary" href="fuentes-datos.html">Más sobre datos y licencias</a><a class="button secondary" href="validacion-competicion.html">Ver la prueba del modelo en otra liga</a></div>
+    </section>
+  </main>
+  <div class="ldp-share aula-share" data-ldp-share data-share-title="Análisis de pases abiertos en LaLiga 2017/18" data-share-url="https://lineadepase.com/aula/estudio-pases.html" role="group" aria-label="Compartir esta página">
+  <div class="share-copy"><strong>Comparte estas conclusiones</strong><span>Solo se comparte el enlace público a esta página.</span></div>
+  <div class="share-links"><a class="ldp-share-link ldp-share-facebook" data-share-network="facebook" data-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flineadepase.com%2Faula%2Festudio-pases.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en Facebook" title="Compartir en Facebook"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.5h2.9l.4-3.3h-3.3V7.1c0-1 .3-1.6 1.7-1.6H17V2.6c-.3 0-1.4-.1-2.7-.1-2.8 0-4.7 1.7-4.7 4.8v1.9H6.7v3.3h2.9V21h3.9z"/></svg></a>
+<a class="ldp-share-link ldp-share-x" data-share-network="x" data-label="X" href="https://x.com/intent/tweet?url=https%3A%2F%2Flineadepase.com%2Faula%2Festudio-pases.html&amp;text=An%C3%A1lisis%20de%20pases%20abiertos%20en%20LaLiga%202017-18" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en X" title="Compartir en X"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.3L5.5 22H2.4l7.3-8.3L2 2h6.5l4.6 6.8L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/></svg></a>
+<a class="ldp-share-link ldp-share-linkedin" data-share-network="linkedin" data-label="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flineadepase.com%2Faula%2Festudio-pases.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en LinkedIn" title="Compartir en LinkedIn"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 7.7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 9.2h3.4V21H3.5zM9 9.2h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.4V21h-3.4v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9z"/></svg></a>
+<a class="ldp-share-link ldp-share-whatsapp" data-share-network="whatsapp" data-label="WhatsApp" href="https://wa.me/?text=An%C3%A1lisis%20de%20pases%20abiertos%20en%20LaLiga%202017-18%20%E2%80%94%20https%3A%2F%2Flineadepase.com%2Faula%2Festudio-pases.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en WhatsApp" title="Compartir en WhatsApp"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.4-1.4A9.8 9.8 0 1 0 12 2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.3A8 8 0 1 1 12 19.7zm4.4-5.9c-.2-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.2 1 2.7.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg></a>
+<a class="ldp-share-link ldp-share-instagram" data-share-network="instagram" data-label="Instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Copiar enlace y abrir Instagram" title="Copiar enlace y abrir Instagram"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></a>
+<a class="ldp-share-link ldp-share-telegram" data-share-network="telegram" data-label="Telegram" href="https://t.me/share/url?url=https%3A%2F%2Flineadepase.com%2Faula%2Festudio-pases.html&amp;text=An%C3%A1lisis%20de%20pases%20abiertos%20en%20LaLiga%202017-18" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en Telegram" title="Compartir en Telegram"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.4-3.3 16c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 2.7c.9-.3 1.7.2 1.5.7z"/></svg></a></div><span class="ldp-share-status" data-share-status role="status" aria-live="polite"></span>
+</div>
+  <footer><p><a href="investigacion.html">Plan de investigación</a> · <a href="conclusiones.html">Conclusiones del Aula</a> · <a href="fuentes-datos.html">Fuentes de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="/assets/linea2-compartir.js" defer></script>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

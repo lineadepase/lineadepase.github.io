@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Piloto de transferencia de un modelo de pases entrenado con LaLiga 2017/18 y evaluado en siete partidos oficiales DFL de 2022/23.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>¿Se mantiene la señal en otra fuente? · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/validacion-dfl.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="estudio-pases.css?v=10.70.0">
+  <link rel="stylesheet" href="validacion-dfl.css?v=10.70.0">
+  <meta property="og:title" content="¿Se mantiene la señal en otra fuente?">
+  <meta property="og:description" content="Un piloto acotado: siete partidos oficiales DFL y 5.241 pases, con el modelo fijado en LaLiga.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/validacion-dfl.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card-dfl.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card-dfl.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Piloto exploratorio DFL: Brier del modelo 0,1563 y referencia por zona 0,1578; siete partidos">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card-dfl.png?v=10.70.0">
+  <meta name="twitter:image:alt" content="Piloto exploratorio DFL: Brier del modelo 0,1563 y referencia por zona 0,1578; siete partidos">
+</head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Alcance de este piloto"><span class="beta-badge">PILOTO EXPLORATORIO · 7 PARTIDOS</span><p>Es una primera comprobación con otra fuente y una temporada posterior. Siete partidos no representan una temporada y no permiten afirmar que el resultado vaya a repetirse.</p></aside>
+
+  <main id="contenido" class="study-page">
+    <section class="hero study-hero">
+      <p class="eyebrow">VERSIÓN 10.58.0 · PRUEBA DE TRANSFERENCIA</p>
+      <h1>¿Se mantiene la señal al cambiar de fuente y temporada?</h1>
+      <p class="lead">El mismo modelo aprendido con LaLiga 2017/18 se aplicó a siete partidos alemanes de 2022/23, registrados por la DFL. No se volvió a entrenar con esos partidos.</p>
+      <p class="study-byline">Línea de Pase · Piloto exploratorio con datos oficiales DFL · 12 de diciembre de 2026</p>
+      <div class="study-actions"><a class="button" href="validacion-dfl.pdf" download="Piloto-DFL-Linea-de-Pase.pdf">Descargar informe en PDF</a><a class="button secondary" href="investigacion-real/resultados-validacion-dfl.json" download>Descargar resultados completos (JSON)</a><a class="button secondary" href="investigacion-real/protocolo-validacion-dfl.md" download>Leer el protocolo y sus límites</a><a class="button secondary" href="investigacion-real/validar_dfl.py" download>Descargar el análisis reproducible</a></div>
+    </section>
+
+    <section class="study-section" aria-labelledby="resultado">
+      <p class="eyebrow">QUÉ OCURRIÓ EN ESTA MUESTRA</p>
+      <h2 id="resultado">La mejora fue pequeña</h2>
+      <p>En los 5.241 pases analizados, el modelo quedó algo más cerca de los resultados observados que la referencia sencilla basada en la tasa de acierto española de cada zona del campo.</p>
+      <div class="study-metrics">
+        <article class="study-metric"><h3>Brier · modelo</h3><p class="study-number">0,1563</p><p>Error de las probabilidades del modelo. Más bajo indica mayor cercanía.</p></article>
+        <article class="study-metric reference"><h3>Brier · referencia por zona</h3><p class="study-number">0,1578</p><p>Usa una tasa fija de LaLiga para cada una de tres zonas.</p></article>
+        <article class="study-metric"><h3>AUC · modelo</h3><p class="study-number">0,588</p><p>Capacidad de ordenar pases por probabilidad; 0,5 equivale al azar.</p></article>
+      </div>
+      <aside class="study-callout"><strong>Una diferencia de alrededor del 1 %</strong><p>El Brier del modelo fue un 0,99 % menor que el de la referencia por zona. En cinco de los siete partidos también fue menor. La mejora es modesta y dos partidos tuvieron un error algo mayor con el modelo.</p></aside>
+      <figure class="study-chart">
+        <figcaption>Brier en los siete partidos · menor es mejor</figcaption>
+        <svg class="dfl-chart" viewBox="0 0 760 215" role="img" aria-labelledby="dfl-chart-title dfl-chart-desc">
+          <title id="dfl-chart-title">Comparación del error probabilístico en siete partidos DFL</title>
+          <desc id="dfl-chart-desc">El Brier del modelo fue 0,1563 frente a 0,1578 de la referencia por zona. La diferencia equivale a una reducción aproximada del uno por ciento.</desc>
+          <g class="chart-axis" aria-hidden="true"><line x1="230" y1="24" x2="230" y2="160"/><line x1="230" y1="160" x2="680" y2="160"/><line x1="380" y1="24" x2="380" y2="160"/><line x1="530" y1="24" x2="530" y2="160"/><line x1="680" y1="24" x2="680" y2="160"/><text x="225" y="184">0,00</text><text x="371" y="184">0,06</text><text x="521" y="184">0,12</text><text x="671" y="184">0,18</text></g>
+          <text class="chart-label" x="12" y="75">Modelo</text><rect class="model-bar" x="230" y="52" width="390.75" height="28" rx="5"/><text class="chart-value" x="630" y="72">0,1563</text>
+          <text class="chart-label" x="12" y="127">Referencia por zona</text><rect class="baseline-bar" x="230" y="104" width="394.62" height="28" rx="5"/><text class="chart-value" x="635" y="124">0,1578</text>
+        </svg>
+        <p class="chart-note">El eje comienza en cero. Las barras son casi iguales porque la diferencia entre ambos errores es pequeña.</p>
+      </figure>
+      <section class="study-callout dfl-calibration" aria-labelledby="calibracion">
+        <h3 id="calibracion">¿Las probabilidades se parecen a lo que ocurrió?</h3>
+        <p>En promedio, el modelo asignó a los pases un <strong>83,0 %</strong> de probabilidad de completarse. En los siete partidos se completó el <strong>80,3 %</strong>: en esta muestra, el modelo calculó unos <strong>2,7 puntos porcentuales por encima</strong> del resultado observado.</p>
+        <p>Esto puede convivir con un Brier algo menor: el Brier resume el error de cada probabilidad y la calibración compara, además, si los porcentajes previstos coinciden con las frecuencias observadas. Este diagnóstico se añadió después de la evaluación principal y no estaba fijado en el protocolo. Ninguna de estas cifras demuestra que vaya a ocurrir lo mismo en otros partidos.</p>
+        <div class="study-table-scroll" role="region" aria-label="Probabilidad prevista y resultado por intervalos" tabindex="0">
+          <table class="dfl-game-table dfl-calibration-table">
+            <caption>Calibración descriptiva en intervalos fijos de probabilidad</caption>
+            <thead><tr><th scope="col">Probabilidad asignada</th><th scope="col">Pases</th><th scope="col">Media prevista</th><th scope="col">Completados</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">20–40 %</th><td>1</td><td>40,0 %</td><td>100,0 %</td></tr>
+              <tr><th scope="row">40–60 %</th><td>95</td><td>52,5 %</td><td>61,1 %</td></tr>
+              <tr><th scope="row">60–80 %</th><td>1.046</td><td>74,0 %</td><td>73,0 %</td></tr>
+              <tr><th scope="row">80–100 %</th><td>4.099</td><td>86,0 %</td><td>82,6 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chart-note">Los intervalos agrupan predicciones; el primer tramo contiene un solo pase y no permite extraer una conclusión. Los 5.241 pases pertenecen a solo siete partidos, así que esta tabla es descriptiva y no representa 5.241 encuentros independientes.</p>
+      </section>
+    </section>
+
+    <section class="study-section" aria-labelledby="muestra">
+      <p class="eyebrow">DE DÓNDE SALEN ESTOS NÚMEROS</p>
+      <h2 id="muestra">Una temporada para aprender y otra fuente para comprobar</h2>
+      <div class="study-split" aria-label="Datos de entrenamiento y evaluación">
+        <article><span class="study-step">ENTRENAMIENTO</span><strong>LaLiga 2017/18</strong><p>380 partidos · 318.722 pases · tasa de éxito 82,9 %</p></article>
+        <span class="study-arrow" aria-hidden="true">→</span>
+        <article><span class="study-step exam">PRUEBA DFL</span><strong>Alemania 2022/23</strong><p>7 partidos · 5.241 pases · tasa de éxito 80,3 %</p></article>
+      </div>
+      <p>La muestra alemana reúne dos partidos de Bundesliga y cinco de 2. Bundesliga. El resultado cambia a la vez de año, competición y proveedor; con tan pocos partidos no se puede atribuir la diferencia a uno solo de esos cambios.</p>
+      <div class="dfl-method">
+        <article><h3>Qué aprende el modelo</h3><p>La posición de inicio del pase: zona del campo y coordenadas horizontal y vertical. No recibe el jugador, el destino, el marcador ni datos de presión.</p></article>
+        <article><h3>Qué significa “acierto”</h3><p>Se comparan las etiquetas de pase completado de Wyscout y DFL. Son parecidas, pero cada proveedor puede aplicar criterios o procesos de anotación diferentes.</p></article>
+        <article><h3>Cómo se compara</h3><p>El modelo compite con una regla sencilla: asignar a cada pase la tasa de éxito de LaLiga correspondiente a su zona de inicio.</p></article>
+        <article><h3>Qué se considera un partido</h3><p>La comparación por encuentro sirve para ver si el resultado aparece en varios juegos. Cinco de siete favorecieron al modelo; la muestra sigue siendo demasiado corta para generalizar.</p></article>
+      </div>
+      <div class="study-table-scroll" role="region" aria-label="Resultado por partido" tabindex="0">
+        <table class="dfl-game-table">
+          <caption>Error probabilístico en cada partido DFL</caption>
+          <thead><tr><th scope="col">Partido</th><th scope="col">Competición</th><th scope="col">Pases</th><th scope="col">Brier modelo</th><th scope="col">Brier referencia</th><th scope="col">Menor error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FC Köln – Bayern</th><td>Bundesliga</td><td>863</td><td>0,1379</td><td>0,1394</td><td>Modelo</td></tr>
+            <tr><th scope="row">VfL Bochum – Leverkusen</th><td>Bundesliga</td><td>612</td><td>0,2028</td><td>0,2013</td><td>Referencia</td></tr>
+            <tr><th scope="row">Düsseldorf – Regensburg</th><td>2. Bundesliga</td><td>647</td><td>0,1692</td><td>0,1729</td><td>Modelo</td></tr>
+            <tr><th scope="row">Düsseldorf – Rostock</th><td>2. Bundesliga</td><td>743</td><td>0,1856</td><td>0,1882</td><td>Modelo</td></tr>
+            <tr><th scope="row">Nürnberg – Düsseldorf</th><td>2. Bundesliga</td><td>778</td><td>0,1270</td><td>0,1301</td><td>Modelo</td></tr>
+            <tr><th scope="row">Düsseldorf – St. Pauli</th><td>2. Bundesliga</td><td>803</td><td>0,1380</td><td>0,1412</td><td>Modelo</td></tr>
+            <tr><th scope="row">Kaiserslautern – Düsseldorf</th><td>2. Bundesliga</td><td>795</td><td>0,1496</td><td>0,1478</td><td>Referencia</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="study-callout" aria-labelledby="sensibilidad-partido">
+        <h3 id="sensibilidad-partido">¿Depende el promedio de cómo pesan los partidos?</h3>
+        <p>El Brier total da más peso a los encuentros con más pases. Como comprobación adicional, calculamos la media dando el mismo peso a cada partido y repetimos el total quitando uno cada vez. Son lecturas descriptivas hechas después de la evaluación principal; no formaban parte del protocolo previo.</p>
+        <div class="study-metrics">
+          <article class="study-metric"><h4>Brier · media por partido</h4><p class="study-number">0,1586</p><p>Modelo; cada uno de los siete encuentros cuenta igual.</p></article>
+          <article class="study-metric reference"><h4>Brier · referencia por partido</h4><p class="study-number">0,1601</p><p>La media también queda algo más baja para el modelo.</p></article>
+        </div>
+        <p>Al omitir un partido cada vez, la diferencia ponderada (modelo menos referencia) quedó entre −0,0022 y −0,0013; en los siete recálculos siguió siendo negativa. Esto no es un intervalo de confianza: se mantienen fijas las predicciones y solo cambia qué encuentro entra en el resumen.</p>
+      </section>
+      <p class="study-note"><strong>Lectura prudente:</strong> el modelo superó ligeramente la referencia en el total y en cinco encuentros, pero el tamaño reducido de la muestra y la distinta anotación impiden presentarlo como rendimiento estable.</p>
+    </section>
+
+    <section class="study-section limits" aria-labelledby="conclusion">
+      <p class="eyebrow">QUÉ PODEMOS CONCLUIR</p>
+      <h2 id="conclusion">La señal aparece también aquí, aunque es débil</h2>
+      <p>La ubicación inicial aportó una mejora pequeña al estimar el resultado de los pases en los siete partidos examinados. El AUC de 0,588 indica una capacidad de ordenación limitada. Esto apoya seguir investigando si la posición ayuda, pero no permite afirmar que el modelo sea fiable para una temporada completa o para decisiones deportivas.</p>
+      <ul>
+        <li>Solo se analizaron siete partidos seleccionados en un conjunto abierto, no una temporada completa.</li>
+        <li>Se modifican simultáneamente temporada, competición y proveedor.</li>
+        <li>Las definiciones de “pase completado” pueden no coincidir exactamente entre fuentes.</li>
+        <li>El modelo no incorpora compañeros, rivales, presión, intención, destino ni contexto táctico.</li>
+        <li>No evalúa jugadores ni es una herramienta de selección o fichaje.</li>
+        <li>Los datos sin procesar no se publican desde este proyecto; se ofrecen las huellas SHA-256 y el método reproducible.</li>
+        <li>No se han utilizado datos de StatsBomb.</li>
+      </ul>
+      <p><strong>Siguiente paso científico:</strong> repetir la prueba con más partidos de una fuente cuyo permiso y definiciones estén claros y, si es posible, separar el cambio de temporada del cambio de proveedor. El conjunto DFL disponible sirve como comprobación inicial, no cubre esa necesidad.</p>
+    </section>
+
+    <section class="study-section source-section" aria-labelledby="fuente">
+      <p class="eyebrow">DATOS, LICENCIA Y REPRODUCCIÓN</p>
+      <h2 id="fuente">Fuente oficial con permiso de reutilización declarado</h2>
+      <p>Datos oficiales de la DFL publicados por Bassek, Rein, Weber y Memmert (2025), bajo licencia CC BY 4.0 según el artículo y los metadatos de Figshare. El artículo describe siete partidos de 2022/23 y limita expresamente su generalización. Este análisis descargó solo los archivos de eventos y la información necesaria para orientar el campo; no descargó tracking ni vídeo.</p>
+      <p class="source-links"><a href="https://doi.org/10.1038/s41597-025-04505-y" rel="noreferrer">Artículo científico y descripción de la muestra</a> · <a href="https://doi.org/10.6084/m9.figshare.28196177" rel="noreferrer">Registro de datos y licencia</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">Licencia CC BY 4.0</a></p>
+      <p>El protocolo de evaluación tiene la huella SHA-256 <code>62b19b1261835158a2525e33bfa2a7ed5e75b74aa1e0006e4b83c19af2e8d63c</code>. La aclaración de versión 1.1 fija los campos XML después de revisar su estructura y antes de puntuar el modelo; por eso se informa como piloto exploratorio, no como prueba ciega preregistrada.</p>
+      <p>Los registros brutos permanecen fuera del repositorio. El código consulta el DOI y licencia, descarga solo los ficheros seleccionados y conserva sus tamaños y huellas SHA-256 en los resultados.</p>
+      <div class="study-actions"><a class="button" href="investigacion-real/validar_dfl.py" download>Ver el código reproducible</a><a class="button secondary" href="validacion-competicion.html">Ver la prueba entre LaLiga y Premier League</a><a class="button secondary" href="investigacion.html">Volver al plan de investigación</a></div>
+    </section>
+  </main>
+  <div class="ldp-share aula-share" data-ldp-share data-share-title="Piloto del modelo con datos oficiales DFL" data-share-url="https://lineadepase.com/aula/validacion-dfl.html" role="group" aria-label="Compartir este análisis">
+    <div class="share-copy"><strong>Comparte este análisis</strong><span>Solo se comparte el enlace público a esta página.</span></div>
+    <div class="share-links">
+      <a class="ldp-share-link ldp-share-facebook" data-share-network="facebook" aria-label="Compartir en Facebook" title="Facebook" href="#" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.5h2.9l.4-3.3h-3.3V7.1c0-1 .3-1.6 1.7-1.6H17V2.6c-.3 0-1.4-.1-2.7-.1-2.8 0-4.7 1.7-4.7 4.8v1.9H6.7v3.3h2.9V21h3.9z"/></svg></a>
+      <a class="ldp-share-link ldp-share-x" data-share-network="x" aria-label="Compartir en X" title="X" href="#" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.3L5.5 22H2.4l7.3-8.3L2 2h6.5l4.6 6.8L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/></svg></a>
+      <a class="ldp-share-link ldp-share-linkedin" data-share-network="linkedin" aria-label="Compartir en LinkedIn" title="LinkedIn" href="#" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 7.7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 9.2h3.4V21H3.5zM9 9.2h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.4V21h-3.4v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9z"/></svg></a>
+      <a class="ldp-share-link ldp-share-whatsapp" data-share-network="whatsapp" aria-label="Compartir en WhatsApp" title="WhatsApp" href="#" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.4-1.4A9.8 9.8 0 1 0 12 2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.3A8 8 0 1 1 12 19.7zm4.4-5.9c-.2-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.2 1 2.7.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg></a>
+      <a class="ldp-share-link ldp-share-instagram" data-share-network="instagram" aria-label="Copiar enlace y abrir Instagram" title="Instagram" href="#" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></a>
+      <a class="ldp-share-link ldp-share-telegram" data-share-network="telegram" aria-label="Compartir en Telegram" title="Telegram" href="#" target="_blank" rel="noopener noreferrer"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.4-3.3 16c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 2.7c.9-.3 1.7.2 1.5.7z"/></svg></a>
+    </div><span class="ldp-share-status" data-share-status role="status" aria-live="polite"></span>
+  </div>
+  <footer><p><a href="estudio-pases.html">Primer estudio de pases</a> · <a href="validacion-competicion.html">Prueba entre ligas</a> · <a href="fuentes-datos.html">Fuentes de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="/assets/linea2-compartir.js" defer></script>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

@@ -85,7 +85,7 @@ footer{color:#64766c}.sources li a,footer a{color:#155a45}
 @media(max-width:760px){header nav{width:100%;min-width:0;justify-content:flex-start;gap:6px}header nav a{padding:7px 8px;font-size:13px}main{width:100%;min-width:0}.hero,.hero>*{min-width:0;max-width:100%}.hero h1,.hero p,.hero .actions{min-width:0;max-width:100%;overflow-wrap:anywhere}.hero .actions{width:100%}.hero .actions .button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}.beta-banner,.beta-banner p,.beta-banner a{min-width:0;max-width:100%;overflow-wrap:anywhere}}
 
 
-/* Evidence summaries: separate what an exercise shows from what it cannot prove. */
+/* Separa lo que muestra cada ejercicio de las conclusiones que no permite sacar. */
 .interpretation-guide{margin:22px 0;padding:18px 20px;border:1px solid #cbd9ce;border-top:4px solid #17664f;border-radius:12px;background:#fff;box-shadow:0 6px 20px #18332c0a}
 .interpretation-guide>h3{margin:0 0 12px;color:#173f32;font-size:18px}
 .interpretation-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -95,7 +95,7 @@ footer{color:#64766c}.sources li a,footer a{color:#155a45}
 .interpretation-points>div:last-child h4{color:#75420f}
 .interpretation-points p{margin:0;font-size:14px;line-height:1.55}
 
-/* A fictional, expandable case connects the workflow to a scouting task. */
+/* El caso ficticio vincula el recorrido con una tarea de observación deportiva. */
 .club-process-example{margin:20px 0 26px;padding:0 18px;border:1px solid #d6dfd8;border-radius:12px;background:#fff;box-shadow:0 4px 14px #18332c08}
 .club-process-example>summary{padding:16px 0;color:#174e3c;font-size:17px;font-weight:750}
 .club-process-example>p{margin:0 0 16px;color:#52665e;font-size:14px}
@@ -115,7 +115,7 @@ footer{color:#64766c}.sources li a,footer a{color:#155a45}
 @media(max-width:760px){.club-process-example{padding:0 14px}.club-example-flow{grid-template-columns:1fr}.club-example-flow li{min-height:0;padding-bottom:14px}}
 @media print{.club-process-example{overflow:visible}.club-process-example>summary{display:none}.club-process-example:not([open])>*:not(summary){display:block}.club-guide-start,.club-guide-controls{display:none!important}.club-example-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.club-example-flow li,.club-example-flow li[hidden]{display:grid!important;break-inside:avoid;min-height:0;background:#fff!important}}
 
-/* Icon-only social actions remain named for assistive technology and keyboard users. */
+/* Los iconos de redes mantienen nombres accesibles y foco visible para teclado. */
 .share-panel{max-width:1220px;margin:8px auto 0;padding:20px 28px 24px;border-top:1px solid #d7e0d8;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .share-copy{display:grid;gap:2px}.share-copy strong{color:#173f32;font-size:15px}.share-copy span{color:#52665e;font-size:12px;line-height:1.45}
 .share-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap}

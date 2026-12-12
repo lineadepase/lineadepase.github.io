@@ -1,0 +1,166 @@
+/* Presenta el formulario de importación como una comprobación, no como una carga a la nube. */
+.validator {
+  border: 1px solid #d5e0dc;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(12 45 34 / 8%);
+}
+
+.validator form {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 46rem;
+}
+
+.validator label {
+  font-weight: 750;
+}
+
+.validator input[type="file"] {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #879a92;
+  border-radius: 0.7rem;
+  background: #f7faf8;
+  color: #172620;
+}
+
+.validator-status {
+  margin-top: 1.2rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid #72857d;
+  border-radius: 0.5rem;
+  background: #f3f6f4;
+  color: #172620;
+  font-weight: 700;
+}
+
+.validator-status[data-state="success"] {
+  border-color: #198754;
+  background: #eaf7ef;
+}
+
+.validator-status[data-state="error"] {
+  border-color: #b42318;
+  background: #fff0ee;
+}
+
+.validator-results {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #d5e0dc;
+  border-radius: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.validator-results ul {
+  padding-left: 1.35rem;
+}
+
+.validator-results li + li {
+  margin-top: 0.45rem;
+}
+
+.validator-results [data-level="error"] {
+  color: #9c2018;
+}
+
+.validator-results [data-level="aviso"] {
+  color: #815000;
+}
+
+.field-help {
+  color: #42564d;
+  font-size: 0.95rem;
+}
+
+.validator :focus-visible {
+  outline: 3px solid #e8a228;
+  outline-offset: 3px;
+}
+
+.print-report-heading {
+  display: none;
+}
+
+@media (max-width: 38rem) {
+  .validator .actions > * {
+    width: 100%;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 18mm;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #172620 !important;
+  }
+
+  body > *,
+  #contenido > * {
+    display: none !important;
+  }
+
+  body.aula-page > .beta-banner {
+    display: none !important;
+  }
+
+  #contenido,
+  #contenido > .validator,
+  .validator #csvResults,
+  .validator #csvResults * {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .validator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .validator > .eyebrow,
+  .validator > h2,
+  .validator form,
+  .validator-status,
+  .validator-report-actions {
+    display: none !important;
+  }
+
+  .validator-results {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #172620 !important;
+    font-size: 11pt;
+  }
+
+  .validator-results .print-report-heading {
+    display: block !important;
+    margin: 0 0 20pt;
+    padding-bottom: 10pt;
+    border-bottom: 2pt solid #17664f;
+    color: #17664f;
+    font-size: 15pt;
+    font-weight: 800;
+  }
+
+  .validator-results h3 {
+    color: #172620 !important;
+    font-size: 21pt;
+  }
+
+  .validator-results li,
+  .validator-results p {
+    color: #172620 !important;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,9 @@
+match_id,event_id,period,minute,team,player,event_type,x,y,end_x,end_y,outcome
+MUESTRA-01,1,1,2,Equipo Azul,AZ01,pass,34,32,49,26,complete
+MUESTRA-01,2,1,2,Equipo Azul,AZ02,pass,49,26,62,20,complete
+MUESTRA-01,3,1,3,Equipo Rojo,RJ04,interception,63,21,,,
+MUESTRA-01,4,1,3,Equipo Rojo,RJ08,pass,63,21,76,27,complete
+MUESTRA-01,5,1,3,Equipo Azul,AZ06,tackle,75,27,,,
+MUESTRA-01,6,1,4,Equipo Azul,AZ06,pass,75,27,87,18,complete
+MUESTRA-01,7,1,4,Equipo Azul,AZ09,shot,87,18,105,34,off_target
+MUESTRA-01,8,1,5,Equipo Rojo,RJ01,goal_kick,52,34,20,35,complete

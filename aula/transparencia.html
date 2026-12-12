@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Consulta qué datos y métodos se han usado en el Aula de Línea de Pase, qué revisiones automáticas se han realizado y qué validaciones humanas siguen pendientes.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Transparencia de los análisis · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/transparencia.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="transparencia.css?v=10.70.0">
+  <meta property="og:title" content="Transparencia de los análisis · Línea de Pase">
+  <meta property="og:description" content="Fuentes, resultados, permisos declarados y revisiones que todavía faltan.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/transparencia.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+</head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="index.html" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>El Aula sigue en revisión. Si detectas un error o una explicación poco clara, escribe a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p></aside>
+
+  <main id="contenido">
+    <section class="hero">
+      <p class="eyebrow">MÉTODO · FUENTES · LÍMITES</p>
+      <h1>Qué sabemos de estos análisis y qué falta comprobar</h1>
+      <p class="lead">Esta página reúne el estado de las pruebas del Aula. Separa los controles que se pueden repetir con código de la revisión futbolística, estadística y de derechos que todavía debe hacer una persona independiente.</p>
+      <p>Las licencias y permisos que aparecen aquí son los declarados por las fuentes y contrastados por los procedimientos descritos. Este resumen no amplía esos permisos ni sustituye una revisión jurídica.</p>
+      <div class="actions"><a class="button" href="transparencia.pdf" download="Transparencia-de-analisis-Linea-de-Pase.pdf">Descargar informe de transparencia (PDF)</a><a class="button secondary" href="index.html">Volver al Aula</a><a class="button secondary" href="fuentes-datos.html">Consultar las fuentes y sus condiciones</a></div>
+    </section>
+
+    <section class="chapter" aria-labelledby="estado-actual">
+      <p class="eyebrow">ESTADO DEL PROYECTO</p>
+      <h2 id="estado-actual">Qué se ha comprobado</h2>
+      <div class="transparency-status">
+        <article class="status-card status-automated"><h3>Controles reproducibles</h3><p>El código, las métricas agregadas y las huellas de los archivos se pueden comprobar con las instrucciones de cada estudio.</p><span class="status-label">Comprobación automática disponible</span></article>
+        <article class="status-card status-review"><h3>Revisión independiente</h3><p>Los análisis no han recibido todavía una revisión externa futbolística y estadística. Sus resultados se presentan como exploratorios.</p><span class="status-label">Pendiente</span></article>
+        <article class="status-card status-rights"><h3>Derechos y atribución</h3><p>Se registran las licencias declaradas por cada fuente y se conserva la atribución. La licencia de datos no cubre automáticamente escudos, marcas o vídeo.</p><span class="status-label">Revisión humana pendiente</span></article>
+        <article class="status-card status-statsbomb"><h3>StatsBomb</h3><p>No se han utilizado sus datos en estos análisis. La respuesta a la solicitud de autorización sigue pendiente.</p><span class="status-label">No incorporado</span></article>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="fuentes-usadas">
+      <p class="eyebrow">DATOS USADOS</p>
+      <h2 id="fuentes-usadas">De dónde salen los resultados</h2>
+      <div class="transparency-table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable de fuentes y estado">
+        <table class="transparency-table">
+          <caption>Fuentes que aparecen en los análisis del Aula y alcance de su uso</caption>
+          <thead><tr><th scope="col">Fuente</th><th scope="col">Uso y muestra</th><th scope="col">Condición declarada</th><th scope="col">Límite pendiente</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Datos sintéticos de Línea de Pase</th><td>240 perfiles inventados en ejercicios del modelo.</td><td>Generados por el proyecto; no representan jugadores ni partidos reales.</td><td>Revisión editorial para que los ejemplos no se confundan con resultados futbolísticos.</td></tr>
+            <tr><th scope="row">Pappalardo y Massucco / Wyscout</th><td>LaLiga 2017/18 y Premier League 2017/18; eventos de pase con etiquetas.</td><td>Los archivos concretos declaran CC BY 4.0 en sus registros. El código vuelve a consultar metadatos y huellas al descargarlos. <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo de datos</a>.</td><td>La prueba inglesa cambia de competición, pero no de año ni proveedor. No es validación temporal ni ciega.</td></tr>
+            <tr><th scope="row">Eventos DFL publicados por Bassek y colaboradores</th><td>Siete partidos de 2022/23; el análisis usa eventos y datos mínimos del partido, no el tracking ni el vídeo.</td><td>El artículo declara autorización de la DFL y CC BY 4.0. <a href="https://doi.org/10.1038/s41597-025-04505-y" rel="noreferrer">Artículo y permiso declarado</a>.</td><td>5.241 pases de siete encuentros no representan una temporada ni permiten generalizar.</td></tr>
+            <tr><th scope="row">Afriskaut · Dynasty Scouting League 2024</th><td>85 de 136 partidos con orientación utilizable; 26.815 pases incluidos.</td><td>El repositorio declara Apache 2.0 y solicita atribución. <a href="https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data" rel="noreferrer">Fuente y licencia declarada</a>.</td><td>El resultado no ciego fue peor que las referencias sencillas; se documentó una corrección de orientación.</td></tr>
+            <tr><th scope="row">StatsBomb Open Data</th><td>No se usa en los informes ni en el modelo publicado.</td><td>La solicitud de autorización de Línea de Pase no ha recibido respuesta.</td><td>No incorporar datos, derivados o logotipos hasta aclarar el uso previsto y sus condiciones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="transparency-note">Las condiciones se deben comprobar de nuevo en el registro original antes de reutilizar archivos. La apertura de descarga no equivale por sí sola a permiso para cualquier uso o redistribución.</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="resultados-publicados">
+      <p class="eyebrow">RESULTADOS, CON SU ALCANCE</p>
+      <h2 id="resultados-publicados">Qué dicen las pruebas y qué no dicen</h2>
+      <div class="transparency-results">
+        <article><h3>LaLiga 2017/18</h3><p>En 68.973 pases reservados de 81 partidos, el Brier fue 0,1301 para el modelo y 0,1358 para la referencia global. El examen se consultó durante el desarrollo; es una exploración, no una confirmación independiente.</p><a href="estudio-pases.html">Revisar el estudio y su protocolo</a></article>
+        <article><h3>Premier League 2017/18</h3><p>En 328.657 pases, el modelo obtuvo Brier 0,1381 frente a 0,1422 de la referencia por zona. Comparte temporada y proveedor con el entrenamiento; solo cambia la competición.</p><a href="validacion-competicion.html">Revisar la comparación entre ligas</a></article>
+        <article><h3>Piloto DFL 2022/23</h3><p>En 5.241 pases de siete partidos, el Brier fue 0,1563 frente a 0,1578 de la referencia por zona. La diferencia es pequeña y la muestra reducida.</p><a href="validacion-dfl.html">Revisar el piloto DFL</a></article>
+        <article><h3>Afriskaut 2024</h3><p>En 26.815 pases de 85 partidos, el Brier fue 0,1809; las referencias obtuvieron 0,1767 y 0,1751. En esta muestra el modelo no las mejora.</p><a href="validacion-afriskaut.html">Revisar la evaluación y sus correcciones</a></article>
+      </div>
+      <p class="notice"><strong>Conclusión común:</strong> estos resultados no demuestran que el modelo valore jugadores, recomiende fichajes o mejore decisiones de un club. Para sostener una afirmación así harían falta datos autorizados, una evaluación más amplia y revisión independiente.</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="revisiones-pendientes">
+      <p class="eyebrow">LO QUE FALTA</p>
+      <h2 id="revisiones-pendientes">Revisiones humanas pendientes</h2>
+      <ol class="review-checklist">
+        <li><strong>Revisión futbolística:</strong> comprobar si las preguntas, etiquetas, contextos y explicaciones tienen sentido para el análisis del juego.</li>
+        <li><strong>Revisión estadística:</strong> contrastar las divisiones de entrenamiento y examen, las métricas, las referencias y la interpretación de la incertidumbre.</li>
+        <li><strong>Revisión de derechos:</strong> comprobar las condiciones aplicables a datos, resultados, nombres, marcas y atribuciones para el uso concreto de la web.</li>
+        <li><strong>Prueba con aficionados:</strong> observar si personas sin experiencia en big data entienden la explicación y distinguir sus comentarios de una validación del modelo.</li>
+      </ol>
+      <p>Estas revisiones no se darán por hechas hasta que consten quién las realizó, cuándo, qué material examinó y qué cambios recomendó.</p>
+      <p>Para que una revisión externa sea más fácil de devolver, hay un formulario separado por áreas. Cada especialista puede rellenar solo la parte que conoce y descargar sus respuestas sin enviarlas al sitio.</p>
+      <div class="actions"><a class="button" href="revision-externa.html">Abrir el formulario de revisión independiente</a><a class="button secondary" href="consolidar-revisiones.html">Consolidar respuestas recibidas</a><a class="button secondary" href="registro-revision-metodologica-licencias.md" download>Descargar el registro detallado de revisión</a><a class="button secondary" href="fuentes-datos.html">Volver a la guía de fuentes</a></div>
+      <!-- INICIO REGISTRO PÚBLICO GENERADO -->
+      <div class="public-review-log" aria-labelledby="registro-revisiones-publicas">
+        <h3 id="registro-revisiones-publicas">Registro público de revisiones y decisiones</h3>
+        <p><strong>No hay revisiones independientes aprobadas para publicación en este registro.</strong> Esto no confirma si se recibieron comentarios privados; indica que todavía no se ha documentado y aprobado una revisión para hacerla pública.</p>
+        <p>El registro excluye identificadores y comentarios originales. Las descripciones resumidas se deben revisar manualmente para evitar datos personales o confidenciales.</p>
+        <a href="registro-revisiones-publicas.json" download>Descargar registro estructurado (JSON)</a>
+      </div>
+      <!-- FIN REGISTRO PÚBLICO GENERADO -->
+      <p class="transparency-date">Estado actualizado: 12 de diciembre de 2026 · Aula 10.70.0 · versión beta.</p>
+    </section>
+  </main>
+  <footer><p><a href="index.html">Aula de datos</a> · <a href="fuentes-datos.html">Fuentes de datos</a> · <a href="investigacion.html">Cómo plantear una investigación</a> · <a href="privacidad.html">Privacidad</a></p><p>Línea de Pase · Recurso educativo en beta.</p><p><a href="mailto:contacto@lineadepase.com">Contacto</a></p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

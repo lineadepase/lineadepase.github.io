@@ -1,9 +1,10 @@
 const { test, expect } = require("@playwright/test");
+const localOrigin = `http://127.0.0.1:${process.env.AULA_TEST_PORT || 4173}`;
 
 test("carga los datos ficticios y filtra perfiles en pantalla", async ({ page }) => {
   const externalRequests = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== "http://127.0.0.1:4173") {
+    if (new URL(request.url()).origin !== localOrigin) {
       externalRequests.push(request.url());
     }
   });

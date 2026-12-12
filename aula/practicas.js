@@ -63,6 +63,74 @@
     $("comparisonResult").textContent =
       `${rows.length} perfiles ficticios. Orden: ${rows.map((p) => p.name).join(", ")}. ${$("comparisonMetric").value === "rate" ? "A y B tienen la misma tasa; su muestra y contexto son diferentes." : "Los totales también dependen de cuántos minutos se han jugado."}`;
   }
+  function contextShift() {
+    const results = C.contextShift();
+    $("shiftControls").hidden = false;
+    const selected = document.querySelector('input[name="shiftScenario"]:checked')?.value || "reference";
+    const scenarios = {
+      reference: {
+        title: "El examen se parece a los ejemplos conocidos",
+        description: "Los cinco casos están dentro del rango de posesión usado para entrenar y mantienen la misma relación inventada. Es una comprobación cercana al ejemplo de aprendizaje.",
+      },
+      newRange: {
+        title: "Aparecen valores fuera del rango conocido",
+        description: "La posesión queda entre 70 y 90 %, fuera del rango de 40–65 % que vio la recta. La relación programada se mantiene; el ejemplo enseña que extrapolar a valores nuevos puede aumentar el error.",
+      },
+      changedRelation: {
+        title: "Cambió la relación entre las señales y el resultado",
+        description: "Los valores de entrada vuelven al rango conocido, pero la regla que genera los pases cambia. La recta conserva lo aprendido antes y ahora falla más. En fútbol, podrían cambiar el rol, el estilo o la competición; habría que comprobarlo con datos adecuados.",
+      },
+    };
+    const chosen = results[selected];
+    const context = scenarios[selected];
+    $("shiftResultTitle").textContent = context.title;
+    $("shiftResultText").textContent = context.description;
+    $("shiftReferenceValue").textContent = f(results.reference.mae);
+    $("shiftSelectedValue").textContent = f(chosen.mae);
+    $("shiftReferenceBar").value = results.reference.mae;
+    $("shiftSelectedBar").value = chosen.mae;
+    $("shiftReferenceBar").setAttribute("aria-label", `Error medio absoluto en el examen parecido: ${f(results.reference.mae)} pases por partido`);
+    $("shiftSelectedBar").setAttribute("aria-label", `Error medio absoluto en el escenario elegido: ${f(chosen.mae)} pases por partido`);
+    $("shiftStatus").textContent = selected === "reference"
+      ? `En estos cinco casos ficticios, el error medio es ${f(chosen.mae)} pases por partido. Este examen parecido sirve como referencia para los otros escenarios.`
+      : `En cinco casos ficticios, el error medio pasa de ${f(results.reference.mae)} pases por partido en el examen parecido a ${f(chosen.mae)} en el escenario seleccionado. Son resultados de una simulación pequeña, no de jugadores reales.`;
+    $("shiftExamples").innerHTML = chosen.cases
+      .map((point, index) => `<tr><th scope="row">Caso ${index + 1}</th><td>${f(point.input)} %</td><td>${f(point.actual)}</td><td>${f(point.prediction)}</td><td>${f(Math.abs(point.actual - point.prediction))}</td></tr>`)
+      .join("");
+  }
+  let sampleSeed = 20261210;
+  function sampleVariability() {
+    const results = C.sampleVariability(window.SCOUT_PUBLIC_DATA, {
+      seed: sampleSeed,
+      repetitions: 200,
+    });
+    const selectedSize = Number($("sampleSize").value || 5);
+    $("sampleControls").hidden = false;
+    $("sampleResults").innerHTML = results.summaries
+      .map((item) => `<tr${item.size === selectedSize ? ' class="sample-selected"' : ""}><th scope="row">${item.size}</th><td>${f(item.mean)}</td><td>${f(item.p10)}</td><td>${f(item.median)}</td><td>${f(item.p90)}</td></tr>`)
+      .join("");
+    const chosen = results.summaries.find((item) => item.size === selectedSize);
+    $("sampleSummary").textContent = `Con ${chosen.size} casos y 200 remuestras, el MAE medio es ${f(chosen.mean)}. El 80 % central de los resultados simulados va de ${f(chosen.p10)} a ${f(chosen.p90)} pases por 90. El MAE observado en los 60 casos es ${results.actualMae.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`;
+    $("sampleStatus").textContent = `En esta ejecución, el rango del 80 % central va de ${f(results.summaries[0].p10)}–${f(results.summaries[0].p90)} con 5 casos, ${f(results.summaries[1].p10)}–${f(results.summaries[1].p90)} con 15 y ${f(results.summaries[2].p10)}–${f(results.summaries[2].p90)} con 60. Son remuestras de los mismos 60 errores sintéticos.`;
+
+    const x = (value) => 210 + (value / 6) * 500;
+    let chart = '<title id="sampleChartTitle">Rangos de error de los remuestreos sintéticos</title>';
+    chart += `<desc id="sampleChartDesc">Doscientas remuestras por tamaño. El rango dibujado va del percentil 10 al 90 y el punto marca la mediana. Con 5 casos: ${f(results.summaries[0].p10)} a ${f(results.summaries[0].p90)}; con 15: ${f(results.summaries[1].p10)} a ${f(results.summaries[1].p90)}; con 60: ${f(results.summaries[2].p10)} a ${f(results.summaries[2].p90)} pases por 90.</desc>`;
+    for (const tick of [0, 1, 2, 3, 4, 5, 6]) {
+      const position = x(tick);
+      chart += `<path d="M${position} 40 V208" stroke="#d7e1d9"/><text x="${position}" y="232" text-anchor="middle">${tick}</text>`;
+    }
+    results.summaries.forEach((item, index) => {
+      const y = 68 + index * 56;
+      const chosen = item.size === selectedSize;
+      chart += `<text x="18" y="${y + 5}" font-weight="${chosen ? 800 : 500}">${item.size} casos</text>`;
+      chart += `<path d="M${x(item.p10)} ${y} H${x(item.p90)}" stroke="${chosen ? "#17664f" : "#6e9a80"}" stroke-width="${chosen ? 10 : 7}" stroke-linecap="round"/>`;
+      chart += `<circle cx="${x(item.median)}" cy="${y}" r="${chosen ? 9 : 7}" fill="#a84e20" stroke="#fff" stroke-width="2"/>`;
+      chart += `<text x="${Math.min(726, x(item.p90) + 10)}" y="${y + 5}" font-size="12">${f(item.p10)}–${f(item.p90)}</text>`;
+    });
+    chart += '<text x="460" y="252" text-anchor="middle">Error medio absoluto · pases por 90</text>';
+    $("sampleChart").innerHTML = chart;
+  }
   function chart() {
     const x = (v) => 60 + ((v - 38) / 29) * 550,
       y = (v) => 310 - ((v - 20) / 45) * 270;
@@ -73,7 +141,7 @@
     for (const v of [20, 30, 40, 50, 60])
       s += `<text x="45" y="${y(v) + 5}" text-anchor="end">${v}</text>`;
     s +=
-      '<text x="330" y="357" text-anchor="middle">Posesión previa estimada (%)</text><text x="65" y="25">Pases / 90 inventados</text>';
+      '<text x="330" y="357" text-anchor="middle">Posesión previa estimada (%)</text><text x="65" y="25">Pases por partido (inventados)</text>';
     if (model) {
       for (const [fn, color, dash] of [
         [model.simple, "#146350", ""],
@@ -117,6 +185,15 @@
   });
   for (const id of ["comparisonMetric", "comparisonMinimum", "centralOnly"])
     $(id).addEventListener("input", comparison);
+  document.querySelectorAll('input[name="shiftScenario"]').forEach((input) => {
+    input.addEventListener("change", contextShift);
+  });
+  $("sampleSize").addEventListener("change", sampleVariability);
+  $("repeatSample").addEventListener("click", () => {
+    sampleSeed = (sampleSeed + 1) >>> 0;
+    sampleVariability();
+    $("sampleStatus").textContent += ` Nueva repetición con semilla ${sampleSeed}.`;
+  });
   $("fitAlternatives").addEventListener("click", () => {
     model = C.overfit();
     revealed = false;
@@ -168,5 +245,7 @@
   });
   shots();
   comparison();
+  contextShift();
+  sampleVariability();
   overfit();
 })();

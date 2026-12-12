@@ -1,0 +1,51 @@
+/* Da jerarquía al flujo de importación y presenta el resumen con lectura sencilla. */
+.privacy-panel,.import-panel{margin:28px 0;padding:24px;border:1px solid #d5dfd7;border-radius:14px;background:#fff}
+.privacy-panel h2,.import-panel h2{margin:0 0 12px;color:#183e31;font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15}
+.privacy-panel li{margin:10px 0;line-height:1.6}
+.privacy-panel ul{padding-left:24px}
+.file-label{display:grid;gap:12px;max-width:760px;margin:22px 0;color:#203b30;font-weight:700;line-height:1.5}
+.file-label input{width:100%;min-height:48px;padding:10px;border:1px solid #87978c;border-radius:8px;background:#f8faf8;color:#25251f;font:inherit}
+.file-label input:focus-visible,.import-panel button:focus-visible{outline:3px solid #a74813;outline-offset:3px}
+.status-message{min-height:1.6em;margin:16px 0;color:#254d3d;line-height:1.55}
+.status-message[data-state="error"]{padding:12px 14px;border-left:4px solid #b33429;background:#fff0ee;color:#7a1f19}
+.status-message[data-state="success"]{padding:12px 14px;border-left:4px solid #17664f;background:#eef7f1;color:#154a36}
+.review-results{display:grid;gap:22px;margin-top:24px;min-width:0}
+.review-results>section{min-width:0;padding:22px;border:1px solid #d5dfd7;border-radius:12px;background:#fbfcfb}
+.coverage-summary{padding:14px 16px;border-left:4px solid #17664f;background:#eef5ef;color:#254d3d;line-height:1.6}
+.counts-table-wrap{max-width:100%;min-width:0;overflow-x:auto;border:1px solid #d5dfd7;border-radius:9px;background:#fff}
+.counts-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.counts-table th,.counts-table td{padding:11px 13px;border-bottom:1px solid #dce5de;text-align:left;vertical-align:top}
+.counts-table thead th{background:#edf3ed;color:#173f32;font-weight:750}
+.counts-table tbody th{min-width:220px;color:#183e31;font-weight:650}
+.counts-table td{text-align:center;font-variant-numeric:tabular-nums}
+.recommendation-counts{padding-left:24px}
+.recommendation-counts li{margin:8px 0}
+.review-details{display:grid;gap:12px;margin-top:16px}
+.review-details details{padding:14px 16px;border:1px solid #ccd9cf;border-radius:9px;background:#fff}
+.review-details summary{cursor:pointer;color:#173f32;font-weight:750}
+.review-details summary:focus-visible{outline:3px solid #a74813;outline-offset:3px}
+.review-details h3{margin:18px 0 6px;color:#183e31;font-size:16px}
+.review-details p{margin:5px 0;line-height:1.6;overflow-wrap:anywhere}
+.review-comment{padding:10px 12px;border-left:3px solid #bd8b18;background:#fff8e6;white-space:pre-wrap}
+.export-panel{border-top:5px solid #17664f!important;background:#f8faf8!important}
+.export-panel .actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 4px}
+.export-panel .actions button{margin:0}
+.export-panel button.secondary{background:#fff;color:#183e31;border-color:#789083}
+.export-panel button.secondary:hover{background:#edf3ed}
+.decision-panel{border-top:5px solid #a74813!important;background:#fffdf8!important}
+.decision-panel>p:not(.eyebrow){line-height:1.6}
+.decision-tracker{display:grid;gap:14px;margin:18px 0}
+.decision-card{padding:18px;border:1px solid #d5dfd7;border-radius:10px;background:#fff}
+.decision-card h3{margin:4px 0 16px;color:#183e31;font-size:1.15rem;line-height:1.4}
+.decision-code{margin:0;color:#6b4611;font-size:.9rem;font-weight:750}
+.decision-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.decision-field{display:grid;align-content:start;gap:6px;color:#203b30;font-size:.94rem;font-weight:700;line-height:1.4}
+.decision-field-wide{grid-column:span 3}
+.decision-field select,.decision-field textarea,.report-draft textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #87978c;border-radius:7px;background:#fff;color:#25251f;font:inherit;font-weight:400}
+.decision-field textarea,.report-draft textarea{resize:vertical;line-height:1.5}
+.decision-field select:focus-visible,.decision-field textarea:focus-visible,.report-draft textarea:focus-visible{outline:3px solid #a74813;outline-offset:2px}
+.empty-tracker{padding:14px 16px;border-left:4px solid #87978c;background:#f1f4f1;line-height:1.6}
+.report-draft{display:grid;gap:8px;margin:24px 0 4px}
+.report-draft label{margin-top:8px;color:#203b30;font-weight:750}
+@media(max-width:720px){.privacy-panel,.import-panel{margin:18px 0;padding:17px;border-radius:10px}.review-results>section{padding:16px}.counts-table{min-width:650px}.export-panel .actions{align-items:stretch;flex-direction:column}.export-panel .actions button{width:100%}}
+@media(max-width:720px){.decision-card{padding:14px}.decision-fields{grid-template-columns:1fr}.decision-field-wide{grid-column:auto}}

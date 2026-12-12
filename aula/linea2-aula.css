@@ -7,6 +7,11 @@
   --line: #c9c0ad;
   --blue: #285f91;
   --orange: #83520f;
+  --on-dark: #f5fbf6;
+  --on-dark-muted: #d4e7d9;
+  --on-dark-surface: rgba(255, 255, 255, .07);
+  --on-dark-border: rgba(255, 255, 255, .44);
+  --focus-on-dark: #f1c96a;
   --serif: Georgia, "Times New Roman", serif;
   --mono: "Courier New", monospace;
 }
@@ -32,8 +37,8 @@ body.aula-page > header .brand {
 }
 
 body.aula-page > header .brand img {
-  width: 38px;
-  height: 38px;
+  width: 280px;
+  height: auto;
   object-fit: contain;
 }
 
@@ -70,6 +75,13 @@ body.aula-page h3 {
   font-family: var(--serif);
 }
 
+/* El laboratorio usa una cabecera verde: sus títulos necesitan texto claro. */
+body.aula-page .intro h1,
+body.aula-page .intro h2,
+body.aula-page .intro h3 {
+  color: var(--on-dark);
+}
+
 body.aula-page h1 {
   font-size: clamp(2.6rem, 5vw, 4.8rem);
   line-height: 1.02;
@@ -83,7 +95,7 @@ body.aula-page .hero {
 }
 
 body.aula-page .hero h1 {
-  color: #f5fbf6;
+  color: var(--on-dark);
 }
 
 body.aula-page .hero .eyebrow {
@@ -95,7 +107,7 @@ body.aula-page .hero .lead {
 }
 
 body.aula-page .hero > p:not(.eyebrow):not(.lead):not(.byline) {
-  color: #d4e7d9;
+  color: var(--on-dark-muted);
 }
 
 body.aula-page .eyebrow,
@@ -138,6 +150,17 @@ body.aula-page .secondary {
   border-color: var(--ink);
   background: transparent;
   color: var(--ink);
+}
+
+/* Los controles transparentes de la cabecera oscura necesitan texto claro. */
+body.aula-page .hero button.secondary {
+  border-color: var(--on-dark-border);
+  background: var(--on-dark-surface);
+  color: var(--on-dark);
+}
+
+body.aula-page .hero button.secondary:hover {
+  background: rgba(255, 255, 255, .14);
 }
 
 body.aula-page .cards article,
@@ -209,6 +232,11 @@ body.aula-page :focus-visible {
   outline-color: #a83526;
 }
 
+body.aula-page .hero :focus-visible,
+body.aula-page .intro :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
 body.aula-page .back-to-top,
 body.aula-page .ldp-back-to-top {
   border-radius: 0;
@@ -235,6 +263,10 @@ body.aula-page .ldp-back-to-top-fallback {
     display: none;
   }
 
+  body.aula-page > header .brand img {
+    width: 210px;
+  }
+
   body.aula-page > nav.site-nav {
     padding-right: 16px;
     padding-left: 16px;
@@ -255,9 +287,24 @@ body.aula-page .ldp-back-to-top-fallback {
 @media print {
   body.aula-page > header,
   body.aula-page > nav.site-nav,
-  body.aula-page .beta-banner,
   body.aula-page .ldp-back-to-top-fallback {
     display: none !important;
+  }
+
+  body.aula-page .beta-banner {
+    display: block !important;
+    margin: 0 0 12px !important;
+    padding: 9px 12px !important;
+    border: 1px solid #777 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+  }
+
+  body.aula-page .beta-banner :where(*) {
+    color: #111 !important;
+    background: #fff !important;
   }
 
   body.aula-page .ldp-share {
@@ -270,4 +317,120 @@ body.aula-page a.ldp-share-link svg.share-icon {
   width: 19px !important;
   height: 19px !important;
   max-width: 19px !important;
+}
+
+/* La copia impresa usa papel blanco y texto oscuro, aunque en pantalla haya fondos de color. */
+@page {
+  margin: 15mm 14mm;
+
+  @bottom-left {
+    content: "Línea de Pase · Aula educativa";
+    color: #43584e;
+    font: 8pt system-ui, sans-serif;
+  }
+
+  @bottom-right {
+    content: "Página " counter(page);
+    color: #43584e;
+    font: 8pt system-ui, sans-serif;
+  }
+}
+
+@media print {
+  html,
+  body.aula-page {
+    background: #fff !important;
+    color: #111 !important;
+    color-scheme: light;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body.aula-page {
+    font-size: 10.5pt !important;
+    line-height: 1.55 !important;
+  }
+
+  body.aula-page main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.aula-page main :where(*) {
+    color: #111 !important;
+    background-color: #fff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body.aula-page main :where(p, li, dd, dt, td, th, label, summary) {
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+  }
+
+  body.aula-page main :where(input, select, output) {
+    color: #111 !important;
+    opacity: 1 !important;
+  }
+
+  body.aula-page main :where(h1, h2, h3, h4) {
+    color: #111 !important;
+    break-after: avoid-page;
+  }
+
+  body.aula-page main a {
+    color: #111 !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  body.aula-page main :where(.cards article, .club-case, .experiment-controls, fieldset, .key-point, .takeaway, .notice, .interpretation-guide, .glossary-grid > div) {
+    border-color: #888 !important;
+    break-inside: avoid-page;
+  }
+
+  body.aula-page main :where(.table-scroll, .table-scroll table, svg) {
+    max-width: 100% !important;
+    overflow: visible !important;
+    break-inside: avoid-page;
+  }
+
+  body.aula-page main table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto;
+  }
+
+  body.aula-page main svg text {
+    fill: #111 !important;
+  }
+
+  body.aula-page footer {
+    color: #111 !important;
+    background: #fff !important;
+  }
+}
+
+/* La invitación a participar se distingue sin sugerir un envío automático. */
+body.aula-page .evaluation-invitation {
+  border-color: #17664f;
+  background: linear-gradient(110deg, #eaf3eb, #fff);
+}
+
+body.aula-page .evaluation-invitation strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #175642;
+  font-size: 1.08em;
+}
+
+body.aula-page .evaluation-invitation p {
+  margin: 0;
+}
+
+body.aula-page .evaluation-invitation a {
+  font-weight: 700;
 }

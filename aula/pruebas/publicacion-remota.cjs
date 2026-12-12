@@ -12,6 +12,13 @@ const origin = "https://lineadepase-github-io.dealonso1.workers.dev/aula/";
 const publicOrigin = "https://lineadepase.com/aula/";
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function metaContent(html, key, value) {
+  const etiqueta = [...html.matchAll(/<meta\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .find((tag) => new RegExp(`\\b${key}="${value}"`, "i").test(tag));
+  return etiqueta?.match(/\bcontent="([^"]*)"/i)?.[1] || null;
+}
+
 async function get(url) {
   return fetch(url, {
     cache: "no-store",
@@ -82,8 +89,13 @@ async function main() {
     if (!html.includes(`<link rel="canonical" href="${canonical}">`)) {
       throw new Error(`${file}: falta o no coincide su URL canónica`);
     }
-    if (!html.includes(`share-card.png?v=${expected.version}`)) {
-      throw new Error(`${file}: la tarjeta social no está versionada con la entrega`);
+    for (const [clave, valor] of [["property", "og:image"], ["name", "twitter:image"]]) {
+      const recurso = metaContent(html, clave, valor);
+      if (!recurso) throw new Error(`${file}: falta la imagen de vista previa ${valor}`);
+      const imagen = new URL(recurso);
+      if (imagen.origin !== "https://lineadepase.com" || !imagen.pathname.startsWith("/aula/") || imagen.searchParams.get("v") !== expected.version) {
+        throw new Error(`${file}: ${valor} debe ser una imagen del Aula versionada con ${expected.version}`);
+      }
     }
   }
 

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comprueba qué has entendido sobre machine learning, entrenamiento, evaluación y datos de fútbol con un ejercicio breve.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Comprueba lo que has aprendido · Línea de Pase</title>
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="autoevaluacion.css?v=10.70.0">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://lineadepase.com/aula/autoevaluacion.html">
+  <meta property="og:title" content="Comprueba lo que has aprendido · Línea de Pase">
+  <meta property="og:description" content="Un repaso breve y explicado sobre cómo se entrena y se evalúa un modelo de machine learning en fútbol.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lineadepase.com/aula/autoevaluacion.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta name="twitter:image:alt" content="Tarjeta de Línea de Pase sobre machine learning y fútbol, con un campo esquemático">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>Estamos probando el Aula. Si encuentras un error o una explicación poco clara, escríbenos a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p></aside>
+  <main id="contenido" class="self-check">
+    <section class="hero">
+      <p class="eyebrow">REPASO · 6 PREGUNTAS · 3–5 MINUTOS</p>
+      <h1>¿Qué te llevas del recorrido?</h1>
+      <p class="lead">Responde con lo que has entendido. Después de corregir, verás una explicación para cada pregunta, también cuando aciertes.</p>
+      <p class="synthetic-label"><strong>Es una actividad de aprendizaje, no un examen.</strong> El ejemplo utiliza datos inventados; no evalúa tus conocimientos ni acredita el rendimiento de un modelo real.</p>
+    </section>
+    <section class="chapter check-instructions" aria-labelledby="how-title">
+      <h2 id="how-title">Cómo funciona</h2>
+      <ol><li>Marca una respuesta en cada pregunta.</li><li>Pulsa «Ver mis respuestas» para leer la corrección razonada.</li><li>Si quieres, cambia tus opciones y repite el ejercicio.</li></ol>
+      <p>La página calcula el resultado en tu dispositivo. No guarda las respuestas, no las envía y no genera una nota permanente.</p>
+    </section>
+    <section class="chapter check-questions" aria-labelledby="questions-title">
+      <h2 id="questions-title" tabindex="-1">Las preguntas</h2>
+      <noscript><p class="noscript-note">Para corregir y reiniciar el ejercicio necesitas activar JavaScript. Puedes leer el recorrido completo en la <a href="modelo-paso-a-paso.html">guía paso a paso</a>.</p></noscript>
+      <div class="question-card" data-question data-answer="examples">
+        <fieldset><legend><span class="question-number">01</span> ¿Qué aprende un modelo con los ejemplos de entrenamiento?</legend>
+          <label><input type="radio" name="q1" value="football"> A comprender el fútbol igual que un entrenador.</label>
+          <label><input type="radio" name="q1" value="examples"> Una regla matemática que relaciona los datos de entrada con una cantidad objetivo.</label>
+          <label><input type="radio" name="q1" value="truth"> Una verdad que sirve para cualquier equipo y temporada.</label>
+        </fieldset><p class="answer-feedback" hidden></p>
+      </div>
+      <div class="question-card" data-question data-answer="reserved">
+        <fieldset><legend><span class="question-number">02</span> ¿Para qué se reservan casos que el modelo no usa al entrenarse?</legend>
+          <label><input type="radio" name="q2" value="more"> Para añadirlos después al entrenamiento sin volver a comprobar el modelo.</label>
+          <label><input type="radio" name="q2" value="reserved"> Para medir cómo responde a ejemplos separados de los que utilizó para ajustarse.</label>
+          <label><input type="radio" name="q2" value="perfect"> Para demostrar que nunca se equivocará con datos futuros.</label>
+        </fieldset><p class="answer-feedback" hidden></p>
+      </div>
+      <div class="question-card" data-question data-answer="mean">
+        <fieldset><legend><span class="question-number">03</span> En el ejemplo del Aula, ¿qué quiere decir un MAE de 3,80?</legend>
+          <label><input type="radio" name="q3" value="percent"> Que el modelo acertó el 96,2 %.</label>
+          <label><input type="radio" name="q3" value="mean"> Que, en los casos ficticios del examen, la distancia absoluta media fue de 3,80 pases por 90 minutos.</label>
+          <label><input type="radio" name="q3" value="every"> Que cada estimación futura se equivocará exactamente en 3,80 pases.</label>
+        </fieldset><p class="answer-feedback" hidden></p>
+      </div>
+      <div class="question-card" data-question data-answer="synthetic">
+        <fieldset><legend><span class="question-number">04</span> ¿Qué podemos concluir del ejercicio con perfiles inventados?</legend>
+          <label><input type="radio" name="q4" value="players"> Qué futbolistas reales deberían fichar los clubes.</label>
+          <label><input type="radio" name="q4" value="synthetic"> Cómo se organiza una demostración de entrenamiento y evaluación; no cómo rinden jugadores reales.</label>
+          <label><input type="radio" name="q4" value="cause"> Que una entrada causa más pases en los partidos.</label>
+        </fieldset><p class="answer-feedback" hidden></p>
+      </div>
+      <div class="question-card" data-question data-answer="baseline">
+        <fieldset><legend><span class="question-number">05</span> ¿Por qué se compara el modelo con una referencia sencilla?</legend>
+          <label><input type="radio" name="q5" value="baseline"> Para comprobar si aporta algo frente a una regla básica, usando los mismos casos de evaluación.</label>
+          <label><input type="radio" name="q5" value="hide"> Para ocultar los errores que el modelo comete.</label>
+          <label><input type="radio" name="q5" value="license"> Para confirmar que los datos se pueden publicar.</label>
+        </fieldset><p class="answer-feedback" hidden></p>
+      </div>
+      <div class="question-card" data-question data-answer="human">
+        <fieldset><legend><span class="question-number">06</span> Si una estimación pudiera ayudar a un club, ¿quién debería tomar la decisión?</legend>
+          <label><input type="radio" name="q6" value="model"> El modelo, porque puede procesar más números que una persona.</label>
+          <label><input type="radio" name="q6" value="human"> El equipo responsable, después de revisar contexto, vídeo, límites y calidad de los datos.</label>
+          <label><input type="radio" name="q6" value="score"> Quien vea la cifra más alta, sin más comprobaciones.</label>
+        </fieldset><p class="answer-feedback" hidden></p>
+      </div>
+      <div class="check-actions">
+        <button id="checkAnswers" class="button" type="button">Ver mis respuestas</button>
+        <button id="resetAnswers" class="button secondary" type="button">Empezar de nuevo</button>
+      </div>
+      <p id="overallFeedback" class="overall-feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+    </section>
+    <section class="chapter next-steps">
+      <h2>¿Quieres repasar alguna parte?</h2>
+      <p>Vuelve a la explicación del modelo o consulta las conclusiones y sus límites.</p>
+      <div class="actions"><a class="button secondary" href="modelo-paso-a-paso.html">Volver al recorrido paso a paso</a><a class="button secondary" href="conclusiones.html">Leer qué podemos concluir</a><a class="text-link" href="index.html">Volver al inicio del Aula</a></div>
+    </section>
+  </main>
+  <footer><p><a href="index.html">Volver a la guía del Aula</a> · <a href="privacidad.html">Privacidad y datos</a> · <a href="mailto:contacto@lineadepase.com">Contacto</a></p><p>Línea de Pase · Machine learning explicado desde el fútbol.</p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="autoevaluacion.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

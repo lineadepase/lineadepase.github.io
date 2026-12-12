@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Agrupa revisiones externas del Aula localmente y crea un resumen sin nombres ni comentarios textuales.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="application-version" content="10.70.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Consolidar revisiones · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/consolidar-revisiones.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="consolidar-revisiones.css?v=10.70.0">
+  <meta property="og:title" content="Consolidar revisiones · Línea de Pase">
+  <meta property="og:description" content="Reúne respuestas de especialistas en este dispositivo. El sitio no recibe ni guarda los archivos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lineadepase.com/aula/consolidar-revisiones.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+</head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos y artículos</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="index.html" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>El Aula sigue en revisión. Si detectas un error o una explicación poco clara, escribe a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p></aside>
+
+  <main id="contenido">
+    <section class="hero">
+      <p class="eyebrow">SEGUIMIENTO · REVISIÓN · PRIVACIDAD</p>
+      <h1>Consolidar las revisiones recibidas</h1>
+      <p class="lead">Carga aquí los archivos JSON descargados desde el formulario de revisión externa. La herramienta los lee en memoria en este dispositivo y permite resumir criterios y crear una hoja de seguimiento.</p>
+      <p>No sube los archivos ni los conserva al cerrar o recargar esta página. El resumen y la plantilla omiten nombres, entidades, relaciones declaradas y comentarios. Los comentarios se pueden leer en pantalla para decidir manualmente qué cambios estudiar.</p>
+      <div class="actions"><a class="button" href="revision-externa.html">Volver al formulario de revisión</a><a class="button secondary" href="transparencia.html">Ver el estado público de las revisiones</a></div>
+    </section>
+
+    <section class="privacy-panel" aria-labelledby="privacidad-local">
+      <p class="eyebrow">ANTES DE IMPORTAR</p>
+      <h2 id="privacidad-local">Los archivos permanecen en este dispositivo</h2>
+      <ul>
+        <li>Solo se aceptan respuestas creadas por el formulario del Aula y hasta 15 archivos de 1 MB cada uno.</li>
+        <li>Los nombres y comentarios originales pueden incluir datos personales. No se mostrarán ni pasarán a las descargas, pero el navegador los tendrá en memoria mientras se consulta la página.</li>
+        <li>La plantilla registra hallazgos por criterio y persona revisora numerada. Antes de compartirla, revisa que tus decisiones y textos añadidos no identifiquen a nadie.</li>
+        <li>Los resultados resumidos no determinan por sí mismos qué recomendación es correcta. Una persona debe leer y valorar la evidencia.</li>
+      </ul>
+    </section>
+
+    <section class="import-panel" aria-labelledby="importar-revisiones">
+      <p class="eyebrow">PASO 1</p>
+      <h2 id="importar-revisiones">Selecciona los archivos de revisión</h2>
+      <label class="file-label" for="reviewFiles">Archivos JSON descargados desde el formulario de revisión externa
+        <input id="reviewFiles" type="file" accept=".json,application/json" multiple>
+      </label>
+      <p id="importStatus" class="status-message" role="status" aria-live="polite" tabindex="-1">Todavía no se ha importado ningún archivo.</p>
+      <div id="reviewResults" class="review-results" hidden>
+        <section aria-labelledby="resumen-titulo">
+          <p class="eyebrow">PASO 2</p>
+          <h2 id="resumen-titulo">Cobertura y respuestas</h2>
+          <p id="coverageSummary" class="coverage-summary"></p>
+          <div id="countsTable" class="counts-table-wrap"></div>
+          <h3>Recomendaciones generales declaradas</h3>
+          <ul id="recommendationCounts" class="recommendation-counts"></ul>
+        </section>
+        <section aria-labelledby="comentarios-titulo">
+          <p class="eyebrow">PASO 2</p>
+          <h2 id="comentarios-titulo">Comentarios para lectura humana</h2>
+          <p>Se muestran en este dispositivo con un código de revisión. No pasan al resumen ni a la plantilla descargada. Comprueba manualmente si alguno identifica a su autor antes de copiarlo a otro documento.</p>
+          <div id="reviewDetails" class="review-details"></div>
+        </section>
+        <section class="decision-panel" aria-labelledby="decisiones-titulo">
+          <p class="eyebrow">PASO 3</p>
+          <h2 id="decisiones-titulo">Registrar qué se hará con cada observación</h2>
+          <p>Se agrupan los criterios marcados «Requiere ajuste». Decide manualmente si se acepta, se descarta o necesita aclaración. Las notas que escribas aquí solo permanecen en esta sesión; evita incluir nombres o datos personales.</p>
+          <div id="decisionTracker" class="decision-tracker"></div>
+          <div class="report-draft">
+            <label for="reviewSynthesis">Síntesis tras leer las revisiones</label>
+            <textarea id="reviewSynthesis" rows="4" maxlength="3000" placeholder="Resume coincidencias y diferencias. Si no has leído las observaciones, déjalo pendiente."></textarea>
+            <label for="reviewConclusion">Conclusión y límites</label>
+            <textarea id="reviewConclusion" rows="4" maxlength="3000" placeholder="Explica qué puede afirmarse, qué no y qué evidencia falta. No conviertas los recuentos en una conclusión por sí solos."></textarea>
+          </div>
+        </section>
+        <section class="export-panel" aria-labelledby="exportar-titulo">
+          <p class="eyebrow">PASO 4</p>
+          <h2 id="exportar-titulo">Descargar los archivos de trabajo</h2>
+          <p>El resumen JSON contiene recuentos anonimizados. La matriz CSV incorpora las decisiones y notas que introduzcas aquí; comprueba que no identifiquen a nadie antes de compartirla. El informe en Markdown diferencia los recuentos de la interpretación escrita por la persona responsable.</p>
+          <div class="actions">
+            <button type="button" id="downloadSummary" disabled>Descargar resumen anónimo (JSON)</button>
+            <button type="button" id="downloadActions" class="secondary" disabled>Descargar matriz de decisiones (CSV)</button>
+            <button type="button" id="downloadReport" class="secondary" disabled>Descargar borrador de informe (Markdown)</button>
+            <button type="button" id="clearReviews" class="secondary" disabled>Quitar archivos y borrar el resumen</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><p><a href="index.html">Aula de datos</a> · <a href="revision-externa.html">Formulario de revisión</a> · <a href="transparencia.html">Transparencia</a> · <a href="privacidad.html">Privacidad</a></p><p>Línea de Pase · Recurso educativo en beta.</p><p><a href="mailto:contacto@lineadepase.com">Contacto</a></p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <script src="consolidar-revisiones.js?v=10.70.0" defer></script>
+</body>
+</html>
