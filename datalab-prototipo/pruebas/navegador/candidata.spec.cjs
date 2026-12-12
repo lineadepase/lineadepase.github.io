@@ -7,6 +7,8 @@ test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().u
 test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({page})=>{
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  await page.goto('/proyectos/ml-tabla/');
+ const consentimiento=page.locator('section.consentimiento');
+ if(await consentimiento.isVisible())await consentimiento.getByRole('button',{name:'Rechazar',exact:true}).click();
  await expect(page.locator('h1')).toHaveText('Los puntos engañan');
  await expect(page.locator('section#elo-sensibilidad')).toContainText('27 configuraciones');
  await expect(page.locator('section#elo-sensibilidad')).toContainText('1541,3–1610,5');
@@ -50,11 +52,11 @@ test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({
  const provenance=page.locator('#elo-procedencia');
  await expect(provenance).toContainText('140 de 140');
  await expect(provenance).toContainText('150 de 150');
- await expect(provenance).toContainText('Futbolme');
+ await expect(provenance).toContainText('10 fichas individuales de Flashscore');
  await expect(provenance).toHaveAttribute('aria-label',/desplazamiento horizontal disponible/);
  const provenanceWidths=await provenance.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
  if(page.viewportSize().width<700)expect(provenanceWidths.content).toBeGreaterThan(provenanceWidths.viewport);
- await expect(page.locator('#ml-fuentes').locator('..')).toContainText(/no reemplaza el.*fuente_url/);
+ await expect(page.locator('#ml-fuentes').locator('..')).toContainText(/contraste editorial separado de las fichas individuales de Flashscore/);
  const pageWidth=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
  expect(pageWidth.document,`desbordamiento horizontal en ${pageWidth.viewport}px`).toBeLessThanOrEqual(pageWidth.viewport);
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
