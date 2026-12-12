@@ -66,7 +66,7 @@ node herramientas/exportar.js libro.json
 python herramientas/cuaderno.py libro.json Footboku-cuaderno.pdf --cantidad 9
 ```
 
-La maquetación requiere Python y ReportLab, solo en el taller editorial. Usa Arial o DejaVu Sans para conservar tildes. El PDF de muestra entregado tiene 21 páginas y nueve casos, incluido uno mentiroso. El exportador incluye la traza lógica completa; el cuaderno prioriza los razonamientos editoriales cuando existen.
+La maquetación requiere Python y ReportLab, solo en el taller editorial. Usa Arial o DejaVu Sans para conservar tildes. Las dos muestras (color y tinta reducida) tienen 21 páginas y nueve casos, incluido uno mentiroso. Usa --tinta-reducida para imprimir con fondo blanco; los relatos están en herramientas/relatos-cuaderno.json y no añaden restricciones. El exportador incluye la traza lógica completa; el cuaderno prioriza los razonamientos editoriales cuando existen.
 
 Para un libro de 60–100 casos: genera lotes, revisa los relatos, selecciona por variedad y dificultad, impórtalos en una copia editorial del proyecto, verifica y exporta. Conserva una copia separada para no alterar el calendario de producción. Antes de venderlo falta revisión humana, corrección editorial y adaptación al formato de impresión elegido. No hay una edición comercial final preparada.
 

@@ -1,6 +1,6 @@
 # Footboku · versión corregida
 
-12 de diciembre de 2026. Entrega basada en el documento de Claude, con la misma arquitectura estática. No se ha desplegado esta versión ni se han cambiado las publicaciones sociales existentes.
+12 de diciembre de 2026. Entrega basada en el documento de Claude, con la misma arquitectura estática. Actualización de publicación: la versión de investigación está publicada en lineadepase.com/footboku/. La reserva inicial se ha ampliado a 46 casos, hasta el 26 de enero de 2027, y GitHub comprueba dos veces al día que queden 30–45 días. Los 31 posts del 13–19 de diciembre se han migrado y verificado en Metricool. El workflow 49031619137 ha terminado correctamente; el ejecutor confirma Pages por API cuando el dominio devuelve 403, sin afirmar acceso al juego desde esa IP. El acceso real y los archivos públicos se han comprobado desde el entorno local. El resto del documento conserva los resultados de la revisión inicial de 16 casos.
 
 ## Correcciones aplicadas
 
@@ -32,3 +32,7 @@ Las flechas son ilustrativas y no añaden restricciones. Los casos futuros está
 Los siete relatos nuevos son borradores generados. Conviene revisar naturalidad, variedad, nombres y sentido futbolístico antes de publicarlos. El PDF es una muestra con identidad propia, no una copia del diseño de Murdoku ni un libro terminado para venta.
 
 Antes de publicar: `node herramientas/verificar.js` y las pruebas de navegador. La entrega contiene los archivos completos, no parches.
+
+## Cuaderno revisado
+
+Campo vectorial con dos porterías y red, áreas, áreas pequeñas, puntos de penalti, arcos y córners. Las áreas se adaptan al tablero y conservan B5–E6 y B1–E2. Introducciones humorísticas separadas de los hechos, declaraciones junto al campo y espacio para notas. Dos salidas: color y tinta reducida. Ambas muestras tienen nueve casos, soluciones al final y 21 páginas. La lógica de los casos no ha cambiado.
