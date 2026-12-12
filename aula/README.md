@@ -1,4 +1,4 @@
-# Línea de Pase — aula de machine learning
+# Línea de pase — aula de machine learning
 
 Entrega técnica 10.70.0, del 12 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 

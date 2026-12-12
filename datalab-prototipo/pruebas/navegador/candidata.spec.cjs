@@ -4,6 +4,109 @@ const fs=require('node:fs/promises');
 // El WebKit de Windows no recorre enlaces con Tab en esta configuración; CI sí prueba la secuencia real.
 const avanzarFoco=(page,destino)=>process.env.LDP_ENGINE==='webkit'&&process.platform==='win32'?destino.focus():page.keyboard.press('Tab');
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());});
+test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ await page.goto('/proyectos/ml-tabla/');
+ await expect(page.locator('h1')).toHaveText('Los puntos engañan');
+ await expect(page.locator('section#elo-sensibilidad')).toContainText('27 configuraciones');
+ await expect(page.locator('section#elo-sensibilidad')).toContainText('1541,3–1610,5');
+ const chart=page.locator('#elo-sensibilidad figure img');
+ await expect(chart).toHaveAttribute('alt',/27 combinaciones/);
+ await expect(chart).toBeVisible();
+ await chart.scrollIntoViewIfNeeded();
+ await expect.poll(()=>chart.evaluate(el=>el.complete&&el.naturalWidth===900),{timeout:10000}).toBeTruthy();
+ await expect(page.locator('section#elo-prospectiva')).toContainText('36,5 %');
+ await expect(page.locator('section#elo-prospectiva')).toContainText('38,5 %');
+ await expect(page.locator('section#elo-prospectiva')).toContainText('resultado verificado queda pendiente');
+ await expect(page.locator('a[href="/proyectos/ml-tabla/pronosticos-prospectivos.json"]')).toBeVisible();
+ const influence=page.locator('#elo-influencia');
+ await expect(influence).toContainText('en las siete exclusiones');
+ await expect(influence.locator('tbody tr')).toHaveCount(7);
+ await expect(influence).toContainText('−0,0089');
+ const early=page.locator('#elo-ventana-temprana');
+ await expect(early).toContainText('100 PARTIDOS');
+ await expect(early).toContainText('J6–J15');
+ await expect(early).toContainText('0,626');
+ const earlyChart=early.locator('figure img');
+ await expect(earlyChart).toHaveAttribute('alt',/varían notablemente/);
+ await earlyChart.scrollIntoViewIfNeeded();
+ await expect.poll(()=>earlyChart.evaluate(el=>el.complete&&el.naturalWidth===900),{timeout:10000}).toBeTruthy();
+ const earlyChartViewport=early.locator('.ml-chart-scroll');
+ await expect(earlyChartViewport).toHaveAttribute('aria-label',/desplázate horizontalmente/);
+ const earlyChartWidths=await earlyChartViewport.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
+ if(page.viewportSize().width<700)expect(earlyChartWidths.content).toBeGreaterThan(earlyChartWidths.viewport);
+ await expect(page.locator('section#elo-calibracion')).toContainText('bandas del 20 %');
+ const calibration=page.locator('#elo-calibracion figure img');
+ await expect(calibration).toHaveAttribute('alt',/seis puntos/);
+ await calibration.scrollIntoViewIfNeeded();
+ await expect.poll(()=>calibration.evaluate(el=>el.complete&&el.naturalWidth===900),{timeout:10000}).toBeTruthy();
+ const calibrationViewport=page.locator('#elo-calibracion .ml-chart-scroll');
+ await expect(calibrationViewport).toHaveAttribute('aria-label',/desplázate horizontalmente/);
+ const calibrationWidths=await calibrationViewport.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
+ if(page.viewportSize().width<700)expect(calibrationWidths.content).toBeGreaterThan(calibrationWidths.viewport);
+ await expect(page.locator('[data-ldp-share] a[data-share-network]')).toHaveCount(6);
+ await expect(page.locator('[data-ldp-share]')).toHaveAttribute('aria-label','Compartir este contenido');
+ await expect(page.locator('a[href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/ml-tabla"]')).toBeVisible();
+ const provenance=page.locator('#elo-procedencia');
+ await expect(provenance).toContainText('140 de 140');
+ await expect(provenance).toContainText('150 de 150');
+ await expect(provenance).toContainText('Futbolme');
+ await expect(provenance).toHaveAttribute('aria-label',/desplazamiento horizontal disponible/);
+ const provenanceWidths=await provenance.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
+ if(page.viewportSize().width<700)expect(provenanceWidths.content).toBeGreaterThan(provenanceWidths.viewport);
+ await expect(page.locator('#ml-fuentes').locator('..')).toContainText(/no reemplaza el.*fuente_url/);
+ const pageWidth=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
+ expect(pageWidth.document,`desbordamiento horizontal en ${pageWidth.viewport}px`).toBeLessThanOrEqual(pageWidth.viewport);
+ const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+ expect(results.violations.map(({id,impact,nodes})=>({id,impact,targets:nodes.map(n=>n.target)}))).toEqual([]);
+});
+test('títulos comunes, accesos de Real Zaragoza e imagen de resultado sincronizada con Inicio',async({page})=>{
+ test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
+ await page.goto('/');
+ const homeTitle=page.locator('main h1');
+ const homeStyle=await homeTitle.evaluate(el=>({font:getComputedStyle(el).fontFamily,size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing}));
+ const homeImage=await page.locator('.home-update--featured img').getAttribute('src');
+ await expect(page.locator('link[rel="stylesheet"][href*="linea2-identidad.css"]')).toHaveAttribute('href',/20261209header5/);
+ const homeLogoWidth=await page.locator('header .brand-original').evaluate(el=>el.getBoundingClientRect().width);
+ for(const path of ['/datalab/','/museo/','/play/','/zaragoza/','/pro/','/studio/','/media/','/pasaporte/','/aula/','/sobre-mi/']){
+  await page.goto(path);
+  const title=page.locator(path==='/sobre-mi/'?'.about-page-intro h1':'main h1').first();
+  await expect(title,`un título principal en ${path}`).toHaveCount(1);
+  await expect(page.locator('.page-intro-title-line .area-page-summary'),`una descripción junto al título en ${path}`).toHaveCount(1);
+  const logoWidth=await page.locator('header .brand-original').evaluate(el=>el.getBoundingClientRect().width);
+  expect(logoWidth,`el tamaño del logo en ${path}`).toBeCloseTo(homeLogoWidth,1);
+  const titleAndSummary=await page.locator('.page-intro-title-line').evaluate(el=>{
+   const title=el.querySelector('h1').getBoundingClientRect(),summary=el.querySelector('.area-page-summary').getBoundingClientRect();
+   return {viewport:innerWidth,title:{x:title.x,y:title.y,right:title.right,bottom:title.bottom},summary:{x:summary.x,y:summary.y}};
+  });
+  if(titleAndSummary.viewport>760){
+   expect(titleAndSummary.summary.x,`descripción a la derecha del título en ${path}`).toBeGreaterThan(titleAndSummary.title.right);
+   expect(Math.abs(titleAndSummary.summary.y-titleAndSummary.title.y),`descripción alineada con el título en ${path}`).toBeLessThan(80);
+  }else{
+   expect(titleAndSummary.summary.y,`descripción debajo del título en ${path}`).toBeGreaterThanOrEqual(titleAndSummary.title.bottom-2);
+  }
+  const style=await title.evaluate(el=>({font:getComputedStyle(el).fontFamily,size:getComputedStyle(el).fontSize,weight:getComputedStyle(el).fontWeight,spacing:getComputedStyle(el).letterSpacing}));
+  expect(style,`tipografía común en ${path}`).toEqual(homeStyle);
+ }
+ await page.goto('/zaragoza/');
+ const shortcuts=page.locator('nav.page-index a[href^="/zaragoza/#"]');
+ await expect(shortcuts.nth(0)).toHaveAttribute('href','/zaragoza/#zaragoza-forma');
+ await expect(shortcuts.nth(0)).toHaveText('Rendimiento por jornada');
+ await expect(shortcuts.nth(1)).toHaveAttribute('href','/zaragoza/#jugador-mes');
+ await expect(shortcuts.nth(1)).toHaveText('Jugador del mes');
+ if((await page.evaluate(()=>innerWidth))<=600){
+  await expect(page.locator('nav.page-index')).toHaveCSS('display','grid');
+  const first=await shortcuts.nth(0).boundingBox(),second=await shortcuts.nth(1).boundingBox();
+  expect(Math.abs(first.y-second.y)).toBeLessThan(3);
+ }
+ await expect(page.locator('#zaragoza-forma')).toContainText('EVOLUCIÓN JORNADA A JORNADA');
+ const resultImage=page.locator('.match-template-feature img');
+ await expect(resultImage).toBeVisible();
+ await expect(resultImage).toHaveAttribute('src',/resultado-zaragoza-aguilas\.webp$/);
+ await resultImage.scrollIntoViewIfNeeded();
+ await expect.poll(()=>resultImage.evaluate(el=>el.complete&&el.naturalWidth>0),{timeout:10000}).toBeTruthy();
+ expect(await resultImage.getAttribute('src')).toBe(homeImage);
+});
 test('accesibilidad automática de inicio y áreas con sus controles activos',async({page},info)=>{
  const paths=['inicio','datalab','museo','play','zaragoza','pro','studio','media','pasaporte'];
  if(info.project.use.viewport.width>=1000)paths.push('historico-videos','historico-jornada','historico-archivo','historico-perfiles');
@@ -44,8 +147,25 @@ test('accesibilidad automática de inicio y áreas con sus controles activos',as
   if(area==='museo'){
    await expect(page.locator('main')).toContainText('equipo de Ricardo Arribas, fundado en 1921');
    await expect(page.locator('main a[href*="TAZ-TFG-2020-2009.pdf"]')).toBeVisible();
+   await expect(page.locator('.history-timeline>article[data-decade]')).toHaveCount(12);
+   await expect(page.locator('.history-timeline>article[data-decade] .history-visual')).toHaveCount(12);
+   await expect(page.locator('#historia-cronologia')).toContainText('ganó 5–4 en la tanda de penaltis');
+   await expect(page.locator('.history-gallery')).not.toContainText('escudo-1951');
   }
   const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  const chartDescriptionIssues=await page.locator('svg[role="img"],canvas[role="img"]').evaluateAll(charts=>charts.flatMap(chart=>{
+   const caption=chart.closest('figure')?.querySelector('figcaption');
+   const describedBy=(chart.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+   const labelIds=(chart.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean);
+   const labelledBy=labelIds.map(id=>document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ');
+   const hasName=Boolean((chart.getAttribute('aria-label')||'').trim()||labelledBy||chart.querySelector('title,desc')?.textContent.trim());
+   const issues=[];
+   if(!hasName)issues.push('gráfica sin nombre accesible');
+   if(caption&&(!caption.id||!describedBy.includes(caption.id)))issues.push('la gráfica no anuncia su pie visible');
+   if(describedBy.some(id=>!document.getElementById(id)))issues.push('aria-describedby apunta a un elemento inexistente');
+   return issues.map(issue=>({id:chart.id||chart.className?.baseVal||chart.tagName,issue}));
+  }));
+  expect(chartDescriptionIssues,`nombres y pies accesibles en ${url}`).toEqual([]);
   await fs.writeFile(info.outputPath('axe-'+area+'.json'),JSON.stringify({url:page.url(),violations:results.violations,incomplete:results.incomplete},null,2));
   expect(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),area).toEqual([]);
  }
@@ -131,7 +251,7 @@ test('la navegación común explica y agrupa las áreas sin ocultar las rutas',a
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  const nav=page.getByRole('navigation',{name:'Navegación principal'});
  await page.goto('/');
- await expect(nav.locator(':scope > a')).toHaveText(['Inicio','DataLab','Real Zaragoza','Sobre mí']);
+ await expect(nav.locator(':scope > a')).toHaveText(['Inicio','Real Zaragoza','Proyectos','Sobre mí']);
  await expect(page.locator('.directory-zaragoza h3 a')).toHaveText('Real Zaragoza →');
  await expect(page.locator('body')).not.toContainText('Real Real Zaragoza');
  await expect(nav.getByRole('link',{name:'Sobre mí',exact:true})).toHaveAttribute('href','/sobre-mi/');
@@ -246,7 +366,8 @@ test('artículos y retos se comparten con iconos accesibles y enlaces de vista p
 test('el acceso Volver arriba aparece al bajar y devuelve el foco visual al inicio',async({page})=>{
  test.skip(!process.env.LDP_CANDIDATE_DIR,'Necesita copia de candidata');
  await page.goto('/');
- await page.getByRole('button',{name:'Rechazar',exact:true}).click();
+ const rejectAnalytics=page.getByRole('button',{name:'Rechazar',exact:true});
+ if(await rejectAnalytics.isVisible().catch(()=>false)) await rejectAnalytics.click();
  const backTop=page.locator('[data-back-to-top]');
  await expect(backTop).toBeHidden();
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
@@ -264,6 +385,16 @@ test('DataLab, Pro, Juegos y Studio muestran piezas visuales propias',async({pag
   const gallery=page.locator('.area-art');
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('figure')).toHaveCount(count);
+  const captions=await gallery.locator('figcaption').allTextContents();
+  expect(captions.every(text=>!/^\s*(?:un\s+)?gr[aá]fico\s+del\b/i.test(text))).toBeTruthy();
+  if(route==='/datalab/') {
+   expect(captions[0]).toContain('El eje horizontal compara tiros por partido');
+   expect(captions[1]).toContain('no demuestra que tener más balón cause más ocasiones');
+  }
+  if(route==='/pro/') {
+   expect(captions[0]).toContain('ascenso directo, playoff, zona media y descenso');
+   expect(captions[1]).toContain('95 %');
+  }
   if(await page.locator('.page-index').count()) {
    const galleryBox=await gallery.boundingBox();
    const indexBox=await page.locator('.page-index').first().boundingBox();

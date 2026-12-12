@@ -1,4 +1,4 @@
-# Línea de Pase 2.0: función de DataLab, Studio, Media y Pro
+# Línea de pase 2.0: función de DataLab, Studio, Media y Pro
 
 28 de noviembre de 2026. Rama de desarrollo; sin publicar.
 

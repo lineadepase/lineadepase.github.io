@@ -24,3 +24,17 @@
 .ldp-back-to-top .arrow { font-size: 1.15rem; line-height: .8; }
 .ldp-back-to-top-fallback { display: inline-block; min-height: 44px; padding: .7rem .2rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+
+/* Piezas del pie que quedan fuera de .envoltorio: mismo ancho y márgenes que el resto */
+.pie > .cookies-enlaces,
+.pie > .ldp-back-to-top-fallback,
+.pie > .site-contact-email {
+  box-sizing: border-box;
+  max-width: var(--ancho, 1120px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+.pie > .ldp-back-to-top-fallback { display: block; width: fit-content; max-width: none; margin-inline: 0; margin-left: max(0px, (100% - var(--ancho, 1120px)) / 2); }
+.pie > .cookies-enlaces { display: block; text-align: left; margin-top: .6rem; }
+.pie > .cookies-enlaces a { padding: .35rem 0; display: inline-block; }
+.pie > .cookies-enlaces button[data-preferencias-cookies] { margin-top: .4rem; display: inline-block; }

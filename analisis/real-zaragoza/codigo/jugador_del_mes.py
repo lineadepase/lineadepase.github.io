@@ -78,7 +78,7 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 <div class="gan"><span class="etq">★ REAL ZARAGOZA</span><div class="nombre">{escape(g["jugador"].upper())}</div>
 <div class="just">{escape(g["justificacion"])}</div><div class="cifra"><b>{_num(g["por90"])}</b><span>PUNTOS POR 90 MINUTOS</span></div></div>
 <div class="top"><h3>LE SIGUEN</h3><ol>{otros}</ol><p class="met">{escape(metodo)}</p></div>
-<div class="pie"><span class="firma">Línea de Pase</span><span class="web">lineadepase.com</span></div>
+<div class="pie"><span class="firma">Línea de pase</span><span class="web">lineadepase.com</span></div>
 <script>window.componer=()=>{{const n=document.querySelector('.nombre');let px=parseFloat(getComputedStyle(n).fontSize);
 while(n.scrollWidth>n.clientWidth&&px>40){{px--;n.style.fontSize=px+'px'}}
 const caja=e=>e.getBoundingClientRect();const pie=caja(document.querySelector('.pie'));

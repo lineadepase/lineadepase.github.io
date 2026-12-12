@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Campo de fútbol completo</title>
+  <desc id="desc">Campo horizontal con bandas de césped de banda a banda, líneas continuas, círculo central, áreas, puntos de penalti y porterías.</desc>
+  <rect width="640" height="360" fill="#163e32"/>
+  <g fill="#1c493a">
+    <path d="M60 20h40v320H60zM140 20h40v320h-40zM220 20h40v320h-40zM300 20h40v320h-40zM380 20h40v320h-40zM460 20h40v320h-40zM540 20h40v320h-40z"/>
+  </g>
+  <g fill="none" stroke="#e2e8d9" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M20 20h600v320H20zM320 20v320"/>
+    <circle cx="320" cy="180" r="45"/>
+    <path d="M20 85h100v190H20zM20 137h35v86H20zM520 85h100v190H520zM585 137h35v86H585z"/>
+    <path d="M120 143.5a52 52 0 0 1 0 73M520 143.5a52 52 0 0 0 0 73"/>
+    <path d="M20 32a12 12 0 0 0 12-12M608 20a12 12 0 0 0 12 12M20 328a12 12 0 0 1 12 12M608 340a12 12 0 0 1 12-12"/>
+    <path d="M7 163h13v34H7zM620 163h13v34h-13z"/>
+  </g>
+  <g fill="#e2e8d9">
+    <circle cx="320" cy="180" r="3.5"/>
+    <circle cx="83" cy="180" r="3.5"/>
+    <circle cx="557" cy="180" r="3.5"/>
+  </g>
+</svg>

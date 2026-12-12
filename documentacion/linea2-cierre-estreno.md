@@ -1,4 +1,4 @@
-# Línea de Pase 2.0: alcance y cierre del primer estreno
+# Línea de pase 2.0: alcance y cierre del primer estreno
 
 Estado del 28 de noviembre de 2026. Rama `desarrollo/linea-de-pase-2`.
 

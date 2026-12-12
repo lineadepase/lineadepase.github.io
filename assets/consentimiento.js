@@ -113,13 +113,25 @@
     aviso.className = 'consentimiento';
     aviso.setAttribute('aria-labelledby', 'consentimiento-titulo');
     aviso.hidden = true;
-    aviso.innerHTML = '<div class="consentimiento-texto"><h2 id="consentimiento-titulo" tabindex="-1">Tú eliges si medimos las visitas</h2>' +
-      '<p>Usamos Google Analytics para conocer qué contenidos se consultan y mejorar Línea de pase. Solo se activará si aceptas. Puedes rechazarlo y seguir usando la web.</p>' +
-      '<a href="/privacidad/index.html">Información sobre privacidad y cookies</a>' +
+    // Las páginas en inglés (/en/) muestran el aviso en su idioma.
+    const T = ((document.documentElement && document.documentElement.lang) || '').toLowerCase().startsWith('en') ? {
+      titulo: 'You choose whether visits are measured',
+      texto: 'Línea de pase uses Google Analytics to see which content is read and to improve the site. It is only enabled if you accept. You can decline and keep using the site.',
+      info: 'Privacy and cookies (in Spanish)', aceptar: 'Accept analytics', rechazar: 'Decline', cerrar: 'Close without changes',
+      actual: 'Your current choice: analytics ', si: 'accepted.', no: 'declined.'
+    } : {
+      titulo: 'Tú eliges si medimos las visitas',
+      texto: 'Usamos Google Analytics para conocer qué contenidos se consultan y mejorar Línea de pase. Solo se activará si aceptas. Puedes rechazarlo y seguir usando la web.',
+      info: 'Información sobre privacidad y cookies', aceptar: 'Aceptar analítica', rechazar: 'Rechazar', cerrar: 'Cerrar sin cambiar',
+      actual: 'Tu elección actual: analítica ', si: 'aceptada.', no: 'rechazada.'
+    };
+    aviso.innerHTML = '<div class="consentimiento-texto"><h2 id="consentimiento-titulo" tabindex="-1">' + T.titulo + '</h2>' +
+      '<p>' + T.texto + '</p>' +
+      '<a href="/privacidad/index.html">' + T.info + '</a>' +
       '<p class="consentimiento-estado" aria-live="polite"></p></div>' +
-      '<div class="consentimiento-acciones"><button type="button" data-eleccion="aceptado">Aceptar analítica</button>' +
-      '<button type="button" data-eleccion="rechazado">Rechazar</button>' +
-      '<button type="button" data-cerrar hidden>Cerrar sin cambiar</button></div>';
+      '<div class="consentimiento-acciones"><button type="button" data-eleccion="aceptado">' + T.aceptar + '</button>' +
+      '<button type="button" data-eleccion="rechazado">' + T.rechazar + '</button>' +
+      '<button type="button" data-cerrar hidden>' + T.cerrar + '</button></div>';
     const salto = document.querySelector('a.saltar[href^="#"]');
     if (salto) salto.insertAdjacentElement('afterend', aviso);
     else document.body.prepend(aviso);
@@ -127,8 +139,8 @@
     const cerrar = aviso.querySelector('[data-cerrar]');
     const mostrar = (enfocar = false) => {
       const actual = leer();
-      estado.textContent = actual ? 'Tu elección actual: analítica ' +
-        (actual === 'aceptado' ? 'aceptada.' : 'rechazada.') : '';
+      estado.textContent = actual ? T.actual +
+        (actual === 'aceptado' ? T.si : T.no) : '';
       cerrar.hidden = !actual;
       aviso.hidden = false;
       if (enfocar) {

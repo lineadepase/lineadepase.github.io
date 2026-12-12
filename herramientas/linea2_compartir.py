@@ -27,11 +27,11 @@ def icon(name):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
 
 
-def share_markup(route='/', title='Línea de Pase', field=None):
+def share_markup(route='/', title='Línea de pase', field=None):
     """Build icon-only share controls with static URLs as a no-JS fallback."""
     url = BASE + route
-    title = title.strip() or 'Línea de Pase'
-    text = f'{title} · Línea de Pase'
+    title = title.strip() or 'Línea de pase'
+    text = f'{title} · Línea de pase'
     links = []
     targets = {
         'whatsapp': 'https://wa.me/?text=' + quote(text + ' ' + url, safe=''),

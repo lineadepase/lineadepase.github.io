@@ -2,7 +2,7 @@
 
 Conserva intacto el cartel original recibido y crea derivados con cifras que
 coinciden con el CSV del modelo. Las piezas sociales usan la línea visual
-«Noche» de Línea de Pase; el formato 4:5 omite A seguir/En juego y Stories los
+«Noche» de Línea de pase; el formato 4:5 omite A seguir/En juego y Stories los
 añade bajo la portada completa.
 """
 from __future__ import annotations

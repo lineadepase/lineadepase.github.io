@@ -266,7 +266,7 @@ def con_imagen(html, entry):
     if entry.get('competicion'):
         details.append('<li><strong>Competición:</strong> '+escape(entry['competicion'])+'</li>')
     if details:
-        block = '<!-- ficha-previa --><section class="seccion lectura ficha-previa" aria-labelledby="ficha-previa"><p class="etiqueta">La cita</p><h2 id="ficha-previa">'+escape(entry['titulo'])+'</h2>'
+        block = '<!-- ficha-previa --><section class="seccion lectura ficha-previa" aria-labelledby="ficha-previa"><p class="etiqueta">La cita</p><h2 id="ficha-previa">Datos del partido</h2>'
         if entry.get('fecha_partido'):
             today = datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
             date = entry['fecha_partido']
@@ -351,8 +351,8 @@ def con_imagen(html, entry):
         confirmed_text = states.get('confirmado') or 'Horario, estadio y competición de la ficha.'
         pending_text = states.get('pendiente') or 'La convocatoria y el once, cuando el club los confirme.'
         after_text = states.get('despues') or 'La pregunta previa se revisará con lo ocurrido en el campo.'
-        label, heading = 'Antes y después', 'Tres cosas que conviene separar'
-        labels = ('Confirmado', 'Pendiente', 'Se revisará después')
+        label, heading = 'Antes del partido', 'Lo confirmado y lo pendiente'
+        labels = ('Confirmado', 'Pendiente', 'Después del partido')
     states_block = ('<!-- previa-tres-estados --><section class="seccion lectura previa-tres-estados" aria-labelledby="titulo-tres-estados">'
                     '<p class="etiqueta">'+label+'</p><h2 id="titulo-tres-estados">'+heading+'</h2>'
                     '<ol><li><span>'+labels[0]+'</span><p>'+escape(confirmed_text)+'</p></li>'

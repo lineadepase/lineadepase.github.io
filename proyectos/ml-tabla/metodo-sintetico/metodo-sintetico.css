@@ -1,0 +1,38 @@
+/* Estilos propios de la guía; la cabecera y la navegación usan el diseño del sitio. */
+.p81-method{--p81-ink:#17232b;--p81-paper:#f5f0e5;--p81-teal:#197277;--p81-gold:#bd8b28;color:var(--p81-ink);padding-bottom:2.5rem}
+.p81-synthetic{margin:1rem 0 1.4rem;padding:1rem 1.2rem;border-left:5px solid #197277;background:#e6efe9;color:#173b33;line-height:1.55}
+.p81-synthetic a{font-weight:700}
+.p81-method .ldp-share{margin:.75rem 0 1.2rem}
+.p81-section{padding:2.2rem 0;border-top:1px solid #d5dcda}
+.p81-section h2{max-width:50rem;margin:.35rem 0 1rem;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.12}
+.p81-section>p:not(.eyebrow){max-width:76ch;line-height:1.7}
+.p81-section .eyebrow{margin-bottom:.4rem;color:#176675;font-weight:700;letter-spacing:.1em}
+.p81-callout{max-width:76ch;margin:1.2rem 0;padding:1rem 1.2rem;border-left:4px solid #197277;background:#f5f0e5;line-height:1.6}
+.p81-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0}
+.p81-cards article{min-width:0;padding:1.15rem 1.25rem;border:1px solid #d5dcda;background:#fff}
+.p81-cards h3{margin:0 0 .45rem;font-size:1.12rem}
+.p81-cards p{margin:0;line-height:1.6}
+.p81-synthetic-label{display:inline-block;padding:.45rem .7rem;background:#17232b;color:#fff9ed;font-size:.8rem;font-weight:700}
+.p81-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1rem;margin:1rem 0;padding:1.2rem;background:#17232b;color:#fff9ed}
+.p81-match>div{display:grid;gap:.35rem;min-width:0}
+.p81-match span{color:#d8e0df;font-size:.7rem;letter-spacing:.08em}
+.p81-match strong{overflow-wrap:anywhere}
+.p81-score{text-align:center}
+.p81-score strong{font-size:1.7rem}
+.p81-match>div:last-child{text-align:right}
+.p81-results{max-width:76ch;padding-left:1.3rem;line-height:1.7}
+.p81-results li{margin:.6rem 0}
+.p81-table-wrap{max-width:100%;margin:1.2rem 0;overflow-x:auto;border-block:1px solid #d5dcda}
+.p81-table-wrap table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.p81-table-wrap caption{text-align:left;padding:.8rem 0;font-weight:700}
+.p81-table-wrap th,.p81-table-wrap td{padding:.75rem;border-bottom:1px solid #d5dcda;text-align:left;vertical-align:top}
+.p81-table-wrap thead th{background:#e8e0d2}
+.p81-table-wrap tbody th{white-space:nowrap}
+.p81-status{max-width:76ch;padding-left:1.3rem;line-height:1.7}
+.p81-status li{margin:.55rem 0}
+.p81-main-link{font-weight:700}
+.p81-sources{font-size:.96rem;line-height:1.65}
+.p81-sources li{margin:.7rem 0}
+.p81-method :focus-visible{outline:3px solid #805800;outline-offset:3px}
+@media(max-width:700px){.p81-cards{grid-template-columns:1fr}.p81-match{grid-template-columns:1fr;gap:.6rem;text-align:center}.p81-match>div,.p81-match>div:last-child{justify-items:center;text-align:center}.p81-score{order:2}.p81-match>div:last-child{order:3}.p81-table-wrap{overscroll-behavior-inline:contain}}
+@media print{.p81-method .ldp-share,.p81-synthetic a[href^="/proyectos/ml-tabla/"]{display:none!important}.p81-section{break-inside:avoid}.p81-cards article,.p81-callout,.p81-match{break-inside:avoid}}

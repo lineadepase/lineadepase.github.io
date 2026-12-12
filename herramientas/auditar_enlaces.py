@@ -32,22 +32,25 @@ class Pagina(HTMLParser):
         if tag == 'img':
             self.images.append(a)
 
-def pages():
-    return [p for p in ROOT.rglob('*.html')
-            if not any(part in IGNORAR for part in p.relative_to(ROOT).parts)]
+def pages(root=ROOT):
+    root = Path(root).resolve()
+    return [p for p in root.rglob('*.html')
+            if not any(part in IGNORAR for part in p.relative_to(root).parts)]
 
-def local_target(page, path):
+def local_target(page, path, root=ROOT):
+    root = Path(root).resolve()
     decoded = unquote(path)
-    target = (ROOT / decoded.lstrip('/')) if decoded.startswith('/') else (page.parent / decoded)
+    target = (root / decoded.lstrip('/')) if decoded.startswith('/') else (page.parent / decoded)
     target = target.resolve()
-    if not target.is_relative_to(ROOT):
+    if not target.is_relative_to(root):
         return None
     if target.is_dir():
         target = target / 'index.html'
     return target
 
-def audit():
-    all_pages = pages()
+def audit(root=ROOT):
+    root = Path(root).resolve()
+    all_pages = pages(root)
     parsed = {}
     errors = []
     image_count = 0
@@ -68,7 +71,7 @@ def audit():
             url = urlsplit(ref)
             if url.scheme or url.netloc or ref.startswith('//'):
                 continue
-            target = local_target(page, url.path) if url.path else page.resolve()
+            target = local_target(page, url.path, root) if url.path else page.resolve()
             if target is None:
                 errors.append((page, f'local URL escapes site root: {ref}'))
                 continue
@@ -87,9 +90,10 @@ def audit():
     print(f'{len(all_pages)} páginas · {ref_count} enlaces y recursos locales · {image_count} imágenes')
     if errors:
         for page, message in errors:
-            print(f'ERROR {page.relative_to(ROOT)}: {message}')
+            print(f'ERROR {page.relative_to(root)}: {message}')
         raise SystemExit(f'{len(errors)} problemas encontrados')
     print('Sin rutas, anclas, atributos alt ni IDs duplicados problemáticos.')
+    return True
 
 if __name__ == '__main__':
     audit()

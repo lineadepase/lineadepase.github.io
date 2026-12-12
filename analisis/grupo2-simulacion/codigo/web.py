@@ -34,7 +34,6 @@ def copiar_recursos():
         shutil.copy(ESTUDIO / "graficos" / f"{nombre}.png", destino / f"{nombre}.png")
     shutil.copy(ESTUDIO / "graficos" / "05_puesto_zaragoza_facebook.png", destino / "compartir.png")
     shutil.copy(ESTUDIO / "datos" / "salida" / "probabilidades.csv", destino / "probabilidades.csv")
-    shutil.copy(ESTUDIO / "recursos" / "portada_ia.jpg", destino / "portada_ia.jpg")
 
 
 def tabla_html(tabla):
@@ -147,8 +146,6 @@ def main():
     </dl>
   </section>
 
-  <figure class="figura foto foto-cabecera"><img src="graficos/simulacion/portada_ia.jpg" width="1122" height="1402" alt="Un león con la camiseta azul y blanca sube una escalera de 20 peldaños numerados hacia la cima, rodeado de dados." loading="lazy" style="max-width:min(560px,100%);margin-inline:auto"><figcaption>Imagen recreada con IA.</figcaption></figure>
-
   <section class="seccion lectura">
     <p class="etiqueta">Resultados</p>
     <h2>{titular}</h2>
@@ -191,7 +188,7 @@ def main():
     <h2>Datos, código y comprobaciones</h2>
     <p>Siete pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="{CODIGO_GITHUB}">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
-    <p>Resultados: estadísticas de partido de Sofascore hasta la J8 y marcadores de liga hasta la J15, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J15. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
+    <p>Resultados: estadísticas de partido de FlashScore hasta la J14 y marcadores de liga hasta la J15, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J15. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
     <p>La simulación utiliza solo marcadores. Las métricas avanzadas comparables del grupo tienen un corte independiente en la J14; no se imputan a las jornadas posteriores.</p>
   </section>"""
     destino = escribir_pagina_zaragoza(

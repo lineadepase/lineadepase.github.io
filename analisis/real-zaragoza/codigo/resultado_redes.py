@@ -12,6 +12,7 @@ Uso, desde la raíz del repositorio:
 
 Escribe en datos/salida/resultado/:
     resultado_1_portada.png      1080 × 1350 (plantilla oficial, para Instagram)
+    resultado_historia.png       1080 × 1920 (plantilla oficial, historia 9:16)
     resultado_2_cronologia.png   1080 × 1350
     resultado_3_numeros.png      1080 × 1350
     resultado_4_contexto.png     1080 × 1350

@@ -1,6 +1,6 @@
 # Plantilla oficial de resultados del Real Zaragoza
 
-Estándar gráfico de **todas** las publicaciones de resultados del Real Zaragoza en Línea de Pase (liga, Copa del Rey, eliminatorias, amistosos y cualquier otra competición). No es una pieza puntual: no se sustituye ni se rediseña sin que lo pida Ángel.
+Estándar gráfico de **todas** las publicaciones de resultados del Real Zaragoza en Línea de pase (liga, Copa del Rey, eliminatorias, amistosos y cualquier otra competición). No es una pieza puntual: no se sustituye ni se rediseña sin que lo pida Ángel.
 
 | Qué | Dónde |
 |---|---|
@@ -19,8 +19,9 @@ La referencia fija el **estilo y la distribución**. No es una fuente de recurso
 |---|---|---|
 | `resultado_web.png` y `.webp` | 1920 × 1080 (16:9) | Web, LinkedIn y Facebook (primera imagen) |
 | `resultado_1_portada.png` | 1080 × 1350 (4:5) | Primera imagen del carrusel de Instagram, que obliga a que todas compartan proporción |
+| `resultado_historia.png` | 1080 × 1920 (9:16) | Historia de Instagram y WhatsApp |
 
-El medallón es idéntico en los dos; solo cambia el lienzo de césped que lo rodea.
+El medallón mantiene su composición en los tres formatos. La historia amplía el lienzo de césped arriba y abajo y sitúa el jugador del partido y el acceso al análisis bajo el medallón.
 
 ## 2. Composición
 
@@ -37,7 +38,7 @@ Coordenadas del medallón con el centro en (0, 0) y radio 505.
 9. **Goleadores y expulsados** bajo el escudo de su equipo: nombre corto y minuto («Sangalli 37'», «Pau Sans (p) 45+5'»; varios goles del mismo jugador en una línea), y las rojas con un rectángulo rojo delante. Máximo tres líneas por lado («+N más»). Las amarillas no se muestran: no caben sin recargar la imagen.
 10. **Escudos oficiales** a ambos lados, con la misma superficie visible y centros reflejados. Nunca se deforman.
 10. **Franja** con calendario y fecha (DD/MM/AAAA), trofeo y competición, balón y jornada o fase. Los amistosos pueden no tener fase.
-11. **Firma** «Línea de Pase» en Big Shoulders Display 800, color cal `#f4f7f1`, con un trazo naranja `#ff6a2b` (el acento de la web). Solo texto: no se inventa ni se rediseña un logotipo.
+11. **Firma** «Línea de pase» en Big Shoulders Display 800, color cal `#f4f7f1`, con un trazo naranja `#ff6a2b` (el acento de la web). Solo texto: no se inventa ni se rediseña un logotipo.
 
 Tipografía: Big Shoulders Display (licencia OFL, `../codigo/recursos/fuentes/`), la de los titulares de lineadepase.com. Dorado de la franja `#ffd23f`. Sin efectos metálicos, brillos ni adornos añadidos.
 
@@ -153,10 +154,10 @@ Requisitos: Python con `pillow`, `numpy`, `pandas` y `playwright` (Chromium; `CH
 
 ## 8. Coste y límites
 
-- Coste por imagen: **0 €**. Césped, balón y composición se hacen en local; no se llama a ningún servicio de IA. Los dos formatos tardan unos segundos.
+- Coste por imagen: **0 €**. Césped, balón y composición se hacen en local; no se llama a ningún servicio de IA. Los tres formatos tardan unos segundos.
 - Cada rival nuevo necesita antes escudo, colores, uno o dos monumentos y su estadio. Conviene prepararlos en la semana previa.
 - El césped y el balón son sintéticos: más sobrios que los de la referencia.
-- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (cuerpo 40, unos 8 px); la 4:5 se lee mejor. Más tamaño ya no cabe en la banda.
+- En un móvil de 390 px, la franja de la versión 16:9 se ve pequeña (cuerpo 40, unos 8 px); la 4:5 y la historia se leen mejor. Más tamaño ya no cabe en la banda.
 - Cuando una silueta va en blanco sobre el color del equipo, se engrosa ligeramente para que no se pierdan los trazos finos.
 - La verificación de fuentes depende de que quien las anota las haya abierto: el programa comprueba coherencia, no visita las páginas.
 

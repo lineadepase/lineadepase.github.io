@@ -1,0 +1,54 @@
+{
+  "titulo": "Posición en la tabla y probabilidad de acabar entre los cinco primeros",
+  "periodo": "2021/22–2025/26",
+  "n_clubes_temporada_por_corte": 200,
+  "grupos_temporada_por_corte": 10,
+  "validacion": "Leave-one-season-out: cada temporada se predice sin entrenar con sus datos",
+  "variable": "posición en J15, J19 o J28",
+  "objetivo": "terminar la liga entre los puestos 1 y 5",
+  "resultados": [
+    {
+      "jornada": 15,
+      "equipos": 200,
+      "grupos_temporada": 10,
+      "tasa_top5": 0.25,
+      "auc": 0.8498666666666667,
+      "auc_posicion": 0.852,
+      "brier_modelo": 0.1384029368378238,
+      "brier_base_25_pct": 0.1875,
+      "brier_regla_top5": 0.17,
+      "precision_regla_top5": 0.66,
+      "recall_regla_top5": 0.66,
+      "probabilidad_real_zaragoza_1_j15": 0.5328919319873248
+    },
+    {
+      "jornada": 19,
+      "equipos": 200,
+      "grupos_temporada": 10,
+      "tasa_top5": 0.25,
+      "auc": 0.8936,
+      "auc_posicion": 0.896,
+      "brier_modelo": 0.1242496079294008,
+      "brier_base_25_pct": 0.1875,
+      "brier_regla_top5": 0.17,
+      "precision_regla_top5": 0.66,
+      "recall_regla_top5": 0.66,
+      "probabilidad_real_zaragoza_1_j15": null
+    },
+    {
+      "jornada": 28,
+      "equipos": 200,
+      "grupos_temporada": 10,
+      "tasa_top5": 0.25,
+      "auc": 0.9546666666666667,
+      "auc_posicion": 0.9573333333333334,
+      "brier_modelo": 0.09924149611735739,
+      "brier_base_25_pct": 0.1875,
+      "brier_regla_top5": 0.1,
+      "precision_regla_top5": 0.8,
+      "recall_regla_top5": 0.8,
+      "probabilidad_real_zaragoza_1_j15": null
+    }
+  ],
+  "nota": "Los equipos de cada grupo no son observaciones independientes; hay solo diez grupos-temporada por corte. La regresión transforma la posición en una probabilidad, pero conserva el mismo orden que la tabla."
+}

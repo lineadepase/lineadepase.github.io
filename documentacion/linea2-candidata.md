@@ -1,4 +1,4 @@
-# Línea de Pase 2.0: revisión de la candidata
+# Línea de pase 2.0: revisión de la candidata
 
 Revisión posterior: [nueva identidad y Museo histórico](linea2-revision-identidad.md). Esa revisión sustituye el diseño descrito en este informe base.
 

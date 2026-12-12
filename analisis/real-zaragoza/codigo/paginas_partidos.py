@@ -206,8 +206,13 @@ def bloque_marcador(p):
         if nombre == ZARAGOZA:
             escudo = '<img src="../../assets/real-zaragoza-escudo.png" alt="" width="42" height="42">'
             return f'<span class="mp-equipo zgz"><span class="mp-escudo" aria-hidden="true">{escudo}</span>{e(nombre)}</span>'
-        palabras = [w for w in nombre.split() if w not in {"CD", "CF", "UD", "FC", "SD", "CE", "de"}]
-        iniciales = "".join(w[0] for w in palabras[:2]).upper()
+        palabras = [w for w in nombre.split() if w not in {"CD", "CDA", "AD", "CF", "UD", "FC", "SD", "CE", "de"}]
+        if len(palabras) == 1:
+            import unicodedata
+            base = unicodedata.normalize("NFD", palabras[0])
+            iniciales = "".join(c for c in base if unicodedata.category(c) != "Mn")[:3].upper()
+        else:
+            iniciales = "".join(w[0] for w in palabras[:2]).upper()
         return f'<span class="mp-equipo"><span class="mp-escudo" aria-hidden="true">{e(iniciales)}</span>{e(nombre)}</span>'
 
     texto, clase = resultado(p)
@@ -219,16 +224,17 @@ def bloque_marcador(p):
 
 
 def bloque_kpis(p, liga, sofa):
-    """Cuatro cifras rápidas: puntos, puntos acumulados, y el xG de cada equipo."""
+    """Cifras rápidas: puntos, puntos acumulados y, si existe, el xG de cada equipo."""
     puntos = {"victoria": 3, "empate": 1, "derrota": 0}[resultado(p)[1]]
     # Puntos acumulados hasta esta jornada incluida
     acumulados = sum({"victoria": 3, "empate": 1, "derrota": 0}[resultado(x)[1]]
                      for x in liga.itertuples() if x.jornada <= p.jornada)
     s = sofa.get(p.partido_id, {})
     xg = s.get("xg")
-    cifras = [("Puntos", puntos), ("Puntos acumulados", acumulados),
-              ("xG Zaragoza", numero(xg[0], 2) if xg else "—"),
-              ("xG rival", numero(xg[1], 2) if xg else "—")]
+    cifras = [("Puntos", puntos), ("Puntos acumulados", acumulados)]
+    # Sin xG publicado no se pintan casillas vacías
+    if xg:
+        cifras += [("xG Zaragoza", numero(xg[0], 2)), ("xG rival", numero(xg[1], 2))]
     return '<div class="kpis">' + "".join(f'<div class="kpi"><span>{k}</span><b>{v}</b></div>' for k, v in cifras) + "</div>"
 
 
@@ -475,12 +481,29 @@ def pagina_jornadas(d, sofa):
         encoding="utf-8")
 
 
+def descripcion_partido(p, d):
+    """Descripción para buscadores: resultado, fecha, campo y goleadores del Zaragoza."""
+    marcador = (f"{ZARAGOZA} {p.goles_favor}-{p.goles_contra} {p.rival}" if p.sede == "Casa"
+                else f"{p.rival} {p.goles_contra}-{p.goles_favor} {ZARAGOZA}")
+    sede = "en casa" if p.sede == "Casa" else "a domicilio"
+    texto = f"Jornada {p.jornada} de {LIGA}, {p.fecha.strftime('%d/%m/%Y')} {sede}: {marcador}."
+    propios = {}
+    for g in goles_ordenados(p, d["goles"]):
+        if g["sentido"] == "Favor" and not g["propia"]:
+            propios[g["jugador"]] = propios.get(g["jugador"], 0) + 1
+    if propios:
+        nombres = [f"{j} ({n})" if n > 1 else j for j, n in propios.items()]
+        lista = nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + " y " + nombres[-1]
+        texto += f" Goles del Zaragoza: {lista}."
+    return texto + " Estadísticas y alineación del partido."
+
+
 def pagina_partido(p, d, sofa):
     cuerpo = ficha(p, d, sofa, "jornadas")
     titulo = f"J{p.jornada}: {ZARAGOZA} {p.goles_favor}-{p.goles_contra} {p.rival}" if p.sede == "Casa" \
         else f"J{p.jornada}: {p.rival} {p.goles_contra}-{p.goles_favor} {ZARAGOZA}"
     (CARPETA_PAGINAS / f"jornada-{p.jornada}.html").write_text(
-        pagina(titulo, f"Ficha de la jornada {p.jornada} del Real Zaragoza 2026/27 ante {p.rival}.", cuerpo),
+        pagina(titulo, descripcion_partido(p, d), cuerpo),
         encoding="utf-8")
 
 

@@ -11,7 +11,7 @@ Fecha de comprobación: 5 de diciembre de 2026. Página: index.html. Las fuentes
 | Orientación corporal desde vídeo | https://barcainnovationhub.fcbarcelona.com/blog/are-the-players-well-positioned-in-relation-to-the-ball/ | Publicación del 09/05/2018: estimación de postura mediante ML y contraste con seguimiento portátil. No se afirma despliegue actual universal ni efectos sobre títulos. |
 | xG como probabilidad estimada de un tiro | https://www.fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20%28EFI%29%20Explainations_EN%20v1.1.pdf | Definición localizada en material oficial de FIFA; no se reproducen figuras ni datos. |
 
-Los apartados de posibles usos y aportaciones son una explicación general, no una lista de capacidades del software de Línea de Pase ni de productos concretos. Los departamentos descritos son funciones posibles, no un organigrama afirmado de un club.
+Los apartados de posibles usos y aportaciones son una explicación general, no una lista de capacidades del software de Línea de pase ni de productos concretos. Los departamentos descritos son funciones posibles, no un organigrama afirmado de un club.
 
 El ejercicio de la guía usa regresión ordinaria univariable, con ocho ejemplos fijos de entrenamiento y dos exámenes alternativos de cuatro ejemplos inventados cada uno. Están diseñados para enseñar acierto, cambio de contexto y fuga. No se ofrece intervalo de confianza ni inferencia deportiva. El laboratorio usa otro modelo lineal ajustado sobre perfiles sintéticos generados en el propio archivo; sus resultados se presentan por separado y tampoco son evidencia deportiva.
 

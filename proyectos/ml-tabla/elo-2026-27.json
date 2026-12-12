@@ -1,0 +1,1756 @@
+{
+  "temporada": "2026/27",
+  "grupo": 2,
+  "corte_jornada": 15,
+  "partidos": 150,
+  "equipos": 20,
+  "elo": {
+    "inicial": 1500.0,
+    "k": 20.0,
+    "ventaja_local": 65.0,
+    "empate_probabilidad_fija": 0.25
+  },
+  "evaluacion": {
+    "corte": "J9–J15, pronóstico antes de cada jornada",
+    "partidos": 70,
+    "brier_elo": 0.6334778252575607,
+    "brier_frecuencias_previas": 0.6592836235140083,
+    "logloss_elo": 1.0515793418773276,
+    "logloss_frecuencias_previas": 1.0923911985132757
+  },
+  "procedencia": {
+    "partidos": 150,
+    "partidos_con_url_https": 150,
+    "partidos_sin_fuente": 0,
+    "urls_unicas": 141,
+    "referencias_por_dominio": {
+      "flashscore.com": 140,
+      "futbolme.com": 10
+    },
+    "por_jornada": [
+      {
+        "jornada": 1,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Algeciras",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/GdZwuHx9/"
+          },
+          {
+            "local": "Antequera",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/UL4JKnif/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/Me1BM8Ms/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/Qko7V35C/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/O2nhHDp2/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/2Z2RIQL6/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/KhraXPz0/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/lj1ZG4jJ/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/CSviZo6m/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/GdgLv8rQ/"
+          }
+        ]
+      },
+      {
+        "jornada": 2,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/b3qFTszP/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/lSOOmoLt/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/dhSWoPkg/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/2XwnrskI/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/Sx41pXVo/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/AcsftLJU/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/ED8PvTaN/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/z379rB0b/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/U5Qvp3K5/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/t0AHtkVA/"
+          }
+        ]
+      },
+      {
+        "jornada": 3,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/pGkkelp4/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/C2iscAFi/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/YgD9mcre/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/pdaeZ6Np/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/WWmcgSEG/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/QT91kJDr/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/xj6Od1L8/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/UcOVfujL/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/xWFUzKbk/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/AqExZcT1/"
+          }
+        ]
+      },
+      {
+        "jornada": 4,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/tKGHoyD7/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/YD339v5E/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/KU1B7IZQ/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/WjfcbEdD/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/OQjk0zS0/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/dUoqMHlK/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/8jvVCDB6/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/h0XEGeCs/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/jDhs2dcl/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/0QzNEZtf/"
+          }
+        ]
+      },
+      {
+        "jornada": 5,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/4fVgTYem/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/YBvOYfYP/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/x8T1RCQa/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/U1jiPs1T/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/t4xwBitJ/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/pYW9PjeC/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/lOlyTP14/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/tboTUoXi/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/dlhqR3WG/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/l4bs7ruo/"
+          }
+        ]
+      },
+      {
+        "jornada": 6,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/vyxNJLOj/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/6sU8sPGc/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/veSGu3oA/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/nLVOwsGM/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/25Rmf203/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/zaZ1Wb8d/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/hIEZpbNk/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/AVUehtVF/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/2oyfYKwp/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/rqT3jKaS/"
+          }
+        ]
+      },
+      {
+        "jornada": 7,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/028y5JEL/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/hx5T6up9/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/j9IgsyvC/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/0rIsqxh2/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/UHb7acxq/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/2VdFcy7e/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/AH1voJvm/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/rqFoqc9a/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/vVv73RfE/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/Ae0NeFy8/"
+          }
+        ]
+      },
+      {
+        "jornada": 8,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/OMG1uF8O/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/KraJcdOh/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/hdcRezg5/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/EodBaIgt/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/ObviCewn/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/0M0ZgENH/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/AFxaAZ7b/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/8n4shhhU/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/Iut78DxB/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/jgvF6i7N/"
+          }
+        ]
+      },
+      {
+        "jornada": 9,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/MyVp1VUp/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/YPyWOYMi/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/6wzvNCi4/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/29uiHsLr/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/E3wnLjMG/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/WMIJZkyA/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/IaSPD8Ej/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/OdFByC6c/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/MTtfJUjT/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/AZraFLke/"
+          }
+        ]
+      },
+      {
+        "jornada": 10,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/8QYhy3CE/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/GWo7DaK7/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/Gjx1ZtsR/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/KKWXmtdK/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/hEvnQx4D/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/GjI3rKJs/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/UDOJvxJ6/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/OGLBtblf/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/nZSWTK4l/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/KnRvSbZ0/"
+          }
+        ]
+      },
+      {
+        "jornada": 11,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/2RMRxGmJ/"
+          },
+          {
+            "local": "Antequera",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/0G5qec3m/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/YT3igyYa/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/jmqP7zmg/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/UXED0JuQ/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/Kp2aiF2C/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/rNuH9dIt/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/SA57kgXO/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/G8av4hnI/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/re1W5EH5/"
+          }
+        ]
+      },
+      {
+        "jornada": 12,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Algeciras",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/M7RBopWj/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/lEJc9mOc/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/MRH57RhA/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/j7yNdVek/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/8rGD55NM/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/tEqy6ZY2/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/nBnq4D3F/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/Cv5ibNFd/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Alcorcón",
+            "url": "https://www.flashscore.com/match/KOpi2iYR/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/vR6q0qop/"
+          }
+        ]
+      },
+      {
+        "jornada": 13,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Algeciras",
+            "url": "https://www.flashscore.com/match/bXvVf9Q1/"
+          },
+          {
+            "local": "Antequera",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://www.flashscore.com/match/OhuOGjmL/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Real Jaén",
+            "url": "https://www.flashscore.com/match/fyWgBUAr/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Hércules",
+            "url": "https://www.flashscore.com/match/0hPeVk2E/"
+          },
+          {
+            "local": "CDA Águilas FC",
+            "visitante": "CE Europa",
+            "url": "https://www.flashscore.com/match/jRRGICI8/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Real Murcia",
+            "url": "https://www.flashscore.com/match/zFX97nA7/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://www.flashscore.com/match/CEHsMoP0/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/Y5N3TTWQ/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "UD Ibiza",
+            "url": "https://www.flashscore.com/match/SlU198ue/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Gimnàstic",
+            "url": "https://www.flashscore.com/match/4lEZN7fl/"
+          }
+        ]
+      },
+      {
+        "jornada": 14,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 10,
+        "dominios": {
+          "flashscore.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Alcorcón",
+            "visitante": "Real Zaragoza",
+            "url": "https://www.flashscore.com/match/pSFkKPgD/"
+          },
+          {
+            "local": "Algeciras",
+            "visitante": "SD Huesca",
+            "url": "https://www.flashscore.com/match/lbR0Rt1t/"
+          },
+          {
+            "local": "CE Europa",
+            "visitante": "Villarreal B",
+            "url": "https://www.flashscore.com/match/dOU8PKVh/"
+          },
+          {
+            "local": "Gimnàstic",
+            "visitante": "CD Teruel",
+            "url": "https://www.flashscore.com/match/YPT3YFEN/"
+          },
+          {
+            "local": "Hércules",
+            "visitante": "Antequera",
+            "url": "https://www.flashscore.com/match/UyTGNb05/"
+          },
+          {
+            "local": "Juventud Torremolinos CF",
+            "visitante": "Cartagena",
+            "url": "https://www.flashscore.com/match/pMOuvKpn/"
+          },
+          {
+            "local": "Rayo Majadahonda",
+            "visitante": "Real Madrid Castilla",
+            "url": "https://www.flashscore.com/match/hnSmxbFb/"
+          },
+          {
+            "local": "Real Jaén",
+            "visitante": "CDA Águilas FC",
+            "url": "https://www.flashscore.com/match/U9lWJGaU/"
+          },
+          {
+            "local": "Real Murcia",
+            "visitante": "Sant Andreu",
+            "url": "https://www.flashscore.com/match/0CVezxpB/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Atlético Madrileño",
+            "url": "https://www.flashscore.com/match/x2WOLxVH/"
+          }
+        ]
+      },
+      {
+        "jornada": 15,
+        "partidos": 10,
+        "partidos_con_url_https": 10,
+        "urls_unicas": 1,
+        "dominios": {
+          "futbolme.com": 10
+        },
+        "referencias_por_partido": [
+          {
+            "local": "Antequera",
+            "visitante": "CE Europa",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Atlético Madrileño",
+            "visitante": "Rayo Majadahonda",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Cartagena",
+            "visitante": "Hércules",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "CD Teruel",
+            "visitante": "Juventud Torremolinos CF",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Real Madrid Castilla",
+            "visitante": "Real Jaén",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Real Zaragoza",
+            "visitante": "CDA Águilas FC",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Sant Andreu",
+            "visitante": "Algeciras",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "SD Huesca",
+            "visitante": "Real Murcia",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "UD Ibiza",
+            "visitante": "Gimnàstic",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          },
+          {
+            "local": "Villarreal B",
+            "visitante": "Alcorcón",
+            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+          }
+        ]
+      }
+    ],
+    "contrastes_documentados": [
+      {
+        "jornada": 15,
+        "fecha_consulta": "2026-12-10",
+        "fuente": "AS",
+        "url": "https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/",
+        "partidos_cubiertos": 10,
+        "naturaleza": "Contraste editorial de los resultados y la clasificación de J15; no es la fuente_url registrada en el CSV de resultados.",
+        "dominio": "as.com"
+      }
+    ],
+    "control": "Comprueba presencia de URL HTTPS y registra el enlace; no verifica automáticamente el contenido ni la disponibilidad remota de la página."
+  },
+  "influencia_jornada": {
+    "partidos_completos": 70,
+    "jornadas_evaluadas": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "partidos_por_exclusion": 60,
+    "reevaluacion_del_modelo": false,
+    "exclusiones": [
+      {
+        "jornada_excluida": 9,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6312697697372455,
+        "brier_frecuencias_previas": 0.6679497308926313,
+        "logloss_elo": 1.0479756092715238,
+        "logloss_frecuencias_previas": 1.1069454721208467,
+        "diferencia_brier_elo_menos_referencia": -0.036679961155385854,
+        "diferencia_logloss_elo_menos_referencia": -0.05896986284932293
+      },
+      {
+        "jornada_excluida": 10,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6447394231033285,
+        "brier_frecuencias_previas": 0.6742515207617181,
+        "logloss_elo": 1.0664519372877093,
+        "logloss_frecuencias_previas": 1.1157357755236623,
+        "diferencia_brier_elo_menos_referencia": -0.02951209765838958,
+        "diferencia_logloss_elo_menos_referencia": -0.04928383823595306
+      },
+      {
+        "jornada_excluida": 11,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6238004026137581,
+        "brier_frecuencias_previas": 0.6670685225283689,
+        "logloss_elo": 1.038056484552126,
+        "logloss_frecuencias_previas": 1.109376690869065,
+        "diferencia_brier_elo_menos_referencia": -0.04326811991461077,
+        "diferencia_logloss_elo_menos_referencia": -0.07132020631693892
+      },
+      {
+        "jornada_excluida": 12,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6270885718233461,
+        "brier_frecuencias_previas": 0.6359979653921294,
+        "logloss_elo": 1.04381434615252,
+        "logloss_frecuencias_previas": 1.0510863105760941,
+        "diferencia_brier_elo_menos_referencia": -0.008909393568783286,
+        "diferencia_logloss_elo_menos_referencia": -0.00727196442357414
+      },
+      {
+        "jornada_excluida": 13,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6353679991955945,
+        "brier_frecuencias_previas": 0.6508616297728868,
+        "logloss_elo": 1.0556763056398153,
+        "logloss_frecuencias_previas": 1.0776748564949103,
+        "diferencia_brier_elo_menos_referencia": -0.01549363057729225,
+        "diferencia_logloss_elo_menos_referencia": -0.021998550855095056
+      },
+      {
+        "jornada_excluida": 14,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6205998846140471,
+        "brier_frecuencias_previas": 0.6434665245291334,
+        "logloss_elo": 1.0334788320681403,
+        "logloss_frecuencias_previas": 1.069682636973314,
+        "diferencia_brier_elo_menos_referencia": -0.022866639915086306,
+        "diferencia_logloss_elo_menos_referencia": -0.03620380490517361
+      },
+      {
+        "jornada_excluida": 15,
+        "partidos_restantes": 60,
+        "partidos": 60,
+        "brier_elo": 0.6514787257156054,
+        "brier_frecuencias_previas": 0.6753894707211899,
+        "logloss_elo": 1.0756018781694585,
+        "logloss_frecuencias_previas": 1.1162366470350384,
+        "diferencia_brier_elo_menos_referencia": -0.023910745005584544,
+        "diferencia_logloss_elo_menos_referencia": -0.04063476886557993
+      }
+    ],
+    "resumen": {
+      "diferencia_brier_minima": -0.04326811991461077,
+      "diferencia_brier_maxima": -0.008909393568783286,
+      "diferencia_logloss_minima": -0.07132020631693892,
+      "diferencia_logloss_maxima": -0.00727196442357414,
+      "exclusiones_elo_mejor_brier": 7,
+      "exclusiones_elo_mejor_logloss": 7
+    },
+    "lectura": "Cada fila excluye una jornada completa del resumen de métricas; las predicciones y la referencia restantes no se recalculan. Los siete análisis comparten casi todos sus partidos y no son validaciones independientes."
+  },
+  "evaluacion_ventana_temprana": {
+    "calentamiento_jornadas": 5,
+    "por_jornada": [
+      {
+        "jornada": 6,
+        "partidos": 10,
+        "resultados_previos": 50,
+        "brier_elo": 0.5330066882287599,
+        "brier_frecuencias_previas": 0.5756496974012103,
+        "logloss_elo": 0.9192849451652046,
+        "logloss_frecuencias_previas": 0.9703756242546872
+      },
+      {
+        "jornada": 7,
+        "partidos": 10,
+        "resultados_previos": 60,
+        "brier_elo": 0.7248718908350545,
+        "brier_frecuencias_previas": 0.7196271101033005,
+        "logloss_elo": 1.1916414323642828,
+        "logloss_frecuencias_previas": 1.1759009441433956
+      },
+      {
+        "jornada": 8,
+        "partidos": 10,
+        "resultados_previos": 70,
+        "brier_elo": 0.5697556979456263,
+        "brier_frecuencias_previas": 0.5833739913679865,
+        "logloss_elo": 0.9622988961430157,
+        "logloss_frecuencias_previas": 0.9762049924713917
+      },
+      {
+        "jornada": 9,
+        "partidos": 10,
+        "resultados_previos": 80,
+        "brier_elo": 0.6467261583794526,
+        "brier_frecuencias_previas": 0.6072869792422704,
+        "logloss_elo": 1.0732017375121505,
+        "logloss_frecuencias_previas": 1.0050655568678504
+      },
+      {
+        "jornada": 10,
+        "partidos": 10,
+        "resultados_previos": 90,
+        "brier_elo": 0.565908238182954,
+        "brier_frecuencias_previas": 0.5694762400277489,
+        "logloss_elo": 0.9623437694150379,
+        "logloss_frecuencias_previas": 0.952323736450958
+      },
+      {
+        "jornada": 11,
+        "partidos": 10,
+        "resultados_previos": 100,
+        "brier_elo": 0.6915423611203766,
+        "brier_frecuencias_previas": 0.6125742294278443,
+        "logloss_elo": 1.1327164858285366,
+        "logloss_frecuencias_previas": 0.9904782443785415
+      },
+      {
+        "jornada": 12,
+        "partidos": 10,
+        "resultados_previos": 110,
+        "brier_elo": 0.6718133458628487,
+        "brier_frecuencias_previas": 0.7989975722452815,
+        "logloss_elo": 1.0981693162261732,
+        "logloss_frecuencias_previas": 1.3402205261363658
+      },
+      {
+        "jornada": 13,
+        "partidos": 10,
+        "resultados_previos": 120,
+        "brier_elo": 0.6221367816293585,
+        "brier_frecuencias_previas": 0.7098155859607377,
+        "logloss_elo": 1.0269975593024017,
+        "logloss_frecuencias_previas": 1.1806892506234683
+      },
+      {
+        "jornada": 14,
+        "partidos": 10,
+        "resultados_previos": 130,
+        "brier_elo": 0.7107454691186421,
+        "brier_frecuencias_previas": 0.7541862174232573,
+        "logloss_elo": 1.160182400732451,
+        "logloss_frecuencias_previas": 1.2286425677530475
+      },
+      {
+        "jornada": 15,
+        "partidos": 10,
+        "resultados_previos": 140,
+        "brier_elo": 0.525472422509293,
+        "brier_frecuencias_previas": 0.5626485402709178,
+        "logloss_elo": 0.9074441241245423,
+        "logloss_frecuencias_previas": 0.9493185073826995
+      }
+    ],
+    "ventanas": [
+      {
+        "nombre": "Arranque evaluado",
+        "desde": 6,
+        "hasta": 8,
+        "partidos": 30,
+        "brier_elo": 0.6092114256698136,
+        "brier_frecuencias_previas": 0.6262169329574991,
+        "logloss_elo": 1.024408424557501,
+        "logloss_frecuencias_previas": 1.0408271869564916
+      },
+      {
+        "nombre": "Backtest principal",
+        "desde": 9,
+        "hasta": 15,
+        "partidos": 70,
+        "brier_elo": 0.6334778252575607,
+        "brier_frecuencias_previas": 0.6592836235140083,
+        "logloss_elo": 1.0515793418773276,
+        "logloss_frecuencias_previas": 1.0923911985132757
+      },
+      {
+        "nombre": "J6–J15 combinado",
+        "desde": 6,
+        "hasta": 15,
+        "partidos": 100,
+        "brier_elo": 0.6261979053812365,
+        "brier_frecuencias_previas": 0.6493636163470555,
+        "logloss_elo": 1.0434280666813798,
+        "logloss_frecuencias_previas": 1.0769219950462405
+      }
+    ],
+    "lectura": "Las tres ventanas reutilizan partidos entre sí y pertenecen a una única temporada; son un diagnóstico del arranque, no una validación independiente."
+  },
+  "sensibilidad": {
+    "partidos_evaluados": 70,
+    "configuraciones": 27,
+    "valores_k": [
+      10.0,
+      20.0,
+      30.0
+    ],
+    "ventajas_locales": [
+      0.0,
+      65.0,
+      100.0
+    ],
+    "probabilidades_empate": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "resumen": {
+      "brier_minimo": 0.6293701977962763,
+      "brier_maximo": 0.6626609830406751,
+      "logloss_minimo": 1.0435191766319611,
+      "logloss_maximo": 1.0995076908131858,
+      "puesto_elo_real_zaragoza_minimo": 1,
+      "puesto_elo_real_zaragoza_maximo": 1,
+      "rating_real_zaragoza_minimo": 1541.3,
+      "rating_real_zaragoza_maximo": 1610.5,
+      "configuraciones_que_superan_la_referencia_en_brier": 26
+    },
+    "lectura": "Las 27 combinaciones se evalúan sobre los mismos 70 partidos. Sirven para medir sensibilidad, no para escoger parámetros ni afirmar generalización.",
+    "casos": [
+      {
+        "k": 10.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6626609830406751,
+        "logloss": 1.0995076908131858,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1541.3,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6535538401835321,
+        "logloss": 1.080991031409124,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1541.3,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6519466973263893,
+        "logloss": 1.0772152334026066,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1541.3,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6486278037619947,
+        "logloss": 1.0790653897549465,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6395206609048518,
+        "logloss": 1.0605475201693915,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6379135180477089,
+        "logloss": 1.0569876571986037,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6552179733292084,
+        "logloss": 1.0841573709136416,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.7,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6461108304720654,
+        "logloss": 1.0679688143711,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.7,
+        "parametros_publicados": false
+      },
+      {
+        "k": 10.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6445036876149226,
+        "logloss": 1.0674610864579204,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1542.7,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6562809064734334,
+        "logloss": 1.090589477574206,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1576.0,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6471737636162905,
+        "logloss": 1.0717618378120113,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1576.0,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6455666207591476,
+        "logloss": 1.067672084434547,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1576.0,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6425849681147037,
+        "logloss": 1.0703777146930564,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1577.8,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6334778252575607,
+        "logloss": 1.0515793418773276,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1577.8,
+        "parametros_publicados": true
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6318706824004179,
+        "logloss": 1.0477522991665338,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1577.8,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6494620673919385,
+        "logloss": 1.075811938986913,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1579.1,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6403549245347956,
+        "logloss": 1.0594323687891538,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1579.1,
+        "parametros_publicados": false
+      },
+      {
+        "k": 20.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6387477816776527,
+        "logloss": 1.0588058661163935,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1579.1,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6536478780693075,
+        "logloss": 1.0859154152033752,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1605.4,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6445407352121646,
+        "logloss": 1.0671392010791276,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1605.4,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 0.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6429335923550217,
+        "logloss": 1.0631657235746776,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1605.4,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6400844835105621,
+        "logloss": 1.0658677927931708,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1608.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6309773406534193,
+        "logloss": 1.0471614820870085,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1608.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 65.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6293701977962763,
+        "logloss": 1.0435191766319611,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1608.2,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.2,
+        "brier": 0.6469383871067441,
+        "logloss": 1.071686730747203,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1610.5,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.25,
+        "brier": 0.6378312442496011,
+        "logloss": 1.0555712211300174,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1610.5,
+        "parametros_publicados": false
+      },
+      {
+        "k": 30.0,
+        "ventaja_local": 100.0,
+        "probabilidad_empate": 0.3,
+        "brier": 0.6362241013924583,
+        "logloss": 1.0554166376990064,
+        "brier_referencia": 0.6592836235140083,
+        "puesto_elo_real_zaragoza": 1,
+        "rating_real_zaragoza": 1610.5,
+        "parametros_publicados": false
+      }
+    ]
+  },
+  "calibracion": {
+    "partidos": 70,
+    "ancho_banda": 0.2,
+    "bandas": [
+      {
+        "clase": "Local",
+        "desde": 0.2,
+        "hasta": 0.4,
+        "partidos": 7,
+        "probabilidad_media": 0.37399757103145903,
+        "frecuencia_observada": 0.14285714285714285
+      },
+      {
+        "clase": "Local",
+        "desde": 0.4,
+        "hasta": 0.6,
+        "partidos": 61,
+        "probabilidad_media": 0.47738377885647637,
+        "frecuencia_observada": 0.45901639344262296
+      },
+      {
+        "clase": "Local",
+        "desde": 0.6,
+        "hasta": 0.8,
+        "partidos": 2,
+        "probabilidad_media": 0.6184594231653091,
+        "frecuencia_observada": 1.0
+      },
+      {
+        "clase": "Empate",
+        "desde": 0.2,
+        "hasta": 0.4,
+        "partidos": 70,
+        "probabilidad_media": 0.25,
+        "frecuencia_observada": 0.2857142857142857
+      },
+      {
+        "clase": "Visitante",
+        "desde": 0.0,
+        "hasta": 0.2,
+        "partidos": 3,
+        "probabilidad_media": 0.1472951205399012,
+        "frecuencia_observada": 0.0
+      },
+      {
+        "clase": "Visitante",
+        "desde": 0.2,
+        "hasta": 0.4,
+        "partidos": 67,
+        "probabilidad_media": 0.28481794454603593,
+        "frecuencia_observada": 0.2835820895522388
+      }
+    ]
+  },
+  "pronosticos_prospectivos": {
+    "modelo": "elo-v1",
+    "pronosticos": [
+      {
+        "id": "2026-12-12-real-madrid-castilla-real-zaragoza",
+        "fecha_captura": "2026-12-10",
+        "competicion": "Primera Federación · Grupo 2",
+        "jornada": 16,
+        "inicio": "2026-12-12T21:00:00+01:00",
+        "estadio": "Estadio Alfredo Di Stéfano",
+        "local": "Real Madrid Castilla",
+        "visitante": "Real Zaragoza",
+        "corte_jornada": 15,
+        "corte_fecha": "2026-12-07",
+        "fuentes_partido": [
+          "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-16-real-madrid-castilla-vs-real-zaragoza-4077",
+          "https://www.realmadrid.com/es-ES/futbol/partidos/entradas/real-madrid-ii-real-zaragoza-12-12-2026"
+        ],
+        "elo_local": 1505.8,
+        "elo_visitante": 1577.8,
+        "probabilidad_local": 0.36492755307256153,
+        "probabilidad_empate": 0.25,
+        "probabilidad_visitante": 0.3850724469274385,
+        "goles_local": null,
+        "goles_visitante": null,
+        "estado_evaluacion": "Pendiente de resultado verificado",
+        "resultado": null,
+        "brier_multiclase": null,
+        "logloss": null
+      }
+    ]
+  },
+  "real_zaragoza": {
+    "puesto_elo": 1,
+    "equipo": "Real Zaragoza",
+    "puntos": 34,
+    "diferencia_goles": 16,
+    "elo": 1577.8
+  },
+  "ranking_elo": [
+    {
+      "puesto_elo": 1,
+      "equipo": "Real Zaragoza",
+      "puntos": 34,
+      "diferencia_goles": 16,
+      "elo": 1577.8
+    },
+    {
+      "puesto_elo": 2,
+      "equipo": "Villarreal B",
+      "puntos": 28,
+      "diferencia_goles": 14,
+      "elo": 1546.4
+    },
+    {
+      "puesto_elo": 3,
+      "equipo": "Cartagena",
+      "puntos": 28,
+      "diferencia_goles": 11,
+      "elo": 1546.1
+    },
+    {
+      "puesto_elo": 4,
+      "equipo": "Alcorcón",
+      "puntos": 26,
+      "diferencia_goles": 11,
+      "elo": 1544.1
+    },
+    {
+      "puesto_elo": 5,
+      "equipo": "UD Ibiza",
+      "puntos": 27,
+      "diferencia_goles": 12,
+      "elo": 1534.4
+    },
+    {
+      "puesto_elo": 6,
+      "equipo": "Real Jaén",
+      "puntos": 23,
+      "diferencia_goles": 0,
+      "elo": 1515.7
+    },
+    {
+      "puesto_elo": 7,
+      "equipo": "Sant Andreu",
+      "puntos": 22,
+      "diferencia_goles": 6,
+      "elo": 1510.5
+    },
+    {
+      "puesto_elo": 8,
+      "equipo": "SD Huesca",
+      "puntos": 21,
+      "diferencia_goles": -1,
+      "elo": 1507.9
+    },
+    {
+      "puesto_elo": 9,
+      "equipo": "Real Madrid Castilla",
+      "puntos": 21,
+      "diferencia_goles": 1,
+      "elo": 1505.8
+    },
+    {
+      "puesto_elo": 10,
+      "equipo": "Real Murcia",
+      "puntos": 23,
+      "diferencia_goles": 1,
+      "elo": 1504.0
+    },
+    {
+      "puesto_elo": 11,
+      "equipo": "Atlético Madrileño",
+      "puntos": 20,
+      "diferencia_goles": 1,
+      "elo": 1497.9
+    },
+    {
+      "puesto_elo": 12,
+      "equipo": "Antequera",
+      "puntos": 20,
+      "diferencia_goles": 2,
+      "elo": 1497.5
+    },
+    {
+      "puesto_elo": 13,
+      "equipo": "Hércules",
+      "puntos": 21,
+      "diferencia_goles": -4,
+      "elo": 1496.7
+    },
+    {
+      "puesto_elo": 14,
+      "equipo": "Gimnàstic",
+      "puntos": 17,
+      "diferencia_goles": -4,
+      "elo": 1480.7
+    },
+    {
+      "puesto_elo": 15,
+      "equipo": "Algeciras",
+      "puntos": 17,
+      "diferencia_goles": -6,
+      "elo": 1477.5
+    },
+    {
+      "puesto_elo": 16,
+      "equipo": "CE Europa",
+      "puntos": 16,
+      "diferencia_goles": -13,
+      "elo": 1470.7
+    },
+    {
+      "puesto_elo": 17,
+      "equipo": "CDA Águilas FC",
+      "puntos": 12,
+      "diferencia_goles": -10,
+      "elo": 1456.6
+    },
+    {
+      "puesto_elo": 18,
+      "equipo": "Juventud Torremolinos CF",
+      "puntos": 11,
+      "diferencia_goles": -12,
+      "elo": 1452.3
+    },
+    {
+      "puesto_elo": 19,
+      "equipo": "CD Teruel",
+      "puntos": 11,
+      "diferencia_goles": -14,
+      "elo": 1451.2
+    },
+    {
+      "puesto_elo": 20,
+      "equipo": "Rayo Majadahonda",
+      "puntos": 8,
+      "diferencia_goles": -11,
+      "elo": 1425.9
+    }
+  ],
+  "nota": "Evaluación exploratoria en una sola temporada. Las probabilidades de empate son fijas; no son cuotas ni una previsión validada para apuestas. Elo y tabla resumen resultados distintos: Elo añade una memoria ponderada de rivales y localía."
+}

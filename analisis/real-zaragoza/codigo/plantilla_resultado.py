@@ -44,7 +44,7 @@ PLANTILLA = CODIGO.parent / "plantilla-resultado"
 SALIDA_POR_DEFECTO = CODIGO.parent / "datos" / "salida" / "resultado"
 REGISTRO = SALIDA_POR_DEFECTO / "publicaciones.json"
 ZARAGOZA = "real-zaragoza"
-NOMBRES_SALIDA = {"web": "resultado_web", "vertical": "resultado_1_portada"}
+NOMBRES_SALIDA = {"web": "resultado_web", "vertical": "resultado_1_portada", "historia": "resultado_historia"}
 
 R = 505            # radio del medallón en sus coordenadas (centro 0, 0)
 CELDA = 4          # tamaño de la rejilla usada para colocar ilustraciones sin que se corten
@@ -662,6 +662,8 @@ def _mvp_svg(mvp, formato, ancho, alto, navy, oro):
         return ""
     if formato == "vertical":
         x, y, w = ancho / 2, alto - 126, 900
+    elif formato == "historia":
+        x, y, w = ancho / 2, 1300, 960
     else:
         x, y, w = ancho - 250, alto / 2 - 90, 420
     ancla = "middle"
@@ -760,6 +762,16 @@ def componer_svg(p, local, visitante, estadio, puestas, config, formato, prueba)
                  '<text x="224" y="66" font-size="40" font-weight="900" fill="#fff" text-anchor="middle" letter-spacing="1">PRUEBA · NO PUBLICAR</text></g>')
 
     cx, cy = f["centro"]
+    historia_extra = (f'<g id="historia-cabecera"><text x="{ancho / 2}" y="160" text-anchor="middle" '
+                      f'font-family="Big Shoulders Display" font-size="56" font-weight="800" fill="{c["cal"]}" '
+                      f'letter-spacing="4">RESULTADO FINAL</text></g>'
+                      '<g id="historia-pie"><text x="540" y="1520" text-anchor="middle" '
+                      f'font-family="Big Shoulders Display" font-size="38" font-weight="800" fill="{oro}" '
+                      f'letter-spacing="2">ANÁLISIS COMPLETO</text>'
+                      '<text x="540" y="1585" text-anchor="middle" '
+                      f'font-family="Big Shoulders Display" font-size="34" font-weight="700" fill="{c["cal"]}">'
+                      'lineadepase.com</text></g>') if formato == "historia" else ""
+
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fuentes_css(config)}
 html,body{{margin:0;padding:0;width:{ancho}px;height:{alto}px;overflow:hidden}}
 svg{{display:block}} text{{font-family:'{config['fuentes']['titulos']['familia']}'}}
@@ -822,6 +834,7 @@ svg{{display:block}} text{{font-family:'{config['fuentes']['titulos']['familia']
 </g>
 {marca}
 {_mvp_svg(p.get("mvp"), formato, ancho, alto, navy, oro)}
+{historia_extra}
 </svg>
 <script>
 const T = {json.dumps(t)};
@@ -1012,7 +1025,7 @@ def aplicar_tema(config, competicion):
     return config
 
 
-def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertical"), hoy=None, texto=None,
+def generar(p, salida=SALIDA_POR_DEFECTO, prueba=False, formatos=("web", "vertical", "historia"), hoy=None, texto=None,
             sustituir=False, registro=None, publicaciones=REGISTRO, navegador=None, nombres=None):
     """Genera las imágenes de un partido. Devuelve el informe de control; solo hay imágenes si «ok» (o en prueba)."""
     config = aplicar_tema(cargar_config(), p.get("competicion", ""))

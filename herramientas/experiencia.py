@@ -79,15 +79,21 @@ def summaries():
     return items
 
 
+def fecha_es(value):
+    """2026-12-07 -> 07/12/2026; otros formatos se devuelven igual."""
+    found = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(value))
+    return f'{found[3]}/{found[2]}/{found[1]}' if found else str(value)
+
+
 def enrich(raw, file):
     relative = file.relative_to(ROOT).as_posix()
     for asset, tag in [('assets/experiencia.css', 'css'), ('assets/experiencia.js', 'js')]:
-        version = '20261105reservacomp1' if tag == 'css' else '20261104clsmobile1'
+        version = '20261211movil1' if tag == 'css' else '20261104clsmobile1'
         url = os.path.relpath(ROOT/asset, file.parent).replace('\\', '/') + '?v=' + version
         markup = '<link rel="stylesheet" href="'+url+'">' if tag == 'css' else '<script src="'+url+'" defer></script>'
         if asset not in raw:
             raw = raw.replace('</head>',markup+'\n</head>',1)
-    for extension, version in [('css', '20261105reservacomp1'), ('js', '20261104clsmobile1')]:
+    for extension, version in [('css', '20261211movil1'), ('js', '20261104clsmobile1')]:
         raw = re.sub(r'(assets/experiencia\.' + extension + r'\?v=)[^"\s]+', lambda m: m[1] + version, raw)
     raw = re.sub(r'(assets/mejoras\.js\?v=)[^"\s]+', r'\g<1>20261104clsfix1', raw)
     raw = re.sub(r'<meta name="grafico-contexto"[^>]*>\s*', '', raw)
@@ -95,7 +101,7 @@ def enrich(raw, file):
     context = None
     if relative == 'index.html':
         data = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
-        context = 'Liga 2026/27 · Datos hasta '+data['corte']+' · Goles del Real Zaragoza, contrastados con las fuentes públicas del seguimiento. Elaboración propia.'
+        context = 'Liga 2026/27 · Datos hasta '+fecha_es(data['corte'])+' · Goles del Real Zaragoza, contrastados con las fuentes públicas del seguimiento. Elaboración propia.'
     elif relative.startswith('proyectos/real-zaragoza/'):
         data = json.loads((ROOT/'datos/zaragoza.json').read_text(encoding='utf-8'))
         date = data['corte']
@@ -105,9 +111,9 @@ def enrich(raw, file):
             if match:
                 date = match['fecha']
         if file.name == 'grupo-2.html':
-            context = 'Datos hasta '+date+' · Estadísticas de FlashScore; cobertura y método en el análisis.'
+            context = 'Datos hasta '+fecha_es(date)+' · Estadísticas de FlashScore; cobertura y método en el análisis.'
         else:
-            context = 'Datos hasta '+date+' · Estadísticas de FlashScore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
+            context = 'Datos hasta '+fecha_es(date)+' · Estadísticas de FlashScore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.'
     elif relative == 'proyectos/futbol-femenino/index.html':
         context = 'Fuentes: CSD, licencias 2023 y 2025; INE, población a 1 de enero de 2025. Elaboración propia.'
     if context:
@@ -130,9 +136,10 @@ def enrich(raw, file):
                    '<a class="boton" href="'+social+'" target="_blank" rel="noopener">Abrir imagen para compartir</a>'
                    '<button class="boton" type="button" data-imprimir-pagina>Imprimir / Guardar en PDF</button>'
                    '<span class="estado-acciones-articulo" role="status" aria-live="polite"></span></nav>')
-        pos = raw.find('>', raw.find('<main'))
+        # Al final del análisis: en móvil, arriba tapaba el título y el contenido.
+        pos = raw.rfind('</main>')
         if pos != -1:
-            raw = raw[:pos+1] + toolbar + raw[pos+1:]
+            raw = raw[:pos] + toolbar + raw[pos:]
     clues = summaries().get(relative)
     match_article = re.fullmatch(r'proyectos/real-zaragoza/jornada-\d+\.html', relative)
     if clues and match_article:
@@ -143,7 +150,8 @@ def enrich(raw, file):
         home = 'Real Zaragoza' if match['sede'] == 'Casa' else match['rival']
         away = match['rival'] if match['sede'] == 'Casa' else 'Real Zaragoza'
         clues = [('El marcador', f"Jornada {match['jornada']}: {home} {goals} {away}."), ('El dato', clues[1][1]), ('La lectura', clues[2][1])]
-    if clues and '<main' in raw:
+    # Los bloques «Tres claves» se retiraron en la revisión editorial de diciembre de 2026.
+    if False and clues and '<main' in raw:
         intro = ''
         heading = 'Tres claves del partido' if match_article else 'Tres claves del análisis'
         block = '<!-- tres-claves --><aside class="tres-claves" aria-labelledby="titulo-claves"><p class="etiqueta">Antes de entrar en detalle</p><h2 id="titulo-claves">' + heading + '</h2>' + intro + '<ol>' + ''.join('<li><strong>' + title + '</strong><p>' + e(value) + '</p></li>' for title, value in clues) + '</ol></aside><!-- /tres-claves -->'
@@ -243,13 +251,13 @@ def generate_selection(page):
          'Panel de temporada, fichas de partido, comparación del grupo y materiales descargables.',
          'El registro de incidencias documenta decisiones; el método identifica las fuentes de xG y los límites de la muestra.',
          '../proyectos/real-zaragoza/index.html', '../analisis/real-zaragoza/datos/entrada/incidencias.csv', 'Registro de decisiones (CSV)'),
-        ('modelo', 'Simulación de temporada', 'Escenarios de clasificación con el Real Zaragoza en Primera Federación.',
-         'Entender cómo cambian las probabilidades cuando varían los marcadores y las hipótesis del modelo.',
-         'Separar probabilidades de resultados observados y comprobar el corte de datos utilizado.',
-         'Preparación de datos, simulación Monte Carlo y comprobaciones reproducibles.',
-         'Distribución de puestos y escenarios de competición para los veinte equipos del grupo.',
-         'La simulación no predice un resultado concreto; sus estimaciones dependen de la muestra y los supuestos.',
-         '../proyectos/real-zaragoza/simulacion.html', '../proyectos/real-zaragoza/graficos/simulacion/probabilidades.csv', 'Probabilidades por puesto (CSV)'),
+        ('modelo', 'Simulación de la temporada del Real Zaragoza', 'Un modelo de escenarios para entender qué puede cambiar en la clasificación.',
+         '¿Qué posiciones y puntuaciones aparecen al simular el resto de la temporada?',
+         'Traducir resultados observados y partidos pendientes en escenarios comparables, haciendo visibles los supuestos.',
+         'Preparación del calendario y de los resultados del grupo; simulación de 10.000 temporadas con un modelo de goles calibrado con el corte disponible.',
+         'Distribución de puntos y posiciones posibles para el Real Zaragoza y los equipos del Grupo 2.',
+         'Se informa del número de simulaciones, la fecha de corte y el método. Es un ejercicio de escenarios, no una predicción garantizada.',
+         '../proyectos/real-zaragoza/simulacion.html', '../proyectos/real-zaragoza/', 'Explorar el seguimiento'),
         ('territorio', 'Dónde ampliar la base del fútbol femenino', 'Datos públicos para orientar una decisión territorial.',
          'Elegir dónde estudiar un programa piloto de iniciación con criterios comparables y explícitos.',
          'Relacionar licencias del CSD y población del INE, evitando confundir el tamaño de una comunidad con su tasa de participación.',
@@ -257,15 +265,15 @@ def generate_selection(page):
          'Propuesta inicial para Andalucía y la Comunidad Valenciana, acompañada de indicadores y materiales de consulta.',
          'Comprobación de totales nacionales y distinción entre una propuesta basada en tasas y la demanda real por contrastar.',
          '../proyectos/futbol-femenino/index.html', '../analisis/futbol-femenino/datos/salida/indicadores.csv', 'Indicadores territoriales (CSV)')]
-    body = '<div class="enlaces descargas-profesionales"><a class="boton lleno" href="../assets/documentos/dossier-linea-de-pase.pdf">Dossier de proyectos (PDF)</a><a class="boton" href="../assets/documentos/cv-angel-marqueta.pdf">CV (PDF)</a><a class="boton" href="#english-profile">English profile</a></div><nav class="enlaces" aria-label="Selección de casos">'+''.join('<a class="boton" href="#'+c[0]+'">'+e(c[1])+'</a>' for c in cases)+'</nav>'
+    body = '<div class="enlaces descargas-profesionales"><a class="boton lleno" href="../assets/documentos/dossier-linea-de-pase.pdf">Dossier de proyectos (PDF)</a><a class="boton" href="../assets/documentos/cv-angel-marqueta.pdf">CV (PDF)</a><a class="boton" href="../en/" hreflang="en">English profile</a></div><nav class="enlaces" aria-label="Selección de casos">'+''.join('<a class="boton" href="#'+c[0]+'">'+e(c[1])+'</a>' for c in cases)+'</nav>'
     for anchor, title, subtitle, question, challenge, method, output, proof, href, data, label in cases:
         body += '<article class="caso-seleccion" id="'+anchor+'"><p class="etiqueta">Caso de trabajo</p><h2>'+e(title)+'</h2><p class="entradilla">'+e(subtitle)+'</p><dl>'
         for key,value in [('Pregunta',question),('Problema resuelto',challenge),('Trabajo desarrollado',method),('Resultado',output),('Cómo se comprueba',proof)]:
             body += '<dt>'+key+'</dt><dd>'+e(value)+'</dd>'
-        application={'seguimiento':'Un cuerpo técnico o un medio puede contrastar la evolución del equipo, preparar preguntas sobre el próximo rival y consultar el origen de cada cifra.','modelo':'Un área de análisis puede explorar la progresión del balón antes del tiro y detectar perfiles para revisar en vídeo; el modelo no constituye por sí solo una recomendación de fichaje.','territorio':'Una entidad deportiva puede justificar dónde estudiar un piloto y definir qué debe comprobarse sobre el terreno antes de ampliar el programa.'}[anchor]
+        application={'seguimiento':'Un cuerpo técnico o un medio puede contrastar la evolución del equipo, preparar preguntas sobre el próximo rival y consultar el origen de cada cifra.','modelo':'Un club o un medio puede medir cuánto cambian las opciones de ascenso y de playoff con cada resultado y explicarlo con probabilidades.','territorio':'Una entidad deportiva puede justificar dónde estudiar un piloto y definir qué debe comprobarse sobre el terreno antes de ampliar el programa.'}[anchor]
         body += '<dt>Aplicación práctica</dt><dd>'+application+'</dd>'
         body += '</dl><div class="enlaces"><a class="boton lleno" href="'+href+'">Explorar el proyecto</a><a class="boton" href="'+data+'">'+label+'</a></div></article>'
-    body += '<section class="seccion" id="english-profile" lang="en"><p class="etiqueta">English profile</p><h2>Football analysis, with the evidence in view</h2><p>Ángel G. Marqueta Alonso is studying for a Master’s in Sports Big Data at Sports Data Campus. His work combines public football data, documented checks and visual explanations.</p><p>His portfolio covers season monitoring for Real Zaragoza, an expected-threat model for the 2023/24 Liga F season, and a regional participation study using Spanish public statistics. Each project distinguishes the findings from the limits of the available data.</p><p>His earlier technical and administrative roles involved incident management, data entry and regular reporting. The portfolio shows how that background is being developed towards sports analytics.</p></section><section class="seccion"><h2>Contacto profesional</h2><p>Ángel Marqueta cursa el Máster en Big Data Deportivo de Sports Data Campus. La selección reúne trabajos de preparación de datos, documentación de decisiones y comunicación de resultados.</p><a class="boton lleno" href="https://www.linkedin.com/in/angel-marqueta-alonso-a8831164" target="_blank" rel="noopener">Contactar por LinkedIn</a> <a class="boton" href="../sobre-mi/index.html">Formación y trayectoria</a></section>'
+    body += '<section class="seccion"><h2>Contacto profesional</h2><p>Ángel Marqueta cursa el Máster en Big Data Deportivo de Sports Data Campus. La selección reúne trabajos de preparación de datos, documentación de decisiones y comunicación de resultados.</p><a class="boton lleno" href="https://www.linkedin.com/in/angel-marqueta-alonso-a8831164" target="_blank" rel="noopener">Contactar por LinkedIn</a> <a class="boton" href="../sobre-mi/index.html">Formación y trayectoria</a></section>'
     (ROOT/'seleccion').mkdir(exist_ok=True)
     (ROOT/'seleccion/index.html').write_text(page('Una selección de trabajos', 'Tres proyectos de Ángel Marqueta: de la pregunta deportiva a los datos comprobables, el informe y su aplicación.',body), encoding='utf-8')
 

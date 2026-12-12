@@ -1,0 +1,32 @@
+{
+  "modelo": "elo-v1",
+  "pronosticos": [
+    {
+      "id": "2026-12-12-real-madrid-castilla-real-zaragoza",
+      "fecha_captura": "2026-12-10",
+      "competicion": "Primera Federación · Grupo 2",
+      "jornada": 16,
+      "inicio": "2026-12-12T21:00:00+01:00",
+      "estadio": "Estadio Alfredo Di Stéfano",
+      "local": "Real Madrid Castilla",
+      "visitante": "Real Zaragoza",
+      "corte_jornada": 15,
+      "corte_fecha": "2026-12-07",
+      "fuentes_partido": [
+        "https://www.realzaragoza.com/partidos/temporada-2026-2027-primera-federacion-16-real-madrid-castilla-vs-real-zaragoza-4077",
+        "https://www.realmadrid.com/es-ES/futbol/partidos/entradas/real-madrid-ii-real-zaragoza-12-12-2026"
+      ],
+      "elo_local": 1505.8,
+      "elo_visitante": 1577.8,
+      "probabilidad_local": 0.36492755307256153,
+      "probabilidad_empate": 0.25,
+      "probabilidad_visitante": 0.3850724469274385,
+      "goles_local": null,
+      "goles_visitante": null,
+      "estado_evaluacion": "Pendiente de resultado verificado",
+      "resultado": null,
+      "brier_multiclase": null,
+      "logloss": null
+    }
+  ]
+}
