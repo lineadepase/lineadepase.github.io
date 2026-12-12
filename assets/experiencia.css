@@ -53,3 +53,4 @@
 .reloj-marcador label{min-width:0}
 .reloj-marcador select{max-width:100%;min-width:0}
 main li a,main p a{overflow-wrap:anywhere}
+.tarjeta-mapa>h2{font-size:1.45rem;margin:0}
