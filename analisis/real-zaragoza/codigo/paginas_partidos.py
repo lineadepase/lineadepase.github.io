@@ -420,7 +420,7 @@ def ficha(p, d, sofa, activa, titulo_extra=""):
     <h1 id="t-partido">{"Real Zaragoza – " + e(p.rival) if p.sede == "Casa" else e(p.rival) + " – Real Zaragoza"}</h1>
     {bloque_marcador(p)}
     {bloque_kpis(p, liga, sofa)}
-    <div class="graficos">{bloque_goles(p, d["goles"], d["tarjetas"])}{bloque_estadisticas(p, sofa, d["tiros"])}{bloque_alineacion(p, d["alineaciones"], d["cambios"])}</div>
+    <h2 class="visualmente-oculto">Ficha del partido</h2><div class="graficos">{bloque_goles(p, d["goles"], d["tarjetas"])}{bloque_estadisticas(p, sofa, d["tiros"])}{bloque_alineacion(p, d["alineaciones"], d["cambios"])}</div>
   </section>
   {bloque_video(p, d["video"], d["resumenes"])}{chr(10) + bloque_analisis_video(p) if bloque_analisis_video(p) else ""}
   <section class="seccion lectura" aria-label="Fuentes y navegación">
