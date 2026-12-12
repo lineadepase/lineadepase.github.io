@@ -17,21 +17,24 @@ Los enlaces `?fecha=AAAA-MM-DD` abren un reto pasado, nunca uno futuro. Comparti
 - Mostrar una pista cuenta como ayuda aunque no se aplique. Deshacer no reduce ayudas ni comprobaciones.
 - Se cuentan victorias una sola vez por fecha; los retos antiguos no rompen ni prolongan artificialmente la racha actual.
 - Sin almacenamiento se puede jugar, con un aviso sobre la pérdida de progreso.
+- El archivo permite abrir días anteriores; un indicador muestra las camisetas colocadas.
+- Al ganar se puede compartir o descargar una tarjeta PNG vertical sin la solución. Los eventos de inicio, finalización y compartir solo se emiten si se aceptó la analítica del sitio.
 - No hay clasificación pública ni controles contra manipulación: son estadísticas personales, no una competición con premios.
 - El sudoku tiene temática visual de fútbol. Esta primera versión no incluye pistas narrativas del entrenador ni un segundo juego de palabras.
 
 ## Preparación automática para redes
 
-El workflow **Footboku diario** prepara cada día, a las 06:17 UTC (07:17/08:17 de Madrid), un artefacto descargable en GitHub Actions. Incluye:
+El workflow **Footboku diario** prepara cada día, a las 03:17 UTC (04:17/05:17 de Madrid), un artefacto descargable en GitHub Actions. Incluye:
 
 - Historia vertical PNG, 1080 × 1920.
-- Publicación PNG, 1080 × 1440.
+- Publicación PNG, 1080 × 1350, y LinkedIn PNG, 1200 × 1200.
 - Textos adaptables a redes y texto alternativo.
 - JSON del reto público, sin la solución.
+- Plan por red y formato, con hora de Madrid, enlace por fecha y UTM, texto alternativo e ID para evitar duplicados.
 
 También puede ejecutarse manualmente con una fecha. Las imágenes representan exactamente el tablero del motor de la web. Los artefactos se conservan 30 días. El horario de Actions puede sufrir retrasos sin afectar al juego.
 
-**Activación:** el workflow programado empieza cuando este cambio está en la rama predeterminada y Actions está habilitado. Revisar la primera ejecución en la pestaña Actions. La generación de materiales no publica en redes. Para publicar automáticamente habrá que conectar las cuentas y configurar una herramienta de programación o las APIs de las plataformas. No hay credenciales en este código.
+**Activación:** el workflow programado empieza cuando este cambio está en la rama predeterminada y Actions está habilitado. Revisar la primera ejecución en la pestaña Actions. La generación de materiales no publica en redes. El usuario elige Metricool para la programación; necesita su conexión verificada. La tarea local de difusión prepara la cola a las 06:35 de Madrid y exige que el juego esté publicado. No hay credenciales en este código. Calendario, condición de lanzamiento y procedimiento en [PUBLICACION.md](PUBLICACION.md).
 
 Preparación local (Node 22 o superior, Python 3.12 o superior):
 
@@ -46,6 +49,7 @@ Para actualizar la imagen social permanente se puede añadir `--portada`; no se 
 
 ```sh
 node --test footboku/core.test.cjs
+python footboku/test_social.py
 python -m pip install playwright
 python -m playwright install chromium
 python footboku/browser_test.py

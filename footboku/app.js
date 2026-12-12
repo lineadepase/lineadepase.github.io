@@ -22,6 +22,11 @@
   state.won = Boolean(state.won && state.board.every((n, i) => n === game.solution[i]));
   let selected = Math.max(0, game.puzzle.findIndex(n => !n)), pencil = false, running = false, lastTick = 0, pendingHint = null, errors = [], history = [];
   const cells = [];
+  function measure(name) {
+    // Respeta la elección de analítica del sitio. No envía el tablero ni las notas.
+    if (window['ga-disable-G-N6J2L7P4LP'] === false && typeof window.gtag === 'function')
+      window.gtag('event', name, {reto_numero: game.number});
+  }
   function say(message) { $('fb-status').textContent = message; }
   function persist() {
     saved.games[date] = state;
@@ -62,7 +67,11 @@
     $('fb-hints').textContent = state.hints;
     $('fb-checks').textContent = state.checks;
     $('fb-result').hidden = !state.won;
-    if (state.won) $('fb-result-copy').textContent = `Has completado el reto en ${formatTime(state.elapsed)}, con ${state.hints} ayudas y ${state.checks} comprobaciones.`;
+    const editable = game.puzzle.filter(n => !n).length;
+    const placed = state.board.filter((n, i) => n && !game.puzzle[i]).length;
+    $('fb-progress').max = editable; $('fb-progress').value = placed;
+    $('fb-progress-label').textContent = `Camisetas colocadas: ${placed} de ${editable}`;
+    if (state.won) $('fb-result-copy').textContent = `Has completado el reto en ${formatTime(state.elapsed)}, con ${state.hints} ${state.hints === 1 ? 'ayuda' : 'ayudas'} y ${state.checks} ${state.checks === 1 ? 'comprobación' : 'comprobaciones'}.`;
   }
   function active() {
     if (state.won) return false;
@@ -93,6 +102,7 @@
   function finish() {
     if (!state.won && state.board.every((n, i) => n === game.solution[i])) {
       state.won = true; running = false; pendingHint = null; $('fb-apply').hidden = true;
+      measure('footboku_complete');
       persist(); stats(); say('¡Partido resuelto! Puedes compartir tu resultado sin revelar el tablero.');
       $('fb-result').hidden = false; $('fb-result').focus();
     }
@@ -115,7 +125,7 @@
     else if (event.key.toLowerCase() === 'n') { event.preventDefault(); pencil = !pencil; render(); }
   });
   document.querySelectorAll('[data-dorsal]').forEach(button => button.addEventListener('click', () => enter(Number(button.dataset.dorsal))));
-  $('fb-start').addEventListener('click', () => { state.started = true; running = true; lastTick = performance.now(); persist(); render(); cells[selected].focus(); say('Selecciona una casilla y elige un dorsal. ¡A jugar!'); });
+  $('fb-start').addEventListener('click', () => { if (!state.started) measure('footboku_start'); state.started = true; running = true; lastTick = performance.now(); persist(); render(); cells[selected].focus(); say('Selecciona una casilla y elige un dorsal. ¡A jugar!'); });
   $('fb-pause').addEventListener('click', () => { tick(); running = false; persist(); render(); say('Partido en pausa. Pulsa «Continuar partido» para seguir.'); $('fb-start').focus(); });
   $('fb-pencil').addEventListener('click', () => { if (!active()) return; pencil = !pencil; render(); say(pencil ? 'Modo anotación: marca los dorsales posibles en una casilla vacía.' : 'Modo colocar dorsal.'); });
   $('fb-erase').addEventListener('click', () => enter(0));
@@ -145,9 +155,32 @@
   $('fb-share').addEventListener('click', async () => {
     if (!state.won) return;
     const text = shareText();
-    try { if (navigator.share) { await navigator.share({title: 'Footboku · Línea de pase', text}); return; } } catch (error) { if (error.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(text); say('Resultado copiado. Pégalo en tus redes o en un mensaje.'); }
+    try { if (navigator.share) { await navigator.share({title: 'Footboku · Línea de pase', text}); measure('footboku_share'); return; } } catch (error) { if (error.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); measure('footboku_share'); say('Resultado copiado. Pégalo en tus redes o en un mensaje.'); }
     catch (_) { $('fb-share-text').value = text; $('fb-share-fallback').hidden = false; $('fb-share-text').focus(); $('fb-share-text').select(); say('Selecciona y copia este resultado para compartirlo.'); }
+  });
+  $('fb-card').addEventListener('click', async () => {
+    if (!state.won) return;
+    const button = $('fb-card'); button.disabled = true;
+    try {
+      const blob = await window.FootbokuCard.create({number: game.number, date, time: formatTime(state.elapsed), hints: state.hints, checks: state.checks});
+      const file = new File([blob], `footboku-${date}.png`, {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [file]})) {
+        try { await navigator.share({files: [file], title: 'Mi resultado en Footboku', text: shareText()}); measure('footboku_share_image'); return; }
+        catch (error) { if (error.name === 'AbortError') return; }
+      }
+      const href = URL.createObjectURL(blob), anchor = document.createElement('a');
+      anchor.href = href; anchor.download = file.name; document.body.append(anchor); anchor.click(); anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 60000);
+      measure('footboku_download_image'); say('Tarjeta descargada. Puedes subirla a tu historia o publicación.');
+    } catch (_) { say('No se ha podido crear la imagen. Puedes compartir el resultado como texto.'); }
+    finally { button.disabled = false; }
+  });
+  $('fb-archive-date').min = F.EPOCH; $('fb-archive-date').max = F.today(); $('fb-archive-date').value = date;
+  $('fb-archive').addEventListener('submit', event => {
+    event.preventDefault(); const value = $('fb-archive-date').value;
+    if (!F.validDate(value) || value < F.EPOCH || value > F.today()) { say('Elige una fecha entre el primer reto y hoy.'); return; }
+    location.href = `${location.pathname}?fecha=${value}`;
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && running) { tick(); running = false; persist(); render(); }
@@ -156,6 +189,7 @@
   setInterval(() => {
     tick();
     $('fb-new-day').hidden = F.today() === date;
+    $('fb-archive-date').max = F.today();
   }, 1000);
   $('fb-edition').textContent = `RETO #${String(game.number).padStart(3, '0')} · ${new Intl.DateTimeFormat('es-ES', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid'}).format(new Date(date + 'T12:00:00Z'))}`;
   $('fb-storage').hidden = storage;

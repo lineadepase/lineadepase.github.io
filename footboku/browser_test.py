@@ -8,6 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
 from threading import Thread
+from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
 
@@ -33,7 +34,7 @@ def run():
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.clock.install(time=datetime(2026, 12, 12, 12, tzinfo=timezone.utc))
             # Evita diálogos del sistema: se comprueba la alternativa de copiar texto.
-            page.add_init_script("Object.defineProperty(navigator,'share',{value:undefined}); Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('test')}}});")
+            page.add_init_script("Object.defineProperty(navigator,'share',{value:undefined}); Object.defineProperty(navigator,'canShare',{value:()=>false}); Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('test')}}});")
             page.goto(url)
             page.locator('#fb-board button').first.wait_for()
             reject = page.get_by_role('button', name='Rechazar', exact=True)
@@ -45,6 +46,7 @@ def run():
             game = page.evaluate("Footboku.daily('2026-12-12')")
             index = game['puzzle'].index(0)
             page.locator('#fb-start').click()
+            assert page.locator('#fb-progress').get_attribute('value') == '0'
             cell = page.locator('#fb-board button').nth(index)
             cell.click()
             page.locator('#fb-pencil').click()
@@ -53,6 +55,7 @@ def run():
             page.locator('#fb-pencil').click()
             wrong = game['solution'][index] % 6 + 1
             page.locator(f'[data-dorsal="{wrong}"]').click()
+            assert page.locator('#fb-progress').get_attribute('value') == '1'
             page.locator('#fb-check').click()
             assert 'is-error' in cell.get_attribute('class')
             page.locator('#fb-undo').click()
@@ -93,6 +96,20 @@ def run():
             assert page.locator('#fb-result').is_visible()
             assert '1 reto resuelto' in page.locator('#fb-stats').inner_text()
             assert not page.locator('#fb-start').is_visible()
+            with page.expect_download() as downloading:
+                page.locator('#fb-card').click()
+            download = downloading.value
+            assert download.suggested_filename == 'footboku-2026-12-12.png'
+            with TemporaryDirectory() as temp:
+                target = Path(temp) / download.suggested_filename
+                download.save_as(target)
+                raw = target.read_bytes()
+                assert raw[:8] == b'\x89PNG\r\n\x1a\n'
+                assert int.from_bytes(raw[16:20], 'big') == 1080
+                assert int.from_bytes(raw[20:24], 'big') == 1920
+                if screenshots:
+                    download.save_as(out / 'tarjeta-resultado.png')
+            assert page.evaluate("(window.dataLayer||[]).filter(e=>e[0]==='event' && String(e[1]).startsWith('footboku_')).length") == 0
             page.goto(url + '?fecha=2099-01-01')
             assert 'no está disponible' in page.locator('#fb-status').inner_text()
             page.goto(url)
@@ -102,17 +119,23 @@ def run():
             page.locator('#fb-new-day a').click()
             assert page.locator('#fb-edition').inner_text().startswith('RETO #002')
             assert not page.locator('#fb-result').is_visible()
+            page.locator('#fb-archive-date').fill('2026-12-12')
+            page.locator('#fb-archive button').click()
+            assert page.locator('#fb-edition').inner_text().startswith('RETO #001')
+            assert page.locator('#fb-result').is_visible()
             # Navegador sin almacenamiento: el juego sigue funcionando.
             other = context.new_page()
             other.clock.install(time=datetime(2026, 12, 12, 12, tzinfo=timezone.utc))
             other.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
             other.goto(url)
             assert other.locator('#fb-storage').is_visible()
+            other.evaluate("window.__events=[]; window.gtag=(...args)=>window.__events.push(args); window['ga-disable-G-N6J2L7P4LP']=false")
             other.locator('#fb-start').click()
             assert other.locator('#fb-pause').is_visible()
+            assert other.evaluate("window.__events.filter(e=>e[1]==='footboku_start').length") == 1
             assert not errors, errors
             browser.close()
-            print('OK: notas, errores, deshacer, pistas, pausa, recarga, victoria, compartir, cambio de día, móvil y almacenamiento bloqueado.')
+            print('OK: partida, progreso, archivo, tarjeta PNG, consentimiento, compartir, medianoche, móvil y almacenamiento bloqueado.')
     finally:
         server.shutdown()
 
