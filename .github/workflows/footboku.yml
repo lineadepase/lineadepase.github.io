@@ -1,14 +1,10 @@
-name: Footboku diario
+name: Footboku · reserva automática de casos
 on:
   schedule:
-    # Materiales listos antes de la preparación social de las 06:35 de Madrid.
+    # Dos comprobaciones diarias; el juego cambia a medianoche de Madrid.
     - cron: '17 3 * * *'
+    - cron: '43 15 * * *'
   workflow_dispatch:
-    inputs:
-      fecha:
-        description: 'Fecha del reto (AAAA-MM-DD); vacío para hoy en Madrid'
-        required: false
-        default: ''
   push:
     branches: [main]
     paths: ['footboku/**', 'herramientas/footboku_redes.py', '.github/workflows/footboku.yml']
@@ -16,43 +12,71 @@ on:
     paths: ['footboku/**', 'herramientas/footboku_redes.py', '.github/workflows/footboku.yml']
 permissions:
   contents: read
+concurrency:
+  group: footboku-reserva-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  preparar-reto:
+  verificar-y-reponer:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Mantener entre 30 y 45 días de reserva
+        run: node footboku/herramientas/mantener-reserva.js
+      - name: Verificar reglas y estabilidad de la deducción
+        run: node footboku/herramientas/pruebas-motor.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Comprobar dos años de tableros y las reglas de juego
-        run: node --test footboku/core.test.cjs footboku/core9.test.cjs
-      - name: Preparar navegador de prueba
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
+      - name: Preparar herramientas de prueba
         run: |
-          python -m pip install playwright==1.65.3
+          python -m pip install playwright==1.65.3 Pillow==11.3.0 tzdata==2025.2
           python -m playwright install --with-deps chromium
-      - name: Probar la partida en escritorio y móvil
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
-        run: python footboku/browser_test.py
-      - name: Instalar herramientas de imagen
-        run: python -m pip install Pillow==11.3.0 tzdata==2025.2
-      - name: Probar calendario social y condición de lanzamiento
-        run: python footboku/test_social.py
-      - name: Preparar imágenes y textos del día
-        env:
-          FOOTBOKU_DATE: ${{ inputs.fecha }}
+      - name: Jugar todos los casos y comprobar regresiones
         run: |
-          if [ -n "$FOOTBOKU_DATE" ]; then
-            python herramientas/footboku_redes.py --fecha "$FOOTBOKU_DATE" --salida work/footboku-redes
+          export FOOTBOKU_PLAYWRIGHT="$(python -c 'import pathlib,playwright;print(pathlib.Path(playwright.__file__).parent/"driver"/"package")')"
+          node footboku/herramientas/probar.js
+          python footboku/herramientas/probar-regresiones.py work/footboku-comprobaciones
+      - name: Comprobar materiales de redes
+        run: python herramientas/footboku_redes.py --fecha 2026-12-13 --salida work/footboku-redes
+      - name: Guardar reserva verificada en main
+        id: guardar
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- footboku/casos.js footboku/estado-reserva.json && [ -z "$(git ls-files --others --exclude-standard footboku/estado-reserva.json)" ]; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
-            python herramientas/footboku_redes.py --salida work/footboku-redes
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add footboku/casos.js footboku/estado-reserva.json
+            git commit -m 'Repone la reserva verificada de casos de Footboku'
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Guardar paquete para redes (no publica en cuentas)
+      - name: Solicitar publicación de Pages tras el commit automático
+        if: github.ref == 'refs/heads/main' && (steps.guardar.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/${{ github.repository }}/pages/builds
+      - name: Comprobar la versión pública
+        if: github.ref == 'refs/heads/main'
+        run: |
+          for intento in $(seq 1 15); do
+            if node footboku/herramientas/comprobar-publicacion.js; then exit 0; fi
+            sleep 30
+          done
+          echo 'La reserva sigue en Git; no se ha podido confirmar su despliegue público.' >&2
+          exit 1
+      - name: Guardar evidencias
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: footboku-redes-${{ github.run_number }}
-          path: work/footboku-redes/
-          retention-days: 30
+          name: footboku-comprobaciones-${{ github.run_number }}
+          path: work/footboku-comprobaciones/
+          retention-days: 14

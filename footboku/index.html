@@ -1,64 +1,94 @@
 <!doctype html>
-<html lang="es"><head>
+<html lang="es">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Footboku · Sudoku de fútbol diario · Línea de pase</title>
-<meta name="description" content="Un sudoku de fútbol nuevo cada día. Coloca los dorsales del 1 al 9 sin repetir en filas, columnas ni bloques. Juega y comparte tu resultado.">
+<title>Footboku · El caso del día</title>
+<meta name="description" content="Un misterio de fútbol cada día: reconstruye la jugada del gol en contra con las declaraciones de los protagonistas y descubre al responsable.">
+<meta name="theme-color" content="#123d30">
+<!-- Open Graph: al publicar, cambia las rutas por la URL completa (https://tuweb.com/footboku/og.png) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Footboku · ¿Quién tuvo la culpa del gol?">
+<meta property="og:description" content="Un misterio de fútbol cada día. Coloca a los jugadores con sus declaraciones y descubre al responsable del gol en contra.">
+<meta property="og:image" content="https://lineadepase.com/footboku/og.png">
 <link rel="canonical" href="https://lineadepase.com/footboku/">
-<meta property="og:title" content="Footboku · Tu sudoku de fútbol diario">
-<meta property="og:description" content="Nueve dorsales. Un campo. La pizarra es tuya. ¿Lo resuelves?">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="Línea de pase"><meta property="og:url" content="https://lineadepase.com/footboku/">
-<meta property="og:image" content="https://lineadepase.com/footboku/portada.png?v=2">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Footboku: un sudoku diario de camisetas de fútbol">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Footboku · Sudoku de fútbol diario">
-<meta name="twitter:description" content="Nueve dorsales. Un campo. La pizarra es tuya.">
-<meta name="twitter:image" content="https://lineadepase.com/footboku/portada.png?v=2">
-<link rel="icon" type="image/png" href="/assets/marca/linea-de-pase-icon-32.png">
-<link rel="stylesheet" href="/assets/linea2.css"><link rel="stylesheet" href="/assets/linea2-areas.css?v=20261209match1">
-<link rel="stylesheet" href="/assets/linea2-identidad.css?v=20261209header5">
-<link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1">
-<link rel="stylesheet" href="/assets/consentimiento.css?v=20261205contrast1">
-<link rel="stylesheet" href="/footboku/footboku.css?v=3">
-<script src="/assets/consentimiento.js?v=20261029keyboard2" defer></script>
-<script src="/footboku/core.js?v=1" defer></script><script src="/footboku/core9.js?v=2" defer></script><script src="/footboku/share-card.js?v=3" defer></script><script src="/footboku/app.js?v=3" defer></script>
-<script src="/assets/linea2-navigation.js?v=20261209chartdesc1" defer></script>
-</head><body data-section="play" data-area-root="/" data-site-root="/" data-release="2" id="top"><a class="skip" href="#contenido">Saltar al contenido</a><header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de pase · Inicio"></a><span class="edition">Fútbol y datos</span><a href="/pasaporte/">Mi recorrido ↗</a></header><nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/zaragoza/">Real Zaragoza</a><a href="/proyectos/">Proyectos</a><details class="nav-group is-active" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/" aria-current="page">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details><details class="nav-group" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/datalab/">DataLab<span>Experimentos con datos</span></a><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/">Aula de datos<span>Machine learning para aficionados</span></a></div></details><a href="/sobre-mi/">Sobre mí</a></nav><main id="contenido" class="fb-main" tabindex="-1">
-<a class="fb-back" href="/play/">← Todos los juegos</a>
-<div class="fb-heading"><div><p class="eyebrow">LÍNEA DE PASE / EL RETO DIARIO</p>
-<h1>Foot<span>boku</span></h1><p id="fb-subtitle">Nueve dorsales. Un campo. La pizarra es tuya.</p></div>
-<div class="fb-stamp" aria-hidden="true">FÚTBOL + LÓGICA<br>SIN PRISAS. SIN AZAR.</div></div>
-<p id="fb-new-day" class="fb-notice" hidden>Hay un nuevo reto disponible. <a href="/footboku/">Jugar el de hoy →</a></p>
-<p id="fb-storage" class="fb-notice" hidden>Tu navegador no permite guardar el progreso. Puedes jugar, pero la partida se perderá al cerrar la página.</p>
-<noscript><p>Activa JavaScript para jugar a Footboku. El objetivo es colocar del 1 al 9 sin repetir en cada fila, columna y zona de 3 × 3.</p></noscript>
-<div class="fb-layout"><section class="fb-game" aria-label="Partida de Footboku">
-<p class="eyebrow" id="fb-edition">Cargando el reto diario…</p>
-<div class="fb-scoreboard"><span>TIEMPO<br><strong id="fb-time">0:00</strong></span><span>AYUDAS<br><strong id="fb-hints">0</strong></span><span>COMPROBAR<br><strong id="fb-checks">0</strong></span></div>
-<div id="fb-tactic-summary" class="fb-tactic-summary" role="group" aria-label="Sumas de los triángulos de pase"></div>
-<div class="fb-pitch-wrap"><svg id="fb-pitch-art" class="fb-pitch-art" viewBox="0 0 900 1200" preserveAspectRatio="none" aria-hidden="true"><g class="fb-field-markings"><rect x="12" y="12" width="876" height="1176"/><path d="M12 600H888 M230 12V185H670V12 M330 12V85H570V12 M230 1188V1015H670V1188 M330 1188V1115H570V1188"/><circle cx="450" cy="600" r="105"/><circle cx="450" cy="145" r="4"/><circle cx="450" cy="1055" r="4"/><circle cx="450" cy="600" r="4"/><path d="M372 185Q450 260 528 185 M372 1015Q450 940 528 1015"/></g><g id="fb-passing-lines"></g></svg><div id="fb-board" class="fb-board" role="group" aria-label="Campo de sudoku de nueve filas y nueve columnas" aria-describedby="fb-instructions"></div></div>
-<div class="fb-legend"><span>Blanco: dorsal inicial</span><span>Oro: dorsal que colocas</span></div>
-<label class="fb-progress-label" id="fb-progress-label" for="fb-progress">Camisetas colocadas</label><progress id="fb-progress" value="0" max="81"></progress>
-<div class="fb-keypad" role="group" aria-label="Elegir dorsal"><button type="button" data-dorsal="1" aria-label="Colocar dorsal 1" disabled>1</button><button type="button" data-dorsal="2" aria-label="Colocar dorsal 2" disabled>2</button><button type="button" data-dorsal="3" aria-label="Colocar dorsal 3" disabled>3</button><button type="button" data-dorsal="4" aria-label="Colocar dorsal 4" disabled>4</button><button type="button" data-dorsal="5" aria-label="Colocar dorsal 5" disabled>5</button><button type="button" data-dorsal="6" aria-label="Colocar dorsal 6" disabled>6</button><button type="button" data-dorsal="7" aria-label="Colocar dorsal 7" disabled>7</button><button type="button" data-dorsal="8" aria-label="Colocar dorsal 8" disabled>8</button><button type="button" data-dorsal="9" aria-label="Colocar dorsal 9" disabled>9</button></div>
-<div class="fb-toolbar" role="group" aria-label="Herramientas de juego">
-<button type="button" id="fb-pencil" aria-pressed="false" disabled>Anotar: no</button>
-<button type="button" id="fb-erase" disabled>Borrar</button><button type="button" id="fb-undo" disabled>Deshacer</button>
-<button type="button" id="fb-hint" disabled>Pedir pista</button><button type="button" id="fb-check" disabled>Comprobar</button></div>
-<p id="fb-status" class="fb-status" role="status" aria-live="polite" aria-atomic="true">Preparando el partido…</p>
-<button id="fb-apply" type="button" hidden>Aplicar esta pista</button>
-<button id="fb-start" type="button">Empezar partido</button><button id="fb-pause" type="button" hidden>Pausar</button>
-<div id="fb-result" class="fb-result" tabindex="-1" hidden><p class="eyebrow">PITIDO FINAL</p><h2>¡Partido resuelto!</h2><p id="fb-result-copy"></p>
-<button type="button" id="fb-share">Compartir texto ↗</button> <button type="button" id="fb-card">Compartir imagen ↗</button>
-<div id="fb-share-fallback" hidden><label for="fb-share-text">Tu resultado para copiar</label><textarea id="fb-share-text" readonly></textarea></div>
-<p>Vuelve mañana: te espera otro tablero.</p></div></section>
-<aside class="fb-aside" aria-label="Reglas y estadísticas"><div id="fb-tactics-card" class="fb-rule-card fb-tactics-card"><p class="eyebrow">LA LIBRETA DEL MÍSTER</p><h2>Tres triángulos de pase</h2><p>En cada triángulo, los tres dorsales suman la cifra indicada. Combina estas pistas con las filas, columnas y zonas.</p><ol id="fb-tactics-list"></ol><p class="fb-saved">Las letras A, B y C señalan las casillas de cada jugada. Toca una pista para localizarla.</p></div>
-<div class="fb-rule-card"><p class="eyebrow">LA PIZARRA DEL MÍSTER</p><h2>Cómo se juega</h2>
-<ol id="fb-instructions"><li>Coloca los dorsales del <strong id="fb-rule-digits">1 al 9</strong> en las casillas vacías.</li><li>Cada dorsal aparece una sola vez en cada <strong id="fb-rule-zone">fila, columna y zona de 3 × 3</strong>.</li><li>Las camisetas blancas son pistas iniciales: no se pueden mover.</li></ol>
-<p>Toca una casilla y elige un dorsal. Usa «Anotar» para apuntar candidatos.</p>
-<details><summary>Teclado y ayudas</summary><p>Muévete con las flechas del tablero. Escribe del 1 al 9 para colocar; Suprimir o Retroceso para borrar; N para alternar las notas.</p><p>«Pedir pista» explica una deducción y cuenta como ayuda al mostrarla. «Comprobar» señala los dorsales incorrectos y cuenta como comprobación. Deshacer no borra estos contadores.</p></details></div>
-<div class="fb-rule-card"><p class="eyebrow">TU VESTUARIO</p><h2>Tu recorrido</h2><p id="fb-stats">Todavía no hay resultados.</p><small>Sin registro. Si cambias de dispositivo o borras los datos del navegador, tu recorrido empieza de nuevo.</small></div>
-<div class="fb-rule-card"><p class="eyebrow">EL ARCHIVO</p><h2>¿Te perdiste un reto?</h2><form id="fb-archive"><label for="fb-archive-date">Elige el día</label><input id="fb-archive-date" type="date" required><button type="submit">Abrir reto</button></form><p>También puedes volver a un reto ya resuelto. Las partidas anteriores conservan su progreso.</p></div>
-<div class="fb-rule-card"><p class="eyebrow">CADA DÍA, OTRO PARTIDO</p><h2>El mismo reto para todos</h2><p>El tablero cambia a las 00:00 de Madrid. Cada reto tiene una única solución y se puede resolver por deducción, sin adivinar.</p><p class="fb-saved">El tiempo cuenta mientras juegas con esta pestaña visible. Al salir, la partida se pausa.</p><a href="/play/">Explorar más juegos →</a></div>
-</aside></div></main><footer><a href="/#indice-experiencias">Todas las experiencias</a> · <a href="/sobre-mi/">Sobre el proyecto</a> · <a href="/">Inicio</a><p>Ángel Marqueta Alonso · Análisis personales hechos con datos públicos. Línea de pase no tiene relación con ningún club ni competición.</p><a href="/privacidad/">Privacidad</a><p class="site-contact-email"><span>Correo de contacto:</span> <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a></p><!-- Preferencias de cookies -->
-<div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a> · <a href="/condiciones-de-uso/">Condiciones de uso</a> · <a href="/aviso-legal/">Aviso legal</a> <button type="button" data-preferencias-cookies hidden>Preferencias de cookies</button></div>
-<!-- /Preferencias de cookies -->
-<a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a></footer></body></html>
+<meta property="og:url" content="https://lineadepase.com/footboku/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="./" aria-label="Footboku, caso del día">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 9-7 15-16 18C11 35 4 29 4 20V8z" fill="#f8df91"/><path d="M20 6 32 10.5V20c0 7-5.4 11.8-12 14.3C13.4 31.8 8 27 8 20v-9.5z" fill="#17553c"/><text x="20" y="25" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#f8df91">AR</text></svg>
+    <span><strong>Footboku</strong><small id="team-name"></small></span>
+  </a>
+  <span class="meta"><span id="case-number"></span><span>Racha <b id="streak-top">0</b></span><button type="button" class="help" id="help">¿Cómo se juega?</button></span>
+</header>
+<main id="app">
+<p id="day-notice" class="status" role="status" hidden></p>
+<section class="intro" aria-labelledby="title">
+  <p class="kicker"><span id="kicker"></span><span class="badge" id="difficulty"></span></p>
+  <h1 id="title"></h1>
+  <p class="match" id="match"></p>
+  <p class="lead" id="lead"></p>
+  <p class="mission" id="mission"><strong>Reconstruye la escena y descubre quién tuvo la culpa del gol en contra.</strong> Todas las declaraciones son verdaderas, también la del responsable.</p>
+  <p class="liar" id="liar" hidden><strong>Hoy alguien miente:</strong> la declaración del responsable es falsa. Si contiene varias afirmaciones, al menos una es falsa. Todas las declaraciones de los demás son verdaderas.</p>
+</section>
+<div class="layout"><section class="left" aria-label="Campo y herramientas">
+<p class="instructions" id="instructions"></p>
+<p id="evidence" class="evidence"></p>
+<div class="players" id="players" role="group" aria-label="Elegir jugador"></div>
+<div id="active-clue" class="active-clue" aria-live="polite" aria-atomic="true"></div>
+<p class="orientation">↑ POR DELANTE / PORTERÍA RIVAL</p>
+<div class="coordinate-top" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<div class="pitch-row"><div class="coordinate-side" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="pitch">
+<svg class="pitch-art" viewBox="0 0 600 780" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="grass" width="600" height="260" patternUnits="userSpaceOnUse"><rect width="600" height="130" fill="#1d6b49"/><rect y="130" width="600" height="130" fill="#185a3e"/></pattern></defs><rect width="600" height="780" fill="url(#grass)"/><rect x="100" y="520" width="400" height="260" fill="#e8f4d214"/><rect x="100" y="0" width="400" height="260" fill="#e8f4d20d"/><rect x="200" y="260" width="200" height="260" fill="#cdf7f00a"/><g fill="none" stroke="#d7e8ba" stroke-width="3" opacity=".8"><rect x="7" y="7" width="586" height="766"/><path d="M7 390H593 M100 773V520H500V773 M200 773V680H400V773 M100 7V260H500V7 M200 7V100H400V7"/><circle cx="300" cy="390" r="95"/><circle cx="300" cy="390" r="4" fill="#e5edcf"/><circle cx="300" cy="585" r="5" fill="#e5edcf"/><circle cx="300" cy="195" r="5" fill="#e5edcf"/><path d="M233 520Q300 465 367 520 M233 260Q300 315 367 260"/></g></svg>
+<svg id="evidence-art" class="evidence-art" viewBox="0 0 600 780" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="board" class="board" role="grid" aria-label="Campo de seis filas y seis columnas. Usa las flechas para moverte."></div>
+</div></div><p class="orientation">↓ POR DETRÁS / NUESTRA PORTERÍA</p>
+<div class="legend" id="legend"></div>
+<div class="toolbar" role="group" aria-label="Herramientas"><button class="secondary" id="pencil" aria-pressed="false" type="button">Marcar X</button><button class="secondary" id="remove" type="button">Retirar camiseta</button><button class="secondary" id="undo" type="button" disabled>Deshacer</button><button class="secondary" id="hint" type="button">Pedir una pista</button></div>
+<p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="counter" id="counter"></p><button id="check" class="check" type="button">Comprobar la reconstrucción</button>
+<section id="accusation" class="accusation" hidden tabindex="-1"><p class="kicker">La escena encaja</p><h2>¿Quién es el responsable?</h2><div id="accuse-choices" class="accuse-choices" role="group" aria-label="Señalar al responsable"></div></section>
+<section id="win" class="win" hidden tabindex="-1"><p class="kicker">Caso resuelto</p><h2 id="win-title"></h2><p id="win-text"></p>
+<span class="goal-ball" aria-hidden="true">⚽</span>
+<p class="excuse" id="excuse"></p>
+<pre class="share-preview" id="share-preview"></pre>
+<div class="share"><button type="button" id="share">Compartir resultado</button><button type="button" class="secondary" id="copy">Copiar texto</button><button type="button" class="secondary" id="image">Descargar imagen</button></div>
+<div class="stats"><div><b id="s-played">0</b><span>Resueltos</span></div><div><b id="s-streak">0</b><span>Racha</span></div><div><b id="s-clean">0</b><span>Sin pistas</span></div></div>
+<p class="detail" id="next"></p></section>
+<p id="storage-note" class="storage-note" hidden>Esta partida no se puede guardar en tu navegador. Puedes jugar sin cerrar la página.</p>
+<div class="reset-controls"><button class="secondary" id="reset" type="button">Empezar de nuevo</button><span id="reset-confirm" hidden><button type="button" id="reset-yes">Borrar esta partida</button><button type="button" class="secondary" id="reset-no">Cancelar</button></span></div>
+</section>
+<aside class="right" aria-label="Declaraciones, reglas y temporada">
+<section class="card wide"><p class="kicker">Las declaraciones</p><h2>¿Dónde estaba cada uno?</h2><ul class="witnesses" id="witnesses"></ul></section>
+<section class="card"><p class="kicker">Reglas</p><h2>Lo que sabemos</h2><ol><li>Hay <strong>un jugador por fila y uno por columna</strong>.</li><li><strong>Por delante es hacia arriba.</strong> «Una fila por delante» es una fila más arriba, en cualquier columna.</li><li id="contact-rule"></li><li><strong>Pegado a</strong> alguien significa en una casilla contigua, también en diagonal.</li></ol></section>
+<section class="card"><p class="kicker">Leer el dibujo</p><h2>Zonas del campo</h2><p><strong>Nuestra área:</strong> B5–E6.<br><strong>Área rival:</strong> B1–E2.<br><strong>Círculo central:</strong> C3–D4.<br><strong>Bandas:</strong> columna A (izquierda) y F (derecha).<br><strong>Nuestro campo:</strong> filas 4–6. <strong>Campo rival:</strong> filas 1–3.</p></section>
+<section class="card wide no-print"><p class="kicker">Temporada <span id="season"></span></p><h2>Tu banquillo de los acusados</h2><p class="detail" style="margin-bottom:10px">Solo aparecen los casos que tú has resuelto en este navegador.</p><ol class="ranking" id="ranking"></ol>
+<details class="squad"><summary>Conoce a la plantilla</summary><ul id="squad"></ul></details></section>
+<section class="card wide no-print"><p class="kicker">Archivo</p><h2>Casos anteriores</h2><ul class="archive" id="archive"></ul></section>
+</aside></div>
+<details class="spoiler" id="solution"><summary>Ver la solución — contiene el nombre del responsable</summary><div class="spoiler-content" id="solution-content"></div></details>
+<footer class="foot"><p>Equipo, jugadores y partidos ficticios. El campo es un tablero de deducción, no una simulación táctica. La flecha ilustra la jugada y no añade una pista.</p><p>Tu progreso se guarda solo en este navegador. El juego no incorpora analítica.</p><p style="margin:0">Para jugar en papel, usa «Imprimir» en tu navegador: la solución no se imprime. <a href="https://lineadepase.com/">Línea de Pase</a></p></footer>
+</main>
+<dialog id="tutorial" aria-labelledby="tutorial-title"><div class="dialog-body">
+  <p class="kicker">Cómo se juega</p><h2 id="tutorial-title">Encuentra al responsable del gol</h2>
+  <ol>
+    <li>Cada día nos marcan un gol. Seis jugadores del <strong id="tutorial-team"></strong> cuentan dónde estaban.</li>
+    <li>Elige una camiseta y tócala en el campo. Hay <strong>un jugador por fila y uno por columna</strong>.</li>
+    <li>Usa las declaraciones para deducir la casilla de cada uno. Con «Marcar X» descartas casillas.</li>
+    <li>Las <strong>casillas ámbar</strong> son la zona clave. Quien acabe allí es el responsable.</li>
+    <li>Comprueba la reconstrucción, señala al culpable y comparte tu resultado sin desvelar la solución.</li>
+  </ol>
+  <section id="training" aria-live="polite"></section><p class="detail">El caso indicará expresamente si hay un mentiroso. El cambio de día se hace a las 00:00 de Madrid.</p>
+  <div class="actions"><button type="button" id="tutorial-close">¡A jugar!</button></div>
+</div></dialog>
+<script src="motor.js"></script>
+<script src="plantilla.js"></script>
+<script src="casos.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Footboku · El caso del día",
+  "short_name": "Footboku",
+  "description": "Un misterio de fútbol cada día: descubre quién tuvo la culpa del gol en contra.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#123d30",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

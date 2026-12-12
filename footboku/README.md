@@ -1,70 +1,79 @@
-# Footboku
+# Footboku · web estática y taller de casos
 
-Sudoku diario de 9 × 9 sobre un campo, zonas de 3 × 3 y dorsales del 1 al 9. Tres triángulos de pase añaden sumas que intervienen en la deducción. Vive en `/footboku/`, con acceso desde `/play/`. Funciona como sitio estático, sin cuentas, base de datos ni servicios de pago.
+## Ejecutar y publicar
 
-## Reto diario
+La web mantiene `index.html`, `estilos.css`, `juego.js`, el motor compartido, plantilla y casos. No necesita dependencias, framework, base de datos ni servidor de aplicación. Para probar PWA y compartir, sírvela por HTTP; en producción, HTTPS.
 
-`core9.js` genera un tablero determinista a partir de la fecha de **Europe/Madrid** y de la versión del motor. El número 1 corresponde al 12 de diciembre de 2026. A medianoche hay otro tablero; una pestaña abierta muestra un enlace al nuevo reto sin borrar la partida anterior. El cambio no depende de GitHub Actions ni de una publicación diaria.
+Desde la carpeta del proyecto puedes usar `python -m http.server 8767` y abrir `http://localhost:8767/`. Publica los archivos de la raíz en `/footboku/`; las herramientas editoriales no son necesarias en el alojamiento. La versión se publica en https://lineadepase.com/footboku/.
 
-Cada eliminación de una pista se acepta solo si el tablero conserva una solución única y se resuelve mediante candidatos únicos por casilla o por fila, columna o bloque. El motor y su prueba de regresión deben permanecer estables: no modificar el generador v1 después del lanzamiento. Una versión futura deberá conservar el acceso a los retos anteriores ya compartidos.
+La reserva inicial contiene 46 casos, del 12 de diciembre de 2026 al 26 de enero de 2027. Se amplía automáticamente. Se abren a las 00:00 de **Europe/Madrid**, también para visitantes de otros husos. El archivo usa `?caso=N`. Un aviso permite cambiar de día sin perder la partida abierta. Antes del estreno o tras agotar el calendario hay un estado explícito.
 
-Los enlaces `?fecha=AAAA-MM-DD` abren un reto pasado, nunca uno futuro. Compartir un resultado incluye esa fecha para que la persona receptora juegue el mismo tablero. La etiqueta canonical apunta a la página principal del juego.
+Los futuros no se abren desde la interfaz, pero sus datos están en un JavaScript público. La solución también se calcula en el cliente. No hay protección frente a inspección técnica. El progreso y las estadísticas son locales; las repeticiones conservan el primer resultado.
 
-## Progreso y juego
+Metadatos preparados para `https://lineadepase.com/footboku/`. Cambia la URL canónica e imagen social si publicas en otra ruta. Los PNG ya están incluidos.
 
-- Partida, notas, tiempo activo, comprobaciones, ayudas y retos ganados se guardan en `localStorage`, clave `ldp-footboku-v1`.
-- El cronómetro empieza al pulsar Empezar, se pausa al ocultar la pestaña y requiere Continuar al volver.
-- Mostrar una pista cuenta como ayuda aunque no se aplique. Deshacer no reduce ayudas ni comprobaciones.
-- Se cuentan victorias una sola vez por fecha; los retos antiguos no rompen ni prolongan artificialmente la racha actual.
-- Sin almacenamiento se puede jugar, con un aviso sobre la pérdida de progreso.
-- El archivo permite abrir días anteriores; un indicador muestra las camisetas colocadas.
-- Al ganar se puede compartir o descargar una tarjeta PNG vertical sin la solución. Los eventos de inicio, finalización y compartir solo se emiten si se aceptó la analítica del sitio.
-- No hay clasificación pública ni controles contra manipulación: son estadísticas personales, no una competición con premios.
-- El campo y las camisetas tienen función visual; los triángulos A, B y C aportan restricciones de suma reales. El juego inspirado en Wordle queda para después.
+## Comprobar antes de publicar
 
-## Preparación automática para redes
-
-El workflow **Footboku diario** prepara cada día, a las 03:17 UTC (04:17/05:17 de Madrid), un artefacto descargable en GitHub Actions. Incluye:
-
-- Historia vertical PNG, 1080 × 1920.
-- Publicación PNG, 1080 × 1350, y LinkedIn PNG, 1200 × 1200.
-- Textos adaptables a redes y texto alternativo.
-- JSON del reto público, sin la solución.
-- Plan por red y formato, con hora de Madrid, enlace por fecha y UTM, texto alternativo e ID para evitar duplicados.
-
-También puede ejecutarse manualmente con una fecha. Las imágenes representan exactamente el tablero del motor de la web. Los artefactos se conservan 30 días. El horario de Actions puede sufrir retrasos sin afectar al juego.
-
-**Activación:** el workflow programado empieza cuando este cambio está en la rama predeterminada y Actions está habilitado. Revisar la primera ejecución en la pestaña Actions. La generación de materiales no publica en redes. El usuario elige Metricool para la programación; necesita su conexión verificada. La tarea local de difusión prepara la cola a las 06:35 de Madrid y exige que el juego esté publicado. No hay credenciales en este código. Calendario, condición de lanzamiento y procedimiento en [PUBLICACION.md](PUBLICACION.md).
-
-Preparación local (Node 22 o superior, Python 3.12 o superior):
-
-```sh
-python -m pip install Pillow==11.3.0 tzdata==2025.2
-python herramientas/footboku_redes.py --fecha 2026-12-12 --salida work/footboku-redes
+```bash
+node herramientas/verificar.js
+node herramientas/pruebas-motor.js
 ```
 
-Para actualizar la imagen social permanente se puede añadir `--portada`; no se actualiza diariamente para no depender de las cachés sociales. Las imágenes de los retos diarios se descargan del artefacto de Actions.
+El verificador rechaza soluciones múltiples, falta de solución, declaraciones redundantes, imposibilidad de deducir con el método admitido, responsable identificable con menos de cuatro de las cinco declaraciones, fechas/números repetidos y huecos del calendario. La dificultad es orientativa; no mide el tiempo humano. En modo mentiroso, una declaración compuesta es falsa si al menos una afirmación lo es.
 
-## Comprobaciones
+Para pruebas de navegador, Playwright es una dependencia **de desarrollo**, nunca de la web. Con Playwright Node y Chromium instalados:
 
-```sh
-node --test footboku/core.test.cjs footboku/core9.test.cjs
-python footboku/test_social.py
-python -m pip install playwright
-python -m playwright install chromium
-python footboku/browser_test.py
-python herramientas/auditar_enlaces.py
-python herramientas/auditar_canonicos.py
-python herramientas/auditar_imagenes.py
-python herramientas/auditar_accesibilidad_visual.py
+```bash
+node herramientas/probar.js
 ```
 
-Las pruebas del motor recorren dos años de retos, verifican unicidad, deducción, ausencia de duplicados, estabilidad del primer tablero y medianoche de Madrid en invierno y verano. La prueba de navegador levanta su servidor local y comprueba notas, errores, deshacer, ayudas, pausa, recarga, victoria, compartir sin API, móvil, cambio de día y almacenamiento bloqueado.
+Hay regresiones adicionales con Playwright Python:
 
-Para ver la web localmente: `python -m http.server 8765` desde la raíz y abrir `http://localhost:8765/footboku/`.
+```bash
+python herramientas/probar-regresiones.py evidencias
+```
 
-## Compatibilidad del lanzamiento
+No hace falta instalar estas herramientas en el hosting. Consulta `CAMBIOS.md` para los resultados y límites de la revisión.
 
-El motor `core.js` v1 se conserva intacto. Los enlaces originales a `?fecha=2026-12-12` siguen mostrando el 6 × 6, con su progreso `ldp-footboku-v1`. La portada sin parámetros usa el campo v2. Los enlaces nuevos incluyen `version=2`, usan `core9.js` y guardan su partida en `ldp-footboku-v2`. El archivo de fechas conserva la versión elegida. No se convierte ni elimina una partida antigua.
+## Generar automáticamente un lote completo
 
-Los triángulos se indican por letras, colores y líneas: las tres casillas de cada uno suman la cifra de la libreta. El solucionador aplica estas sumas al descartar candidatos, y las pistas explican cuándo se utiliza una de ellas. Los generadores y pruebas de ambas versiones se mantienen separados. Las piezas sociales de v2 se alojan en `assets/footboku-redes/v2/AAAA-MM-DD/`, sin sustituir los PNG antiguos.
+```bash
+node herramientas/reserva.js 7 2026-12-28 35791 reserva.json 20000
+```
+
+Argumentos: cantidad (1–100), primera fecha, semilla, archivo de salida y máximo de intentos. El motor propone tableros y restricciones aleatorias, prueba unicidad, deducción, redundancia y mínimo de declaraciones, y escribe solo un lote completo. Si agota el límite, falla sin escribir un lote parcial. Repetir semilla, argumentos y catálogo inicial permite reproducir el resultado.
+
+La herramienta alterna seis escenas futbolísticas y la plantilla ficticia. Los textos son borradores y el lote queda marcado `revisionEditorial: pendiente`. El generador de lotes crea casos normales; el buscador anterior `generar.js` sigue disponible para candidatos normales o mentirosos. La matemática se automatiza; la naturalidad, variedad y calibración requieren revisión editorial.
+
+Después de revisar el lote:
+
+```bash
+node herramientas/importar.js reserva.json
+node herramientas/verificar.js
+node herramientas/probar.js
+```
+
+El importador verifica todo antes de reemplazar `casos.js`; rechaza fechas repetidas y huecos. No hace commits ni despliega. Los casos 10–16 del lote entregado ya están importados: no vuelvas a importar ese JSON sobre esta versión.
+
+Para una rutina diaria basta con preparar y publicar una reserva: la web abre el caso correspondiente por fecha sin intervención. El workflow `.github/workflows/footboku.yml` comprueba la reserva dos veces al día (03:17 y 15:43 UTC). Cuando quedan menos de 30 días, genera hasta cubrir 45, verifica, prueba en navegador, incorpora el lote y solicita el despliegue de GitHub Pages. Solo reemplaza el catálogo si las comprobaciones pasan. Las ejecuciones fallidas quedan en GitHub Actions; la reserva previa se conserva. Metricool conserva su tarea de difusión separada. Los materiales se generan con `herramientas/footboku_redes.py`, versión 3, y enlazan `?caso=N`.
+
+## Producir un libro propio de Footboku
+
+El cuaderno usa los mismos casos y motor que la web. Exporta datos verificados y maqueta un PDF A4 con reglas, campos, declaraciones, espacio de respuesta y soluciones separadas. Tiene identidad gráfica propia.
+
+```bash
+node herramientas/exportar.js libro.json
+python herramientas/cuaderno.py libro.json Footboku-cuaderno.pdf --cantidad 9
+```
+
+La maquetación requiere Python y ReportLab, solo en el taller editorial. Usa Arial o DejaVu Sans para conservar tildes. El PDF de muestra entregado tiene 21 páginas y nueve casos, incluido uno mentiroso. El exportador incluye la traza lógica completa; el cuaderno prioriza los razonamientos editoriales cuando existen.
+
+Para un libro de 60–100 casos: genera lotes, revisa los relatos, selecciona por variedad y dificultad, impórtalos en una copia editorial del proyecto, verifica y exporta. Conserva una copia separada para no alterar el calendario de producción. Antes de venderlo falta revisión humana, corrección editorial y adaptación al formato de impresión elegido. No hay una edición comercial final preparada.
+
+## Datos y personalidad
+
+`plantilla.js` mantiene el equipo, apellidos, motes, rasgos y excusas ficticios. `casos.js` describe fecha, partido, zona clave y declaraciones. `{4}` se sustituye por el apellido del dorsal 4. Los puestos no son pistas: solo cuentan declaraciones, dato fijo y zona clave. Los rivales dibujados no consumen fila ni columna.
+
+`motor.js` se comparte entre navegador y Node. Las rondas simultáneas evitan que la dificultad dependa del orden de la lista. Las ayudas orientan, explican descartes y finalmente revelan una casilla, sin colocarla. La clasificación solo incluye lo que ese navegador haya resuelto.
+
+La diversión, duración y retención todavía no se han probado con personas. Usa `PRUEBA-CON-JUGADORES.md`. Antes de publicar cualquier cambio o caso nuevo, pasa **`node herramientas/verificar.js`**.

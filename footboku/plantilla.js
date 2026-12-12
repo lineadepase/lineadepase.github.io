@@ -1,0 +1,46 @@
+/* Footboku · plantilla del Atlético Ribera (equipo y jugadores ficticios)
+   Los casos usan el dorsal; el apellido y el puesto salen de aquí.
+   En los textos de casos.js, {4} se sustituye por el apellido del dorsal 4. */
+window.FOOTBOKU_PLANTILLA = {
+  equipo: 'Atlético Ribera',
+  corto: 'Ribera',
+  temporada: '2026/27',
+  jugadores: [
+    { dorsal: 1,  apellido: 'Ochoa',    mote: 'el Pulpo',   puesto: 'Portero',
+      rasgo: 'Exagerado. Todo lo cuenta como si fuera la final de un Mundial.',
+      excusas: ['Esa no la para ni un pulpo con dieciséis brazos.', 'Me tapaban tres. ¡Tres!'] },
+    { dorsal: 2,  apellido: 'Brito',    mote: 'Motorcito',  puesto: 'Lateral derecho',
+      rasgo: 'Sube siempre al ataque y vuelve cuando puede.',
+      excusas: ['Yo estaba ayudando arriba, alguien tenía que hacerlo.', 'Volvía a toda pastilla, lo juro.'] },
+    { dorsal: 3,  apellido: 'Quintana', mote: 'el Mudo',    puesto: 'Lateral izquierdo',
+      rasgo: 'Habla poco. Frases cortas.',
+      excusas: ['Pasa.', 'No.'] },
+    { dorsal: 4,  apellido: 'Cuesta',   mote: 'el Abogado', puesto: 'Central',
+      rasgo: 'Siempre tiene una justificación preparada.',
+      excusas: ['Técnicamente, el balón venía con efecto.', 'Yo estaba donde dijo el míster en la pizarra.'] },
+    { dorsal: 5,  apellido: 'Toral',    mote: 'el Capi',    puesto: 'Central',
+      rasgo: 'Capitán veterano. Habla en plural.',
+      excusas: ['Hemos fallado todos, señores.', 'Esto lo arreglamos en el vestuario.'] },
+    { dorsal: 15, apellido: 'Ibarra',   mote: 'el Chaval',  puesto: 'Central',
+      rasgo: 'Canterano, nervioso, pide perdón por todo.',
+      excusas: ['Perdón, perdón, perdón.', 'Es que era mi tercer partido…'] },
+    { dorsal: 6,  apellido: 'Mayoral',  mote: 'el Profe',   puesto: 'Mediocentro',
+      rasgo: 'Cerebral. Da datos exactos.',
+      excusas: ['Estadísticamente, tenía que pasar una vez.', 'Según mis cálculos, era imposible.'] },
+    { dorsal: 8,  apellido: 'Salcedo',  mote: 'Sonrisas',   puesto: 'Interior',
+      rasgo: 'Optimista incurable.',
+      excusas: ['Bueno, así el partido tiene más emoción.', '¡Ahora remontamos, ya veréis!'] },
+    { dorsal: 10, apellido: 'Requena',  mote: 'el Artista', puesto: 'Mediapunta',
+      rasgo: 'La estrella. No le gusta defender.',
+      excusas: ['Yo no defiendo, yo creo.', 'Un genio no corre hacia atrás.'] },
+    { dorsal: 7,  apellido: 'Vidal',    mote: 'Chispa',     puesto: 'Extremo derecho',
+      rasgo: 'Rapidísimo. Habla tan deprisa como corre.',
+      excusas: ['¡Llegaba, llegaba, llegaba… y no llegué!', 'Medio segundo antes y la saco.'] },
+    { dorsal: 11, apellido: 'Arnáiz',   mote: 'el Despiste', puesto: 'Extremo izquierdo',
+      rasgo: 'Despistado. A veces no sabe ni en qué campo está.',
+      excusas: ['¿Ah, que era gol de ellos?', 'Pensaba que ya era el descanso.'] },
+    { dorsal: 9,  apellido: 'Lozano',   mote: 'el Gato',    puesto: 'Delantero',
+      rasgo: 'Bromista. Le quita hierro a todo.',
+      excusas: ['Era para despistar al portero rival.', 'Lo importante es participar.'] }
+  ]
+};
