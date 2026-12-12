@@ -256,10 +256,14 @@ def _limpio(x: float | None) -> str:
 def cmd_zaragoza(evento: str, partido_id: str, escribir: bool) -> None:
     st = estadisticas(evento)
     partidos = resultados()
+    try:  # partidos de Copa (partido_id desde 101)
+        partidos += _feed_pagina(COPA + "results/", "results")
+    except SystemExit:
+        pass
     p = next((x for x in partidos if x["id"] == evento), None)
-    zar_local = p is None or "Zaragoza" in p.get("AE", "")
     if p is None:
-        print("Aviso: partido no está en la página de resultados del grupo; se asume Zaragoza local")
+        raise SystemExit("El partido no está en los resultados de liga ni de Copa: no se sabe qué lado es el Zaragoza")
+    zar_local = "Zaragoza" in p.get("AE", "")
     z, r = (0, 1) if zar_local else (1, 0)
     url = f"{WEB}/match/{evento}/"
     filas = []

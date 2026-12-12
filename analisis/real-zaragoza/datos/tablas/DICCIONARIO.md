@@ -104,7 +104,7 @@ Otras estadísticas de partido de fuentes públicas, en formato largo (una métr
 
 ## flashscore
 
-Estadísticas de FlashScore de cada partido de liga del Zaragoza (desde la J1), xG incluido, en formato largo (una métrica por fila). J1-J14: descarga de FutPythonTrader; desde la J15, servicio de datos de FlashScore (codigo/flashscore.py). Es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (514 filas).
+Estadísticas de FlashScore de cada partido oficial del Zaragoza (liga desde la J1; Copa con partido_id desde 101, sin xG), xG incluido, en formato largo (una métrica por fila). J1-J14: descarga de FutPythonTrader; desde la J15, servicio de datos de FlashScore (codigo/flashscore.py). Es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (535 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -226,7 +226,7 @@ Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/en
 
 ## incidencias
 
-Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (166 filas).
+Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (167 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
