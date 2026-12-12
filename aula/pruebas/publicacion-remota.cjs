@@ -56,6 +56,21 @@ async function verifyAsset(name, expectedHash) {
   if (actualHash !== expectedHash) throw new Error(`${name}: SHA-256 distinto al manifiesto`);
 }
 
+async function verifyNotPublic(name) {
+  const response = await get(`${origin}${encodeURIComponent(name).replaceAll("%2F", "/")}?revision=${expected.version}`);
+  if (![403, 404].includes(response.status)) {
+    throw new Error(`${name}: el código interno de pruebas no debe estar publicado (HTTP ${response.status}).`);
+  }
+}
+
+async function processInBatches(items, operation, limit = 6) {
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) await operation(items[next++]);
+  });
+  await Promise.all(workers);
+}
+
 async function main() {
   const remote = await publishedManifest();
   if (remote.model_sha256 !== expected.model_sha256) {
@@ -99,17 +114,13 @@ async function main() {
     }
   }
 
-  // El archivo _headers es configuración del alojamiento y no se sirve como recurso público.
-  const assets = Object.entries(expected.files).filter(([name]) => name !== "_headers");
-  let next = 0;
-  const workers = Array.from({ length: Math.min(6, assets.length) }, async () => {
-    while (next < assets.length) {
-      const [name, hash] = assets[next++];
-      await verifyAsset(name, hash);
-    }
-  });
-  await Promise.all(workers);
-  console.log(`Producción correcta: versión ${expected.version}; ${htmlFiles.length} páginas y ${assets.length} archivos con huellas verificadas.`);
+  // El manifiesto registra también herramientas de generación y pruebas, que no se publican.
+  // Se comprueban por separado para asegurar que sigan fuera del sitio.
+  const assets = Object.entries(expected.files).filter(([name]) => name !== "_headers" && !name.startsWith("pruebas/"));
+  const internalFiles = Object.keys(expected.files).filter((name) => name.startsWith("pruebas/"));
+  await processInBatches(assets, ([name, hash]) => verifyAsset(name, hash));
+  await processInBatches(internalFiles, verifyNotPublic);
+  console.log(`Producción correcta: versión ${expected.version}; ${htmlFiles.length} páginas, ${assets.length} recursos verificados y ${internalFiles.length} archivos de pruebas no publicados.`);
 }
 
 main().catch((error) => {
