@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footboku · Sudoku de fútbol diario · Línea de pase</title>
+<meta name="description" content="Un sudoku de fútbol nuevo cada día. Coloca los dorsales del 1 al 6 sin repetir en filas, columnas ni bloques. Juega y comparte tu resultado.">
+<link rel="canonical" href="https://lineadepase.com/footboku/">
+<meta property="og:title" content="Footboku · Tu sudoku de fútbol diario">
+<meta property="og:description" content="Seis dorsales. Un tablero. Un nuevo partido cada día. ¿Lo resuelves?">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Línea de pase"><meta property="og:url" content="https://lineadepase.com/footboku/">
+<meta property="og:image" content="https://lineadepase.com/footboku/portada.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Footboku: un sudoku diario de camisetas de fútbol">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Footboku · Sudoku de fútbol diario">
+<meta name="twitter:description" content="Seis dorsales. Un tablero. Un nuevo partido cada día.">
+<meta name="twitter:image" content="https://lineadepase.com/footboku/portada.png">
+<link rel="icon" type="image/png" href="/assets/marca/linea-de-pase-icon-32.png">
+<link rel="stylesheet" href="/assets/linea2.css"><link rel="stylesheet" href="/assets/linea2-areas.css?v=20261209match1">
+<link rel="stylesheet" href="/assets/linea2-identidad.css?v=20261209header5">
+<link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1">
+<link rel="stylesheet" href="/assets/consentimiento.css?v=20261205contrast1">
+<link rel="stylesheet" href="/footboku/footboku.css?v=1">
+<script src="/assets/consentimiento.js?v=20261029keyboard2" defer></script>
+<script src="/footboku/core.js?v=1" defer></script><script src="/footboku/app.js?v=1" defer></script>
+<script src="/assets/linea2-navigation.js?v=20261209chartdesc1" defer></script>
+</head><body data-section="play" data-area-root="/" data-site-root="/" data-release="2" id="top"><a class="skip" href="#contenido">Saltar al contenido</a><header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de pase · Inicio"></a><span class="edition">Fútbol y datos</span><a href="/pasaporte/">Mi recorrido ↗</a></header><nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/zaragoza/">Real Zaragoza</a><a href="/proyectos/">Proyectos</a><details class="nav-group is-active" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/" aria-current="page">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details><details class="nav-group" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/datalab/">DataLab<span>Experimentos con datos</span></a><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/">Aula de datos<span>Machine learning para aficionados</span></a></div></details><a href="/sobre-mi/">Sobre mí</a></nav><main id="contenido" class="fb-main" tabindex="-1">
+<a class="fb-back" href="/play/">← Todos los juegos</a>
+<div class="fb-heading"><div><p class="eyebrow">LÍNEA DE PASE / EL RETO DIARIO</p>
+<h1>Foot<span>boku</span></h1><p>Seis dorsales. Un tablero. Un nuevo partido cada día.</p></div>
+<div class="fb-stamp" aria-hidden="true">FÚTBOL + LÓGICA<br>SIN PRISAS. SIN AZAR.</div></div>
+<p id="fb-new-day" class="fb-notice" hidden>Hay un nuevo reto disponible. <a href="/footboku/">Jugar el de hoy →</a></p>
+<p id="fb-storage" class="fb-notice" hidden>Tu navegador no permite guardar el progreso. Puedes jugar, pero la partida se perderá al cerrar la página.</p>
+<noscript><p>Activa JavaScript para jugar a Footboku. El objetivo es colocar del 1 al 6 sin repetir en cada fila, columna y bloque de 2 × 3.</p></noscript>
+<div class="fb-layout"><section class="fb-game" aria-label="Partida de Footboku">
+<p class="eyebrow" id="fb-edition">Cargando el reto diario…</p>
+<div class="fb-scoreboard"><span>TIEMPO<br><strong id="fb-time">0:00</strong></span><span>AYUDAS<br><strong id="fb-hints">0</strong></span><span>COMPROBAR<br><strong id="fb-checks">0</strong></span></div>
+<div id="fb-board" class="fb-board" role="group" aria-label="Tablero de sudoku de seis filas y seis columnas" aria-describedby="fb-instructions"></div>
+<div class="fb-legend"><span>Gris: dorsal inicial</span><span>Amarillo: casilla elegida</span></div>
+<div class="fb-keypad" role="group" aria-label="Elegir dorsal"><button type="button" data-dorsal="1" aria-label="Colocar dorsal 1" disabled>1</button><button type="button" data-dorsal="2" aria-label="Colocar dorsal 2" disabled>2</button><button type="button" data-dorsal="3" aria-label="Colocar dorsal 3" disabled>3</button><button type="button" data-dorsal="4" aria-label="Colocar dorsal 4" disabled>4</button><button type="button" data-dorsal="5" aria-label="Colocar dorsal 5" disabled>5</button><button type="button" data-dorsal="6" aria-label="Colocar dorsal 6" disabled>6</button></div>
+<div class="fb-toolbar" role="group" aria-label="Herramientas de juego">
+<button type="button" id="fb-pencil" aria-pressed="false" disabled>Anotar: no</button>
+<button type="button" id="fb-erase" disabled>Borrar</button><button type="button" id="fb-undo" disabled>Deshacer</button>
+<button type="button" id="fb-hint" disabled>Pedir pista</button><button type="button" id="fb-check" disabled>Comprobar</button></div>
+<p id="fb-status" class="fb-status" role="status" aria-live="polite" aria-atomic="true">Preparando el partido…</p>
+<button id="fb-apply" type="button" hidden>Aplicar esta pista</button>
+<button id="fb-start" type="button">Empezar partido</button><button id="fb-pause" type="button" hidden>Pausar</button>
+<div id="fb-result" class="fb-result" tabindex="-1" hidden><p class="eyebrow">PITIDO FINAL</p><h2>¡Partido resuelto!</h2><p id="fb-result-copy"></p>
+<button type="button" id="fb-share">Compartir resultado ↗</button>
+<div id="fb-share-fallback" hidden><label for="fb-share-text">Tu resultado para copiar</label><textarea id="fb-share-text" readonly></textarea></div>
+<p>Vuelve mañana: te espera otro tablero.</p></div></section>
+<aside class="fb-aside" aria-label="Reglas y estadísticas">
+<div class="fb-rule-card"><p class="eyebrow">LA PIZARRA DEL MÍSTER</p><h2>Cómo se juega</h2>
+<ol id="fb-instructions"><li>Coloca los dorsales del <strong>1 al 6</strong> en las casillas vacías.</li><li>Cada dorsal aparece una sola vez en cada <strong>fila, columna y bloque de 2 × 3</strong>.</li><li>Las camisetas grises son pistas iniciales: no se pueden mover.</li></ol>
+<p>Toca una casilla y elige un dorsal. Usa «Anotar» para apuntar candidatos.</p>
+<details><summary>Teclado y ayudas</summary><p>Muévete con las flechas del tablero. Escribe del 1 al 6 para colocar; Suprimir o Retroceso para borrar; N para alternar las notas.</p><p>«Pedir pista» explica una deducción y cuenta como ayuda al mostrarla. «Comprobar» señala los dorsales incorrectos y cuenta como comprobación. Deshacer no borra estos contadores.</p></details></div>
+<div class="fb-rule-card"><p class="eyebrow">TU VESTUARIO</p><h2>Tu recorrido</h2><p id="fb-stats">Todavía no hay resultados.</p><small>Sin registro. Si cambias de dispositivo o borras los datos del navegador, tu recorrido empieza de nuevo.</small></div>
+<div class="fb-rule-card"><p class="eyebrow">CADA DÍA, OTRO PARTIDO</p><h2>El mismo reto para todos</h2><p>El tablero cambia a las 00:00 de Madrid. Cada reto tiene una única solución y se puede resolver por deducción, sin adivinar.</p><p class="fb-saved">El tiempo cuenta mientras juegas con esta pestaña visible. Al salir, la partida se pausa.</p><a href="/play/">Explorar más juegos →</a></div>
+</aside></div></main><footer><a href="/#indice-experiencias">Todas las experiencias</a> · <a href="/sobre-mi/">Sobre el proyecto</a> · <a href="/">Inicio</a><p>Ángel Marqueta Alonso · Análisis personales hechos con datos públicos. Línea de pase no tiene relación con ningún club ni competición.</p><a href="/privacidad/">Privacidad</a><p class="site-contact-email"><span>Correo de contacto:</span> <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a></p><!-- Preferencias de cookies -->
+<div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a> · <a href="/condiciones-de-uso/">Condiciones de uso</a> · <a href="/aviso-legal/">Aviso legal</a> <button type="button" data-preferencias-cookies hidden>Preferencias de cookies</button></div>
+<!-- /Preferencias de cookies -->
+<a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a></footer></body></html>
