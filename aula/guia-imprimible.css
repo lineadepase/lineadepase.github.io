@@ -1,0 +1,274 @@
+.quick-guide {
+  max-width: 1040px;
+}
+
+.quick-cover {
+  display: grid;
+  align-content: center;
+  min-height: 520px;
+  padding: clamp(30px, 7vw, 78px);
+  border: 1px solid #d5e0d8;
+  border-top: 6px solid #17664f;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #f3f8f2, #fff 65%);
+}
+
+.quick-cover h1 {
+  max-width: 760px;
+  margin-bottom: 16px;
+}
+
+.quick-deck {
+  max-width: 720px;
+  font-size: clamp(19px, 2.5vw, 24px);
+  line-height: 1.45;
+}
+
+.quick-statement,
+.quick-callout {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-left: 5px solid #17664f;
+  border-radius: 8px;
+  background: #eaf3eb;
+}
+
+.quick-statement p,
+.quick-callout p {
+  margin: 5px 0 0;
+}
+
+.quick-byline,
+.quick-contact {
+  color: #43584e;
+  font-size: 14px;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.quick-section {
+  padding: 42px 0;
+  border-bottom: 1px solid #d6dfd8;
+}
+
+.quick-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: quick-step;
+}
+
+.quick-steps li {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-height: 120px;
+  padding: 18px;
+  border: 1px solid #d6dfd8;
+  border-top: 4px solid #17664f;
+  border-radius: 10px;
+  background: #fff;
+  counter-increment: quick-step;
+}
+
+.quick-steps li::before {
+  content: "Paso " counter(quick-step);
+  color: #17664f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.quick-steps li strong {
+  font-size: 17px;
+}
+
+.quick-steps li span {
+  color: #43584e;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.quick-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.quick-cards article {
+  padding: 20px;
+  border: 1px solid #d6dfd8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.quick-cards h3 {
+  margin-top: 0;
+  color: #175642;
+}
+
+.quick-cards p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.quick-definitions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.quick-definitions > div {
+  padding: 16px 18px;
+  border: 1px solid #d6dfd8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.quick-definitions dt {
+  margin-bottom: 5px;
+  color: #175642;
+  font-weight: 800;
+}
+
+.quick-definitions dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+.quick-warning {
+  border-left-color: #9a4f15;
+  background: #fff4e8;
+}
+
+.quick-sources ul {
+  padding-left: 22px;
+}
+
+.quick-sources li {
+  margin: 12px 0;
+}
+
+.quick-qr {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  width: fit-content;
+  margin: 24px 0;
+}
+
+.quick-qr img {
+  display: block;
+  width: 148px;
+  height: 148px;
+  padding: 8px;
+  border: 1px solid #d6dfd8;
+  background: #fff;
+}
+
+.quick-qr figcaption {
+  max-width: 240px;
+  color: #344a3f;
+  font-size: 13px;
+}
+
+.quick-footer {
+  padding: 22px 0 34px;
+  color: #263d32 !important;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .quick-cover {
+    min-height: 0;
+    padding: 26px 20px;
+  }
+
+  .quick-steps,
+  .quick-cards,
+  .quick-definitions {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-steps li {
+    min-height: 0;
+  }
+
+  .quick-section {
+    padding: 32px 0;
+  }
+
+  .quick-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .quick-cover {
+    min-height: 0;
+    padding: 18mm 12mm;
+    border: 0;
+    border-top: 4px solid #333;
+    border-radius: 0;
+    break-after: page;
+  }
+
+  .quick-section {
+    padding: 8mm 0;
+    border: 0;
+    break-before: page;
+  }
+
+  .quick-sources {
+    padding-top: 0;
+    break-before: auto;
+  }
+
+  .quick-steps,
+  .quick-cards,
+  .quick-definitions {
+    gap: 8px;
+  }
+
+  .quick-steps li,
+  .quick-cards article,
+  .quick-definitions > div {
+    min-height: 0;
+    padding: 11px 12px;
+    border: 1px solid #888;
+    break-inside: avoid-page;
+  }
+
+  .quick-contact {
+    margin-top: 18px;
+    border-top: 1px solid #888;
+    padding-top: 10px;
+  }
+
+  .quick-qr {
+    margin: 10px 0;
+    break-inside: avoid-page;
+  }
+
+  .quick-qr img {
+    width: 28mm;
+    height: 28mm;
+    padding: 2mm;
+  }
+
+  .quick-footer {
+    padding: 10px 0 0;
+    border-top: 1px solid #888;
+  }
+}

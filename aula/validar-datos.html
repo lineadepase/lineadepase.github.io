@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comprueba en tu navegador si un CSV de eventos de fútbol sigue el esquema didáctico de Línea de Pase. El archivo no se envía al servidor.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none">
+  <title>Validador local de CSV de fútbol · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/validar-datos.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="datos-locales.css?v=10.36.0">
+  <meta property="og:title" content="Validador local de CSV de fútbol · Línea de Pase">
+  <meta property="og:description" content="Revisa formato, columnas, coordenadas y duplicados directamente en tu navegador.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lineadepase.com/aula/validar-datos.html">
+  <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"></head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="index.html" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>Esta herramienta solo comprueba la estructura del archivo. No evalúa la calidad de los datos ni el rendimiento de un modelo.</p></aside>
+  <main id="contenido">
+    <section class="hero">
+      <p class="eyebrow">PRIMER PASO · PREPARAR LOS DATOS</p>
+      <h1>¿Tu archivo está listo para analizar?</h1>
+      <p class="lead">Elige un CSV y revisaremos si sus columnas, valores y coordenadas siguen el formato didáctico de esta página. El análisis se realiza en tu navegador: el archivo no se envía ni se guarda en el Aula.</p>
+      <p>Esto no entrena un modelo, no confirma que la fuente permita el uso y no comprueba si los eventos reflejan correctamente lo ocurrido en el campo. Solo detecta algunos problemas de estructura.</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="esquema">
+      <p class="eyebrow">FORMATO DE ESTA PLANTILLA</p>
+      <h2 id="esquema">Qué columnas se comprobarán</h2>
+      <div class="cards two">
+        <article><h3>Obligatorias</h3><p><code>match_id</code>, <code>event_id</code>, <code>period</code>, <code>minute</code>, <code>team</code>, <code>event_type</code>, <code>x</code> e <code>y</code>.</p><p>El periodo debe estar entre 1 y 4; el minuto, entre 0 y 150. Para que las coordenadas puedan compararse, se expresan en metros sobre un campo de 105 × 68: <code>x</code> va de 0 a 105 e <code>y</code> de 0 a 68.</p></article>
+        <article><h3>Opcionales</h3><p><code>player</code>, <code>end_x</code>, <code>end_y</code> y <code>outcome</code>. Si incluyes la coordenada final de una acción, añade las dos columnas y completa ambas o deja ambas vacías en cada fila.</p><p>Las definiciones de eventos y las coordenadas pueden variar entre proveedores. Este esquema no es un estándar universal: tendrás que mapear las columnas y revisar la orientación del campo.</p></article>
+      </div>
+      <p class="field-help">Si el archivo trae otras columnas, las señalaremos como no revisadas. No interpretamos sus valores; el informe solo puede mostrar el nombre de la columna para identificarla. La plantilla descargable documenta qué comprueba esta versión.</p>
+      <p class="notice"><strong>Antes de seleccionar un archivo:</strong> comprueba que tienes derecho a analizarlo. Esta herramienta no carga el archivo en la web, pero tampoco concede permisos sobre datos de terceros.</p>
+      <div class="actions"><a class="button secondary" href="validador-muestra.csv" download="muestra-sintetica-eventos-futbol.csv">Descargar CSV de ejemplo sintético</a><a class="button secondary" href="esquema-eventos-csv.json" download="esquema-eventos-csv-linea-de-pase.json">Descargar esquema JSON · v1.0.0</a><a class="button secondary" href="validador-guia.html">Leer la guía de interpretación</a><a class="button secondary" href="validador-guia.pdf" download="Guia-para-validar-CSV-de-futbol-Linea-de-Pase.pdf">Descargar guía PDF</a><a class="button secondary" href="fuentes-datos.html">Revisar fuentes y licencias</a></div>
+    </section>
+
+    <section class="chapter validator" aria-labelledby="comprobar">
+      <p class="eyebrow">COMPROBACIÓN EN TU DISPOSITIVO</p>
+      <h2 id="comprobar">Selecciona tu CSV</h2>
+      <form id="csvForm">
+        <label for="csvFile">Archivo CSV, hasta 5 MB</label>
+        <input id="csvFile" name="csvFile" type="file" accept=".csv,text/csv" required aria-describedby="csvHelp">
+        <p id="csvHelp" class="field-help">Admitimos coma, punto y coma o tabulador como separador. Límite: 10.000 filas de eventos. El resumen cuenta todas las incidencias; la lista muestra ejemplos para que el navegador siga respondiendo con archivos problemáticos.</p>
+        <div class="actions"><button id="validateButton" type="submit">Comprobar archivo</button><button id="clearButton" class="secondary" type="reset">Quitar archivo y resultado</button></div>
+      </form>
+      <div id="csvStatus" class="validator-status" role="status" aria-live="polite" tabindex="-1">Aún no has seleccionado ningún archivo.</div>
+      <section id="csvResults" class="validator-results" aria-labelledby="resultTitle" hidden>
+        <p class="print-report-heading">Línea de Pase · Informe de revisión de formato</p>
+        <h3 id="resultTitle">Resultado de la comprobación</h3>
+        <p id="resultSummary"></p>
+        <p id="reportDate" class="field-help"></p>
+        <p id="resultLimit" class="field-help">Las incidencias describen el formato, no la calidad futbolística ni el permiso de uso.</p>
+        <ul id="issueList"></ul>
+      </section>
+      <div class="actions validator-report-actions"><button id="printReport" class="secondary" type="button" hidden>Imprimir o guardar el informe como PDF</button></div>
+    </section>
+
+    <section class="chapter" aria-labelledby="siguiente">
+      <p class="eyebrow">QUÉ VIENE DESPUÉS</p>
+      <h2 id="siguiente">Un CSV correcto es solo el comienzo</h2>
+      <ol>
+        <li>Documenta la fuente, la licencia, la temporada y qué representa cada fila.</li>
+        <li>Revisa a mano una muestra de eventos y confirma que las coordenadas usan la misma orientación.</li>
+        <li>Formula una pregunta y decide qué información estaría disponible cuando se tomaría la decisión.</li>
+        <li>Separa los datos de evaluación antes de ajustar el modelo y compáralo con una referencia sencilla.</li>
+      </ol>
+      <div class="actions"><a class="button" href="investigacion.html">Cómo preparar una investigación</a><a class="button secondary" href="index.html">Volver al Aula</a></div>
+    </section>
+  </main>
+  <footer><p><a href="index.html">Aula de datos</a> · <a href="fuentes-datos.html">Fuentes y licencias</a> · <a href="privacidad.html">Privacidad</a></p><p>El archivo permanece en el navegador mientras está abierta esta página. Al recargar, se descarta.</p><p><a href="mailto:contacto@lineadepase.com">Contacto</a></p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="validador-csv-esquema.js?v=10.36.0" defer></script>
+  <script src="validador-csv-core.js?v=10.36.0" defer></script>
+  <script src="validar-datos.js?v=10.36.0" defer></script>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

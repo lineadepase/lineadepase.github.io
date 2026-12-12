@@ -1,0 +1,281 @@
+{
+  "titulo": "Prueba externa de una estimación de pase entre dos competiciones",
+  "versionProtocolo": "1.0",
+  "hashProtocoloSHA256": "7e5b40936082f635eeee595b1ba9c3f7987c5600defad406d0817b5c0ce69aac",
+  "protocoloFijadoAntesDeCalcularInglaterra": true,
+  "estado": "validación externa entre competiciones de una misma temporada y proveedor; no es una validación de scouting",
+  "fuente": {
+    "doiEventos": "10.6084/m9.figshare.7770599.v1",
+    "doiPartidos": "10.6084/m9.figshare.7770422.v1",
+    "doiEtiquetas": "10.6084/m9.figshare.11743818.v1",
+    "autoresConjunto": "Luca Pappalardo y Emanuele Massucco",
+    "proveedorAtribuidoPorAutores": "Wyscout",
+    "licenciasVerificadas": {
+      "events": {
+        "rights": "Creative Commons Attribution 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      },
+      "matches": {
+        "rights": "Creative Commons Attribution 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      },
+      "tags": {
+        "rights": "Creative Commons Attribution 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      }
+    },
+    "sha256ArchivosComprimidos": {
+      "events": "877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45",
+      "matches": "c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9",
+      "tags": "e0bc1bd8ff6ea5339586fdfc3e8e9b285a4a18f1ae2f5868ccc9ec9cecc8a922"
+    },
+    "sha256EventosInglaterra": "301599543aa1a7fa457bb8ef33c9fe860bf81dca65d418d618d68abcda3defad",
+    "sha256PartidosInglaterra": "620725c2e6a58b4db3e574ed6c559136477451d81af543f8a06bd85c3da3fe29"
+  },
+  "pregunta": "¿La regresión logística ajustada solo en LaLiga estima el resultado de pases ingleses mejor que tasas españolas constantes por zona?",
+  "muestra": {
+    "entrenamiento": {
+      "competicion": "LaLiga",
+      "temporada": "2017/18",
+      "partidos": 380,
+      "pases": 318722,
+      "primeraFecha": "2017-08-18 18:15:00",
+      "ultimaFecha": "2018-05-20 18:45:00",
+      "tasaAcierto": 0.8285465076147865,
+      "tasasAciertoPorZona": {
+        "defensiva": 0.8301551821866678,
+        "media": 0.869035047520373,
+        "ataque": 0.7448695279429888
+      },
+      "eventosSinEtiqueta": 0,
+      "etiquetasConflictivas": 0,
+      "posicionesInvalidas": 0
+    },
+    "pruebaExterna": {
+      "competicion": "Premier League",
+      "temporada": "2017/18",
+      "partidos": 380,
+      "pases": 328657,
+      "primeraFecha": "2017-08-11 18:45:00",
+      "ultimaFecha": "2018-05-13 14:00:00",
+      "tasaAcierto": 0.8254198145787249,
+      "eventosSinEtiqueta": 0,
+      "etiquetasConflictivas": 0,
+      "posicionesInvalidas": 0
+    }
+  },
+  "metodo": {
+    "variables": [
+      "x inicial",
+      "y inicial",
+      "x²/100",
+      "y²/100",
+      "x·y/100"
+    ],
+    "modelo": "regresión logística alpha=1, max_iter=500; estandarización ajustada exclusivamente en LaLiga",
+    "referenciaPrimaria": "tasa de acierto española por zona inicial, calculada sin eventos ingleses",
+    "referenciaSecundaria": "tasa de acierto global española, constante en todos los pases ingleses",
+    "metricaPrincipal": "Brier total; menor es mejor",
+    "incertidumbre": "bootstrap pareado por partido inglés, 5.000 remuestras; intervalo descriptivo",
+    "versionScikitLearn": "1.10.0"
+  },
+  "resultados": {
+    "modelo": {
+      "brier": 0.1380811477502273,
+      "logLoss": 0.4454379925266216,
+      "auc": 0.6230446880004727
+    },
+    "referenciaPorZona": {
+      "brier": 0.14223943133588582,
+      "logLoss": 0.45672893908670525,
+      "auc": 0.5813654807352264
+    },
+    "referenciaGlobal": {
+      "brier": 0.14411172048889,
+      "logLoss": 0.4631091107716374,
+      "auc": 0.5
+    },
+    "mejoraRelativaBrierFrenteReferenciaZonaPct": 2.9234394053777453,
+    "diferenciaBrierBootstrapPorPartido": {
+      "unidad": "partido",
+      "partidos": 380,
+      "diferenciaMediaBrierModeloMenosReferencia": -0.004219417215725564,
+      "intervalo95": [
+        -0.004436061892241182,
+        -0.003998880436604502
+      ],
+      "remuestras": 5000,
+      "semilla": 20261211,
+      "nota": "Intervalo descriptivo por partidos del examen; no cubre otras temporadas ni la elección del modelo."
+    },
+    "porZona": {
+      "defensiva": {
+        "pases": 92813,
+        "tasaAciertoInglaterra": 0.8158878605367782,
+        "tasaReferenciaEspana": 0.8301551821866678,
+        "brierModelo": 0.14728795743310244,
+        "brierReferenciaZona": 0.15041841603255834
+      },
+      "media": {
+        "pases": 155387,
+        "tasaAciertoInglaterra": 0.8664367031991094,
+        "tasaReferenciaEspana": 0.869035047520373,
+        "brierModelo": 0.1153129009047805,
+        "brierReferenciaZona": 0.11573089394177972
+      },
+      "ataque": {
+        "pases": 80457,
+        "tasaAciertoInglaterra": 0.7571994978684267,
+        "tasaReferenciaEspana": 0.7448695279429888,
+        "brierModelo": 0.17143285046691767,
+        "brierReferenciaZona": 0.18400044645459143
+      }
+    },
+    "fiabilidadModelo": [
+      {
+        "desde": 0.30000000000000004,
+        "hasta": 0.4,
+        "casos": 115,
+        "probabilidadMedia": 0.3855058694120426,
+        "aciertoObservado": 0.34782608695652173
+      },
+      {
+        "desde": 0.4,
+        "hasta": 0.5,
+        "casos": 2682,
+        "probabilidadMedia": 0.4649281543117914,
+        "aciertoObservado": 0.43102162565249813
+      },
+      {
+        "desde": 0.5,
+        "hasta": 0.6000000000000001,
+        "casos": 7391,
+        "probabilidadMedia": 0.5546533626259457,
+        "aciertoObservado": 0.5195508050331484
+      },
+      {
+        "desde": 0.6000000000000001,
+        "hasta": 0.7000000000000001,
+        "casos": 12817,
+        "probabilidadMedia": 0.6561274132367255,
+        "aciertoObservado": 0.6714519778419287
+      },
+      {
+        "desde": 0.7000000000000001,
+        "hasta": 0.8,
+        "casos": 48834,
+        "probabilidadMedia": 0.7643680229491722,
+        "aciertoObservado": 0.7814227792112053
+      },
+      {
+        "desde": 0.8,
+        "hasta": 0.9,
+        "casos": 254176,
+        "probabilidadMedia": 0.8608047830378767,
+        "aciertoObservado": 0.8541994523479793
+      },
+      {
+        "desde": 0.9,
+        "hasta": 1.0,
+        "casos": 2642,
+        "probabilidadMedia": 0.9001865745020011,
+        "aciertoObservado": 0.8936411809235427
+      }
+    ],
+    "diagnosticosComplementarios": {
+      "estado": "análisis descriptivo posterior; no fijado como métrica principal del protocolo",
+      "calibracionGlobal": {
+        "pases": 328657,
+        "tasaAciertoObservada": 0.8254198145787249,
+        "probabilidadMediaModelo": 0.8285283929429148,
+        "diferenciaModeloPuntosPorcentuales": 0.31085783641898734,
+        "probabilidadMediaReferenciaPorZona": 0.8276589558812028,
+        "diferenciaReferenciaPuntosPorcentuales": 0.22391413024778206,
+        "tramosFiabilidadModelo": [
+          {
+            "desde": 0.30000000000000004,
+            "hasta": 0.4,
+            "casos": 115,
+            "probabilidadMedia": 0.3855058694120426,
+            "aciertoObservado": 0.34782608695652173
+          },
+          {
+            "desde": 0.4,
+            "hasta": 0.5,
+            "casos": 2682,
+            "probabilidadMedia": 0.4649281543117914,
+            "aciertoObservado": 0.43102162565249813
+          },
+          {
+            "desde": 0.5,
+            "hasta": 0.6000000000000001,
+            "casos": 7391,
+            "probabilidadMedia": 0.5546533626259457,
+            "aciertoObservado": 0.5195508050331484
+          },
+          {
+            "desde": 0.6000000000000001,
+            "hasta": 0.7000000000000001,
+            "casos": 12817,
+            "probabilidadMedia": 0.6561274132367255,
+            "aciertoObservado": 0.6714519778419287
+          },
+          {
+            "desde": 0.7000000000000001,
+            "hasta": 0.8,
+            "casos": 48834,
+            "probabilidadMedia": 0.7643680229491722,
+            "aciertoObservado": 0.7814227792112053
+          },
+          {
+            "desde": 0.8,
+            "hasta": 0.9,
+            "casos": 254176,
+            "probabilidadMedia": 0.8608047830378767,
+            "aciertoObservado": 0.8541994523479793
+          },
+          {
+            "desde": 0.9,
+            "hasta": 1.0,
+            "casos": 2642,
+            "probabilidadMedia": 0.9001865745020011,
+            "aciertoObservado": 0.8936411809235427
+          }
+        ],
+        "nota": "Diagnóstico descriptivo añadido después de fijar y ejecutar el protocolo; no se usó para ajustar el modelo ni sustituye una evaluación en otra temporada."
+      },
+      "variacionPorPartido": {
+        "unidad": "partido",
+        "partidos": 380,
+        "modeloMenorBrier": 368,
+        "referenciaMenorBrier": 12,
+        "empate": 0,
+        "porcentajePartidosModeloMenorBrier": 96.84210526315789,
+        "diferenciaBrierMedianaModeloMenosReferencia": -0.004150785222095527,
+        "diferenciaBrierPercentil10": -0.006964282583445326,
+        "diferenciaBrierPercentil90": -0.0016031442415822674,
+        "nota": "Resumen descriptivo: cada partido pesa igual. No demuestra que la ventaja se repita en otras temporadas ni que tenga utilidad práctica."
+      }
+    }
+  },
+  "conclusion": "El modelo redujo el Brier frente a la referencia española por zona en 2.9 %. La diferencia media por partido fue -0.0042, con intervalo bootstrap descriptivo del 95 % [-0.0044, -0.0040]. Es evidencia de transferencia entre estas dos competiciones del conjunto Wyscout en 2017/18; no generaliza a otras temporadas, proveedores ni decisiones de scouting.",
+  "limites": [
+    "La prueba se fijó antes de calcular resultados ingleses, pero el código y la señal del modelo proceden de una exploración previa en LaLiga.",
+    "Las dos competiciones pertenecen a la temporada 2017/18 y usan el mismo proveedor; no es validación temporal ni de otra fuente.",
+    "Solo se prueban dos competiciones de una colección histórica; el resultado no representa a todas las ligas.",
+    "La etiqueta sigue la convención del proveedor; no es una definición universal de pase completado.",
+    "No se usan presión, intención, compañeros, rivales, marcador ni contexto táctico.",
+    "Un resultado predictivo no prueba causalidad ni utilidad práctica para clubes.",
+    "No se publican resultados individuales de jugadores ni se emplean datos de StatsBomb.",
+    "La licencia de los datos no cubre automáticamente marcas, escudos, imágenes u otros recursos de terceros."
+  ]
+}

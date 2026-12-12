@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía breve para preparar un CSV de eventos de fútbol y entender los resultados del validador local de Línea de Pase.">
+  <meta name="author" content="Ángel Marqueta Alonso">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none">
+  <title>Guía del validador de CSV de fútbol · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/validador-guia.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="guia-imprimible.css">
+  <link rel="stylesheet" href="validador-guia.css?v=10.36.0">
+  <meta property="og:title" content="Guía del validador de CSV de fútbol">
+  <meta property="og:description" content="Cómo preparar un CSV, entender sus avisos y saber qué no demuestra la comprobación.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/validador-guia.html">
+  <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"></head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header>
+  <nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a><details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details><details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="index.html" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details></nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>Guía de apoyo para el validador de archivos del Aula.</p></aside>
+  <main id="contenido" class="quick-guide">
+    <section class="quick-cover" aria-labelledby="titulo-guia">
+      <p class="eyebrow">AULA DE LÍNEA DE PASE · GUÍA DE CONSULTA</p>
+      <h1 id="titulo-guia">Cómo revisar un CSV de fútbol</h1>
+      <p class="quick-deck">Qué prepara el validador, qué significan sus avisos y qué preguntas quedan por resolver antes de analizar un partido.</p>
+      <div class="quick-statement"><strong>La idea central</strong><p>El validador detecta ciertos problemas de formato. No comprueba si el dato refleja bien el partido, no decide si una fuente puede usarse y no entrena un modelo.</p></div>
+      <div class="quick-cards">
+        <article><h3>Comprueba</h3><p>Cabeceras, campos obligatorios, valores numéricos, límites del campo, filas con datos incompletos y eventos repetidos.</p></article>
+        <article><h3>No comprueba</h3><p>La licencia del proveedor, la definición exacta de cada evento, la orientación del campo ni si un modelo será útil para un club.</p></article>
+      </div>
+      <p class="quick-byline">Línea de Pase · Titular editorial: Ángel Marqueta Alonso · Versión 10.36.0</p>
+      <div class="quick-actions"><a class="button" href="validador-guia.pdf" download="Guia-para-validar-CSV-de-futbol-Linea-de-Pase.pdf">Descargar PDF directamente</a><a class="button secondary" href="esquema-eventos-csv.json" download>Descargar esquema JSON</a><a class="button secondary" href="validar-datos.html">Abrir el validador</a><a class="button secondary" href="index.html">Volver al Aula</a></div>
+    </section>
+    <section class="quick-section" aria-labelledby="pasos">
+      <p class="eyebrow">TRES PASOS · DEL ARCHIVO A LA PREGUNTA</p>
+      <h2 id="pasos">Cómo usar el resultado</h2>
+      <ol class="quick-steps">
+        <li><strong>Comprueba tus derechos</strong><span>Antes de abrir el archivo, revisa si la licencia permite analizarlo y qué condiciones impone para compartir resultados.</span></li>
+        <li><strong>Ajusta el formato</strong><span>Usa una fila por evento. Incluye las ocho columnas obligatorias; las coordenadas se expresan en metros sobre un campo de 105 × 68.</span></li>
+        <li><strong>Corrige los errores</strong><span>Abre el archivo en tu herramienta habitual, corrige las filas señaladas y vuelve a comprobarlo. No cambies valores solo para quitar una alerta: contrástalos con la documentación de la fuente.</span></li>
+        <li><strong>Revisa una muestra</strong><span>Compara eventos y coordenadas con el material original. Un CSV puede cumplir el formato y seguir contener etiquetas incorrectas.</span></li>
+      </ol>
+      <dl class="quick-definitions">
+        <div><dt>Error</dt><dd>Una regla de estructura no se cumple, como una coordenada fuera del campo o un identificador repetido.</dd></div>
+        <div><dt>Aviso</dt><dd>Falta un dato opcional. Puede ser válido, pero conviene confirmar si la ausencia es intencionada.</dd></div>
+      </dl>
+      <p class="quick-callout">El resumen cuenta todos los errores y avisos. Si hay muchos, la página enseña solo algunos ejemplos y limita las descripciones guardadas para que siga respondiendo con fluidez.</p>
+      <p class="quick-callout quick-warning"><strong>Un resultado sin errores no es un aprobado deportivo.</strong> Solo quiere decir que no se encontraron los problemas concretos que busca esta herramienta.</p>
+      <div class="quick-footer"><p>El archivo se procesa en el navegador y no se incluye en el informe imprimible. La herramienta no lo guarda, envía ni publica.</p><p>Fuentes y licencias: <a href="fuentes-datos.html">guía de repositorios</a> · Investigación: <a href="investigacion.html">pasos para plantear una evaluación</a> · Contacto: contacto@lineadepase.com</p></div>
+    </section>
+  </main>
+  <footer><p><a href="validar-datos.html">Validador local</a> · <a href="fuentes-datos.html">Fuentes de datos</a> · <a href="privacidad.html">Privacidad</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+.dfl-chart {
+  display: block;
+  width: min(100%, 620px);
+  margin: 20px auto;
+}
+
+.dfl-chart .model-bar { fill: #17664f; }
+.dfl-chart .baseline-bar { fill: #a74813; }
+.dfl-chart .chart-axis line { stroke: #ccd7d0; stroke-width: 1; }
+.dfl-chart .chart-axis text { fill: #43584e; font-size: 13px; }
+.dfl-chart .chart-label { fill: #20372d; font-size: 14px; font-weight: 700; }
+.dfl-chart .chart-value { fill: #20372d; font-size: 14px; font-weight: 800; }
+
+.dfl-method {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dfl-method article {
+  padding: 16px;
+  border: 1px solid #d6dfd8;
+  border-radius: 12px;
+  background: #f9fbf9;
+}
+
+.dfl-method h3 { margin: 0 0 8px; font-size: 1rem; }
+.study-callout h3 { margin: 0 0 12px; }
+.study-callout .study-metrics { margin: 18px 0; }
+.study-metric h4 { margin: 0; font-size: 1rem; }
+.dfl-method p { margin: 0; }
+.dfl-game-table td, .dfl-game-table th { font-variant-numeric: tabular-nums; }
+.dfl-calibration { margin-top: 20px; }
+.dfl-calibration-table { min-width: 520px; }
+.dfl-calibration-table th:not(:first-child), .dfl-calibration-table td { text-align: right; }
+.dfl-calibration .chart-note { margin-top: 12px; }
+
+@media (max-width: 680px) {
+  .dfl-method { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .dfl-method { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .study-hero, .study-section { break-inside: avoid; }
+  .dfl-game-table { font-size: 9pt; }
+  footer > a[href="#top"] { display: none !important; }
+}

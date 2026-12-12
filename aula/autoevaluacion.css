@@ -1,0 +1,15 @@
+.self-check{max-width:980px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.check-instructions,.question-card{border:1px solid #d5ded8;border-radius:16px;background:#fff;padding:clamp(1rem,3vw,1.5rem);margin-block:1rem}
+.check-instructions{background:#f4f8f4}.check-instructions ol{padding-left:1.35rem}.check-instructions li+li{margin-top:.45rem}
+.question-card fieldset{border:0;padding:0;margin:0;min-width:0}.question-card legend{font-weight:750;font-size:1.1rem;line-height:1.45;margin-bottom:.9rem;max-width:72ch}
+.question-number{display:inline-grid;place-items:center;width:2rem;height:2rem;margin-right:.45rem;border-radius:50%;background:#e8f2ed;color:#174e38;font-size:.85rem}
+.question-card label{display:flex;align-items:flex-start;gap:.7rem;padding:.7rem .75rem;border-radius:10px;line-height:1.5;cursor:pointer}
+.question-card label:hover{background:#f3f7f4}.question-card input{flex:0 0 auto;width:1.15rem;height:1.15rem;margin:.18rem 0 0;accent-color:#176943}
+.question-card input:focus-visible,.check-actions button:focus-visible,.next-steps a:focus-visible{outline:3px solid #a34a29;outline-offset:3px}
+.answer-feedback{margin:.85rem 0 0;padding:.85rem 1rem;border-left:4px solid #176943;border-radius:0 9px 9px 0;background:#eef6f0;line-height:1.55}
+.answer-feedback[data-correct="false"]{border-left-color:#a34a29;background:#fff2ec}.answer-feedback strong{display:block;margin-bottom:.2rem}
+.check-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}.check-actions button{font:inherit;cursor:pointer}.overall-feedback{min-height:1.5rem;margin-top:1rem;padding:0;font-weight:750}.overall-feedback.is-visible{padding:1rem;border-radius:12px;background:#e8f2ed;color:#174e38}
+.next-steps .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+@media(max-width:640px){.self-check{padding-inline:1rem}.question-card{padding:1rem;border-radius:12px}.question-card label{padding:.65rem .35rem}.check-actions>*{width:100%}}
+@media(prefers-reduced-motion:reduce){.self-check *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.nav,.beta-banner,footer,.ldp-back-to-top,.check-actions{display:none!important}.self-check{max-width:none;padding:0}.question-card,.check-instructions{break-inside:avoid;border-color:#aaa;box-shadow:none}.answer-feedback[hidden]{display:none}.overall-feedback:empty{display:none}a{color:#111;text-decoration:none}}

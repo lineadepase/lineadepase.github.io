@@ -105,6 +105,84 @@
       complexExam: mae(complex, exam),
     };
   }
+  // Mantiene fija la recta aprendida y cambia el contexto de los ejemplos nuevos.
+  function contextShift() {
+    const model = linear(train);
+    const cases = {
+      reference: exam,
+      newRange: [70, 75, 80, 85, 90].map((x) => [x, 0.8 * x - 2]),
+      changedRelation: [42, 47, 52, 57, 62].map((x) => [x, 0.25 * x + 30]),
+    };
+    const evaluate = (rows) => {
+      const points = rows.map(([x, actual]) => ({
+        input: x,
+        actual,
+        prediction: model(x),
+      }));
+      const mae =
+        points.reduce((sum, point) => sum + Math.abs(point.actual - point.prediction), 0) /
+        points.length;
+      return { n: points.length, mae, cases: points };
+    };
+    return {
+      trainingRange: [train[0][0], train[train.length - 1][0]],
+      reference: evaluate(cases.reference),
+      newRange: evaluate(cases.newRange),
+      changedRelation: evaluate(cases.changedRelation),
+    };
+  }
+  // Repite muestras de distintos tamaños sobre los errores del examen ficticio.
+  function sampleVariability(publicData, options = {}) {
+    const repetitions = options.repetitions ?? 200;
+    const seed = options.seed ?? 20261210;
+    if (!Number.isInteger(repetitions) || repetitions < 100 || repetitions > 1000)
+      throw new Error("Usa entre 100 y 1.000 repeticiones.");
+    if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff)
+      throw new Error("La semilla de la simulación no es válida.");
+    const catalog = publicData?.catalogs?.find((item) => item.synthetic === true);
+    const model = publicData?.model;
+    if (!catalog || !model?.syntheticOnly || !Array.isArray(catalog.players))
+      throw new Error("El ejercicio necesita el catálogo sintético del Aula.");
+
+    const exam = catalog.players.filter((_, index) => index % 4 === 0);
+    if (exam.length !== 60 || exam.some((profile) => !profile.synthetic))
+      throw new Error("El examen sintético no tiene los 60 casos esperados.");
+    const errors = exam.map((profile) => {
+      const prediction =
+        model.intercept +
+        profile.x.reduce(
+          (sum, value, index) =>
+            sum + model.weights[index] * ((value - model.means[index]) / model.scales[index]),
+          0,
+        );
+      return Math.abs(profile.metrics.passes - prediction);
+    });
+    const actualMae = errors.reduce((sum, error) => sum + error, 0) / errors.length;
+    const sizes = [5, 15, 60];
+    const summaries = sizes.map((size, sizeIndex) => {
+      let state = (seed + sizeIndex * 0x9e3779b9) >>> 0;
+      const next = () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+      const values = Array.from({ length: repetitions }, () => {
+        let total = 0;
+        for (let index = 0; index < size; index += 1)
+          total += errors[Math.floor(next() * errors.length)];
+        return total / size;
+      }).sort((a, b) => a - b);
+      const percentile = (fraction) => values[Math.floor((values.length - 1) * fraction)];
+      return {
+        size,
+        repetitions,
+        mean: values.reduce((sum, value) => sum + value, 0) / values.length,
+        median: percentile(0.5),
+        p10: percentile(0.1),
+        p90: percentile(0.9),
+      };
+    });
+    return { sourceSize: errors.length, actualMae, seed, summaries };
+  }
   const api = {
     probability,
     simulate,
@@ -115,6 +193,8 @@
     linear,
     interpolate,
     overfit,
+    contextShift,
+    sampleVariability,
   };
   root.PRACTICAS = api;
   if (typeof module !== "undefined") module.exports = api;

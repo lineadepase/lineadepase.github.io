@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ficha de una página para explicar con un ejemplo sintético cómo un modelo transforma entradas en una estimación y cómo se mide el error.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Ficha de aula · Una estimación paso a paso · Línea de Pase</title>
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="ficha-ejemplo-modelo.css?v=10.46.0">
+  <link rel="canonical" href="https://lineadepase.com/aula/ficha-ejemplo-modelo.html">
+<meta property="og:title" content="Ficha de aula · Una estimación paso a paso · Línea de Pase"><meta property="og:description" content="Ficha de una página para explicar con un ejemplo sintético cómo un modelo transforma entradas en una estimación y cómo se mide el error."><meta property="og:type" content="website"><meta property="og:url" content="https://lineadepase.com/aula/ficha-ejemplo-modelo.html"><meta property="og:locale" content="es_ES"><meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"></head>
+<body class="aula-page">
+  <header class="handout-header"><a class="brand" href="/">Línea de Pase <span>· Aula de datos</span></a><span>Del campo al dato.</span></header>
+  <main class="handout" id="contenido">
+    <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>Ficha educativa con datos inventados; no describe a ningún jugador ni partido real.</p></aside>
+    <div class="handout-actions"><a class="button secondary" href="ficha-ejemplo-modelo.pdf" download="Ficha-ejemplo-machine-learning-Linea-de-Pase.pdf">Descargar esta ficha en PDF</a><a class="text-link" href="modelo-paso-a-paso.html#example-title">Volver al ejemplo completo</a></div>
+    <section class="handout-title" aria-labelledby="sheet-title"><p class="eyebrow">FICHA PARA CLASES Y TALLERES · EJEMPLO SINTÉTICO</p><h1 id="sheet-title">De cuatro datos a una estimación</h1><p>Un modelo recibe unas entradas, aplica una fórmula que ajustó con ejemplos y devuelve una estimación. Después se compara con el valor reservado para medir su error.</p></section>
+    <ol class="handout-flow" aria-label="Tres pasos del ejemplo">
+      <li class="handout-inputs"><span class="handout-step">01 · ENTRADAS</span><h2>Perfil ficticio 005 · defensa</h2><p>Cuatro datos que recibe la fórmula:</p><dl><div><dt>Precisión de pase</dt><dd>87 %</dd></div><div><dt>Pases progresivos</dt><dd>8 por 90</dd></div><div><dt>Conducciones</dt><dd>2 por 90</dd></div><div><dt>Pases de creación</dt><dd>1 por 90</dd></div></dl></li>
+      <li class="handout-model"><span class="handout-step">02 · CÁLCULO</span><h2>El modelo combina las entradas</h2><p>La fórmula parte de <strong>64,74</strong> y suma o resta los aportes aprendidos con los perfiles de ajuste.</p><ul><li>Precisión de pase <b>+5,83</b></li><li>Pases progresivos <b>+3,09</b></li><li>Conducciones <b>−1,53</b></li><li>Pases de creación <b>−0,82</b></li></ul><p class="handout-formula">64,74 + 5,83 + 3,09 − 1,53 − 0,82 = <strong>71,31</strong></p><p class="handout-estimate">Estimación: <strong>71,31 pases por 90 minutos</strong></p></li>
+      <li class="handout-check"><span class="handout-step">03 · COMPROBACIÓN</span><h2>Se consulta el valor reservado</h2><p>El perfil no se usó para ajustar el modelo. Solo después de estimar, se revela su valor ficticio:</p><p class="handout-recorded">68 pases por 90 minutos</p><p class="handout-formula">|71,31 − 68| = <strong>3,31</strong></p><p>El error absoluto de este caso es <strong>3,31</strong>. El error medio absoluto (MAE) de <strong>3,80</strong> promedia los errores de los 60 perfiles reservados.</p></li>
+    </ol>
+    <aside class="handout-warning"><strong>Para interpretarlo bien:</strong> 3,31 es el error de un caso; 3,80 es el promedio de 60 casos. Ninguna de las dos cifras demuestra rendimiento en fútbol real.</aside>
+    <section class="workshop-question" aria-labelledby="question-title"><h2 id="question-title">Pregunta para conversar</h2><p>¿Qué información del partido, del rol y del rival pedirías revisar antes de usar una estimación?</p><div class="answer-lines" aria-hidden="true"><i></i><i></i></div></section>
+    <p class="handout-footnote">Los datos de esta ficha son sintéticos. No proceden de partidos, jugadores, clubes ni proveedores. La fórmula ilustra un cálculo; no mide talento, no explica causas y no recomienda fichajes.</p>
+    <footer><p><a href="mailto:contacto@lineadepase.com">Contacto</a> · <a href="modelo-paso-a-paso.html#example-title">Guía completa del ejemplo</a></p><p>Línea de Pase · Machine learning explicado desde el fútbol.</p></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,187 @@
+{
+  "titulo": "Evaluación exploratoria del modelo de pases en eventos Afriskaut",
+  "versionProtocolo": "1.1",
+  "hashProtocoloSHA256": "8ea8609def1fa45c4e4f56704d4624a7efebbbd55233bf8cf4440df62364795d",
+  "protocoloCorregidoAntesDeRecalcular": true,
+  "revisionCiega": false,
+  "fuente": {
+    "repositorio": "https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data",
+    "commit": "c972c8cd0b4489b3917516036193f8ed4f4f8f01",
+    "licenciaDeclarada": "Apache License 2.0",
+    "sha256": {
+      "Datasets.zip": "6a66d32ff3d85fd72f536795d70cb80a20efd42dabb3bdd74dc3f8a79178b6c5",
+      "summary.csv": "157c2a3fea6901318273565237f2fe7c347ae88167d5c299270caa57a84d5dbf",
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "README.md": "695cdde536bbefe141f41f70ed78285ec65100c6a5ab30e187fa36d8beb00b94",
+      "Afriskaut Event Map - 2024.pdf": "e32dc39c956ca41502a33e1a15a61bcc1135abe4a1b867ca8e9c1139def41769",
+      "Pitch Coordinates For Afriskaut Event Data.pdf": "172b91ab025f505a8d6d3194663562fbcad799a7f082c2633136955b2c418e60"
+    },
+    "notaPrivacidad": "El archivo original incluye campos de participantes; el análisis los ignora y no conserva nombres, identificadores ni resultados individuales."
+  },
+  "estado": "evaluación exploratoria revisada tras corregir una interpretación de orientación; no es una validación ciega",
+  "auditoriaOrientacion": {
+    "criterio": "el extremo del evento GOAL queda en la mitad de campo hacia la que ataca ese equipo",
+    "eventosGolConOrientacionYCoordenada": 276,
+    "coincidencias": 275,
+    "sinOrientacionOCoordenada": 0,
+    "proporcionCoincidente": 0.9963768115942029,
+    "umbralOperativo": 0.9,
+    "lecturaFuente": "la función parse_direction del código del proveedor interpreta left como ataque de izquierda a derecha y right como ataque de derecha a izquierda",
+    "limitacion": "control de coherencia de la orientación, no validación del modelo ni revisión independiente del proveedor"
+  },
+  "muestra": {
+    "entrenamiento": {
+      "competicion": "LaLiga 2017/18",
+      "partidos": 380,
+      "pases": 318722,
+      "tasaAcierto": 0.8285465076147865
+    },
+    "inventario": 136,
+    "partidosConOrientacionYDatosUtilizables": 85,
+    "partidosExcluidos": {
+      "orientacion_inicial_ausente_o_incoherente": 51
+    },
+    "pases": {
+      "eventosPassEnPartidosConOrientacion": 27667,
+      "incluidos": 26815,
+      "tasaObservada": 0.7782584374417304,
+      "exclusiones": {
+        "resultado_ambiguo": 647,
+        "coordenada_fuera_del_campo": 181,
+        "mitad_desconocida": 24
+      }
+    }
+  },
+  "metodo": {
+    "objetivo": "evento PASS con event_outcome SUCCESSFUL=1 o UNSUCCESSFUL=0; otras etiquetas se excluyen",
+    "orientacion": "convención left=ataque hacia la derecha y right=ataque hacia la izquierda, según parse_direction del código Afriskaut; cambio de campo en segunda mitad; normalización 497×328 a 0–100. Coherencia comprobada con eventos GOAL, sin usar el rendimiento del modelo para decidir el sentido",
+    "variables": [
+      "x inicial",
+      "y inicial",
+      "x²/100",
+      "y²/100",
+      "x·y/100"
+    ],
+    "modelo": "Regresión logística y StandardScaler ajustados exclusivamente en LaLiga 2017/18; sin reajuste en Afriskaut",
+    "referenciaPrincipal": "Tasa de éxito Wyscout de LaLiga 2017/18 por tres zonas de inicio",
+    "limitacionEtiquetas": "Afriskaut separa SUCCESSFUL/UNSUCCESSFUL de KEY_PASS/ASSIST; solo se usan las dos etiquetas de resultado explícitas."
+  },
+  "resultados": {
+    "modelo": {
+      "brier": 0.1809139585210194,
+      "logLoss": 0.5564050845690782,
+      "auc": 0.5071714359224878
+    },
+    "referenciaPorZona": {
+      "brier": 0.17673761849380737,
+      "logLoss": 0.5449610927535964,
+      "auc": 0.4959010476788259
+    },
+    "referenciaGlobal": {
+      "brier": 0.17510113199421684,
+      "logLoss": 0.537405301322471,
+      "auc": 0.5
+    },
+    "diferenciaBrierModeloMenosReferencia": 0.004176340027212039,
+    "reduccionRelativaBrierPorcentaje": -2.3630170321426913,
+    "partidosConMenorBrierModelo": 9,
+    "partidosConMenorBrierReferencia": 76,
+    "porZona": {
+      "defensiva": {
+        "pases": 11965,
+        "tasaObservada": 0.8071040534893439,
+        "brierModelo": 0.15888586506857844,
+        "brierReferencia": 0.1562184548646348
+      },
+      "media": {
+        "pases": 11394,
+        "tasaObservada": 0.7639108302615412,
+        "brierModelo": 0.1914532607758364,
+        "brierReferencia": 0.19140217472494606
+      },
+      "ataque": {
+        "pases": 3456,
+        "tasaObservada": 0.7256944444444444,
+        "brierModelo": 0.22243054656126007,
+        "brierReferencia": 0.19942970157408973
+      }
+    },
+    "calibracionModelo": {
+      "pases": 26815,
+      "probabilidadMediaPredicha": 0.8296399279240413,
+      "tasaObservada": 0.7782584374417304,
+      "diferenciaObservadaMenosPredichaPuntos": -5.138149048231089,
+      "tramosFijos": 10,
+      "porTramo": [
+        {
+          "desde": 0.30000000000000004,
+          "hasta": 0.4,
+          "casos": 118,
+          "probabilidadMedia": 0.3678680600448494,
+          "aciertoObservado": 0.847457627118644
+        },
+        {
+          "desde": 0.4,
+          "hasta": 0.5,
+          "casos": 128,
+          "probabilidadMedia": 0.4585376226763635,
+          "aciertoObservado": 0.859375
+        },
+        {
+          "desde": 0.5,
+          "hasta": 0.6000000000000001,
+          "casos": 255,
+          "probabilidadMedia": 0.5547872123984185,
+          "aciertoObservado": 0.7647058823529411
+        },
+        {
+          "desde": 0.6000000000000001,
+          "hasta": 0.7000000000000001,
+          "casos": 770,
+          "probabilidadMedia": 0.6644997617615479,
+          "aciertoObservado": 0.7532467532467533
+        },
+        {
+          "desde": 0.7000000000000001,
+          "hasta": 0.8,
+          "casos": 4733,
+          "probabilidadMedia": 0.7593369287292351,
+          "aciertoObservado": 0.7889287978026621
+        },
+        {
+          "desde": 0.8,
+          "hasta": 0.9,
+          "casos": 20649,
+          "probabilidadMedia": 0.8596922529715256,
+          "aciertoObservado": 0.7764056370768561
+        },
+        {
+          "desde": 0.9,
+          "hasta": 1.0,
+          "casos": 162,
+          "probabilidadMedia": 0.9001904289679485,
+          "aciertoObservado": 0.7283950617283951
+        }
+      ],
+      "nota": "Lectura descriptiva posterior a la corrección de orientación; los pases están agrupados en partidos y no representan observaciones independientes. No es una estimación de calibración para otras competiciones."
+    },
+    "bootstrapPorPartido": {
+      "unidadRemuestreo": "partido completo",
+      "partidos": 85,
+      "remuestras": 5000,
+      "semilla": 20261212,
+      "intervalo95DiferenciaBrierPonderadaPorPases": [
+        0.0035174223265494746,
+        0.00491307259943737
+      ],
+      "nota": "Intervalo descriptivo para los partidos interpretables de esta publicación; no estima otras competiciones ni corrige la selección de fuente."
+    }
+  },
+  "limites": [
+    "El torneo y su contexto no equivalen a una liga profesional de primera división.",
+    "Cambian proveedor, competición y nivel/contexto; no se puede atribuir el efecto a un solo cambio.",
+    "Se excluyen partidos sin orientación inicial completa y resultados de pase ambiguos.",
+    "La primera puntuación usó por error una interpretación invertida de la dirección; se invalidó. La corrección y su auditoría se documentaron antes de recalcular, por lo que este resultado revisado es exploratorio y no ciego.",
+    "No mide calidad individual, causalidad ni utilidad para decisiones de scouting."
+  ]
+}

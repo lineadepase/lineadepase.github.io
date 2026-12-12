@@ -134,6 +134,40 @@
   const rmse = (errors) => Math.sqrt(errors.reduce((sum, error) => sum + error ** 2, 0) / errors.length);
   const coverage = test.filter((player) => Math.abs(player.metrics.passes - predict(player)) <= radius80).length / test.length;
 
+  // El desglose muestra cuándo gana cada método y si el error se inclina
+  // hacia una sobreestimación o una subestimación en los perfiles ficticios.
+  const observaciones = test.map((player) => {
+    const estimacion = predict(player);
+    const observado = player.metrics.passes;
+    return {
+      position: player.position,
+      errorModelo: estimacion - observado,
+      errorReferencia: baseline - observado,
+      absModelo: Math.abs(estimacion - observado),
+      absReferencia: Math.abs(baseline - observado),
+    };
+  });
+  const resumirGrupo = (casos) => ({
+    n: casos.length,
+    maeModelo: mae(casos.map(({ errorModelo }) => errorModelo)),
+    maeReferencia: mae(casos.map(({ errorReferencia }) => errorReferencia)),
+    modeloMasCerca: casos.filter(({ absModelo, absReferencia }) => absModelo < absReferencia).length,
+    empate: casos.filter(({ absModelo, absReferencia }) => absModelo === absReferencia).length,
+    errorMedioConSigno: casos.reduce((sum, caso) => sum + caso.errorModelo, 0) / casos.length,
+  });
+  const diagnostics = {
+    modeloMasCerca: observaciones.filter(({ absModelo, absReferencia }) => absModelo < absReferencia).length,
+    referenciaMasCerca: observaciones.filter(({ absModelo, absReferencia }) => absReferencia < absModelo).length,
+    empate: observaciones.filter(({ absModelo, absReferencia }) => absModelo === absReferencia).length,
+    reduccionMaeRelativa: (mae(baselineErrors) - mae(modelErrors)) / mae(baselineErrors),
+    errorMedioConSigno: observaciones.reduce((sum, caso) => sum + caso.errorModelo, 0) / observaciones.length,
+    porRol: Object.fromEntries(positions.map((position) => [
+      position,
+      resumirGrupo(observaciones.filter((caso) => caso.position === position)),
+    ])),
+    nota: "Desglose descriptivo de un examen sintético. No identifica causas ni predice el rendimiento en fútbol real.",
+  };
+
   const model = {
     syntheticOnly: true,
     features,
@@ -162,6 +196,7 @@
       test: { n: test.length, mae: mae(modelErrors), rmse: rmse(modelErrors) },
       baseline: { mae: mae(baselineErrors), rmse: rmse(baselineErrors) },
       coverage,
+      diagnostics,
       warning:
         "Los 240 perfiles son inventados y se generaron para practicar el método. Esta prueba no describe ninguna temporada, liga, plantilla o jugador real.",
     },

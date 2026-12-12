@@ -6,6 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "../../..");
 const types = {
   ".css": "text/css; charset=utf-8",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
@@ -13,6 +14,9 @@ const types = {
   ".pdf": "application/pdf",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
+  ".webp": "image/webp",
+  ".zip": "application/zip",
 };
 
 http
@@ -46,4 +50,4 @@ http
       });
     });
   })
-  .listen(4173, "127.0.0.1");
+  .listen(Number(process.env.AULA_TEST_PORT || 4173), "127.0.0.1");

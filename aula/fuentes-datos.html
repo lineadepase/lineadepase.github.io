@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fuentes gratuitas de datos de fútbol para aprender y probar análisis, con una explicación clara de sus licencias y límites de publicación.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Datos gratuitos de fútbol: fuentes y licencias · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/fuentes-datos.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <meta property="og:title" content="Datos gratuitos de fútbol: fuentes y licencias">
+  <meta property="og:description" content="Qué ofrecen StatsBomb, Metrica Sports, SkillCorner y 11footy, y qué conviene comprobar antes de publicar.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/fuentes-datos.html">
+  <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0"></head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="index.html" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>Esta guía orienta sobre fuentes abiertas; no sustituye la licencia ni la autorización del proveedor. Si encuentras un error, escríbenos a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p></aside>
+  <main id="contenido">
+    <section class="hero">
+      <p class="eyebrow">DATOS PARA APRENDER · DERECHOS ANTES DE PUBLICAR</p>
+      <h1>¿Hay datos de fútbol gratis para probar?</h1>
+      <p class="lead">Sí. Hay repositorios abiertos con eventos —como pases y tiros— y otros con posiciones de jugadores. Pero que se puedan descargar sin pagar no significa que se puedan republicar, usar con fines comerciales o incorporar a una web.</p>
+      <p>La licencia del código que lee los archivos tampoco concede automáticamente derechos sobre los datos. Antes de usarlos, revisa por separado qué permite la fuente con el conjunto de datos y con cualquier resultado que quieras compartir.</p>
+      <div class="actions"><a class="button" href="index.html">Volver al Aula</a><a class="button secondary" href="investigacion.html">Planificar una investigación</a><a class="button secondary" href="transparencia.html">Ver el estado de método y revisión</a></div>
+    </section>
+
+    <section class="chapter" aria-labelledby="fuentes-abiertas">
+      <p class="eyebrow">CINCO PUNTOS DE PARTIDA</p>
+      <h2 id="fuentes-abiertas">Qué ofrece cada repositorio y qué falta comprobar</h2>
+      <div class="cards">
+        <article>
+          <h3>StatsBomb Open Data</h3>
+          <p>Incluye eventos, alineaciones y partidos de algunas competiciones en archivos JSON; ciertos encuentros tienen también datos 360. El repositorio declara que los comparte para proyectos de investigación y para el interés por el análisis del fútbol.</p>
+          <p><strong>Si publicas análisis:</strong> el README pide indicar StatsBomb como fuente y usar su logotipo del Media Pack. No lo interpretes como permiso general para republicar los archivos o para cualquier uso comercial.</p>
+          <p><strong>En Línea de Pase:</strong> StatsBomb todavía no ha respondido a la solicitud de autorización. No hemos incorporado esos datos ni los usaremos en una publicación del Aula hasta tener permiso que cubra el uso previsto.</p>
+          <p><a href="https://github.com/hudl/open-data/blob/master/README.md" rel="noreferrer">Repositorio oficial y condiciones descritas</a></p>
+        </article>
+        <article>
+          <h3>Metrica Sports Sample Data</h3>
+          <p>Ofrece dos partidos anónimos con eventos y seguimiento de jugadores sincronizados, además de un tercer partido en otro formato. Sirve para aprender cómo relacionar lo que ocurre con el balón y la posición de los futbolistas.</p>
+          <p><strong>Límite:</strong> el README pide reconocer la fuente en usos públicos, pero no encontramos allí una licencia de datos completa que aclare todos los usos, la redistribución o los usos comerciales. Puede estudiarse como candidata para pruebas técnicas locales; antes de publicar datos o resultados, solicita una aclaración escrita.</p>
+          <p><a href="https://github.com/metrica-sports/sample-data" rel="noreferrer">Repositorio de muestras de Metrica Sports</a></p>
+        </article>
+        <article>
+          <h3>SkillCorner Open Data</h3>
+          <p>Incluye seguimiento obtenido de retransmisiones de diez partidos, eventos dinámicos y algunos agregados de temporada. Puede servir para explorar posiciones, movimientos y fases de juego.</p>
+          <p><strong>Licencia y alcance:</strong> SkillCorner y PySport presentan la iniciativa como datos abiertos y el repositorio declara MIT; su README pide acreditar a SkillCorner. Incluye seguimiento y eventos derivados de diez partidos de A-League 2024/25. Es una muestra reciente, no una temporada completa de eventos de pase con la misma definición que Wyscout. Por eso no se usó para validar este modelo.</p>
+          <p><a href="https://github.com/SkillCorner/opendata" rel="noreferrer">Repositorio oficial de SkillCorner Open Data</a> · <a href="https://github.com/SkillCorner/opendata/blob/master/LICENSE" rel="noreferrer">Licencia MIT del repositorio</a> · <a href="https://github.com/SkillCorner/opendata/blob/master/README.md" rel="noreferrer">README con descripción y atribución solicitada</a></p>
+        </article>
+        <article>
+          <h3>11footy</h3>
+          <p>Publica eventos, tiros con xG, alineaciones y estadísticas en CSV y SQLite. La licencia del conjunto es CC BY-NC 4.0: permite compartir y adaptar para usos no comerciales con atribución y aviso de cambios.</p>
+          <p><strong>Límite:</strong> la licencia prohíbe el uso comercial. No es una opción adecuada para una web monetizada o un uso comercial sin obtener antes otro permiso. Aunque el proyecto no tenga ánimo de lucro, conviene valorar el uso concreto de la web y confirmar la licencia con quien corresponda.</p>
+          <p><a href="https://github.com/fm-devlab/11footy-dataset" rel="noreferrer">Repositorio, descripción y licencia de 11footy</a></p>
+        </article>
+        <article>
+          <h3>Eventos de Pappalardo y Massucco (Wyscout)</h3>
+          <p>La colección contiene eventos con coordenadas y etiquetas, partidos y diccionarios para competiciones históricas, incluida LaLiga 2017/18. En esta versión se usa un recorte de esa temporada para un análisis exploratorio de probabilidades de pase.</p>
+          <p><strong>Licencia y atribución:</strong> los archivos concretos de eventos, partidos y etiquetas utilizados declaran CC BY 4.0 en sus registros DOI de DataCite. El análisis cita a Pappalardo y Massucco y atribuye la recopilación de eventos a Wyscout. Consulta cada registro antes de reutilizarlo; no se incluyen los archivos brutos en el Aula.</p>
+          <p><a href="https://doi.org/10.6084/m9.figshare.7770599.v1" rel="noreferrer">Eventos (DOI)</a> · <a href="https://doi.org/10.6084/m9.figshare.7770422.v1" rel="noreferrer">Partidos (DOI)</a> · <a href="https://api.datacite.org/dois/10.6084/m9.figshare.7770599.v1" rel="noreferrer">Derechos registrados en DataCite</a> · <a href="estudio-pases.html">Ver el análisis reproducible</a> · <a href="validacion-competicion.html">Ver la prueba entre ligas</a></p>
+        </article>
+        <article>
+          <h3>Eventos oficiales DFL publicados por Bassek y colaboradores</h3>
+          <p>El artículo de datos declara que la DFL autorizó la publicación del conjunto bajo CC BY 4.0. Incluye siete partidos de Bundesliga y 2. Bundesliga de 2022/23, con eventos y seguimiento. El Aula utilizó los eventos y los metadatos mínimos de partido, sin descargar el tracking ni el vídeo.</p>
+          <p><strong>Límite:</strong> son siete encuentros, no una temporada. La comprobación de Línea de Pase es un piloto exploratorio; no basta para una conclusión general sobre rendimiento.</p>
+          <p><a href="https://doi.org/10.1038/s41597-025-04505-y" rel="noreferrer">Artículo científico y permiso declarado</a> · <a href="https://doi.org/10.6084/m9.figshare.28196177" rel="noreferrer">Registro Figshare y licencia</a> · <a href="validacion-dfl.html">Leer el piloto de Línea de Pase</a></p>
+        </article>
+        <article>
+          <h3>Eventos abiertos de Afriskaut</h3>
+          <p>El repositorio de Dynasty Scouting League 2024 declara Apache License 2.0 y solicita atribución. El conjunto incluye nombres e identificadores de participantes en los archivos originales. La evaluación del Aula ignora esos campos, mantiene el archivo bruto fuera del sitio y publica solo agregados.</p>
+          <p><strong>Límite:</strong> 85 de 136 partidos tenían orientación utilizable. La comprobación no ciega no respalda transferencia del modelo en esta muestra. Apache 2.0 no resuelve por sí sola posibles derechos de terceros o las obligaciones de privacidad.</p>
+          <p><a href="https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data" rel="noreferrer">Repositorio, documentación y licencia declarada</a> · <a href="validacion-afriskaut.html">Leer la evaluación y sus correcciones</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="recomendacion">
+      <p class="eyebrow">QUÉ HACER AHORA</p>
+      <h2 id="recomendacion">Una ruta segura para este proyecto</h2>
+      <ol>
+        <li><strong>Para enseñar machine learning en la web:</strong> seguir con perfiles sintéticos creados para la demostración. Así explicamos el método sin atribuir resultados a futbolistas reales ni depender de una licencia ajena.</li>
+        <li><strong>Para aprender a importar datos en local:</strong> empezar con el <a href="validador-muestra.csv" download>CSV sintético del Aula</a> o probar el <a href="validar-datos.html">validador local</a>. Para las muestras de Metrica, pedir aclaración escrita antes de publicar archivos o resultados; SkillCorner Open Data declara MIT en su repositorio y solicita atribución, pero ofrece solo diez partidos y tipos de datos distintos.</li>
+        <li><strong>Para probar una pregunta con eventos de partidos:</strong> el conjunto de Pappalardo y Massucco es una alternativa con licencia CC BY 4.0 verificada para los archivos usados; aporta atribución y límites en el <a href="estudio-pases.html">informe de LaLiga 2017/18</a>. El conjunto DFL añade una fuente posterior y autorizada, aunque solo comprende siete partidos. La <a href="validacion-afriskaut.html">evaluación exploratoria con datos Afriskaut</a> muestra por qué hay que verificar la orientación del campo y comparar el modelo con referencias sencillas.</li>
+        <li><strong>Para publicar otra investigación de Línea de Pase:</strong> comprobar la licencia de cada archivo y su idoneidad para el uso, incluir atribución y cambios, y documentar la versión de las condiciones. La licencia de datos no cubre automáticamente marcas, escudos, retransmisiones u otros materiales.</li>
+        <li><strong>Para una alternativa con permiso expreso limitado:</strong> 11footy declara uso no comercial bajo CC BY-NC 4.0. No usarlo en un contexto comercial sin permiso adicional y no confundir “gratis” con “sin condiciones”.</li>
+      </ol>
+      <p class="notice"><strong>Estado de esta página:</strong> revisada el 12 de diciembre de 2026. Para los tres archivos usados en el análisis se comprobó el campo de derechos de cada DOI en DataCite; el script vuelve a comprobarlo antes de descargar. Resume los metadatos declarados; no constituye una revisión jurídica ni sustituye la comprobación de las condiciones vigentes antes de cada uso.</p>
+      <div class="actions"><a class="button" href="ficha_investigacion.md" download>Descargar la hoja de planificación</a><a class="button secondary" href="investigacion.html">Ver la ruta de investigación</a></div>
+    </section>
+  </main>
+  <footer><p><a href="index.html">Aula de datos</a> · <a href="investigacion.html">Cómo plantear una investigación</a> · <a href="conclusiones.html">Conclusiones de la demostración</a> · <a href="privacidad.html">Privacidad</a></p><p>Línea de Pase · Recurso educativo en beta.</p><p><a href="mailto:contacto@lineadepase.com">Contacto</a></p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

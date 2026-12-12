@@ -1,4 +1,6 @@
 const { defineConfig, devices } = require("@playwright/test");
+const port = Number(process.env.AULA_TEST_PORT || 4173);
+const origin = `http://127.0.0.1:${port}`;
 
 module.exports = defineConfig({
   testDir: ".",
@@ -9,7 +11,7 @@ module.exports = defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: "line",
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: origin,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -33,7 +35,7 @@ module.exports = defineConfig({
   ],
   webServer: {
     command: "node server.cjs",
-    url: "http://127.0.0.1:4173/aula/laboratorio.html",
+    url: `${origin}/aula/laboratorio.html`,
     reuseExistingServer: !process.env.CI,
     timeout: 15_000,
   },

@@ -1,0 +1,430 @@
+{
+  "titulo": "Piloto de transferencia del modelo de pases a eventos oficiales DFL",
+  "versionProtocolo": "1.1",
+  "hashProtocoloSHA256": "62b19b1261835158a2525e33bfa2a7ed5e75b74aa1e0006e4b83c19af2e8d63c",
+  "evaluacionPosteriorAlCierreDelProtocolo": true,
+  "estado": "piloto exploratorio de transferencia entre temporada, competición y proveedor; solo siete partidos",
+  "fuente": {
+    "doi": "10.6084/m9.figshare.28196177.v1",
+    "articulo": "https://doi.org/10.1038/s41597-025-04505-y",
+    "registro": "https://doi.org/10.6084/m9.figshare.28196177",
+    "autores": "Manuel Bassek, Robert Rein, Hendrik Weber y Daniel Memmert",
+    "atribucion": "Datos oficiales de la DFL, publicados por Bassek et al. (2025), CC BY 4.0",
+    "licenciaVerificadaViaFigshare": {
+      "value": 52,
+      "name": "CC BY",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "archivos": {
+      "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml": {
+        "tipo": "eventos",
+        "partido": "J03WMX",
+        "bytes": 776578,
+        "md5Figshare": "2d88e180a1f63c7e4157feb980fc7255",
+        "sha256": "6f9741ea62e9dee35b604942e1dad2ac0a4dc3fce14ef2f3858aa12b74dafe00"
+      },
+      "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml": {
+        "tipo": "partido",
+        "partido": "J03WMX",
+        "bytes": 11930,
+        "md5Figshare": "bc5d5b21dbcf36aa30f4cd0428309f6b",
+        "sha256": "a884728647a564cf8b20e5223a1d04a5da6f6725e1e506c8651505327c197ba9"
+      },
+      "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WN1.xml": {
+        "tipo": "eventos",
+        "partido": "J03WN1",
+        "bytes": 612114,
+        "md5Figshare": "83e8ed7ea8e8ebbbdc61f61ac3534008",
+        "sha256": "d7fa1d4445e3215eb79ec62fabefa4779b4974e496195c2fdc25624c375a9b9b"
+      },
+      "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WN1.xml": {
+        "tipo": "partido",
+        "partido": "J03WN1",
+        "bytes": 11722,
+        "md5Figshare": "37b0f85588c0acfb995fe633c7ac2e0d",
+        "sha256": "5490286436c86e6f80a538d2b1b379d0efd016e0defcaf594bc59d9ef5079f4c"
+      },
+      "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WOH.xml": {
+        "tipo": "eventos",
+        "partido": "J03WOH",
+        "bytes": 635747,
+        "md5Figshare": "ab66e51512f39d06f49f27dd3b4c2f40",
+        "sha256": "abc27e3268e6126fb3e6e90bff5cca8d4586a5e0cefe9bd59bf32871e89d8544"
+      },
+      "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WOH.xml": {
+        "tipo": "partido",
+        "partido": "J03WOH",
+        "bytes": 11745,
+        "md5Figshare": "b9710781d400dd812f62b0a6e3d7bce8",
+        "sha256": "f23b3ee13b988b1ff9a0bce438c416dac47e71355bbc7ee1dab21aaf3e33c18c"
+      },
+      "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WOY.xml": {
+        "tipo": "eventos",
+        "partido": "J03WOY",
+        "bytes": 683018,
+        "md5Figshare": "64b1be01d6ff6848168efebd56f344b9",
+        "sha256": "dbb014df1b80d5c99b7fb806a278432c445a5fdd99f59d379d601f20eaf7e142"
+      },
+      "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WOY.xml": {
+        "tipo": "partido",
+        "partido": "J03WOY",
+        "bytes": 11952,
+        "md5Figshare": "7b021e577fca917a63111d55cc29ae5b",
+        "sha256": "4c497fac683eee8292901c18ca02c0be1d9609d0b9d4bd8aa092c61f9e0b19e9"
+      },
+      "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WPY.xml": {
+        "tipo": "eventos",
+        "partido": "J03WPY",
+        "bytes": 698898,
+        "md5Figshare": "f68482441d38723d69f244f896482803",
+        "sha256": "e440a3adf9a38d3e4ce4289343a59a3b5f76018a78e97c765114f7817591fb3c"
+      },
+      "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WPY.xml": {
+        "tipo": "partido",
+        "partido": "J03WPY",
+        "bytes": 11922,
+        "md5Figshare": "65a4568e4f374af94d3c1015cbc7c4f5",
+        "sha256": "566dd5e4c86e124ab90fcdba51100881f0436e22afa71832945a451a2d95a420"
+      },
+      "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WQQ.xml": {
+        "tipo": "eventos",
+        "partido": "J03WQQ",
+        "bytes": 732186,
+        "md5Figshare": "b7e9d82af4034539d802319be6c57776",
+        "sha256": "b79ccc1ee3de5ba662546a9a21304784642d00a791ccc1175550eaa463ea0074"
+      },
+      "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WQQ.xml": {
+        "tipo": "partido",
+        "partido": "J03WQQ",
+        "bytes": 11932,
+        "md5Figshare": "5979209af316a914ce57347d0633df6c",
+        "sha256": "e976aa0c5dba862cfa898ea57ec226efce9d1bc04b23b8d775908db86aa6fa41"
+      },
+      "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WR9.xml": {
+        "tipo": "eventos",
+        "partido": "J03WR9",
+        "bytes": 681050,
+        "md5Figshare": "c13bc5efa5eca4a022cc678210b87d5f",
+        "sha256": "31735a2d7b9008c44cae9b6ac43ab38ddeaa435d0416265ec0ebfebf53b3c982"
+      },
+      "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WR9.xml": {
+        "tipo": "partido",
+        "partido": "J03WR9",
+        "bytes": 11823,
+        "md5Figshare": "5e2d580d3d8ed97e32959de90d04992b",
+        "sha256": "429b584e89df3e3e8b81f4bd0d004b38bd0b4298bb390b8fb43efccb60963e01"
+      }
+    },
+    "archivosNoDescargados": "vídeo y datos de posiciones/tracking"
+  },
+  "muestra": {
+    "entrenamiento": {
+      "competicion": "LaLiga",
+      "temporada": "2017/18",
+      "partidos": 380,
+      "pases": 318722,
+      "tasaAcierto": 0.8285465076147865,
+      "tasasPorZona": {
+        "defensiva": 0.8301551821866678,
+        "media": 0.869035047520373,
+        "ataque": 0.7448695279429888
+      }
+    },
+    "prueba": {
+      "temporada": "2022/23",
+      "partidos": 7,
+      "pases": 5241,
+      "tasaAcierto": 0.8030910131654264,
+      "porPartido": [
+        {
+          "id": "J03WMX",
+          "competicion": "Bundesliga",
+          "competicionId": "DFL-COM-000001",
+          "pasesIncluidos": 863,
+          "tasaAcierto": 0.8296639629200464
+        },
+        {
+          "id": "J03WN1",
+          "competicion": "Bundesliga",
+          "competicionId": "DFL-COM-000001",
+          "pasesIncluidos": 612,
+          "tasaAcierto": 0.7418300653594772
+        },
+        {
+          "id": "J03WOH",
+          "competicion": "2. Bundesliga",
+          "competicionId": "DFL-COM-000002",
+          "pasesIncluidos": 647,
+          "tasaAcierto": 0.7789799072642968
+        },
+        {
+          "id": "J03WOY",
+          "competicion": "2. Bundesliga",
+          "competicionId": "DFL-COM-000002",
+          "pasesIncluidos": 743,
+          "tasaAcierto": 0.7577388963660835
+        },
+        {
+          "id": "J03WPY",
+          "competicion": "2. Bundesliga",
+          "competicionId": "DFL-COM-000002",
+          "pasesIncluidos": 778,
+          "tasaAcierto": 0.8431876606683805
+        },
+        {
+          "id": "J03WQQ",
+          "competicion": "2. Bundesliga",
+          "competicionId": "DFL-COM-000002",
+          "pasesIncluidos": 803,
+          "tasaAcierto": 0.8268991282689913
+        },
+        {
+          "id": "J03WR9",
+          "competicion": "2. Bundesliga",
+          "competicionId": "DFL-COM-000002",
+          "pasesIncluidos": 795,
+          "tasaAcierto": 0.820125786163522
+        }
+      ],
+      "exclusiones": {
+        "J03WMX": {
+          "sin_etiqueta_reconocida": 0,
+          "sin_coordenada": 0,
+          "equipo_sin_orientacion": 0,
+          "sin_fecha": 0,
+          "total_eventos_Pass": 863,
+          "pases_incluidos": 863
+        },
+        "J03WN1": {
+          "sin_etiqueta_reconocida": 0,
+          "sin_coordenada": 0,
+          "equipo_sin_orientacion": 0,
+          "sin_fecha": 0,
+          "total_eventos_Pass": 612,
+          "pases_incluidos": 612
+        },
+        "J03WOH": {
+          "sin_etiqueta_reconocida": 0,
+          "sin_coordenada": 0,
+          "equipo_sin_orientacion": 0,
+          "sin_fecha": 0,
+          "total_eventos_Pass": 647,
+          "pases_incluidos": 647
+        },
+        "J03WOY": {
+          "sin_etiqueta_reconocida": 0,
+          "sin_coordenada": 0,
+          "equipo_sin_orientacion": 0,
+          "sin_fecha": 0,
+          "total_eventos_Pass": 743,
+          "pases_incluidos": 743
+        },
+        "J03WPY": {
+          "sin_etiqueta_reconocida": 0,
+          "sin_coordenada": 0,
+          "equipo_sin_orientacion": 0,
+          "sin_fecha": 0,
+          "total_eventos_Pass": 778,
+          "pases_incluidos": 778
+        },
+        "J03WQQ": {
+          "sin_etiqueta_reconocida": 0,
+          "sin_coordenada": 0,
+          "equipo_sin_orientacion": 0,
+          "sin_fecha": 0,
+          "total_eventos_Pass": 803,
+          "pases_incluidos": 803
+        },
+        "J03WR9": {
+          "sin_etiqueta_reconocida": 0,
+          "sin_coordenada": 0,
+          "equipo_sin_orientacion": 0,
+          "sin_fecha": 0,
+          "total_eventos_Pass": 795,
+          "pases_incluidos": 795
+        }
+      }
+    }
+  },
+  "metodo": {
+    "objetivo": "evento Play con subelemento Pass; Evaluation successfullyCompleted/successful=1, unsuccessful=0",
+    "coordenadas": "X-Position/Y-Position normalizadas por PitchX/PitchY y rotadas para orientar a cada equipo hacia x=100",
+    "variables": [
+      "x inicial",
+      "y inicial",
+      "x²/100",
+      "y²/100",
+      "x·y/100"
+    ],
+    "modelo": "Regresión logística con StandardScaler entrenado en LaLiga 2017/18; sin reajuste en DFL",
+    "referenciaPrincipal": "Tasa de éxito de LaLiga por tres zonas de inicio del campo",
+    "advertenciaEtiquetas": "La equivalencia de etiquetas entre proveedores es aproximada y puede producir diferencias de medición."
+  },
+  "resultados": {
+    "modelo": {
+      "brier": 0.15628220501650217,
+      "logLoss": 0.49164222347327163,
+      "auc": 0.5875683290328403
+    },
+    "referenciaPorZona": {
+      "brier": 0.15784872219596477,
+      "logLoss": 0.49639247771368844,
+      "auc": 0.5494805335926521
+    },
+    "referenciaGlobal": {
+      "brier": 0.15878381993601667,
+      "logLoss": 0.4982850319444912,
+      "auc": 0.5
+    },
+    "diferenciaBrierModeloMenosReferencia": -0.001566517179462601,
+    "reduccionRelativaBrierPorcentaje": 0.9924167631321168,
+    "porZona": {
+      "defensiva": {
+        "pases": 1709,
+        "tasaObservada": 0.8174370977179637,
+        "brierModelo": 0.1453106446017522,
+        "brierReferencia": 0.14939543866494906
+      },
+      "media": {
+        "pases": 2665,
+        "tasaObservada": 0.8228893058161351,
+        "brierModelo": 0.14736005623242815,
+        "brierReferencia": 0.1478719256670086
+      },
+      "ataque": {
+        "pases": 867,
+        "tasaObservada": 0.7139561707035755,
+        "brierModelo": 0.2053340196166926,
+        "brierReferencia": 0.205178392673674
+      }
+    },
+    "porDivision": {
+      "Bundesliga": {
+        "partidos": 2,
+        "pases": 1475,
+        "tasaObservada": 0.7932203389830509,
+        "brierModelo": 0.1648481228164374,
+        "brierReferencia": 0.16505079248931004,
+        "nota": "Subgrupo descriptivo; cinco o dos partidos no bastan para generalizar por división."
+      },
+      "2. Bundesliga": {
+        "partidos": 5,
+        "pases": 3766,
+        "tasaObservada": 0.8069569835369091,
+        "brierModelo": 0.15292725845386163,
+        "brierReferencia": 0.15502794320428012,
+        "nota": "Subgrupo descriptivo; cinco o dos partidos no bastan para generalizar por división."
+      }
+    },
+    "brierPorPartido": {
+      "J03WMX": {
+        "pases": 863,
+        "modelo": 0.13791364477702656,
+        "referenciaPorZona": 0.13937402490487508
+      },
+      "J03WN1": {
+        "pases": 612,
+        "modelo": 0.20282925769880922,
+        "referenciaPorZona": 0.20125839122357042
+      },
+      "J03WOH": {
+        "pases": 647,
+        "modelo": 0.16919019309003194,
+        "referenciaPorZona": 0.1729468997313952
+      },
+      "J03WOY": {
+        "pases": 743,
+        "modelo": 0.1856109556489818,
+        "referenciaPorZona": 0.1882168129024785
+      },
+      "J03WPY": {
+        "pases": 778,
+        "modelo": 0.12695649632853245,
+        "referenciaPorZona": 0.13007885971630972
+      },
+      "J03WQQ": {
+        "pases": 803,
+        "modelo": 0.13799229838392219,
+        "referenciaPorZona": 0.14120399751051885
+      },
+      "J03WR9": {
+        "pases": 795,
+        "modelo": 0.14964665486152318,
+        "referenciaPorZona": 0.14780545299915618
+      }
+    },
+    "calibracionModelo": {
+      "pases": 5241,
+      "probabilidadMediaPredicha": 0.8302506354438579,
+      "tasaObservada": 0.8030910131654264,
+      "diferenciaObservadaMenosPredichaPuntos": -2.7159622278431494,
+      "tramosFijos": 5,
+      "porTramo": [
+        {
+          "desde": 0.2,
+          "hasta": 0.4,
+          "pases": 1,
+          "probabilidadMedia": 0.3999983104685841,
+          "tasaObservada": 1.0,
+          "diferenciaObservadaMenosPredichaPuntos": 60.000168953141596
+        },
+        {
+          "desde": 0.4,
+          "hasta": 0.6000000000000001,
+          "pases": 95,
+          "probabilidadMedia": 0.5252104098718177,
+          "tasaObservada": 0.6105263157894737,
+          "diferenciaObservadaMenosPredichaPuntos": 8.531590591765603
+        },
+        {
+          "desde": 0.6000000000000001,
+          "hasta": 0.8,
+          "pases": 1046,
+          "probabilidadMedia": 0.7401073691482616,
+          "tasaObservada": 0.7304015296367112,
+          "diferenciaObservadaMenosPredichaPuntos": -0.9705839511550352
+        },
+        {
+          "desde": 0.8,
+          "hasta": 1.0,
+          "pases": 4099,
+          "probabilidadMedia": 0.860428466695264,
+          "tasaObservada": 0.8260551353988778,
+          "diferenciaObservadaMenosPredichaPuntos": -3.43733312963862
+        }
+      ],
+      "nota": "Diagnóstico descriptivo añadido después de la evaluación principal; no estaba fijado en el protocolo. Los pases se agrupan en siete partidos; los tramos no son observaciones independientes ni una estimación de calibración para otras muestras."
+    },
+    "diagnosticoSensibilidadPesoPartido": {
+      "estado": "diagnóstico exploratorio posterior al resultado principal; no estaba fijado en el protocolo",
+      "partidos": 7,
+      "mediaConElMismoPesoPorPartido": {
+        "brierModelo": 0.15859135725554677,
+        "brierReferencia": 0.16012634842690057,
+        "diferenciaModeloMenosReferencia": -0.0015349911713538056
+      },
+      "diferenciaBrierPonderadaAlOmitirCadaPartido": {
+        "J03WMX": -0.00158743912453857,
+        "J03WN1": -0.0019813106114515977,
+        "J03WOH": -0.001258059934828304,
+        "J03WOY": -0.001394834281506302,
+        "J03WPY": -0.001295298638107234,
+        "J03WQQ": -0.0012688423025926376,
+        "J03WR9": -0.002175859653204021
+      },
+      "rangoDiferenciaAlOmitirUnPartido": {
+        "minimo": -0.002175859653204021,
+        "maximo": -0.001258059934828304,
+        "omisionesConMenorBrierDeModelo": 7
+      },
+      "nota": "La sensibilidad solo repondera los siete resultados ya calculados; no es un intervalo de confianza ni una validación independiente."
+    }
+  },
+  "limites": [
+    "Siete partidos no representan una temporada ni permiten separar de forma fiable temporada, competición y proveedor.",
+    "Las etiquetas de pase de DFL y Wyscout son parecidas, pero no idénticas por definición o proceso de anotación.",
+    "El resultado no demuestra utilidad para un club, causalidad ni valor de scouting.",
+    "La validación entre ligas de 2017/18 sigue siendo una prueba distinta; este piloto añade una fuente posterior pequeña."
+  ],
+  "nota": "La huella se fijó antes de calcular las predicciones. La inspección estructural inicial de los XML se documenta en la versión 1.1 del protocolo."
+}

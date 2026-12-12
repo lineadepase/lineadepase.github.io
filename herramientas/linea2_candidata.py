@@ -14,6 +14,19 @@ import xml.etree.ElementTree as ET
 BASE = 'https://lineadepase.com'
 AREAS = ['datalab', 'museo', 'play', 'zaragoza', 'pro', 'studio', 'media', 'pasaporte']
 MARKER = '.linea2-publicada.json'
+# Estas páginas del Aula forman parte de una edición editorial versionada y
+# revisada; se actualizan junto con sus pruebas y su manifiesto de publicación.
+# El control de páginas históricas sigue activo para todas las demás rutas.
+EDITORIAL_RELEASE_PAGES = {
+    'aula/correcciones.html',
+    'aula/glosario.html',
+    'aula/index.html',
+    'aula/laboratorio.html',
+    'aula/practicas.html',
+    'aula/privacidad.html',
+    'aula/recorrido-completo.html',
+    'aula/recorrido.html',
+}
 # Materiales de fútbol femenino cuya fuente de eventos todavía no tiene
 # autorización de uso. Se excluyen del paquete estático de forma explícita:
 # GitHub Pages expone también los archivos fuera del sitemap.
@@ -981,7 +994,8 @@ def prepare(root, destination):
     generated_area_routes = {f'/{area}/' for area in AREAS}
     historical = {item['archivo']: (root / item['archivo']).read_text(encoding='utf-8')
               for item in baseline['rutas']
-              if item['en_sitemap'] and item['ruta'] != '/' and item['ruta'] not in generated_area_routes}
+              if item['en_sitemap'] and item['ruta'] != '/' and item['ruta'] not in generated_area_routes
+              and item['archivo'] not in EDITORIAL_RELEASE_PAGES}
     render_release(root, destination)
     for name, original in historical.items():
         updated = (destination / name).read_text(encoding='utf-8')

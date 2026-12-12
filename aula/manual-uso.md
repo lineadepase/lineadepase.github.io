@@ -1,6 +1,6 @@
 # Manual de uso
 
-Aula de machine learning · Línea de pase · edición 1.7 · 9 de diciembre de 2026
+Aula de machine learning · Línea de Pase · edición 1.7 · 9 de diciembre de 2026
 
 Guía para aficionados, participantes de una prueba de uso y personas que facilitan la sesión. La aplicación no requiere cuenta ni instalación. Los ejemplos incluidos son inventados.
 
@@ -138,7 +138,7 @@ Usa este guion para revisar comprensión, no para demostrar eficacia. No sugiera
 - Las cifras necesitan muestra y contexto; un filtro no es una recomendación de fichaje.
 - Los datos inventados sirven para enseñar los pasos, no para afirmar rendimiento real.
 
-Si una idea no queda clara, registra la frase o paso exacto y la explicación que dio la persona. No conviertas una sesión individual en una estadística general. La guía descargable **evaluacion_usuarios.md** contiene una hoja de observaciones para un piloto.
+Si una idea no queda clara, registra la frase o paso exacto y la explicación que dio la persona. No conviertas una sesión individual en una estadística general. El formulario público **evaluacion_usuarios.pdf** se puede imprimir; **evaluacion_usuarios.docx** permite escribir en pantalla. No pide nombre ni otros datos personales, y explica que la dirección remitente será visible si se envía desde una cuenta de correo.
 
 ---
 
@@ -146,7 +146,9 @@ Si una idea no queda clara, registra la frase o paso exacto y la explicación qu
 
 - El material de demostración y los modelos incluidos usan datos inventados. No se incluye ni se entrena con datos derivados de StatsBomb.
 - El modelo del laboratorio no funciona con archivos importados. Esos archivos solo se usan para análisis descriptivo local.
-- No se transmiten desde la aplicación estadísticas, vídeos, respuestas, notas, claves ni sesiones. El alojamiento puede registrar accesos según su configuración.
+- El validador de CSV de la página «Comprobar un CSV localmente» revisa cabeceras, coordenadas, filas y duplicados en el navegador; su resultado no entrena el modelo ni acredita permisos o calidad de los datos.
+
+- El formulario de evaluación genera las respuestas en memoria y descarga un archivo local solo cuando la persona lo solicita. No transmite respuestas, estadísticas, vídeos, notas, claves ni sesiones. El alojamiento puede registrar accesos según su configuración.
 - El almacenamiento local queda asociado al navegador y al origen web; no sincroniza entre dispositivos. Descarga y protege el JSON si contiene notas privadas.
 - No uses datos ni vídeos si no tienes autorización. No subas el vídeo de otra persona sin derechos o permiso.
 - Los ejercicios son demostrativos y no sustituyen análisis profesional, evaluación médica, decisión táctica ni investigación con datos reales.
@@ -168,4 +170,4 @@ La página se puede utilizar como **material didáctico en beta**. Los resultado
 
 Antes de presentar una investigación deportiva real, hacen falta datos autorizados, una pregunta y protocolo definidos antes del examen, una referencia sencilla, evaluación temporal y revisión independiente. Si el modelo no mejora la referencia, ese resultado también debe comunicarse.
 
-**Ángel Marqueta Alonso · Línea de pase** · Manual de uso para el aula de machine learning · Edición 1.7 · 9 de diciembre de 2026.
+**Ángel Marqueta Alonso · Línea de Pase** · Manual de uso para el aula de machine learning · Edición 1.8 · 9 de diciembre de 2026.

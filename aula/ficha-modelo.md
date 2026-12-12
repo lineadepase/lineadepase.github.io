@@ -1,6 +1,8 @@
 # Ficha del modelo de demostración
 
-**Línea de pase · versión 10.18.0 · 9 de diciembre de 2026**
+**Línea de Pase · versión 10.52.0 · 10 de diciembre de 2026**
+
+La [ficha técnica descargable en JSON](ficha-modelo.json) ofrece los datos principales del modelo en un formato que también pueden leer otras herramientas. Se genera con `node aula/pruebas/generar-ficha-modelo.cjs`; incluye la huella del modelo para comprobar que corresponde a los coeficientes descritos aquí.
 
 ## Para qué sirve
 
@@ -19,7 +21,7 @@ Esta ficha permite reproducir e interpretar el resultado que aparece en el labor
 
 El aula ajusta una regresión lineal ordinaria con 180 perfiles. Cada cuarto perfil se reserva para un examen de 60; así hay ejemplos de los cuatro roles en ambos grupos. El modelo no ve el resultado de esos 60 perfiles durante el ajuste.
 
-La referencia sencilla predice siempre la media de pases del grupo de ajuste. La comparación se calcula en los mismos 60 perfiles reservados:
+La referencia sencilla predice siempre la media de pases del grupo de ajuste. La comparación se calcula en los mismos 60 perfiles reservados. Un MAE de 3,80 significa que, al comparar las 60 estimaciones con sus valores sintéticos, la diferencia absoluta media fue de 3,80 pases por 90. No es un porcentaje, una nota individual ni una garantía para una predicción futura:
 
 | Medida | Modelo lineal | Referencia sencilla |
 |---|---:|---:|
@@ -27,6 +29,8 @@ La referencia sencilla predice siempre la media de pases del grupo de ajuste. La
 | Raíz del error cuadrático medio (RMSE), pases/90 | 4,68 | 7,17 |
 
 La banda descriptiva se construye con el percentil 80 de los errores absolutos del grupo de ajuste. Contiene el valor reservado en 45 de los 60 casos (75 %). No es un intervalo de confianza ni una garantía para casos futuros.
+
+El diagnóstico del examen también cuenta en cuántos perfiles queda más cerca cada método y presenta el error medio con signo por rol ficticio. En esta simulación, el modelo queda más cerca en 34 casos y la referencia en 26. El error por rol no es evidencia sobre defensas o delanteros reales: el generador añade ajustes distintos por rol y el modelo no recibe esa entrada. Esta diferencia conocida ayuda a mostrar por qué conviene revisar subgrupos y datos ausentes.
 
 ## Qué se puede concluir
 

@@ -1,0 +1,309 @@
+.conclusions-page {
+  max-width: 1000px;
+}
+
+.conclusions-hero {
+  max-width: 900px;
+  display: block;
+}
+
+.conclusions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+
+.conclusions-byline,
+.conclusions-contact {
+  color: #43584e;
+  font-size: 0.94rem;
+}
+
+.metric-cards {
+  margin: 28px 0;
+}
+
+.metric-card {
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #d6dfd8;
+  border-top: 5px solid #17664f;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.metric-card:last-child {
+  border-top-color: #a74813;
+}
+
+.metric-label {
+  margin: 0;
+  color: #43584e;
+  font-weight: 700;
+}
+
+.metric-number {
+  margin: 2px 0;
+  color: #175642;
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-detail-label {
+  margin: 14px 0 0;
+  color: #43584e;
+  font-weight: 750;
+  font-size: 0.94rem;
+}
+
+.metric-number-secondary {
+  font-size: clamp(32px, 5vw, 46px);
+}
+
+.experiment-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.experiment-facts > div {
+  padding: 18px 20px;
+  border: 1px solid #d6dfd8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.experiment-facts dt {
+  margin-bottom: 6px;
+  color: #175642;
+  font-weight: 800;
+}
+
+.experiment-facts dd {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.table-scroll {
+  margin: 18px 0 24px;
+  overflow-x: auto;
+  border: 1px solid #d6dfd8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.diagnostic-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagnostic-table caption {
+  padding: 14px 16px;
+  color: #175642;
+  font-weight: 800;
+  text-align: left;
+}
+
+.diagnostic-table th,
+.diagnostic-table td {
+  padding: 11px 14px;
+  border-top: 1px solid #d6dfd8;
+  text-align: left;
+  vertical-align: top;
+}
+
+.diagnostic-table thead th {
+  background: #edf2ee;
+}
+
+.diagnostic-table tbody th {
+  white-space: nowrap;
+}
+
+.reproducibility code {
+  overflow-wrap: anywhere;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #edf2ee;
+}
+
+.metric-card:last-child .metric-number {
+  color: #8d3b11;
+}
+
+.conclusions-list,
+.limits-section ul {
+  padding-left: 1.4em;
+}
+
+.conclusions-list li,
+.limits-section li {
+  margin: 14px 0;
+  padding-left: 4px;
+}
+
+.limits-section {
+  border-left: 4px solid #a74813;
+  padding-left: clamp(16px, 3vw, 28px);
+}
+
+.conclusions-share {
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #d6dfd8;
+  border-radius: 14px;
+  background: #f7faf6;
+}
+
+@media (max-width: 680px) {
+  .experiment-facts {
+    grid-template-columns: 1fr;
+  }
+  .conclusions-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .conclusions-actions .button {
+    text-align: center;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 17mm 18mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #171a18 !important;
+    font-size: 10pt;
+  }
+
+  body > header,
+  body > nav,
+  body > footer,
+  .skip,
+  .conclusions-actions,
+  [data-back-to-top],
+  .ldp-back-to-top {
+    display: none !important;
+  }
+
+  .beta-banner {
+    margin: 0 0 5mm !important;
+    padding: 2mm 3mm !important;
+    background: #f5f7f4 !important;
+    color: #27251f !important;
+    font-size: 8pt !important;
+  }
+
+  .conclusions-page {
+    max-width: none;
+    margin: 0;
+  }
+
+  .conclusions-hero {
+    display: block !important;
+    break-after: avoid-page;
+  }
+
+  .chapter {
+    max-width: none;
+    margin: 0 0 7mm;
+    padding: 0;
+    break-inside: auto;
+  }
+
+  .chapter > .eyebrow {
+    break-after: avoid-page;
+  }
+
+  .conclusions-share {
+    display: none !important;
+  }
+
+  /* Da al protocolo una página propia y evita el remanente casi vacío. */
+  .chapter.siguiente-paso {
+    break-before: page;
+  }
+
+  h1 {
+    font-size: 24pt !important;
+  }
+
+  h2 {
+    font-size: 15pt !important;
+    break-after: avoid-page;
+  }
+
+  h3,
+  .metric-card,
+  .takeaway,
+  .notice,
+  .table-scroll {
+    break-inside: avoid;
+  }
+
+  .metric-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4mm;
+    margin: 5mm 0;
+  }
+
+  .metric-card {
+    padding: 5mm;
+    box-shadow: none;
+  }
+
+  .experiment-facts > div {
+    padding: 3mm;
+    break-inside: avoid;
+  }
+
+  .experiment-facts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3mm;
+  }
+
+  .table-scroll {
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .diagnostic-table {
+    min-width: 0;
+    font-size: 8pt;
+  }
+
+  .diagnostic-table th,
+  .diagnostic-table td {
+    padding: 2mm;
+  }
+
+  .metric-number {
+    font-size: 36pt;
+  }
+
+  .metric-number-secondary {
+    font-size: 28pt;
+  }
+
+  a {
+    color: #175642 !important;
+    text-decoration: underline;
+  }
+
+  .conclusions-contact {
+    display: block;
+  }
+}

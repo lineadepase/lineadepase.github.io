@@ -1,0 +1,17 @@
+.afri-chart { margin: 22px 0; padding: 18px; border: 1px solid #d6dfd8; border-radius: 14px; background: #f9fbf9; }
+.afri-chart figcaption { font-weight: 750; }
+.afri-chart svg { display: block; width: min(100%, 680px); margin: 16px auto; }
+.afri-chart .axis line { stroke: #ccd7d0; stroke-width: 1; }
+.afri-chart .axis text { fill: #43584e; font-size: 13px; }
+.afri-chart .label { fill: #20372d; font-size: 14px; font-weight: 700; }
+.afri-chart .value { fill: #20372d; font-size: 13px; font-weight: 800; }
+.afri-chart .model { fill: #a74813; }
+.afri-chart .zone { fill: #17664f; }
+.afri-chart .global { fill: #52657a; }
+.afri-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.afri-cards article { padding:16px; border:1px solid #d6dfd8; border-radius:12px; background:#f9fbf9; }
+.afri-cards h3 { margin:0 0 8px; font-size:1rem; }
+.afri-cards p { margin:0; }
+.study-note { padding:14px 16px; border-left:4px solid #a74813; background:#fff8f1; }
+@media(max-width:680px) { .afri-cards { grid-template-columns:1fr; } }
+@media print { .study-hero { display:block; width:100%; max-width:none; } .study-hero h1 { display:block; width:100%; } .afri-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } .study-hero,.study-section { break-inside:avoid; } }

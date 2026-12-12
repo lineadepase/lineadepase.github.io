@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prueba del modelo de pases: se entrena con LaLiga 2017/18 y se evalúa en la Premier League, con protocolo fijado antes de calcular el resultado externo.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none">
+  <title>¿El modelo se traslada a otra liga? · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/validacion-competicion.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1">
+  <link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="estudio-pases.css?v=10.70.0">
+  <meta property="og:title" content="¿El modelo se traslada a otra liga?">
+  <meta property="og:description" content="Entrenamiento con LaLiga y prueba en Premier League 2017/18, con protocolo fijado antes de calcular el resultado.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/validacion-competicion.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: validación exploratoria entre LaLiga y Premier League">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta name="twitter:image:alt" content="Línea de Pase: validación exploratoria entre LaLiga y Premier League">
+</head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de prueba exploratoria"><span class="beta-badge">PRUEBA EXTERNA · ANÁLISIS EXPLORATORIO</span><p>El modelo se ajustó en LaLiga y se aplicó a la Premier League. Ambas competiciones son de 2017/18 y proceden del mismo conjunto de eventos; esta prueba no valida otras temporadas, proveedores ni decisiones de scouting.</p></aside>
+
+  <main id="contenido" class="study-page">
+    <section class="hero study-hero">
+      <p class="eyebrow">VERSIÓN 10.58.0 · DIAGNÓSTICOS COMPLEMENTARIOS</p>
+      <h1>¿El patrón de LaLiga también ayuda en la Premier League?</h1>
+      <p class="lead">Entrenamos una regresión logística con los pases de LaLiga 2017/18 y la aplicamos, sin reajustarla, a los pases de la Premier League de esa misma temporada.</p>
+      <p class="study-byline">Línea de Pase · Validación entre competiciones · 11 de diciembre de 2026</p>
+      <div class="study-actions"><a class="button" href="validacion-competicion.pdf" download="Validacion-entre-competiciones-Linea-de-Pase.pdf">Descargar informe en PDF</a><a class="button secondary" href="investigacion-real/resultados-validacion-externa.json" download>Descargar resultados completos (JSON)</a><a class="button secondary" href="investigacion-real/protocolo-validacion-externa.md" download>Leer el protocolo previo</a><a class="button secondary" href="investigacion-real/diagnosticos-validacion-externa.md" download>Leer los diagnósticos complementarios</a></div>
+    </section>
+
+    <section class="study-section" aria-labelledby="resultado">
+      <p class="eyebrow">EL RESULTADO PRINCIPAL</p>
+      <h2 id="resultado">La señal se conserva, con una mejora modesta</h2>
+      <p>En los partidos ingleses, las probabilidades del modelo quedaron algo más cerca de los resultados registrados que una referencia que conoce la tasa española de cada zona del campo.</p>
+      <div class="study-metrics">
+        <article class="study-metric"><h3>Brier · modelo</h3><p class="study-number">0,1381</p><p>Error probabilístico en Premier League. Menor es mejor.</p></article>
+        <article class="study-metric reference"><h3>Brier · tasa española por zona</h3><p class="study-number">0,1422</p><p>Referencia principal: usa la tasa española de defensa, medio o ataque.</p></article>
+        <article class="study-metric"><h3>AUC · modelo</h3><p class="study-number">0,623</p><p>Ordena los pases mejor que el azar, con capacidad limitada.</p></article>
+      </div>
+      <aside class="study-callout"><strong>Cómo leer la diferencia</strong><p>El Brier fue un 2,9 % menor que con la referencia por zona. El intervalo bootstrap descriptivo por partido para la diferencia fue de −0,0044 a −0,0040. No significa “un 97 % de acierto”: mide cercanía entre probabilidades y resultados, y no compensa que solo se examine una temporada del mismo proveedor.</p></aside>
+      <p class="study-note"><strong>Comprobación secundaria:</strong> frente a una única tasa española para todos los pases, el modelo obtuvo Brier 0,1381, log loss 0,4454 y AUC 0,623. Esa referencia global obtuvo 0,1441, 0,4631 y 0,500. La comparación principal sigue siendo la más exigente porque ya distingue tres zonas del campo.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="calibracion">
+      <p class="eyebrow">¿SE PARECEN LAS PROBABILIDADES A LO QUE OCURRE?</p>
+      <h2 id="calibracion">El modelo estima cerca del porcentaje observado</h2>
+      <p>Si un grupo de pases recibe una probabilidad media del 80 %, esperamos que cerca de 8 de cada 10 se completen. Eso es calibración: compara la probabilidad que asigna el modelo con la frecuencia que se observa después. No mide por sí sola si distingue bien cada pase.</p>
+      <aside class="study-callout"><strong>El promedio global</strong><p>El modelo asignó en promedio un 82,85 % y se completó el 82,54 % de los pases: una diferencia de +0,31 puntos porcentuales. La referencia por zona quedó en 82,77 %, a +0,22 puntos del porcentaje observado. En esta medida global sencilla, la referencia quedó un poco más cerca aunque el modelo tuviera menor Brier.</p></aside>
+      <figure class="study-chart calibration-chart">
+        <figcaption>Probabilidad media estimada frente al porcentaje de pases completados en cada grupo</figcaption>
+        <svg viewBox="0 0 400 320" role="img" aria-labelledby="calibration-chart-title calibration-chart-description">
+          <title id="calibration-chart-title">Calibración descriptiva de las probabilidades del modelo</title>
+          <desc id="calibration-chart-description">Cada punto representa un grupo de pases. La diagonal indica igualdad entre probabilidad estimada y porcentaje completado. Los puntos quedan cerca de la diagonal; el número de casos por grupo varía mucho.</desc>
+          <g class="chart-axis" aria-hidden="true"><line x1="75" y1="20" x2="75" y2="260"/><line x1="75" y1="260" x2="315" y2="260"/><line x1="135" y1="20" x2="135" y2="260"/><line x1="195" y1="20" x2="195" y2="260"/><line x1="255" y1="20" x2="255" y2="260"/><line x1="315" y1="20" x2="315" y2="260"/><line x1="75" y1="200" x2="315" y2="200"/><line x1="75" y1="140" x2="315" y2="140"/><line x1="75" y1="80" x2="315" y2="80"/><line x1="75" y1="20" x2="315" y2="20"/><text x="71" y="282">0</text><text x="126" y="282">25</text><text x="187" y="282">50</text><text x="247" y="282">75</text><text x="304" y="282">100</text><text x="43" y="264">0</text><text x="35" y="204">25</text><text x="35" y="144">50</text><text x="35" y="84">75</text><text x="28" y="24">100</text></g>
+          <line class="calibration-ideal" x1="75" y1="260" x2="315" y2="20" aria-hidden="true"/>
+          <g class="calibration-points" aria-hidden="true"><circle cx="167.52" cy="176.52" r="5"/><circle cx="186.58" cy="156.95" r="5"/><circle cx="208.12" cy="135.31" r="5"/><circle cx="232.47" cy="98.45" r="5"/><circle cx="258.45" cy="72.46" r="5"/><circle cx="281.59" cy="54.99" r="5"/><circle cx="291.04" cy="45.53" r="5"/></g>
+          <text class="calibration-label" x="195" y="310" text-anchor="middle">Probabilidad media estimada (%)</text><text class="calibration-label" transform="translate(13 140) rotate(-90)" text-anchor="middle">Pases completados (%)</text>
+        </svg>
+        <p class="chart-note">La diagonal representa una calibración perfecta. Los grupos no tienen el mismo tamaño; la tabla muestra cuántos pases contiene cada uno.</p>
+      </figure>
+      <div class="study-table-scroll" role="region" aria-label="Calibración descriptiva por grupos de probabilidad" tabindex="0">
+        <table>
+          <caption>Porcentaje previsto y observado por grupo de probabilidad</caption>
+          <thead><tr><th scope="col">Probabilidad asignada</th><th scope="col">Pases</th><th scope="col">Media estimada</th><th scope="col">Completados observados</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">30–40 %</th><td>115</td><td>38,6 %</td><td>34,8 %</td></tr>
+            <tr><th scope="row">40–50 %</th><td>2.682</td><td>46,5 %</td><td>43,1 %</td></tr>
+            <tr><th scope="row">50–60 %</th><td>7.391</td><td>55,5 %</td><td>52,0 %</td></tr>
+            <tr><th scope="row">60–70 %</th><td>12.817</td><td>65,6 %</td><td>67,1 %</td></tr>
+            <tr><th scope="row">70–80 %</th><td>48.834</td><td>76,4 %</td><td>78,1 %</td></tr>
+            <tr><th scope="row">80–90 %</th><td>254.176</td><td>86,1 %</td><td>85,4 %</td></tr>
+            <tr><th scope="row">90–100 %</th><td>2.642</td><td>90,0 %</td><td>89,4 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="study-note"><strong>Cómo interpretarlo:</strong> estos grupos se calcularon después de la prueba y sirven para describirla; no se usaron para elegir ni corregir el modelo. La concentración de pases entre 80 y 90 % y el tamaño desigual de los grupos impiden tomar el gráfico como prueba general de calibración.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="partidos">
+      <p class="eyebrow">¿SE REPITE LA DIFERENCIA ENTRE PARTIDOS?</p>
+      <h2 id="partidos">El Brier del modelo fue menor en la mayoría de los 380 partidos</h2>
+      <div class="study-metrics">
+        <article class="study-metric"><h3>Modelo con menor Brier</h3><p class="study-number">368 de 380</p><p>La comparación da el mismo peso a cada partido, no a cada pase.</p></article>
+        <article class="study-metric reference"><h3>Referencia por zona con menor Brier</h3><p class="study-number">12 de 380</p><p>No hubo empates en esta muestra.</p></article>
+        <article class="study-metric"><h3>Mediana de la diferencia</h3><p class="study-number">−0,0042</p><p>Brier del modelo menos Brier de la referencia. Negativo favorece al modelo.</p></article>
+      </div>
+      <p>El 96,8 % de los partidos tuvo un Brier menor para el modelo. Entre el percentil 10 y el 90, la diferencia por partido fue de −0,0070 a −0,0016. Es un resumen de estos partidos de 2017/18: no son temporadas independientes y no demuestran que la ventaja se repita en otros años o ligas.</p>
+      <p class="study-note"><strong>Importante:</strong> estos diagnósticos de calibración y variación por partido se añadieron después de conocer el resultado principal. Son descriptivos; el protocolo previo sigue intacto y no se usaron para cambiar el modelo. <a href="investigacion-real/diagnosticos-validacion-externa.md">Ver la nota metodológica completa</a>.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="muestras">
+      <p class="eyebrow">DOS COMPETICIONES, DOS FUNCIONES</p>
+      <h2 id="muestras">318.722 pases para aprender; 328.657 para probar</h2>
+      <div class="study-split" aria-label="Entrenamiento en España y prueba en Inglaterra">
+        <article><span class="study-step">ENTRENAMIENTO</span><strong>LaLiga 2017/18</strong><p>380 partidos · 318.722 pases · tasa de acierto 82,9 %</p></article>
+        <span class="study-arrow" aria-hidden="true">→</span>
+        <article><span class="study-step exam">PRUEBA EXTERNA</span><strong>Premier League 2017/18</strong><p>380 partidos · 328.657 pases · tasa de acierto 82,5 %</p></article>
+      </div>
+      <p>La máquina ajusta la fórmula solo con los pases españoles. Después recibe los ingleses sin volver a entrenarse. La tasa española por zona también se calcula únicamente en el grupo de entrenamiento.</p>
+      <p>“Externa” significa que cambia la competición: los partidos de Inglaterra no participan en el ajuste. No significa que cambie la temporada, el proveedor o la forma de etiquetar los datos.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="zonas">
+      <p class="eyebrow">DÓNDE CAMBIA EL ERROR</p>
+      <h2 id="zonas">El mayor margen aparece en el campo de ataque</h2>
+      <p>Comparamos el modelo con una regla sencilla: para cada pase inglés, asignar la tasa de acierto española de la misma franja. Así comprobamos si las coordenadas aportan algo más que distinguir tres zonas amplias.</p>
+      <figure class="study-chart">
+        <figcaption>Brier por zona de inicio · la barra más corta indica menor error</figcaption>
+        <svg viewBox="0 0 760 300" role="img" aria-labelledby="transfer-chart-title transfer-chart-description">
+          <title id="transfer-chart-title">Brier del modelo y de la referencia española por zona</title>
+          <desc id="transfer-chart-description">Defensa: modelo 0,1473 y referencia por zona 0,1504. Medio: 0,1153 y 0,1157. Ataque: 0,1714 y 0,1840. La escala horizontal va de cero a 0,20.</desc>
+          <g class="chart-axis" aria-hidden="true"><line x1="190" y1="32" x2="190" y2="252"/><line x1="190" y1="252" x2="690" y2="252"/><line x1="315" y1="32" x2="315" y2="252"/><line x1="440" y1="32" x2="440" y2="252"/><line x1="565" y1="32" x2="565" y2="252"/><line x1="690" y1="32" x2="690" y2="252"/><text x="190" y="278">0,00</text><text x="315" y="278">0,05</text><text x="440" y="278">0,10</text><text x="565" y="278">0,15</text><text x="690" y="278">0,20</text></g>
+          <g class="chart-legend"><rect x="220" y="8" width="13" height="13" rx="2"/><text x="240" y="19">Modelo</text><rect class="reference-key" x="335" y="8" width="13" height="13" rx="2"/><text x="355" y="19">Tasa española por zona</text></g>
+          <g class="chart-group"><text class="zone-label" x="12" y="82">Defensa</text><rect x="190" y="59" width="368.22" height="20" rx="3"/><text class="value-label" x="568" y="75">0,1473</text><rect class="reference-bar" x="190" y="84" width="376.05" height="20" rx="3"/><text class="value-label" x="576" y="100">0,1504</text></g>
+          <g class="chart-group"><text class="zone-label" x="12" y="152">Medio</text><rect x="190" y="129" width="288.28" height="20" rx="3"/><text class="value-label" x="488" y="145">0,1153</text><rect class="reference-bar" x="190" y="154" width="289.25" height="20" rx="3"/><text class="value-label" x="489" y="170">0,1157</text></g>
+          <g class="chart-group"><text class="zone-label" x="12" y="222">Ataque</text><rect x="190" y="199" width="428.58" height="20" rx="3"/><text class="value-label" x="627" y="215">0,1714</text><rect class="reference-bar" x="190" y="224" width="460" height="20" rx="3"/><text class="value-label" x="658" y="240">0,1840</text></g>
+        </svg>
+        <p class="chart-note">Las diferencias en defensa y medio son pequeñas. En el ataque son mayores en esta muestra. La tabla ofrece las cifras exactas.</p>
+      </figure>
+      <div class="study-table-scroll" role="region" aria-label="Brier y tasa de acierto en Premier League por zona" tabindex="0">
+        <table>
+          <caption>Prueba externa: tasa de acierto inglesa y Brier por zona</caption>
+          <thead><tr><th scope="col">Zona de inicio</th><th scope="col">Pases ingleses</th><th scope="col">Acierto inglés</th><th scope="col">Tasa española</th><th scope="col">Brier modelo</th><th scope="col">Brier tasa por zona</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Defensa</th><td>92.813</td><td>81,6 %</td><td>83,0 %</td><td>0,1473</td><td>0,1504</td></tr>
+            <tr><th scope="row">Medio</th><td>155.387</td><td>86,6 %</td><td>86,9 %</td><td>0,1153</td><td>0,1157</td></tr>
+            <tr><th scope="row">Ataque</th><td>80.457</td><td>75,7 %</td><td>74,5 %</td><td>0,1714</td><td>0,1840</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="study-section limits" aria-labelledby="limites">
+      <p class="eyebrow">QUÉ NOS PERMITE DECIR</p>
+      <h2 id="limites">Una transferencia prometedora, todavía acotada</h2>
+      <p>La ubicación inicial redujo ligeramente el error probabilístico en la Premier League frente a las tasas españolas por zona. La comparación se definió antes de calcular los resultados ingleses, y el código comprueba la huella SHA-256 del protocolo antes de ejecutarse.</p>
+      <ul>
+        <li>Solo se cambia de competición; ambas pertenecen a 2017/18 y usan el mismo proveedor y sus definiciones.</li>
+        <li>La señal no incorpora presión, intención, compañeros, rivales, marcador ni contexto táctico.</li>
+        <li>El intervalo resume diferencias entre partidos, no toda la incertidumbre metodológica ni el rendimiento de otras temporadas.</li>
+        <li>Esto no prueba causalidad ni utilidad para clubes. No evalúa futbolistas ni recomienda decisiones de scouting.</li>
+        <li>No se han usado datos de StatsBomb.</li>
+      </ul>
+      <p><strong>Conclusión:</strong> el modelo retuvo una pequeña ventaja probabilística frente a una referencia por zona al pasar de LaLiga a Premier League en esta colección. El siguiente paso es probar otra temporada o fuente con un protocolo fijado antes del análisis y revisión futbolística independiente.</p>
+    </section>
+
+    <section class="study-section source-section" aria-labelledby="fuente">
+      <p class="eyebrow">FUENTE, PROTOCOLO Y REPRODUCCIÓN</p>
+      <h2 id="fuente">La prueba se puede volver a ejecutar</h2>
+      <p>Eventos, partidos y etiquetas de Pappalardo y Massucco (2019), con eventos recopilados por Wyscout. Los tres registros DOI declaran CC BY 4.0. El informe conserva solo resultados agregados y atribuye la fuente.</p>
+      <p class="source-links"><a href="https://doi.org/10.6084/m9.figshare.7770599.v1" rel="noreferrer">Eventos (DOI)</a> · <a href="https://doi.org/10.6084/m9.figshare.7770422.v1" rel="noreferrer">Partidos (DOI)</a> · <a href="https://doi.org/10.6084/m9.figshare.11743818.v1" rel="noreferrer">Etiquetas (DOI)</a> · <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo de datos</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="noreferrer">Licencia CC BY 4.0</a></p>
+      <p>El protocolo previo tiene huella SHA-256 <code>7e5b40936082f635eeee595b1ba9c3f7987c5600defad406d0817b5c0ce69aac</code>. El script se detiene si cambia. Los diagnósticos añadidos más tarde quedan separados del protocolo y no alteran sus decisiones.</p>
+      <div class="study-actions"><a class="button" href="investigacion-real/validar_competicion.py" download>Descargar el código de validación</a><a class="button secondary" href="estudio-pases.html">Volver al estudio temporal</a><a class="button secondary" href="fuentes-datos.html">Más sobre datos y licencias</a></div>
+    </section>
+  </main>
+  <div class="ldp-share aula-share" data-ldp-share data-share-title="Prueba del modelo entre LaLiga y Premier League" data-share-url="https://lineadepase.com/aula/validacion-competicion.html" role="group" aria-label="Compartir esta página">
+    <div class="share-copy"><strong>Comparte este análisis</strong><span>Solo se comparte el enlace público a esta página.</span></div>
+    <div class="share-links"><a class="ldp-share-link ldp-share-facebook" data-share-network="facebook" data-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flineadepase.com%2Faula%2Fvalidacion-competicion.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en Facebook" title="Compartir en Facebook"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.5h2.9l.4-3.3h-3.3V7.1c0-1 .3-1.6 1.7-1.6H17V2.6c-.3 0-1.4-.1-2.7-.1-2.8 0-4.7 1.7-4.7 4.8v1.9H6.7v3.3h2.9V21h3.9z"/></svg></a>
+      <a class="ldp-share-link ldp-share-x" data-share-network="x" data-label="X" href="https://x.com/intent/tweet?url=https%3A%2F%2Flineadepase.com%2Faula%2Fvalidacion-competicion.html&amp;text=Prueba%20del%20modelo%20entre%20LaLiga%20y%20Premier%20League" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en X" title="Compartir en X"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.3L5.5 22H2.4l7.3-8.3L2 2h6.5l4.6 6.8L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/></svg></a>
+      <a class="ldp-share-link ldp-share-linkedin" data-share-network="linkedin" data-label="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flineadepase.com%2Faula%2Fvalidacion-competicion.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en LinkedIn" title="Compartir en LinkedIn"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 7.7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 9.2h3.4V21H3.5zM9 9.2h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.4V21h-3.4v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9z"/></svg></a>
+      <a class="ldp-share-link ldp-share-whatsapp" data-share-network="whatsapp" data-label="WhatsApp" href="https://wa.me/?text=Prueba%20del%20modelo%20entre%20LaLiga%20y%20Premier%20League%20%E2%80%94%20https%3A%2F%2Flineadepase.com%2Faula%2Fvalidacion-competicion.html" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en WhatsApp" title="Compartir en WhatsApp"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.4-1.4A9.8 9.8 0 1 0 12 2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3.2.8.8-3.1-.2-.3A8 8 0 1 1 12 19.7zm4.4-5.9c-.2-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.2 1 2.7.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg></a>
+      <a class="ldp-share-link ldp-share-instagram" data-share-network="instagram" data-label="Instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Copiar enlace y abrir Instagram" title="Copiar enlace y abrir Instagram"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></a>
+      <a class="ldp-share-link ldp-share-telegram" data-share-network="telegram" data-label="Telegram" href="https://t.me/share/url?url=https%3A%2F%2Flineadepase.com%2Faula%2Fvalidacion-competicion.html&amp;text=Prueba%20del%20modelo%20entre%20LaLiga%20y%20Premier%20League" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en Telegram" title="Compartir en Telegram"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.4-3.3 16c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 2.7c.9-.3 1.7.2 1.5.7z"/></svg></a></div><span class="ldp-share-status" data-share-status role="status" aria-live="polite"></span>
+  </div>
+  <footer><p><a href="estudio-pases.html">Primer estudio de pases</a> · <a href="investigacion.html">Plan de investigación</a> · <a href="fuentes-datos.html">Fuentes de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="/assets/linea2-compartir.js" defer></script>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+</body>
+</html>

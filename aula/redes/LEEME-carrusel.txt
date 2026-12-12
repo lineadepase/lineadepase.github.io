@@ -1,0 +1,19 @@
+CARRUSEL DE MACHINE LEARNING Y FÚTBOL · LÍNEA DE PASE
+
+Formato: seis imágenes PNG verticales 1080 × 1350, ordenadas por número.
+La carpeta contiene además la fuente vectorial SVG de cada imagen.
+
+MENSAJE QUE DEBE ACOMPAÑAR A LAS CIFRAS
+
+Los 240 perfiles son inventados. En los 60 perfiles reservados, la regresión lineal obtuvo un error medio de 3,80 pases por 90 y la referencia sencilla de 5,62. La simulación había introducido una relación conocida. Esto no demuestra rendimiento en fútbol real ni utilidad para clubes.
+
+DESCRIPCIONES ALTERNATIVAS
+
+01 · Portada: pregunta qué se puede concluir de una demostración de machine learning aplicada al fútbol; aclara que sirve para entender cómo se entrena y examina una predicción.
+02 · Datos: explica que los 240 perfiles son inventados y que no son futbolistas ni partidos reales.
+03 · Examen: muestra 180 perfiles para ajustar el modelo y 60 reservados para comprobarlo.
+04 · Comparación: presenta errores medios de 3,80 y 5,62 pases por 90 en los mismos perfiles sintéticos de examen; aclara que no es un porcentaje ni una nota de jugador.
+05 · Lectura: indica que el modelo recuperó parte de una relación introducida de antemano en la simulación.
+06 · Límite: explica que el resultado no prueba utilidad en fútbol real; presenta requisitos para investigar y la dirección de la página de conclusiones.
+
+Antes de publicar, confirma que la página está desplegada y que el enlace abre correctamente.

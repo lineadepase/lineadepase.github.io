@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ficha imprimible para convertir una situación futbolística en una pregunta de análisis clara y comprobable.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Ficha para plantear una pregunta táctica · Línea de Pase</title>
+  <meta property="og:title" content="De una situación futbolística a una pregunta · Línea de Pase">
+  <meta property="og:description" content="Ficha para definir una pregunta táctica, los datos necesarios y cómo comprobarla, sin usar datos de partidos reales.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/actividad-pregunta.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.70.0">
+  <meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.70.0">
+  <link rel="stylesheet" href="actividad-pregunta.css?v=10.70.0">
+  <link rel="canonical" href="https://lineadepase.com/aula/actividad-pregunta.html">
+</head>
+<body class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="worksheet-header"><a class="brand" href="/">Línea de Pase <span>· Aula de datos</span></a><a href="guia-docente.html#builder-title">Volver a la guía</a></header>
+  <main class="question-worksheet" id="contenido">
+    <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>Ejercicio didáctico. No contiene datos de partidos ni resultados de fútbol real.</p></aside>
+    <p class="eyebrow">FICHA DE TRABAJO · ANTES DE ELEGIR UN MODELO</p>
+    <h1>De una situación futbolística a una pregunta</h1>
+    <p class="worksheet-lead">Primero concreta qué quieres averiguar. Después decide qué información permitiría responderlo y cómo comprobarías la respuesta. Esta ficha ayuda a ordenar esas decisiones; no analiza partidos ni entrena un modelo.</p>
+    <section class="starter-example" aria-labelledby="example-title">
+      <h2 id="example-title">Ejemplo para empezar</h2>
+      <p>Durante una salida desde campo propio contra presión alta, ¿qué proporción de las acciones termina con un pase completado que supera la primera línea rival?</p>
+      <p class="small-note">Es una pregunta de ejemplo. Antes de medirla, habría que acordar qué significa cada parte.</p>
+    </section>
+    <section class="worksheet-step" aria-labelledby="own-question-title">
+      <h2 id="own-question-title"><span>1</span> Escribe tu pregunta</h2>
+      <p>Incluye una fase del juego, una condición y algo que se pueda observar.</p>
+      <label class="answer-block" for="answerQuestion">Tu pregunta:</label><textarea id="answerQuestion" rows="3" aria-label="Espacio para escribir tu pregunta"></textarea>
+    </section>
+    <section class="worksheet-step" aria-labelledby="definitions-title">
+      <h2 id="definitions-title"><span>2</span> Aclara las palabras clave</h2>
+      <p>¿Qué tendría que ocurrir para contar una acción como un ejemplo válido? ¿Qué casos quedarían fuera?</p>
+      <label class="answer-block" for="answerDefinitions">Definiciones y casos que excluirías:</label><textarea id="answerDefinitions" rows="2" aria-label="Espacio para definir palabras y exclusiones"></textarea>
+    </section>
+    <section class="worksheet-step" aria-labelledby="records-title">
+      <h2 id="records-title"><span>3</span> Piensa qué habría que observar</h2>
+      <p>¿Bastarían los eventos de pase o harían falta posiciones de jugadores, vídeo u otra información?</p>
+      <label class="answer-block" for="answerRecords">Datos o registros necesarios:</label><textarea id="answerRecords" rows="2" aria-label="Espacio para anotar los datos que harían falta"></textarea>
+    </section>
+    <section class="worksheet-step" aria-labelledby="check-title">
+      <h2 id="check-title"><span>4</span> Diseña una comprobación</h2>
+      <div class="check-grid">
+        <div><h3>¿Qué reservarías para el examen?</h3><p>Por ejemplo, otros partidos, fechas o equipos.</p><label class="answer-block" for="answerHoldout">Casos reservados:</label><textarea id="answerHoldout" rows="1" aria-label="Espacio para anotar los casos reservados para el examen"></textarea></div>
+        <div><h3>¿Con qué comparación sencilla?</h3><p>¿Qué resultado daría una regla básica?</p><label class="answer-block" for="answerBaseline">Referencia:</label><textarea id="answerBaseline" rows="1" aria-label="Espacio para anotar una referencia sencilla"></textarea></div>
+      </div>
+    </section>
+    <section class="worksheet-step" aria-labelledby="limits-title">
+      <h2 id="limits-title"><span>5</span> Anota límites y revisión</h2>
+      <p>¿Hay permiso para utilizar los datos? ¿Quién revisaría si las etiquetas y la conclusión tienen sentido futbolístico?</p>
+      <label class="answer-block" for="answerReview">Permiso, revisión humana y límites:</label><textarea id="answerReview" rows="1" aria-label="Espacio para anotar permisos, revisión y límites"></textarea>
+    </section>
+    <aside class="worksheet-reminder"><strong>Recuerda:</strong> una pregunta bien planteada no garantiza que haya datos adecuados ni que un modelo sea la herramienta correcta. Una persona debe revisar el método y el resultado. No hay botón de envío; la ficha no transmite tus respuestas.</aside>
+    <nav class="worksheet-actions" aria-label="Recursos relacionados"><a href="actividad-pregunta.pdf" download="Ficha-pregunta-tactica-Linea-de-Pase.pdf">Descargar o imprimir esta ficha (PDF)</a><a href="guia-docente.html#builder-title">Volver al constructor de preguntas</a></nav>
+    <footer><a href="mailto:contacto@lineadepase.com">Contacto</a><a href="guia-docente.html#builder-title">Abrir el constructor de preguntas</a></footer>
+  </main>
+</body>
+</html>
