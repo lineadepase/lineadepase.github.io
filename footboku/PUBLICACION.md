@@ -1,0 +1,70 @@
+# Difusión diaria de Footboku
+
+## Activación y cuentas
+
+Autorización: Ángel solicita la publicación diaria cuando el juego esté en uso, en Facebook, Instagram y LinkedIn; delega la elección de formatos y horarios. Se utiliza Metricool, que el usuario indica como su programador habitual. No se debe confundir tener una cuenta con tener su conexión habilitada en la herramienta de trabajo.
+
+Identidades conocidas: Instagram `@lineadepasefutbol`, LinkedIn `https://www.linkedin.com/in/angel-marqueta-alonso-a8831164`. La página de Facebook se identifica a partir de la marca conectada en Metricool; si hay varias o la identidad no está clara, se debe resolver antes de publicar. No usar perfiles ajenos ni cambiar de cuenta para sortear un bloqueo.
+
+La tarea local de preparación se ejecuta a las **06:35 Europe/Madrid**. Solo programa si:
+
+1. La página pública `/footboku/` contiene el juego real, no una página 404 ni una redirección al inicio.
+2. El motor publicado coincide con el de las imágenes.
+3. Las cuentas de destino están verificadas y la integración permite la acción.
+4. No existe ya una publicación de ese reto, red y formato, ni en cola ni publicada.
+
+La tarea puede preparar hasta siete días por adelantado para que la cola de Metricool no dependa de encender el equipo cada mañana. El trabajo local necesita el dispositivo disponible; Metricool ejecuta lo que ya haya quedado programado en su servicio. GitHub Actions prepara un paquete diario a las 03:17 UTC, independientemente de la tarea local, pero no programa ni publica por sí mismo.
+
+## Piloto inicial de 28 días
+
+Horarios en Madrid, con cambio estacional automático:
+
+| Red | Formato | Frecuencia | Hora |
+| --- | --- | --- | --- |
+| Instagram | Historia vertical | Diaria | 07:15 |
+| Facebook | Historia vertical | Diaria | 07:20 |
+| Facebook | Publicación con imagen y enlace | Diaria | 07:30 |
+| Instagram | Publicación con imagen | Lunes, miércoles y viernes | 07:45 |
+| LinkedIn | Publicación con imagen y enlace | Diaria | 08:15 laborables; 09:30 fines de semana |
+| Web | Nuevo tablero | Diaria | 00:00 |
+
+Es una hipótesis para construir un hábito de mañana, no una afirmación de que estas horas aseguren más visualizaciones. El feed de Instagram se reserva a tres días para mantener variedad; la historia sí ofrece el reto cada mañana. LinkedIn tiene su propio texto centrado en lógica, fútbol y una pausa para pensar. No se intentan crear historias de LinkedIn: ese formato fue retirado.
+
+Antes de programar, contrastar las recomendaciones de audiencia que devuelva Metricool. Tras 28 días reales, comparar formatos y horarios con datos propios. No aumentar el número de publicaciones para compensar un día de bajo alcance. Los reels demostrativos pueden ser una prueba posterior; no se generan vídeos ni se prometen publicaciones de vídeo en esta versión.
+
+## Materiales
+
+```sh
+python herramientas/footboku_redes.py --fecha 2026-12-14 --salida work/footboku-redes
+```
+
+Produce historia 1080 × 1920, feed 1080 × 1350, LinkedIn 1200 × 1200, textos, alt, JSON del tablero sin solución y `plan-publicacion.json`. Este último contiene IDs deterministas por fecha/red/formato, fechas ISO con zona horaria, enlaces UTM y archivos a utilizar. Su estado es **prepared / not_scheduled**: generarlo no demuestra que se haya programado nada.
+
+Para comprobar la condición de lanzamiento:
+
+```sh
+python herramientas/footboku_redes.py --fecha 2026-12-14 --salida work/footboku-redes --verificar-web
+```
+
+Si no coincide el juego público, la orden termina con error y deja `web_check.status = blocked`. No interpretar una petición HTTP correcta a una página de error como lanzamiento confirmado. La comprobación no valida por sí sola el funcionamiento completo de la interfaz: antes del lanzamiento siguen siendo necesarias las pruebas de navegador.
+
+En historias hay espacio visual para el enlace; la imagen no crea un sticker interactivo. El publicador debe añadirlo cuando la integración lo permita. Si un formato requiere acabarlo manualmente, registrar el paso pendiente y no afirmar que quedó publicado automáticamente. El texto de Instagram dirige al perfil o a la historia; no presupone que una URL en el pie sea un enlace pulsable.
+
+## Ejecución sin duplicados
+
+Consultar Metricool antes de cada envío y después de programar. Conservar IDs, fecha/red/formato y estado devuelto en el registro local de publicación, fuera del sitio público. Si una llamada devuelve un resultado incierto, consultar de nuevo la cola antes de reintentar. No publicar juntas las piezas de una mañana perdida ni crear otra publicación porque la respuesta del primer intento tardó.
+
+No se publican soluciones del día, estadísticas de participantes inventadas ni datos de usuarios. No se modifican publicaciones de otros proyectos ni se compran planes, anuncios o campañas. Si se detiene Footboku o su URL falla, detener nuevas programaciones y revisar las piezas pendientes sin anunciar un juego disponible.
+
+## Medición
+
+Objetivo principal: personas que llegan a jugar y vuelven, no solo impresiones. Registrar alcance, clics, respuestas, compartidos y resultados por red y formato cuando Metricool los proporcione. Distinguir las visitas a la web del alcance social: no son personas únicas comparables entre plataformas.
+
+Los enlaces llevan `utm_source`, `utm_medium=social`, `utm_campaign=footboku_diario` y `utm_content` por formato. La web conserva su sistema actual de atribución por fuente/medio. Footboku emite eventos de inicio, finalización y compartir/descargar imagen **solo con la analítica aceptada**. Las notas y el tablero del usuario no se envían. Para estudiar conversiones se necesita acceso real al panel de analítica y, según el informe deseado, configurar las dimensiones o informes correspondientes. La ausencia de eventos no significa ausencia de jugadores: excluye a quienes rechazan analítica, y puede haber bloqueadores o distintos dispositivos. No se amplía silenciosamente la atribución actual a todos los parámetros UTM.
+
+Fuentes consultadas el 12 de diciembre de 2026:
+
+- [Meta: programación y estadísticas de audiencia](https://business-auth.facebook.com/business/learn/lessons/introduction-meta-business-suite).
+- [Meta: historias y momentos de actividad de la audiencia](https://business-auth.facebook.com/business/learn/lessons/instagram-stories).
+- [LinkedIn: analítica de publicaciones](https://www.linkedin.com/help/linkedin/answer/a523040/).
+- [LinkedIn: retirada de Stories](https://business.linkedin.com/advertise/linkedin-pages/organic-stories).

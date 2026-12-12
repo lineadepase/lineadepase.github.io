@@ -1,0 +1,58 @@
+name: Footboku diario
+on:
+  schedule:
+    # Materiales listos antes de la preparación social de las 06:35 de Madrid.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha del reto (AAAA-MM-DD); vacío para hoy en Madrid'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['footboku/**', 'herramientas/footboku_redes.py', '.github/workflows/footboku.yml']
+  pull_request:
+    paths: ['footboku/**', 'herramientas/footboku_redes.py', '.github/workflows/footboku.yml']
+permissions:
+  contents: read
+jobs:
+  preparar-reto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comprobar dos años de tableros y las reglas de juego
+        run: node --test footboku/core.test.cjs
+      - name: Preparar navegador de prueba
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+      - name: Probar la partida en escritorio y móvil
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: python footboku/browser_test.py
+      - name: Instalar herramientas de imagen
+        run: python -m pip install Pillow==11.3.0 tzdata==2025.2
+      - name: Probar calendario social y condición de lanzamiento
+        run: python footboku/test_social.py
+      - name: Preparar imágenes y textos del día
+        env:
+          FOOTBOKU_DATE: ${{ inputs.fecha }}
+        run: |
+          if [ -n "$FOOTBOKU_DATE" ]; then
+            python herramientas/footboku_redes.py --fecha "$FOOTBOKU_DATE" --salida work/footboku-redes
+          else
+            python herramientas/footboku_redes.py --salida work/footboku-redes
+          fi
+      - name: Guardar paquete para redes (no publica en cuentas)
+        uses: actions/upload-artifact@v4
+        with:
+          name: footboku-redes-${{ github.run_number }}
+          path: work/footboku-redes/
+          retention-days: 30
