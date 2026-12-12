@@ -59,15 +59,15 @@ class EloTests(unittest.TestCase):
         self.assertEqual(manifest["partidos"], 150)
         self.assertEqual(manifest["partidos_con_url_https"], 150)
         self.assertEqual(manifest["partidos_sin_fuente"], 0)
-        self.assertEqual(manifest["urls_unicas"], 141)
-        self.assertEqual(manifest["referencias_por_dominio"], {"flashscore.com": 140, "futbolme.com": 10})
+        self.assertEqual(manifest["urls_unicas"], 150)
+        self.assertEqual(manifest["referencias_por_dominio"], {"flashscore.com": 150})
         rounds = {row["jornada"]: row for row in manifest["por_jornada"]}
         self.assertEqual((rounds[1]["partidos"], rounds[1]["urls_unicas"]), (10, 10))
         first_reference = rounds[1]["referencias_por_partido"][0]
         self.assertIn(first_reference["local"], {m["local_nombre"] for m in elo.cargar_partidos()})
         self.assertTrue(first_reference["url"].startswith("https://www.flashscore.com/match/"))
         self.assertEqual((rounds[15]["partidos"], rounds[15]["urls_unicas"], rounds[15]["dominios"]),
-                         (10, 1, {"futbolme.com": 10}))
+                         (10, 10, {"flashscore.com": 10}))
         contrast = manifest["contrastes_documentados"][0]
         self.assertEqual((contrast["jornada"], contrast["dominio"], contrast["partidos_cubiertos"]),
                          (15, "as.com", 10))
@@ -182,8 +182,8 @@ class EloTests(unittest.TestCase):
         result = elo.ejecutar()
         self.assertEqual(result["sensibilidad"]["configuraciones"], 27)
         self.assertEqual(result["procedencia"]["partidos_con_url_https"], 150)
-        self.assertEqual(result["procedencia"]["urls_unicas"], 141)
-        self.assertEqual(result["procedencia"]["por_jornada"][-1]["urls_unicas"], 1)
+        self.assertEqual(result["procedencia"]["urls_unicas"], 150)
+        self.assertEqual(result["procedencia"]["por_jornada"][-1]["urls_unicas"], 10)
         self.assertEqual(result["procedencia"]["contrastes_documentados"][0]["dominio"], "as.com")
         self.assertEqual(result["influencia_jornada"]["resumen"]["exclusiones_elo_mejor_brier"], 7)
         self.assertEqual(result["evaluacion_ventana_temprana"]["ventanas"][-1]["partidos"], 100)
@@ -202,8 +202,8 @@ class EloTests(unittest.TestCase):
         self.assertIn("/proyectos/ml-tabla/pronosticos-prospectivos.json", page)
         self.assertIn("id=\"elo-procedencia\"", page)
         self.assertIn("150 de 150", page)
-        self.assertIn("Futbolme · página de jornada", page)
-        self.assertIn("AS publicó el resumen", page)
+        self.assertIn("10 fichas individuales de Flashscore", page)
+        self.assertIn("AS publicó un resumen", page)
         self.assertIn("En móvil, desliza la tabla en horizontal", page)
         self.assertIn("/blob/main/analisis/ml-tabla/codigo/elo.py", page)
         self.assertNotIn("/blob/mejora/investigacion-ml-top5/", page)

@@ -22,10 +22,9 @@
     "partidos": 150,
     "partidos_con_url_https": 150,
     "partidos_sin_fuente": 0,
-    "urls_unicas": 141,
+    "urls_unicas": 150,
     "referencias_por_dominio": {
-      "flashscore.com": 140,
-      "futbolme.com": 10
+      "flashscore.com": 150
     },
     "por_jornada": [
       {
@@ -886,60 +885,60 @@
         "jornada": 15,
         "partidos": 10,
         "partidos_con_url_https": 10,
-        "urls_unicas": 1,
+        "urls_unicas": 10,
         "dominios": {
-          "futbolme.com": 10
+          "flashscore.com": 10
         },
         "referencias_por_partido": [
           {
             "local": "Antequera",
             "visitante": "CE Europa",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/A57LjcUi/"
           },
           {
             "local": "Atlético Madrileño",
             "visitante": "Rayo Majadahonda",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/raFZSgxo/"
           },
           {
             "local": "Cartagena",
             "visitante": "Hércules",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/rJ5Tlya4/"
           },
           {
             "local": "CD Teruel",
             "visitante": "Juventud Torremolinos CF",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/KIk13zEc/"
           },
           {
             "local": "Real Madrid Castilla",
             "visitante": "Real Jaén",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/hCcFuXLj/"
           },
           {
             "local": "Real Zaragoza",
             "visitante": "CDA Águilas FC",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/dthnfWzp/"
           },
           {
             "local": "Sant Andreu",
             "visitante": "Algeciras",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/Srg91ErA/"
           },
           {
             "local": "SD Huesca",
             "visitante": "Real Murcia",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/jq9ymFTG/"
           },
           {
             "local": "UD Ibiza",
             "visitante": "Gimnàstic",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/dtCqogbT/"
           },
           {
             "local": "Villarreal B",
             "visitante": "Alcorcón",
-            "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/"
+            "url": "https://www.flashscore.com/match/0diHahDM/"
           }
         ]
       }
