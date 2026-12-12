@@ -1,34 +1,51 @@
 {
-  "partido_id": 15,
-  "estadio": "Ibercaja Estadio",
+  "partido_id": 16,
+  "estadio": "Estadio Alfredo Di Stéfano",
   "verificacion": {
     "estado": "finalizado",
     "fuentes": [
-      {"url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/aqui-ahora-real-zaragoza-aguilas-lider/20261207222637164304.html", "marcador": "1-0", "consultado": "2026-12-07"},
-      {"url": "https://www.elperiodicodeceuta.es/resultados-primera-federacion-grupo-2-jornada-15-2026-27/", "marcador": "1-0", "consultado": "2026-12-07"},
-      {"url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/", "marcador": "1-0", "consultado": "2026-12-07"}
+      {
+        "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/victoria-real-zaragoza-castilla/20261212230114164523.html",
+        "marcador": "0-2",
+        "consultado": "2026-12-12"
+      },
+      {
+        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/cantera-masculina/cronicas/cronica-castilla-zaragoza-j16-liga-12-12-2026",
+        "marcador": "0-2",
+        "consultado": "2026-12-12"
+      },
+      {
+        "url": "https://okdiario.com/diariomadridista/cantera/zaragoza-conquista-valdebebas-supera-castilla-que-ya-lleva-mes-sin-ganar-21389959",
+        "marcador": "0-2",
+        "consultado": "2026-12-12"
+      },
+      {
+        "url": "https://www.flashscore.com/match/bTj18Mef/",
+        "marcador": "0-2",
+        "consultado": "2026-12-12"
+      }
     ]
   },
-  "titular": "Un gol en el minuto 8 basta para el líder",
-  "subtitulo": "Diego González empujó en el minuto 8 un córner raso de Escudero al primer palo y el Real Zaragoza amplió a seis puntos su ventaja sobre el Villarreal B y el Cartagena",
+  "titular": "Pau Sans y Saidu dan la victoria en Valdebebas",
+  "subtitulo": "Pau Sans marcó hacia el minuto 18 y Saidu cabeceó un córner de Rubén Díez hacia el 81, veinticinco minutos después de entrar. El Castilla se quedó sin marcar por cuarto partido seguido",
   "destacados": [
     {
-      "cifra": "34",
-      "texto": "puntos en quince jornadas: diez victorias, cuatro empates y una derrota"
+      "cifra": "37",
+      "texto": "puntos en dieciséis jornadas: once victorias, cuatro empates y una derrota"
     },
     {
-      "cifra": "19 de 21",
-      "texto": "puntos en casa, con 13 goles a favor, 3 en contra y cinco porterías a cero en el Ibercaja Estadio"
+      "cifra": "18 de 27",
+      "texto": "puntos fuera de casa, con 18 goles a favor y 10 en contra"
     },
     {
-      "cifra": "+6",
-      "texto": "puntos sobre el Villarreal B y el Cartagena, ambos con 28 tras la jornada"
+      "cifra": "10",
+      "texto": "porterías a cero en dieciséis partidos de liga"
     },
     {
-      "cifra": "9",
-      "texto": "porterías a cero en quince partidos de liga"
+      "cifra": "4",
+      "texto": "partidos seguidos sin marcar del Castilla: 0-2 con el Murcia, 0-0 con el Rayo, 0-0 con el Jaén y este"
     }
   ],
-  "nota_estadisticas": "Sin posesión ni tiros publicados para este partido en las fuentes consultadas. Clasificación del grupo calculada con los diez resultados de la J15.",
-  "fuentes": "Datos: Sport Aragón, Eco de Zaragoza, Aragón Play, El Periódico de Ceuta y futbolme"
+  "nota_estadisticas": "Estadísticas de FlashScore: posesión del Zaragoza 46 %, tiros 15-10 (6-5 a puerta) y xG 1,07-0,91. Clasificación del grupo pendiente de cerrar la jornada: Real Murcia–Real Jaén y Hércules–UD Ibiza se juegan el 13/12.",
+  "fuentes": "Datos: Sport Aragón, Diario Aragonés, OKDiario, Real Madrid, Aragón Digital y FlashScore"
 }

@@ -1,0 +1,15 @@
+{
+ "alt": "Imagen del resultado: Real Madrid Castilla 0-2 Real Zaragoza, Jornada 16 de Primera Federación, Estadio Alfredo Di Stéfano, 12/12/2026. Goles: Pau Sans 18'; Yussif Saidu 81'. Jugador del partido según los datos: Rubén Díez (2 asistencias, 90 minutos).",
+ "pie": "Real Madrid Castilla 0-2 Real Zaragoza · Jornada 16\n⚽ Pau Sans 18' · ⚽ Yussif Saidu 81'\n📊 Posesión 54-46 % · Tiros 10-15\n⭐ Jugador del partido (datos): Rubén Díez — 2 asistencias, 90 minutos\nAnálisis completo en lineadepase.com",
+ "jugador_del_partido": {
+  "jugador": "Rubén Díez",
+  "puntos": 4.2,
+  "justificacion": "2 asistencias, 90 minutos"
+ },
+ "cifras": {
+  "posesion_local": 54,
+  "posesion_visitante": 46,
+  "tiros_local": 10,
+  "tiros_visitante": 15
+ }
+}

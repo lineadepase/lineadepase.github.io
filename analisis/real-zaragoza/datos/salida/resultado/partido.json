@@ -1,35 +1,47 @@
 {
- "fecha": "2026-12-07",
+ "fecha": "2026-12-12",
  "competicion": "Primera Federación",
- "fase": "Jornada 15",
- "local": "Real Zaragoza",
- "visitante": "CDA Águilas FC",
- "goles_local": 1,
- "goles_visitante": 0,
- "estadio": "Ibercaja Estadio",
+ "fase": "Jornada 16",
+ "local": "Real Madrid Castilla",
+ "visitante": "Real Zaragoza",
+ "goles_local": 0,
+ "goles_visitante": 2,
+ "estadio": "Estadio Alfredo Di Stéfano",
  "estado": "finalizado",
  "fuentes": [
   {
-   "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/aqui-ahora-real-zaragoza-aguilas-lider/20261207222637164304.html",
-   "marcador": "1-0",
-   "consultado": "2026-12-07"
+   "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/victoria-real-zaragoza-castilla/20261212230114164523.html",
+   "marcador": "0-2",
+   "consultado": "2026-12-12"
   },
   {
-   "url": "https://www.elperiodicodeceuta.es/resultados-primera-federacion-grupo-2-jornada-15-2026-27/",
-   "marcador": "1-0",
-   "consultado": "2026-12-07"
+   "url": "https://www.realmadrid.com/es-ES/noticias/futbol/cantera-masculina/cronicas/cronica-castilla-zaragoza-j16-liga-12-12-2026",
+   "marcador": "0-2",
+   "consultado": "2026-12-12"
   },
   {
-   "url": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/",
-   "marcador": "1-0",
-   "consultado": "2026-12-07"
+   "url": "https://okdiario.com/diariomadridista/cantera/zaragoza-conquista-valdebebas-supera-castilla-que-ya-lleva-mes-sin-ganar-21389959",
+   "marcador": "0-2",
+   "consultado": "2026-12-12"
+  },
+  {
+   "url": "https://www.flashscore.com/match/bTj18Mef/",
+   "marcador": "0-2",
+   "consultado": "2026-12-12"
   }
  ],
  "goles": [
   {
-   "equipo": "local",
-   "jugador": "Diego González",
-   "minuto": "8",
+   "equipo": "visitante",
+   "jugador": "Pau Sans",
+   "minuto": "18",
+   "penalti": false,
+   "propia": false
+  },
+  {
+   "equipo": "visitante",
+   "jugador": "Yussif Saidu",
+   "minuto": "81",
    "penalti": false,
    "propia": false
   }
