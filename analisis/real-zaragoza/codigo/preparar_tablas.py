@@ -161,7 +161,7 @@ TABLAS = {
     },
     "flashscore": {
         "archivo": "entrada/flashscore.csv",
-        "que_es": "Estadísticas de FlashScore de cada partido de liga del Zaragoza (J1-J14), xG incluido, en formato largo (una métrica por fila). Descarga de FutPythonTrader; es la fuente de las fichas desde el 30/11/2026.",
+        "que_es": "Estadísticas de FlashScore de cada partido de liga del Zaragoza (desde la J1), xG incluido, en formato largo (una métrica por fila). J1-J14: descarga de FutPythonTrader; desde la J15, servicio de datos de FlashScore (codigo/flashscore.py). Es la fuente de las fichas desde el 30/11/2026.",
         "columnas": {
             "partido_id": "Partido (ver tabla partidos).",
             "evento_flashscore": "Identificador del partido en FlashScore.",
@@ -185,7 +185,7 @@ TABLAS = {
     },
     "grupo2_partidos": {
         "archivo": "entrada/grupo2_partidos.csv",
-        "que_es": "Todos los partidos del grupo 2 con estadísticas de FlashScore (descarga de FutPythonTrader). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv.",
+        "que_es": "Todos los partidos del grupo 2 con estadísticas de FlashScore (J1-J14: descarga de FutPythonTrader; desde la J15: servicio de datos de FlashScore, codigo/flashscore.py). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv.",
         "columnas": {
             "jornada": "Jornada de liga.",
             "evento_sofascore": "Identificador del partido en Sofascore; vacío con los datos de FlashScore (el enlace está en fuente_url).",

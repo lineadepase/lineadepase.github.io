@@ -1,7 +1,7 @@
 {
- "_nota": "Calendario facilitado para el seguimiento del Real Zaragoza. Las horas de inicio están en UTC y pueden cambiar. La web muestra el último resultado revisado hasta el martes por la mañana si hay partido entre semana o hasta el miércoles en caso contrario; después, el próximo partido. El estado en directo se consulta en Sofascore y nunca se deduce de la hora. El campo tv contiene únicamente los canales indicados para cada encuentro; si está vacío, la emisión está pendiente de confirmar.",
+ "_nota": "Calendario facilitado para el seguimiento del Real Zaragoza. Las horas de inicio están en UTC y pueden cambiar. La web muestra el último resultado revisado hasta el martes por la mañana si hay partido entre semana o hasta el miércoles en caso contrario; después, el próximo partido. El estado en directo se consulta en Sofascore y nunca se deduce de la hora. El campo tv contiene únicamente los canales indicados para cada encuentro; si está vacío, la emisión está pendiente de confirmar. Desde el 12-12-2026 los eventos nuevos llevan el identificador de FlashScore (texto de 8 caracteres) porque la API de Sofascore responde 403.",
  "equipo_sofascore": 2815,
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-12",
  "partidos": [
   {
    "id": 16599873,
@@ -56,8 +56,17 @@
    ]
   },
   {
+   "id": "CpKK1jqK",
+   "inicio": "2026-12-15T20:00:00Z",
+   "local": "Real Zaragoza",
+   "visitante": "FC Barcelona",
+   "competicion": "Copa del Rey",
+   "jornada": null,
+   "tv": []
+  },
+  {
    "id": 16599909,
-   "inicio": "2026-12-20T16:00:00Z",
+   "inicio": "2026-12-19T15:30:00Z",
    "local": "Real Zaragoza",
    "visitante": "Hércules CF",
    "competicion": "Primera Federación",

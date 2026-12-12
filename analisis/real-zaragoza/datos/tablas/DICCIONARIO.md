@@ -104,7 +104,7 @@ Otras estadísticas de partido de fuentes públicas, en formato largo (una métr
 
 ## flashscore
 
-Estadísticas de FlashScore de cada partido de liga del Zaragoza (J1-J14), xG incluido, en formato largo (una métrica por fila). Descarga de FutPythonTrader; es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (480 filas).
+Estadísticas de FlashScore de cada partido de liga del Zaragoza (desde la J1), xG incluido, en formato largo (una métrica por fila). J1-J14: descarga de FutPythonTrader; desde la J15, servicio de datos de FlashScore (codigo/flashscore.py). Es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (514 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -130,7 +130,7 @@ Estadísticas de Sofascore de cada partido (J1-J8), xG incluido, en formato larg
 
 ## grupo2_partidos
 
-Todos los partidos del grupo 2 con estadísticas de FlashScore (descarga de FutPythonTrader). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (280 filas).
+Todos los partidos del grupo 2 con estadísticas de FlashScore (J1-J14: descarga de FutPythonTrader; desde la J15: servicio de datos de FlashScore, codigo/flashscore.py). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (300 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -226,7 +226,7 @@ Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/en
 
 ## incidencias
 
-Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (160 filas).
+Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (166 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
