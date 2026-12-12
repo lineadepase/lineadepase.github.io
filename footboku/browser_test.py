@@ -41,9 +41,10 @@ def run():
             if reject.is_visible():
                 reject.click()
             assert page.locator('#fb-edition').inner_text().startswith('RETO #001')
-            assert page.locator('#fb-board button').count() == 36
-            assert page.locator('#fb-board button:disabled').count() == 36
-            game = page.evaluate("Footboku.daily('2026-12-12')")
+            assert page.locator('#fb-board button').count() == 81
+            assert page.locator('#fb-tactics-list button').count() == 3
+            assert page.locator('#fb-board button:disabled').count() == 81
+            game = page.evaluate("Footboku9.daily('2026-12-12')")
             index = game['puzzle'].index(0)
             page.locator('#fb-start').click()
             assert page.locator('#fb-progress').get_attribute('value') == '0'
@@ -53,7 +54,7 @@ def run():
             page.locator('[data-dorsal="2"]').click()
             assert 'notas 2' in cell.get_attribute('aria-label')
             page.locator('#fb-pencil').click()
-            wrong = game['solution'][index] % 6 + 1
+            wrong = game['solution'][index] % 9 + 1
             page.locator(f'[data-dorsal="{wrong}"]').click()
             assert page.locator('#fb-progress').get_attribute('value') == '1'
             page.locator('#fb-check').click()
@@ -133,6 +134,9 @@ def run():
             other.locator('#fb-start').click()
             assert other.locator('#fb-pause').is_visible()
             assert other.evaluate("window.__events.filter(e=>e[1]==='footboku_start').length") == 1
+            page.goto(url + '?fecha=2026-12-12')
+            assert page.locator('#fb-board button').count() == 36
+            assert page.locator('#fb-tactics-card').is_hidden()
             assert not errors, errors
             browser.close()
             print('OK: partida, progreso, archivo, tarjeta PNG, consentimiento, compartir, medianoche, móvil y almacenamiento bloqueado.')

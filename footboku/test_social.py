@@ -57,9 +57,9 @@ class SocialTests(TestCase):
                     status = 200
                     url = request.full_url
                     def read(self):
-                        if request.full_url.endswith('core.js'):
-                            return (ROOT / 'footboku/core.js').read_bytes() if same_engine else b'old-engine'
-                        return b'<div id="fb-board"></div><script src="/footboku/core.js"></script>'
+                        if request.full_url.endswith('core9.js'):
+                            return (ROOT / 'footboku/core9.js').read_bytes() if same_engine else b'old-engine'
+                        return b'<div id="fb-board"></div><script src="/footboku/core9.js"></script>'
                 yield Response()
             with patch.object(redes, 'urlopen', fake):
                 self.assertEqual(redes.live_check()['status'], 'verified' if same_engine else 'blocked')

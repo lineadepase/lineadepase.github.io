@@ -71,6 +71,10 @@ Fuentes consultadas el 12 de diciembre de 2026:
 
 ## Imágenes disponibles para Metricool
 
-El conector necesita medios accesibles. Se guardan los PNG de los retos en `assets/footboku-redes/AAAA-MM-DD/` del repositorio público, sin soluciones, cuentas ni credenciales. Para programar se usa la URL raw de `main` y `saveExternalMediaFiles: true` para que Metricool conserve una copia. Antes de enviar hay que comprobar HTTP 200 y tipo PNG de cada imagen. La tarea diaria debe generar solo fechas faltantes, añadir únicamente estos PNG y subirlos a main antes de programar; no sobrescribir imágenes ya usadas ni modificar código desde esa tarea.
+El conector necesita medios accesibles. Se guardan los PNG de los retos en `assets/footboku-redes/v2/AAAA-MM-DD/` del repositorio público, sin soluciones, cuentas ni credenciales. Para programar se usa la URL raw de `main` y `saveExternalMediaFiles: true` para que Metricool conserve una copia. Antes de enviar hay que comprobar HTTP 200 y tipo PNG de cada imagen. La tarea diaria debe generar solo fechas faltantes, añadir únicamente estos PNG y subirlos a main antes de programar; no sobrescribir imágenes ya usadas ni modificar código desde esa tarea.
 
 El registro local de publicaciones guarda IDs, UUID y estado confirmado fuera del repositorio. Antes de reintentar o ampliar la cola, debe consultar también los estados de Metricool. Historias sin texto se identifican con el registro y con fecha/hora/red/formato; nunca asumir que cualquier historia de otro proyecto es de Footboku.
+
+## Revisión a campo 9 × 9
+
+Desde la revisión solicitada el 12/12 se usa el motor `core9.js`, dorsales del 1 al 9 y tres triángulos de pase. Comprobar este motor en la web antes de programar. Los enlaces sociales incluyen `version=2`; nunca reutilizar los PNG del primer diseño 6 × 6. El borrador inicial de Facebook (UUID `821696266963798212`) se actualiza en lugar de duplicarse. Se debe consultar su ID actual antes de editar, porque Metricool lo cambia después de cada actualización. Para enviar o editar, incluir únicamente los bloques `*Data` de las redes presentes en `providers`; la respuesta puede traer bloques por defecto de otras redes que no deben reenviarse.

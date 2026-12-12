@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Comprobar dos años de tableros y las reglas de juego
-        run: node --test footboku/core.test.cjs
+        run: node --test footboku/core.test.cjs footboku/core9.test.cjs
       - name: Preparar navegador de prueba
         if: github.event_name == 'push' || github.event_name == 'pull_request'
         run: |
