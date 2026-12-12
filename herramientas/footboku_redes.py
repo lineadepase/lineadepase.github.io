@@ -71,9 +71,8 @@ def render(game, width, height, output, cover=False):
         if story:
             draw.text((margin, 1460), '¿LO RESUELVES?', font=font(38, True), fill=GREEN)
             draw.text((margin, 1530), 'lineadepase.com/footboku/', font=font(30, True), fill=INK)
-            # Espacio visual para un sticker de enlace, que debe añadir el publicador.
-            draw.rounded_rectangle((margin, 1600, width - margin, 1690), radius=12, fill=GOLD)
-            draw.text((width // 2, 1645), 'JUEGA AL RETO DE HOY', font=font(28, True), fill=INK, anchor='mm')
+            # La historia automática no puede incluir un sticker de enlace interactivo.
+            draw.text((margin, 1645), 'ABRE LA WEB Y ENTRA EN JUEGOS', font=font(29, True), fill=GREEN)
         else:
             draw.text((margin, top + size + 30), 'Del 1 al 6. Sin repetir. ¿Lo resuelves?', font=font(27), fill=INK)
             draw.text((margin, height - 100), 'lineadepase.com/footboku/', font=font(32, True), fill=GREEN)
@@ -109,14 +108,14 @@ def publication_plan(game, verification):
     def add(network, kind, clock, asset, copy):
         url = 'https://lineadepase.com/footboku/?' + urlencode({'fecha': game['date'], 'utm_source': network, 'utm_medium': 'social', 'utm_campaign': 'footboku_diario', 'utm_content': kind})
         when = datetime.combine(day, time.fromisoformat(clock), ZoneInfo('Europe/Madrid'))
-        posts.append({'id': f"footboku-{game['date']}-{network}-{kind}", 'network': network, 'format': kind, 'publish_at': when.isoformat(), 'timezone': 'Europe/Madrid', 'asset': asset, 'text': copy.format(link=url), 'link': url, 'alt': f"Footboku #{game['number']}, {game['date']}. Sudoku de seis filas y seis columnas con dorsales del 1 al 6. Juega la versión interactiva en {url}", 'link_sticker_required': kind == 'story', 'status': 'prepared'})
+        posts.append({'id': f"footboku-{game['date']}-{network}-{kind}", 'network': network, 'format': kind, 'publish_at': when.isoformat(), 'timezone': 'Europe/Madrid', 'asset': asset, 'text': copy.format(link=url), 'link': url, 'alt': f"Footboku #{game['number']}, {game['date']}. Sudoku de seis filas y seis columnas con dorsales del 1 al 6. Juega la versión interactiva en {url}", 'link_sticker_required': False, 'status': 'prepared'})
     short = f"⚽ Footboku #{game['number']:03d}\n{hook}\n\nCompleta el sudoku de fútbol: del 1 al 6, sin repetir en filas, columnas ni bloques.\n\nJuega aquí: {{link}}\nComparte tu tiempo y tus ayudas, sin revelar la solución.\n#Footboku #LineaDePase"
     story = f"Footboku #{game['number']:03d}. ¿Resuelves el de hoy?\n{{link}}"
     add('instagram', 'story', '07:15', 'historia-1080x1920.png', story)
     add('facebook', 'story', '07:20', 'historia-1080x1920.png', story)
-    add('facebook', 'feed', '07:30', 'publicacion-1080x1350.png', short)
+    add('facebook', 'feed', '10:05', 'publicacion-1080x1350.png', short)
     linkedin = f"⚽ Footboku #{game['number']:03d}: una pausa de lógica y fútbol.\n\nEl reto diario de Línea de pase: coloca del 1 al 6 sin repetir en filas, columnas ni bloques. No hace falta conocer plantillas; toda la información está en el tablero.\n\n{{link}}\n\n¿Has encontrado una deducción interesante? Comparte tu resultado sin desvelar la solución.\n#Footboku #Futbol"
-    add('linkedin', 'feed', '08:15' if day.weekday() < 5 else '09:30', 'linkedin-1200x1200.png', linkedin)
+    add('linkedin', 'feed', '11:05', 'linkedin-1200x1200.png', linkedin)
     if day.weekday() in (0, 2, 4):
         ig = f"⚽ Footboku #{game['number']:03d}\n{hook}\n\nSeis dorsales, un tablero y una única solución.\nJuega desde el enlace del perfil o la historia de hoy.\n\nAl terminar, comparte tu tarjeta y menciona a @lineadepasefutbol.\n#Footboku #LineaDePase #Sudoku #Futbol"
         add('instagram', 'feed', '07:45', 'publicacion-1080x1350.png', ig)

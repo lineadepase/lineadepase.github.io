@@ -22,8 +22,8 @@ class SocialTests(TestCase):
         self.assertEqual(len(monday['posts']), 5)
         self.assertEqual(len({p['id'] for p in monday['posts']}), 5)
         self.assertEqual(monday['publication_status'], 'not_scheduled')
-        self.assertEqual(next(p for p in monday['posts'] if p['network'] == 'linkedin')['publish_at'], '2026-12-14T08:15:00+01:00')
-        self.assertEqual(next(p for p in saturday['posts'] if p['network'] == 'linkedin')['publish_at'], '2026-12-12T09:30:00+01:00')
+        self.assertEqual(next(p for p in monday['posts'] if p['network'] == 'linkedin')['publish_at'], '2026-12-14T11:05:00+01:00')
+        self.assertEqual(next(p for p in saturday['posts'] if p['network'] == 'linkedin')['publish_at'], '2026-12-12T11:05:00+01:00')
         for post in monday['posts']:
             self.assertIn('utm_source=' + post['network'], post['link'])
             self.assertIn('utm_content=' + post['format'], post['link'])
