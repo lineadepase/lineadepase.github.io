@@ -1,7 +1,17 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Versión preparada:** 10.71.0 · **Fecha:** 12 de diciembre de 2026
-**Estado:** beta educativa. La versión 10.70.0 quedó publicada y verificada en lineadepase.com. La 10.71.0 está preparada en esta rama; su publicación depende de integrar el cambio.
+**Versión preparada:** 10.72.0 · **Fecha:** 13 de diciembre de 2026
+**Estado:** beta educativa. La versión 10.71.0 quedó publicada y verificada en lineadepase.com. La 10.72.0 está preparada en esta rama; su publicación depende de integrar el cambio.
+
+## Paquete 10.72.0: comparar resultados con el mismo marco
+
+La página de transparencia presenta ahora cuatro fichas con el mismo orden: diseño de la prueba, tamaño de muestra, Brier e interpretación de su alcance. Una nota explica con palabras sencillas el término *bootstrap* y cómo leer una diferencia positiva o negativa. Se distingue qué evaluaciones incluyen un intervalo, cuál solo permite una lectura descriptiva por contar con siete partidos y dónde el modelo obtuvo más error que las referencias.
+
+Una prueba contrasta las muestras y las cifras de estas fichas con los resultados JSON. Así se detectan errores al cambiar un dato agregado o al editar la síntesis. El PDF de transparencia se regenera desde la página actualizada.
+
+El filtro de privacidad del registro reconoce también teléfonos escritos con algunos prefijos internacionales `+` y `00`. Sigue siendo preventivo: no identifica todos los datos personales, no interpreta el contexto y puede señalar cifras que se parezcan a un teléfono.
+
+**Pendiente humano:** revisar las descripciones antes de publicar cualquier revisión real y confirmar que las fichas explican bien las diferencias entre los cuatro diseños.
 
 ## Paquete 10.71.0: reducir el riesgo de publicar datos de contacto
 

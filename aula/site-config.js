@@ -5,8 +5,8 @@
     owner: "Ángel Marqueta Alonso",
     email: "contacto@lineadepase.com",
     siteUrl: "https://lineadepase.com/aula/",
-    version: "10.71.0",
-    releaseDate: "2026-12-12",
+    version: "10.72.0",
+    releaseDate: "2026-12-13",
     status: "beta pública de demostración",
   };
 })(window);
