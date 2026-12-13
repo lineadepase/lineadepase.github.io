@@ -1,7 +1,7 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Paquete en preparación:** 10.74.0 · **Fecha:** 13 de diciembre de 2026
-**Estado:** beta educativa. La versión 10.73.0 está publicada y verificada en lineadepase.com. Las siguientes tareas son revisiones humanas, no pasos pendientes de despliegue.
+**Versión publicada:** 10.74.0 · **Fecha:** 13 de diciembre de 2026
+**Estado:** beta educativa publicada y verificada en lineadepase.com. Las siguientes tareas requieren lectores o especialistas independientes.
 
 
 ## Paquete 10.74.0: fichas visuales para explicar las pruebas

@@ -1,9 +1,9 @@
 # Línea de pase — aula de machine learning
 
-Entrega técnica 10.74.0, del 13 de diciembre de 2026. Estado: beta educativa; la versión 10.73.0 está publicada y verificada, y el paquete 10.74.0 está en preparación. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.74.0, del 13 de diciembre de 2026. Estado: beta educativa publicada y verificada en lineadepase.com. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
 
-## Novedades previstas de 10.74.0
+## Novedades de 10.74.0
 - Se preparan cuatro fichas imprimibles con la muestra, la separación entre ajuste y examen, las métricas y el límite principal de cada estudio.
 - Un esquema sencillo hace visible por qué las pruebas temporal y entre fuentes responden preguntas diferentes.
 - La página queda enlazada desde la portada, transparencia e investigación, e incluida en el sitemap.
