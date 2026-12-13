@@ -1,6 +1,6 @@
 """Regresiones de restauración y archivo semanal de 0.4.1."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 import http.server,functools,threading,json,sys
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(sys.argv[1])if len(sys.argv)>1 else ROOT/'evidencias-auditoria';OUT.mkdir(parents=True,exist_ok=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -10,7 +10,7 @@ def abrir(p,n=10,f='2026-12-21'):
  p.goto(base+f'?caso={n}&simular={f}');p.wait_for_selector('#board .jersey')
  return p.evaluate('''n=>{const raw=window.FOOTBOKU_CASOS.find(c=>c.numero===n),F=window.Footboku.para(raw.tamano||6),c=F.preparar(JSON.parse(JSON.stringify(raw)),window.FOOTBOKU_PLANTILLA),s=F.soluciones(c,null,1)[0];return {c,s,id:F.culpableDe(c,s)};}''',n)
 def cerrar(p,d):
- p.locator('#early').click();p.locator('#accuse-choices button').nth(d['c']['ids'].index(d['id'])).click();p.locator(f'#proof-cell button[data-cell="{d["s"][str(d["id"])]}"]').click();p.locator('#proof-confirm').click();assert p.locator('#win').is_visible()
+ p.locator('#early').click();p.locator('#accuse-choices button').nth(d['c']['ids'].index(d['id'])).click();p.locator(f'#proof-cell button[data-cell="{d["s"][str(d["id"])]}"]').click();p.locator('#proof-confirm').click();p.wait_for_selector('#accusation',state='hidden');expect(p.locator('#win')).to_be_visible()
 with sync_playwright()as pw:
  for motor in ['chromium','firefox','webkit']:
   b=getattr(pw,motor).launch();ctx=b.new_context();p=ctx.new_page();errores=[];p.on('pageerror',lambda e:errores.append(str(e)));d=abrir(p)

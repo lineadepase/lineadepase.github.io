@@ -2,7 +2,7 @@
    python herramientas/probar-calidad.py evidencias-calidad
 """
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 import http.server,threading,functools,json,sys
 if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(sys.argv[1])if len(sys.argv)>1 else ROOT/'evidencias-calidad';OUT.mkdir(parents=True,exist_ok=True)
@@ -12,7 +12,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,d
 def datos(p):return p.evaluate('''() => {let raw=window.FOOTBOKU_CASOS[9],F=window.Footboku,c=F.preparar(JSON.parse(JSON.stringify(raw)),window.FOOTBOKU_PLANTILLA),s=F.soluciones(c,null,1)[0];return {c,s,id:F.culpableDe(c,s)};}''')
 def acusar(p,d,correcta=True):
  p.locator('#early').click();p.locator('#accuse-choices button').nth(d['c']['ids'].index(d['id'])).click()
- i=d['s'][str(d['id'])]if correcta else next(i for i in d['c']['contactoIdx']if i!=d['s'][str(d['id'])]);p.locator(f'#proof-cell button[data-cell="{i}"]').click();p.locator('#proof-confirm').click()
+ i=d['s'][str(d['id'])]if correcta else next(i for i in d['c']['contactoIdx']if i!=d['s'][str(d['id'])]);p.locator(f'#proof-cell button[data-cell="{i}"]').click();p.locator('#proof-confirm').click();p.wait_for_selector('#accusation',state='hidden')
 with sync_playwright()as pw:
  for motor in ['chromium','firefox','webkit']:
   browser=getattr(pw,motor).launch();errors=[];remote=[]
@@ -26,7 +26,7 @@ with sync_playwright()as pw:
    d=datos(p);p.locator('#early').click();p.locator('#accuse-choices button').nth(0).click();fuera=next(i for i in range(36)if i not in d['c']['contactoIdx']);p.locator('#board .cell').nth(fuera).click();assert p.locator('#proof-confirm').is_disabled();p.keyboard.press('Escape');assert not p.locator('#accusation').is_visible()
    p.locator('.preferences').evaluate('(el)=>el.open=true');p.locator('#pref-contraste').check();p.reload();assert p.locator('body').evaluate('(el)=>el.classList.contains("high-contrast")')
    if width==390:
-    p.screenshot(path=str(OUT/f'{motor}-movil.png'),full_page=False);acusar(p,d);assert p.locator('#win').is_visible()
+    p.screenshot(path=str(OUT/f'{motor}-movil.png'),full_page=False);acusar(p,d);expect(p.locator('#win')).to_be_visible()
     p.locator('.step-controls button').nth(1).click();assert p.locator('.replay-frame').get_attribute('data-step')=='1';assert p.locator('.replay-path').evaluate('(el)=>getComputedStyle(el).animationName')=='none'
     p.locator('#feedback-panel').evaluate('(el)=>el.open=true');p.locator('#feedback-difficulty').select_option('justa');p.locator('#feedback-return').select_option('si');p.locator('#feedback-text').fill('<img src=x onerror="window.inyectado=true">');p.locator('#feedback-form button').click();assert not p.evaluate('window.inyectado===true')
     p.locator('.data-panel').evaluate('(el)=>el.open=true');p.locator('#pref-prueba').check()
