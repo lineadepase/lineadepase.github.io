@@ -209,9 +209,9 @@ class CurrentEditorialTests(unittest.TestCase):
                 self.assertEqual((result['estado'],result['dias']),(state,age))
         from linea2_actualidad import team_context
         html=team_context(module.R)
-        expected=linea2_datos.freshness('2026-12-07',date.today())['estado']
+        expected=linea2_datos.freshness('2026-12-12',date.today())['estado']
         self.assertIn(f'class="team-context-freshness freshness-{expected}"',html)
-        self.assertIn('Datos hasta el 07/12/2026',html)
+        self.assertIn('Datos hasta el 12/12/2026',html)
         self.assertIn('Los encuentros posteriores no están incluidos.',html)
 
 class PackageTests(unittest.TestCase):
@@ -556,14 +556,13 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(feed.count('home-update--secondary'), 2)
         self.assertIn('loading="eager" fetchpriority="high"', feed)
         self.assertLess(feed.index('home-update--featured'), feed.index('home-update--secondary'))
+        self.assertIn('/proyectos/real-zaragoza/jornada-16.html', feed)
         self.assertIn('/proyectos/real-zaragoza/jornada-15.html', feed)
         self.assertIn('/proyectos/real-zaragoza/previa-copa-burgos-20261203.html', feed)
-        self.assertIn('/proyectos/real-zaragoza/jugador-del-mes.html', feed)
-        self.assertIn('/proyectos/real-zaragoza/graficos/jornada-15/resultado-zaragoza-aguilas.webp', feed)
-        self.assertIn('alt="Imagen del resultado: medallón azul y blanco', feed)
-        self.assertIn('/assets/compartir/jugador-mes-2026-11-social.jpg', feed)
+        self.assertIn('/proyectos/real-zaragoza/graficos/jornada-16/resultado-castilla-zaragoza.webp', feed)
+        self.assertIn('alt="Imagen del resultado: medallón con los escudos del Real Madrid Castilla', feed)
+        self.assertIn('13/12/2026', feed)
         self.assertIn('04/12/2026', feed)
-        self.assertIn('30/11/2026', feed)
 
     def test_portada_reemplaza_el_campo_decorativo_por_accesos_reales_y_marca_actualidad(self):
         from linea2_candidata import prepare_home_orientation
@@ -754,14 +753,14 @@ class CandidateTests(unittest.TestCase):
         import linea2_datos
         report=linea2_datos.audit(module.R)
         self.assertEqual(report['errores'],[])
-        self.assertEqual(report['resultados'],15)
-        self.assertEqual(report['fichas_completas'],6)
+        self.assertEqual(report['resultados'],16)
+        self.assertEqual(report['fichas_completas'],7)
         self.assertEqual(report['fichas_pendientes'],[1,3,9,10,11,12,13,14,15])
         data=json.loads((module.R/'datos/zaragoza.json').read_text(encoding='utf-8'))
         group=json.loads((module.R/'datos/comparador-grupo2.json').read_text(encoding='utf-8'))
         note=linea2_datos.coverage_note(data,group)
         self.assertIn('jornada 14',note)
-        self.assertIn('6 fichas',note)
+        self.assertIn('7 fichas',note)
 
 if __name__ == '__main__':
     unittest.main()

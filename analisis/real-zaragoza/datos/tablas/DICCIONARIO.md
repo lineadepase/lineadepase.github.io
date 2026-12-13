@@ -4,7 +4,7 @@ Qué es cada tabla del proyecto y qué significa cada columna. Este archivo lo g
 
 ## partidos
 
-Un partido oficial por fila (liga y copa) con el resultado final y al descanso. Archivo: `datos/entrada/partidos.csv` (17 filas).
+Un partido oficial por fila (liga y copa) con el resultado final y al descanso. Archivo: `datos/entrada/partidos.csv` (18 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Un partido oficial por fila (liga y copa) con el resultado final y al descanso. 
 
 ## goles
 
-Un gol por fila, a favor o en contra, con minuto, goleador y asistencia. Archivo: `datos/entrada/goles.csv` (51 filas).
+Un gol por fila, a favor o en contra, con minuto, goleador y asistencia. Archivo: `datos/entrada/goles.csv` (53 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Un gol por fila, a favor o en contra, con minuto, goleador y asistencia. Archivo
 
 ## alineaciones
 
-Once inicial del Zaragoza en cada partido: un titular por fila. Archivo: `datos/entrada/alineaciones.csv` (187 filas).
+Once inicial del Zaragoza en cada partido: un titular por fila. Archivo: `datos/entrada/alineaciones.csv` (198 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Once inicial del Zaragoza en cada partido: un titular por fila. Archivo: `datos/
 
 ## cambios
 
-Sustituciones del Zaragoza: quién entra, quién sale y en qué minuto. Archivo: `datos/entrada/cambios.csv` (85 filas).
+Sustituciones del Zaragoza: quién entra, quién sale y en qué minuto. Archivo: `datos/entrada/cambios.csv` (90 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Sustituciones del Zaragoza: quién entra, quién sale y en qué minuto. Archivo:
 
 ## tarjetas
 
-Tarjetas que ven los jugadores del Zaragoza. Archivo: `datos/entrada/tarjetas.csv` (46 filas).
+Tarjetas que ven los jugadores del Zaragoza. Archivo: `datos/entrada/tarjetas.csv` (48 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Tarjetas que ven los jugadores del Zaragoza. Archivo: `datos/entrada/tarjetas.cs
 
 ## tiros
 
-Tiros y posesión de cada partido, con una nota cuando el desglose no cuadra. Archivo: `datos/entrada/tiros.csv` (13 filas).
+Tiros y posesión de cada partido, con una nota cuando el desglose no cuadra. Archivo: `datos/entrada/tiros.csv` (14 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -104,7 +104,7 @@ Otras estadísticas de partido de fuentes públicas, en formato largo (una métr
 
 ## flashscore
 
-Estadísticas de FlashScore de cada partido oficial del Zaragoza (liga desde la J1; Copa con partido_id desde 101, sin xG), xG incluido, en formato largo (una métrica por fila). J1-J14: descarga de FutPythonTrader; desde la J15, servicio de datos de FlashScore (codigo/flashscore.py). Es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (535 filas).
+Estadísticas de FlashScore de cada partido oficial del Zaragoza (liga desde la J1; Copa con partido_id desde 101, sin xG), xG incluido, en formato largo (una métrica por fila). J1-J14: descarga de FutPythonTrader; desde la J15, servicio de datos de FlashScore (codigo/flashscore.py). Es la fuente de las fichas desde el 30/11/2026. Archivo: `datos/entrada/flashscore.csv` (569 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -130,7 +130,7 @@ Estadísticas de Sofascore de cada partido (J1-J8), xG incluido, en formato larg
 
 ## grupo2_partidos
 
-Todos los partidos del grupo 2 con estadísticas de FlashScore (J1-J14: descarga de FutPythonTrader; desde la J15: servicio de datos de FlashScore, codigo/flashscore.py). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (300 filas).
+Todos los partidos del grupo 2 con estadísticas de FlashScore (J1-J14: descarga de FutPythonTrader; desde la J15: servicio de datos de FlashScore, codigo/flashscore.py). Una fila por equipo y partido: cada partido aparece dos veces, una desde cada lado. La versión anterior con Sofascore (J1-J8) está en grupo2_partidos_sofascore_j1_j8.csv. Archivo: `datos/entrada/grupo2_partidos.csv` (316 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -202,11 +202,11 @@ Próximos partidos del calendario. Archivo: `datos/entrada/proximos.csv` (1 fila
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
-| `jornada` | Jornada. | Número entero | 16 |
+| `jornada` | Jornada. | Número entero | 17 |
 | `competicion` | Competición. | Texto | Primera Federación |
-| `fecha` | Fecha prevista (puede cambiar). | Texto | 2026-12-12 |
-| `sede` | «Casa» o «Fuera». | Texto | Fuera |
-| `rival` | Rival. | Texto | Real Madrid Castilla |
+| `fecha` | Fecha prevista (puede cambiar). | Texto | 2026-12-19 |
+| `sede` | «Casa» o «Fuera». | Texto | Casa |
+| `rival` | Rival. | Texto | Hércules CF |
 | `fuente_url` | Página de la que saqué el dato. | Número decimal |  |
 
 ## partidos_rivales
@@ -226,7 +226,7 @@ Resultados del próximo rival esta temporada, para la previa. Archivo: `datos/en
 
 ## incidencias
 
-Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (167 filas).
+Diferencias entre fuentes y qué dato me quedo. Es el registro de decisiones del proyecto. Archivo: `datos/entrada/incidencias.csv` (172 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
@@ -289,18 +289,18 @@ Tabla calculada: minutos y participación en goles de cada jugador en liga. Arch
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|
 | `jugador` | Jugador. | Texto | Westerveld |
-| `partidos` | Partidos jugados. | Número entero | 14 |
-| `titularidades` | Partidos como titular. | Número entero | 14 |
-| `minutos` | Minutos jugados, sin contar el descuento. | Número entero | 1260 |
+| `partidos` | Partidos jugados. | Número entero | 15 |
+| `titularidades` | Partidos como titular. | Número entero | 15 |
+| `minutos` | Minutos jugados, sin contar el descuento. | Número entero | 1350 |
 | `goles` | Goles. | Número entero | 0 |
 | `asistencias` | Asistencias (solo las que constan). | Número entero | 0 |
 | `participaciones_con_minutos` | Goles + asistencias. | Número entero | 0 |
 | `participaciones_por_90` | Goles + asistencias por cada 90 minutos jugados. | Número decimal | 0.0 |
-| `minutos_por_participacion` | Minutos que tarda de media en participar en un gol. Vacío si no ha participado en ninguno. | Número entero | 305 |
+| `minutos_por_participacion` | Minutos que tarda de media en participar en un gol. Vacío si no ha participado en ninguno. | Número entero | 328 |
 
 ## minutos_partido
 
-Tabla calculada: minutos de cada jugador en cada partido de liga. Archivo: `datos/salida/minutos_partido.csv` (240 filas).
+Tabla calculada: minutos de cada jugador en cada partido de liga. Archivo: `datos/salida/minutos_partido.csv` (256 filas).
 
 | Columna | Qué es | Tipo | Ejemplo |
 |---|---|---|---|

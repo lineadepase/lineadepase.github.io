@@ -86,12 +86,15 @@ def main() -> None:
     pages.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
     pages.feed((ROOT / 'galeria-visual' / 'index.html').read_text(encoding='utf-8'))
     pages.feed((ROOT / 'archivo-visual' / 'index.html').read_text(encoding='utf-8'))
-    if pages.home is None or pages.gallery is None:
+    # La portada rediseñada (11/12/2026) muestra «Lo último» desde datos/novedades.json
+    # y ya no lleva la tarjeta del marcador: en ese caso solo se comprueba la galería.
+    portada_nueva = pages.home is None and 'class="home-updates"' in (ROOT / 'index.html').read_text(encoding='utf-8')
+    if (pages.home is None and not portada_nueva) or pages.gallery is None:
         raise RuntimeError('Falta la tarjeta del último partido en portada o galería.')
-    for name, attrs in [('portada', pages.home), ('galería', pages.gallery)]:
+    for name, attrs in ([] if portada_nueva else [('portada', pages.home)]) + [('galería', pages.gallery)]:
         if attrs.get('data-jornada') != expected_round or attrs.get('data-fecha-partido') != expected_date:
             raise RuntimeError(f'La jornada o fecha de {name} no coincide con datos/zaragoza.json.')
-    if pages.home_image != 'assets/ilustraciones/resultado-real-zaragoza-ultima-jornada.png':
+    if not portada_nueva and pages.home_image != 'assets/ilustraciones/resultado-real-zaragoza-ultima-jornada.png':
         raise RuntimeError('La portada no enlaza la exportación PNG actual.')
     if pages.gallery_image != '../assets/ilustraciones/resultado-real-zaragoza-ultima-jornada.png':
         raise RuntimeError('La galería no reutiliza la misma exportación PNG que la portada.')

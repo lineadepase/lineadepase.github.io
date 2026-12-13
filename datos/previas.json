@@ -7,31 +7,64 @@
     ],
     "fecha_partido": "2026-12-12",
     "fecha_publicacion": "2026-12-10",
-    "fecha_actualizacion": "2026-12-10",
-    "titulo": "Real Madrid Castilla – Real Zaragoza",
-    "etiqueta": "Primera Federación · J16 · 12 de diciembre",
-    "resumen": "El líder, con 34 puntos y 15 de 24 fuera, visita a un Castilla noveno con 21 que no ha marcado en sus tres últimos partidos.",
+    "fecha_actualizacion": "2026-12-13",
+    "titulo": "Real Madrid Castilla 0–2 Real Zaragoza: Pau Sans y Saidu, con dos pases de Rubén Díez",
+    "etiqueta": "Primera Federación · J16 · Resultado final",
+    "resumen": "Pau Sans marcó en el minuto 18 y Saidu cabeceó un córner hacia el 81. El Real Zaragoza suma 37 puntos y 18 de 27 fuera; el Castilla, cuatro partidos sin marcar.",
     "pregunta_abierta": "¿Romperá el Castilla su racha sin marcar ante el líder?",
     "fuera_de_plano": "El balance por sede reúne ocho partidos del Castilla en casa y ocho salidas del Real Zaragoza. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
-    "imagen": "proyectos/real-zaragoza/graficos/previa/previa-castilla-real-zaragoza-j16.webp",
-    "ancho": 1920,
-    "alto": 1080,
-    "alt": "Imagen de la previa: Real Madrid Castilla contra Real Zaragoza, Jornada 16 de Primera Federación, Estadio Alfredo Di Stéfano, 12/12 a las 21:00. Según el modelo de Línea de pase: gana Real Madrid Castilla 36 %, empate 28 %, gana Real Zaragoza 36 %. El dato: El Castilla no ha marcado en sus tres últimos partidos; el Zaragoza suma 15 de 24 puntos fuera.",
-    "pie": "Imagen de la previa de Línea de pase. Clasificación y resultados de liga tras la jornada 15.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j16\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j16\">El líder visita a un Castilla que lleva tres partidos sin marcar</h2><p>El Real Zaragoza llega a la jornada 16 como líder, con 34 puntos tras el 1-0 al CDA Águilas y seis de ventaja sobre el Villarreal B y el Cartagena. El Real Madrid Castilla es noveno con 21 puntos: cinco victorias, seis empates y cuatro derrotas, con 16 goles a favor y 15 en contra.</p><p>En el Alfredo Di Stéfano, el Castilla ha sumado 14 de 24 puntos, con 13 goles a favor y 10 en contra. El Real Zaragoza lleva 15 de 24 fuera de casa, con 16 goles marcados y 10 recibidos.</p><p>El Castilla no ha marcado en sus tres últimos partidos: 0-2 ante el Real Murcia, 0-0 en Majadahonda y 0-0 ante el Real Jaén. El Real Zaragoza suma 13 de los últimos 15 puntos de liga. Son quince jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 15. La Copa del Rey se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "imagen": "proyectos/real-zaragoza/graficos/jornada-16/resultado-castilla-zaragoza.webp",
+    "ancho": 1672,
+    "alto": 941,
+    "alt": "Imagen del resultado: medallón con los escudos del Real Madrid Castilla y del Real Zaragoza a los lados de un balón, el marcador 0-2, el Estadio Alfredo Di Stéfano arriba, los goles de Pau Sans en el minuto 18 y de Saidu en el 81, la posesión (54 % - 46 %), los tiros (10 - 15), Rubén Díez como jugador del partido según los datos y la franja «12/12/2026 · Primera Federación · Jornada 16».",
+    "pie": "Imagen del resultado de Línea de pase.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j16\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j16\">El Castilla siguió sin marcar y el líder ganó 0–2</h2><p>El Real Zaragoza ganó 0–2 al Real Madrid Castilla en el Estadio Alfredo Di Stéfano. Pau Sans marcó en el minuto 18 tras un pase de Rubén Díez y Saidu cabeceó un córner del mismo Díez hacia el 81. Antes, hacia el minuto 9, se anuló un gol de Ureña por una falta previa sobre el portero.</p><p>El Real Zaragoza suma 37 puntos en dieciséis jornadas y 18 de 27 fuera de casa, con diez porterías a cero en liga. El Castilla encadena cuatro partidos sin marcar.</p><p>Según FlashScore, el Castilla tuvo el 54 % de posesión y el Zaragoza tiró más (15 a 10, 6 a 5 a puerta); el xG fue de 1,07 a 0,91. Son cifras de un solo proveedor.</p><p class=\"nota\">Corte liguero: jornada 16, 12 de diciembre de 2026. La clasificación tras la jornada 16 se añadirá cuando terminen Real Murcia–Real Jaén y Hércules–UD Ibiza.</p></section>",
     "rival": "Real Madrid Castilla",
     "hora": "21:00",
     "estadio": "Estadio Alfredo Di Stéfano",
     "competicion": "Primera Federación · Jornada 16",
     "fuente_partido": "https://www.aragondigital.es/articulo/real-zaragoza/real-zaragoza-conoce-dia-horario-visita-filial-real-madrid-valdebebas/202611251324221024200.html",
     "estados_previa": {
-      "confirmado": "El partido se juega el sábado 12 de diciembre a las 21:00 en el Estadio Alfredo Di Stéfano.",
-      "pendiente": "Las convocatorias y los onces.",
-      "despues": "Se revisará si el Castilla volvió a marcar ante el líder."
+      "confirmado": "El Real Zaragoza ganó 0–2 al Real Madrid Castilla en el Estadio Alfredo Di Stéfano.",
+      "pendiente": "La clasificación tras la jornada 16, a falta de dos partidos del domingo 13.",
+      "despues": "El Castilla no marcó por cuarto partido seguido; el Real Zaragoza suma 18 de 27 puntos fuera."
     },
     "imagen_social": "assets/compartir/previa-castilla-real-zaragoza-j16-social.jpg",
     "ancho_social": 1200,
-    "alto_social": 675
+    "alto_social": 675,
+    "postpartido_url": "proyectos/real-zaragoza/jornada-16.html",
+    "resultado_confirmado": {
+      "marcador": "0–2",
+      "fecha_verificacion": "2026-12-13T08:10:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Sport Aragón: victoria del Real Zaragoza en el campo del Castilla",
+          "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/victoria-real-zaragoza-castilla/20261212230114164523.html"
+        },
+        {
+          "nombre": "Diario Aragonés: Pau Sans y Saidu refuerzan el liderato del Zaragoza ante el Castilla (0-2)",
+          "url": "https://diarioaragones.com/pau-sans-y-saidu-refuerzan-el-liderato-del-zaragoza-ante-el-castilla-0-2/"
+        }
+      ],
+      "respuesta_pregunta": "No. El Castilla se quedó sin marcar por cuarto partido seguido. Tuvo sus ocasiones en la primera parte, con un mano a mano que resolvió Westerveld, y FlashScore le da 0,91 de xG y 5 tiros a puerta. Cuatro partidos son una muestra corta para hablar de tendencia.",
+      "momentos_clave": [
+        {
+          "minuto": "9",
+          "marcador": "0–0",
+          "hecho": "Se anuló un gol de Ureña por una falta previa de Pau Sans sobre el portero; la revisión en vídeo mantuvo la decisión."
+        },
+        {
+          "minuto": "18",
+          "marcador": "0–1",
+          "hecho": "Pau Sans remató de primeras en la frontal tras una recuperación de Jardí y un pase de Rubén Díez."
+        },
+        {
+          "minuto": "81",
+          "marcador": "0–2",
+          "hecho": "Saidu, que había entrado en el 56', cabeceó un córner botado por Rubén Díez."
+        }
+      ]
+    }
   },
   {
     "jornada": 15,

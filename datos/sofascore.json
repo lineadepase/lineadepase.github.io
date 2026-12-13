@@ -1,34 +1,8 @@
 {
  "_nota": "Calendario facilitado para el seguimiento del Real Zaragoza. Las horas de inicio están en UTC y pueden cambiar. La web muestra el último resultado revisado hasta el martes por la mañana si hay partido entre semana o hasta el miércoles en caso contrario; después, el próximo partido. El estado en directo se consulta en Sofascore y nunca se deduce de la hora. El campo tv contiene únicamente los canales indicados para cada encuentro; si está vacío, la emisión está pendiente de confirmar. Desde el 12-12-2026 los eventos nuevos llevan el identificador de FlashScore (texto de 8 caracteres) porque la API de Sofascore responde 403.",
  "equipo_sofascore": 2815,
- "actualizado": "2026-12-12",
+ "actualizado": "2026-12-13",
  "partidos": [
-  {
-   "id": 16599873,
-   "inicio": "2026-12-07T19:30:00Z",
-   "local": "Real Zaragoza",
-   "visitante": "CDA Águilas FC",
-   "competicion": "Primera Federación",
-   "jornada": 15,
-   "tv": [
-    {
-     "canal": "Primera Federación (Movistar Plus+)",
-     "abierto": false
-    },
-    {
-     "canal": "FANPlay (Esp)",
-     "abierto": false
-    },
-    {
-     "canal": "Footballclub",
-     "abierto": false
-    },
-    {
-     "canal": "DAZN",
-     "abierto": false
-    }
-   ]
-  },
   {
    "id": 16599841,
    "inicio": "2026-12-12T20:00:00Z",

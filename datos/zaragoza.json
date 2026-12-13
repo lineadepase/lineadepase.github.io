@@ -1,6 +1,6 @@
 {
- "corte": "2026-12-07",
- "jornada": 15,
+ "corte": "2026-12-12",
+ "jornada": 16,
  "clasificacion_tras": 15,
  "partidos": [
   {
@@ -257,6 +257,23 @@
    "tiros_rival": null,
    "posesion_pct": null,
    "completo": null
+  },
+  {
+   "partido_id": 16,
+   "jornada": 16,
+   "fecha": "2026-12-12",
+   "sede": "Fuera",
+   "rival": "Real Madrid Castilla",
+   "goles_favor": 2,
+   "goles_contra": 0,
+   "resultado": "Victoria",
+   "puntos": 3,
+   "puntos_acumulados": 37,
+   "posicion_rival": 9,
+   "tiros_zaragoza": 15.0,
+   "tiros_rival": 10.0,
+   "posesion_pct": 46.0,
+   "completo": true
   }
  ],
  "goles": [
@@ -805,78 +822,104 @@
    "rol_goleador": "Titular",
    "penalti": false,
    "propia_puerta": false
+  },
+  {
+   "partido_id": 16,
+   "rival": "Real Madrid Castilla",
+   "sede": "Fuera",
+   "sentido": "Favor",
+   "minuto_texto": "18",
+   "tramo": "16–30",
+   "jugador": "Pau Sans",
+   "asistencia": "Rubén Díez",
+   "rol_goleador": "Titular",
+   "penalti": false,
+   "propia_puerta": false
+  },
+  {
+   "partido_id": 16,
+   "rival": "Real Madrid Castilla",
+   "sede": "Fuera",
+   "sentido": "Favor",
+   "minuto_texto": "81",
+   "tramo": "76–90+",
+   "jugador": "Yussif Saidu",
+   "asistencia": "Rubén Díez",
+   "rol_goleador": "Suplente",
+   "penalti": false,
+   "propia_puerta": false
   }
  ],
  "jugadores": [
   {
    "jugador": "Westerveld",
-   "partidos": 14,
-   "titularidades": 14,
-   "minutos": 1260.0,
+   "partidos": 15,
+   "titularidades": 15,
+   "minutos": 1350.0,
    "goles": 0,
    "asistencias": 0
   },
   {
    "jugador": "Diego González",
-   "partidos": 14,
-   "titularidades": 14,
-   "minutos": 1220.0,
+   "partidos": 15,
+   "titularidades": 15,
+   "minutos": 1310.0,
    "goles": 3,
    "asistencias": 1
   },
   {
    "jugador": "Marco Sangalli",
-   "partidos": 14,
-   "titularidades": 12,
-   "minutos": 1158.0,
+   "partidos": 15,
+   "titularidades": 13,
+   "minutos": 1248.0,
    "goles": 1,
    "asistencias": 0
   },
   {
-   "jugador": "Jaume Jardí",
-   "partidos": 15,
-   "titularidades": 13,
-   "minutos": 1093.0,
-   "goles": 6,
-   "asistencias": 5
-  },
-  {
    "jugador": "Rubo",
-   "partidos": 12,
-   "titularidades": 12,
-   "minutos": 1062.0,
+   "partidos": 13,
+   "titularidades": 13,
+   "minutos": 1152.0,
    "goles": 2,
    "asistencias": 0
   },
   {
-   "jugador": "Lucas Terrer",
-   "partidos": 13,
-   "titularidades": 11,
-   "minutos": 976.0,
-   "goles": 0,
-   "asistencias": 0
+   "jugador": "Jaume Jardí",
+   "partidos": 16,
+   "titularidades": 14,
+   "minutos": 1149.0,
+   "goles": 6,
+   "asistencias": 5
   },
   {
-   "jugador": "P. Ademo",
-   "partidos": 12,
-   "titularidades": 11,
-   "minutos": 902.0,
+   "jugador": "Lucas Terrer",
+   "partidos": 14,
+   "titularidades": 12,
+   "minutos": 1066.0,
    "goles": 0,
    "asistencias": 0
   },
   {
    "jugador": "Rubén Díez",
-   "partidos": 13,
-   "titularidades": 11,
-   "minutos": 882.0,
+   "partidos": 14,
+   "titularidades": 12,
+   "minutos": 972.0,
    "goles": 0,
-   "asistencias": 3
+   "asistencias": 5
+  },
+  {
+   "jugador": "P. Ademo",
+   "partidos": 13,
+   "titularidades": 12,
+   "minutos": 970.0,
+   "goles": 0,
+   "asistencias": 0
   },
   {
    "jugador": "Óscar Ureña",
-   "partidos": 14,
-   "titularidades": 8,
-   "minutos": 702.0,
+   "partidos": 15,
+   "titularidades": 9,
+   "minutos": 758.0,
    "goles": 4,
    "asistencias": 1
   },
@@ -890,19 +933,27 @@
   },
   {
    "jugador": "Raúl Pereira",
-   "partidos": 10,
+   "partidos": 11,
    "titularidades": 6,
-   "minutos": 655.0,
+   "minutos": 677.0,
    "goles": 0,
    "asistencias": 0
   },
   {
    "jugador": "Pau Sans",
-   "partidos": 14,
-   "titularidades": 4,
-   "minutos": 519.0,
-   "goles": 3,
+   "partidos": 15,
+   "titularidades": 5,
+   "minutos": 587.0,
+   "goles": 4,
    "asistencias": 1
+  },
+  {
+   "jugador": "S. Escudero",
+   "partidos": 10,
+   "titularidades": 9,
+   "minutos": 545.0,
+   "goles": 0,
+   "asistencias": 0
   },
   {
    "jugador": "Edu Espiau",
@@ -913,11 +964,11 @@
    "asistencias": 2
   },
   {
-   "jugador": "S. Escudero",
-   "partidos": 9,
-   "titularidades": 8,
-   "minutos": 468.0,
-   "goles": 0,
+   "jugador": "Yussif Saidu",
+   "partidos": 12,
+   "titularidades": 3,
+   "minutos": 457.0,
+   "goles": 2,
    "asistencias": 0
   },
   {
@@ -929,6 +980,14 @@
    "asistencias": 0
   },
   {
+   "jugador": "Iker Vadillo",
+   "partidos": 9,
+   "titularidades": 6,
+   "minutos": 441.0,
+   "goles": 1,
+   "asistencias": 0
+  },
+  {
    "jugador": "Ander Herrera",
    "partidos": 7,
    "titularidades": 6,
@@ -937,26 +996,10 @@
    "asistencias": 0
   },
   {
-   "jugador": "Iker Vadillo",
-   "partidos": 8,
-   "titularidades": 6,
-   "minutos": 428.0,
-   "goles": 1,
-   "asistencias": 0
-  },
-  {
-   "jugador": "Yussif Saidu",
-   "partidos": 11,
-   "titularidades": 3,
-   "minutos": 423.0,
-   "goles": 1,
-   "asistencias": 0
-  },
-  {
    "jugador": "Marcos Cuenca",
-   "partidos": 11,
+   "partidos": 12,
    "titularidades": 3,
-   "minutos": 325.0,
+   "minutos": 359.0,
    "goles": 1,
    "asistencias": 1
   },
@@ -969,18 +1012,18 @@
    "asistencias": 0
   },
   {
-   "jugador": "Tachi",
-   "partidos": 3,
-   "titularidades": 2,
-   "minutos": 154.0,
+   "jugador": "J. Tobajas",
+   "partidos": 7,
+   "titularidades": 0,
+   "minutos": 174.0,
    "goles": 0,
    "asistencias": 0
   },
   {
-   "jugador": "J. Tobajas",
-   "partidos": 6,
-   "titularidades": 0,
-   "minutos": 152.0,
+   "jugador": "Tachi",
+   "partidos": 3,
+   "titularidades": 2,
+   "minutos": 154.0,
    "goles": 0,
    "asistencias": 0
   },
@@ -1233,12 +1276,12 @@
  ],
  "proximos": [
   {
-   "jornada": 16,
+   "jornada": 17,
    "competicion": "Primera Federación",
-   "fecha": "2026-12-12",
-   "sede": "Fuera",
-   "rival": "Real Madrid Castilla",
-   "posicion_rival": 9
+   "fecha": "2026-12-19",
+   "sede": "Casa",
+   "rival": "Hércules CF",
+   "posicion_rival": 11
   }
  ],
  "fichas": [
@@ -2167,6 +2210,51 @@
      "tarjeta": "Amarilla"
     }
    ]
+  },
+  {
+   "partido_id": 16,
+   "competicion": "Primera Federación",
+   "jornada": 16,
+   "fecha": "2026-12-12",
+   "sede": "Fuera",
+   "rival": "Real Madrid Castilla",
+   "goles_favor": 2,
+   "goles_contra": 0,
+   "gf_descanso": 1,
+   "gc_descanso": 0,
+   "goles": [
+    {
+     "sentido": "Favor",
+     "minuto": "18",
+     "jugador": "Pau Sans",
+     "asistencia": "Rubén Díez",
+     "penalti": false,
+     "propia_puerta": false
+    },
+    {
+     "sentido": "Favor",
+     "minuto": "81",
+     "jugador": "Yussif Saidu",
+     "asistencia": "Rubén Díez",
+     "penalti": false,
+     "propia_puerta": false
+    }
+   ],
+   "tarjetas": [
+    {
+     "jugador": "Óscar Ureña",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "Rubén Díez",
+     "tarjeta": "Amarilla"
+    }
+   ],
+   "tiros_zaragoza": 15.0,
+   "tiros_rival": 10.0,
+   "a_puerta_zaragoza": 6.0,
+   "a_puerta_rival": 5.0,
+   "posesion_pct": 46.0
   }
  ],
  "copa": [

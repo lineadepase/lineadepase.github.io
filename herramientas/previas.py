@@ -482,6 +482,9 @@ def portada(root=ROOT, hoy=None):
     else:
         marker = '<section class="actualidad-editorial actualidad-compacta">'
         if marker not in html:
+            if 'class="home-updates"' in html:
+                # La portada actual se genera desde datos/novedades.json y ya no lleva este bloque.
+                return
             raise ValueError('No se encontró el bloque editorial de la portada')
         html = html.replace(marker, block+marker, 1)
     if 'assets/previas.css' not in html:
