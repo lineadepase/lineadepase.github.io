@@ -9,6 +9,7 @@
 - [x] Añadir un esquema accesible de la separación por partidos y de los cambios de fuente/competición.
 - [x] Enlazar la página desde la portada, transparencia y plan de investigación.
 - [x] Añadir la página pública al sitemap y a los controles de enlaces del Aula.
+- [x] Evitar que el cambio del sitemap ejecute una regeneración estadística ajena al Aula.
 - [ ] Revisar el texto con aficionados sin formación en análisis de datos.
 - [ ] Obtener revisiones independientes futbolística, estadística y de derechos.
 - [ ] Ejecutar CI de publicación y confirmar la ficha imprimible y el sitemap en producción.

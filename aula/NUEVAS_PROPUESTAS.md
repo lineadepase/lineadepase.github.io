@@ -8,7 +8,7 @@
 
 Se creó una página imprimible con cuatro fichas breves: LaLiga temporal, transferencia a Premier League, piloto DFL y evaluación Afriskaut. Cada una explica la pregunta, qué partidos se usaron para ajustar y examinar, el Brier del modelo y su referencia, la lectura del resultado y el límite principal. El esquema inicial muestra la separación temporal y entre fuentes; mantiene claro que reservar partidos durante el ajuste no equivale por sí solo a una confirmación independiente.
 
-La ficha está enlazada desde la portada, la transparencia y el plan de investigación, y se incluye en el sitemap. Se puede imprimir o guardar como PDF; en impresión, cada estudio ocupa una hoja propia. Los datos se mantienen agregados, StatsBomb sigue sin usarse y la beta continúa señalada.
+La ficha está enlazada desde la portada, la transparencia y el plan de investigación, y se incluye en el sitemap. El flujo estadístico del DataLab ya no se activa solo por un cambio en el sitemap: la revisión general del sitio sigue verificando sus enlaces. Se puede imprimir o guardar como PDF; en impresión, cada estudio ocupa una hoja propia. Los datos se mantienen agregados, StatsBomb sigue sin usarse y la beta continúa señalada.
 
 **Pendiente humano:** revisar si alguien sin formación en estadística entiende la diferencia entre ajuste, examen temporal y prueba entre fuentes. La página prepara la explicación, pero no sustituye el piloto con lectores ni la revisión técnica y de derechos.
 
