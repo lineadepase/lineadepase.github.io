@@ -1,8 +1,16 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Versión publicada:** 10.74.0 · **Fecha:** 13 de diciembre de 2026
+**Versión publicada:** 10.74.0 · **En preparación:** 10.75.0 · **Fecha:** 13 de diciembre de 2026
 **Estado:** beta educativa publicada y verificada en lineadepase.com. Las siguientes tareas requieren lectores o especialistas independientes.
 
+
+## Paquete 10.75.0: aclarar la publicación de análisis y los derechos de datos
+
+La guía de fuentes ahora explica la diferencia entre compartir conclusiones, redistribuir datos y explotar comercialmente un análisis derivado. Resume los apartados pertinentes del acuerdo público de StatsBomb y enlaza directamente el acuerdo y su README. También aclara que retirar las descargas no basta para resolver por sí solo las condiciones de uso y mantiene visible que StatsBomb no se ha utilizado en los estudios actuales.
+
+**Límite:** es una explicación informativa de las condiciones publicadas, no una resolución jurídica. StatsBomb aún no ha respondido; una web con ingresos, anuncios, patrocinios o promoción comercial requiere una respuesta que cubra ese contexto antes de usar sus datos o derivados.
+
+**Pendiente humano:** confirmar con StatsBomb por escrito el uso concreto previsto o pedir una revisión jurídica antes de incorporar datos derivados. Siguen pendientes el piloto con aficionados y la revisión metodológica y futbolística independiente.
 
 ## Paquete 10.74.0: fichas visuales para explicar las pruebas
 

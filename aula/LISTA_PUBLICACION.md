@@ -1,7 +1,17 @@
-# Lista de publicación — actualización 10.74.0
+# Lista de publicación — actualización 10.75.0
 
-**Estado actual:** la versión 10.74.0 está publicada y verificada en lineadepase.com.
+**Estado actual:** la versión 10.74.0 está publicada y verificada en lineadepase.com. La aclaración 10.75.0 está preparada para revisión e integración.
 
+
+## Paquete 10.75.0
+
+- [x] Explicar en la guía de fuentes las diferencias entre publicación de análisis, redistribución de datos y explotación comercial de resultados derivados.
+- [x] Enlazar el acuerdo de uso público y el README oficiales de StatsBomb.
+- [x] Aclarar que impedir descargas no resuelve por sí solo las condiciones de uso.
+- [x] Confirmar que los análisis publicados del Aula no usan StatsBomb y separar esa información de las conclusiones de otras fuentes.
+- [ ] Integrar la aclaración y comprobarla en producción.
+- [ ] Obtener respuesta escrita sobre cualquier uso previsto de StatsBomb, si se decide retomarlo.
+- [ ] Realizar el piloto con lectores y las revisiones externas; siguen pendientes.
 
 ## Paquete 10.74.0
 
