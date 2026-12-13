@@ -1,21 +1,21 @@
 ﻿tras_jornada,posicion,equipo,pj,g,e,p,gf,gc,puntos,fuente_url,dg,puntos_por_partido,puesto_ataque,puesto_defensa
-15,1,Real Zaragoza,15,10,4,1,29,13,34,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,16,2.27,2,1
-15,2,Villarreal B,15,7,7,1,32,18,28,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,14,1.87,1,8
-15,3,Cartagena,15,8,4,3,27,16,28,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,11,1.87,3,5
-15,4,UD Ibiza,15,8,3,4,27,15,27,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,12,1.8,3,2
-15,5,Alcorcón,15,6,8,1,26,15,26,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,11,1.73,5,2
-15,6,Real Murcia,15,7,2,6,17,16,23,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,1,1.53,13,5
-15,7,Real Jaén,15,6,5,4,25,25,23,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,0,1.53,6,17
-15,8,Sant Andreu,15,6,4,5,23,17,22,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,6,1.47,8,7
-15,9,Real Madrid Castilla,15,5,6,4,16,15,21,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,1,1.4,14,2
-15,10,SD Huesca,15,5,6,4,18,19,21,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-1,1.4,11,9
-15,11,Hércules,15,6,3,6,15,19,21,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-4,1.4,15,9
-15,12,Antequera,15,5,5,5,22,20,20,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,2,1.33,9,11
-15,13,Atlético Madrileño,15,5,5,5,25,24,20,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,1,1.33,6,16
-15,14,Gimnàstic,15,4,5,6,18,22,17,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-4,1.13,11,14
-15,15,Algeciras,15,5,2,8,19,25,17,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-6,1.13,10,17
-15,16,CE Europa,15,5,1,9,14,27,16,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-13,1.07,17,19
-15,17,CDA Águilas FC,15,2,6,7,13,23,12,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-10,0.8,18,15
-15,18,Juventud Torremolinos CF,15,2,5,8,15,27,11,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-12,0.73,15,19
-15,19,CD Teruel,15,2,5,8,6,20,11,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-14,0.73,20,11
-15,20,Rayo Majadahonda,15,2,2,11,9,20,8,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-11,0.53,19,11
+16,1,Real Zaragoza,16,11,4,1,31,13,37,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,18,2.31,3,1
+16,2,Cartagena,16,9,4,3,28,16,31,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,12,1.94,4,3
+16,3,Alcorcón,16,7,8,1,32,15,29,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,17,1.81,2,2
+16,4,Villarreal B,16,7,7,2,33,21,28,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,12,1.75,1,10
+16,5,UD Ibiza,16,8,3,5,27,17,27,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,10,1.69,5,4
+16,6,Real Murcia,16,8,2,6,20,17,26,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,3,1.62,11,4
+16,7,Hércules,16,7,3,6,17,19,24,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-2,1.5,14,7
+16,8,Antequera,16,6,5,5,24,20,23,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,4,1.44,8,8
+16,9,Real Jaén,16,6,5,5,26,28,23,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-2,1.44,6,19
+16,10,Sant Andreu,16,6,4,6,23,23,22,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,0,1.38,9,13
+16,11,Real Madrid Castilla,16,5,6,5,16,17,21,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-1,1.31,15,4
+16,12,SD Huesca,16,5,6,5,18,21,21,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-3,1.31,12,10
+16,13,Atlético Madrileño,16,5,5,6,25,25,20,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,0,1.25,7,16
+16,14,CE Europa,16,6,1,9,15,27,19,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-12,1.19,17,17
+16,15,Algeciras,16,5,3,8,21,27,18,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-6,1.12,10,17
+16,16,Gimnàstic,16,4,5,7,18,24,17,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-6,1.06,12,14
+16,17,CDA Águilas FC,16,3,6,7,16,24,15,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-8,0.94,15,14
+16,18,CD Teruel,16,2,6,8,8,22,12,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-14,0.75,20,12
+16,19,Rayo Majadahonda,16,3,2,11,11,20,11,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-9,0.69,19,8
+16,20,Juventud Torremolinos CF,16,2,5,9,15,28,11,https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/,-13,0.69,17,19

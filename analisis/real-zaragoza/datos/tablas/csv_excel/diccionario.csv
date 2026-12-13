@@ -130,7 +130,7 @@ partidos_rivales;visitante;Equipo visitante.;Texto;Real Murcia
 partidos_rivales;goles_local;Goles del local.;Número entero;1
 partidos_rivales;goles_visitante;Goles del visitante.;Número entero;2
 partidos_rivales;fuente_url;Página de la que saqué el dato.;Texto;https://futbolme.com/resultados-directo/equipo/real-murci…
-incidencias;jornada;Jornada afectada (0 si afecta a todo el proyecto).;Número entero;0
+incidencias;jornada;Jornada afectada (0 si afecta a todo el proyecto).;Texto;0
 incidencias;campo;Dato o tabla afectada.;Texto;Cobertura
 incidencias;problema;Qué no cuadra.;Texto;No hay datos públicos fiables de coordenadas, tracking, d…
 incidencias;decision;Qué he hecho con ello.;Texto;No se estiman ni se rellenan
