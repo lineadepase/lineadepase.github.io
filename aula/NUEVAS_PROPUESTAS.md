@@ -1,8 +1,23 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Versión actual:** 10.73.0 · **Fecha:** 13 de diciembre de 2026
+**Paquete en preparación:** 10.74.0 · **Fecha:** 13 de diciembre de 2026
 **Estado:** beta educativa. La versión 10.73.0 está publicada y verificada en lineadepase.com. Las siguientes tareas son revisiones humanas, no pasos pendientes de despliegue.
 
+
+## Paquete 10.74.0: fichas visuales para explicar las pruebas
+
+Se creó una página imprimible con cuatro fichas breves: LaLiga temporal, transferencia a Premier League, piloto DFL y evaluación Afriskaut. Cada una explica la pregunta, qué partidos se usaron para ajustar y examinar, el Brier del modelo y su referencia, la lectura del resultado y el límite principal. El esquema inicial muestra la separación temporal y entre fuentes; mantiene claro que reservar partidos durante el ajuste no equivale por sí solo a una confirmación independiente.
+
+La ficha está enlazada desde la portada, la transparencia y el plan de investigación, y se incluye en el sitemap. Se puede imprimir o guardar como PDF; en impresión, cada estudio ocupa una hoja propia. Los datos se mantienen agregados, StatsBomb sigue sin usarse y la beta continúa señalada.
+
+**Pendiente humano:** revisar si alguien sin formación en estadística entiende la diferencia entre ajuste, examen temporal y prueba entre fuentes. La página prepara la explicación, pero no sustituye el piloto con lectores ni la revisión técnica y de derechos.
+
+## Siguientes propuestas
+
+1. Realizar la prueba formativa con 3–5 aficionados usando el protocolo existente; registrar dudas sin datos identificativos y corregir las frases que se interpreten mal.
+2. Invitar revisores independientes para fútbol, estadística y derechos, y publicar solo el alcance, la evidencia y las decisiones que autoricen divulgar.
+3. Antes de un nuevo análisis, fijar un protocolo sin consultar los resultados: pregunta, definición del pase, muestra, separación por fecha o competición, referencia y criterio de evaluación.
+4. Buscar una temporada adicional cuyos derechos cubran de forma clara el análisis y la publicación. No usar StatsBomb hasta recibir una autorización escrita aplicable al uso previsto.
 ## Paquete 10.73.0: comparar cifras y explicar los términos
 
 La transparencia sustituye las fichas repetidas por una tabla de lectura rápida con el tamaño de cada muestra, Brier del modelo y su referencia, diferencia, intervalo cuando se calculó y el límite principal. El texto advierte que los cuatro conjuntos no forman una clasificación directa: cambian la fuente, la temporada y el diseño.

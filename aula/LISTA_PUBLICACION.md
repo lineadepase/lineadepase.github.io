@@ -1,7 +1,17 @@
-# Lista de publicación — actualización 10.73.0
+# Lista de publicación — actualización 10.74.0
 
-**Estado actual:** la versión 10.73.0 está publicada y verificada en lineadepase.com.
+**Estado actual:** la versión 10.73.0 está publicada y verificada. La 10.74.0 está en preparación.
 
+
+## Paquete 10.74.0
+
+- [x] Preparar cuatro fichas visuales con diseño de entrenamiento y examen, métricas y límites.
+- [x] Añadir un esquema accesible de la separación por partidos y de los cambios de fuente/competición.
+- [x] Enlazar la página desde la portada, transparencia y plan de investigación.
+- [x] Añadir la página pública al sitemap y a los controles de enlaces del Aula.
+- [ ] Revisar el texto con aficionados sin formación en análisis de datos.
+- [ ] Obtener revisiones independientes futbolística, estadística y de derechos.
+- [ ] Ejecutar CI de publicación y confirmar la ficha imprimible y el sitemap en producción.
 ## Paquete 10.73.0
 
 - [x] Reemplazar las fichas repetidas por una comparación de muestras, Brier, diferencia, incertidumbre y límites.
