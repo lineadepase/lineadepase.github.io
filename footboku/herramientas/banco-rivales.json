@@ -1,0 +1,1141 @@
+{
+  "revisionEditorial": "pendiente",
+  "casos": [
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 1,
+          "casilla": "A2"
+        },
+        "fijos": [
+          {
+            "id": 1,
+            "casilla": "A2"
+          },
+          {
+            "id": 5,
+            "casilla": "E6"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "A6"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "C1"
+          }
+        ],
+        "contacto": [
+          "C5",
+          "C1"
+        ],
+        "jugadores": [
+          {
+            "id": 1,
+            "texto": "La imagen confirma mi posición en A2.",
+            "declaracion": []
+          },
+          {
+            "id": 5,
+            "texto": "La imagen confirma mi posición en E6.",
+            "declaracion": []
+          },
+          {
+            "id": 3,
+            "texto": "estaba una columna a la derecha de Serrano (rival).",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 3,
+                "ref": "R7",
+                "d": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "texto": "estaba una columna a la izquierda de Toral; además, estaba tres filas por delante de Toral.",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 4,
+                "ref": 5,
+                "d": -1
+              },
+              {
+                "t": "filas",
+                "j": 4,
+                "ref": 5,
+                "d": -3
+              }
+            ]
+          },
+          {
+            "id": 11,
+            "texto": "no estaba en el campo rival.",
+            "declaracion": [
+              {
+                "t": "noZona",
+                "j": 11,
+                "z": "campoRival"
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "texto": "no estaba en la banda derecha.",
+            "declaracion": [
+              {
+                "t": "noZona",
+                "j": 8,
+                "z": "bandaDer"
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-234",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 234,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "1": 6,
+          "3": 1,
+          "4": 15,
+          "5": 34,
+          "8": 26,
+          "11": 23,
+          "R7": 30,
+          "R9": 2
+        },
+        "problemas": [],
+        "culpable": 8,
+        "sobran": [],
+        "declaracionesParaCulpable": 3,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          1,
+          5,
+          "R7",
+          "R9",
+          4,
+          3,
+          8,
+          11
+        ],
+        "rondas": 4,
+        "momentoResponsable": 2,
+        "culpableAlFinal": true,
+        "dificultad": "Fácil",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    },
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 9,
+          "casilla": "F1"
+        },
+        "fijos": [
+          {
+            "id": 9,
+            "casilla": "F1"
+          },
+          {
+            "id": 4,
+            "casilla": "B4"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "E2"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "E4"
+          }
+        ],
+        "contacto": [
+          "E4",
+          "C6"
+        ],
+        "jugadores": [
+          {
+            "id": 9,
+            "texto": "La imagen confirma mi posición en F1.",
+            "declaracion": []
+          },
+          {
+            "id": 4,
+            "texto": "La imagen confirma mi posición en B4.",
+            "declaracion": []
+          },
+          {
+            "id": 7,
+            "texto": "estaba más a la izquierda que Serrano (rival).",
+            "declaracion": [
+              {
+                "t": "izq",
+                "j": 7,
+                "ref": "R7"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "texto": "estaba más a la izquierda que Montal (rival).",
+            "declaracion": [
+              {
+                "t": "izq",
+                "j": 3,
+                "ref": "R9"
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "texto": "no estaba en nuestro campo; además, estaba dos columnas a la derecha de Cuesta.",
+            "declaracion": [
+              {
+                "t": "noZona",
+                "j": 6,
+                "z": "campoPropio"
+              },
+              {
+                "t": "columnas",
+                "j": 6,
+                "ref": 4,
+                "d": 2
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "texto": "estaba tres filas por delante de Vidal.",
+            "declaracion": [
+              {
+                "t": "filas",
+                "j": 8,
+                "ref": 7,
+                "d": -3
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-141",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 141,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "3": 24,
+          "4": 19,
+          "6": 9,
+          "7": 32,
+          "8": 16,
+          "9": 5,
+          "R7": 10,
+          "R9": 22
+        },
+        "problemas": [],
+        "culpable": 7,
+        "sobran": [],
+        "declaracionesParaCulpable": 3,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          4,
+          9,
+          "R7",
+          "R9",
+          8,
+          6,
+          7,
+          3
+        ],
+        "rondas": 6,
+        "momentoResponsable": 4,
+        "culpableAlFinal": true,
+        "dificultad": "Media",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    },
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 3,
+          "casilla": "C1"
+        },
+        "fijos": [
+          {
+            "id": 3,
+            "casilla": "C1"
+          },
+          {
+            "id": 1,
+            "casilla": "B2"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "C5"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "A6"
+          }
+        ],
+        "contacto": [
+          "A6",
+          "D6"
+        ],
+        "jugadores": [
+          {
+            "id": 3,
+            "texto": "La imagen confirma mi posición en C1.",
+            "declaracion": []
+          },
+          {
+            "id": 1,
+            "texto": "La imagen confirma mi posición en B2.",
+            "declaracion": []
+          },
+          {
+            "id": 4,
+            "texto": "estaba en el campo rival.",
+            "declaracion": [
+              {
+                "t": "zona",
+                "j": 4,
+                "z": "campoRival"
+              }
+            ]
+          },
+          {
+            "id": 7,
+            "texto": "estaba más a la izquierda que Serrano (rival).",
+            "declaracion": [
+              {
+                "t": "izq",
+                "j": 7,
+                "ref": "R7"
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "texto": "estaba una fila por delante de Montal (rival).",
+            "declaracion": [
+              {
+                "t": "filas",
+                "j": 6,
+                "ref": "R9",
+                "d": -1
+              }
+            ]
+          },
+          {
+            "id": 9,
+            "texto": "estaba pegado a Mayoral.",
+            "declaracion": [
+              {
+                "t": "pegado",
+                "j": 9,
+                "ref": 6
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-416",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 416,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "1": 7,
+          "3": 2,
+          "4": 17,
+          "6": 28,
+          "7": 18,
+          "9": 33,
+          "R7": 26,
+          "R9": 30
+        },
+        "problemas": [],
+        "culpable": 9,
+        "sobran": [],
+        "declaracionesParaCulpable": 3,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          1,
+          3,
+          "R7",
+          "R9",
+          7,
+          9,
+          6,
+          4
+        ],
+        "rondas": 4,
+        "momentoResponsable": 1,
+        "culpableAlFinal": true,
+        "dificultad": "Fácil",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    },
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 1,
+          "casilla": "D3"
+        },
+        "fijos": [
+          {
+            "id": 1,
+            "casilla": "D3"
+          },
+          {
+            "id": 9,
+            "casilla": "E4"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "B4"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "E6"
+          }
+        ],
+        "contacto": [
+          "B2",
+          "E6"
+        ],
+        "jugadores": [
+          {
+            "id": 1,
+            "texto": "La imagen confirma mi posición en D3.",
+            "declaracion": []
+          },
+          {
+            "id": 9,
+            "texto": "La imagen confirma mi posición en E4.",
+            "declaracion": []
+          },
+          {
+            "id": 4,
+            "texto": "estaba dos filas por delante de Ochoa.",
+            "declaracion": [
+              {
+                "t": "filas",
+                "j": 4,
+                "ref": 1,
+                "d": -2
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "texto": "estaba más a la izquierda que Vidal.",
+            "declaracion": [
+              {
+                "t": "izq",
+                "j": 6,
+                "ref": 7
+              }
+            ]
+          },
+          {
+            "id": 7,
+            "texto": "estaba lejos de Montal (rival), sin tocar su casilla.",
+            "declaracion": [
+              {
+                "t": "noPegado",
+                "j": 7,
+                "ref": "R9"
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "texto": "estaba lejos de Serrano (rival), sin tocar su casilla; además, estaba una columna a la derecha de Serrano (rival).",
+            "declaracion": [
+              {
+                "t": "noPegado",
+                "j": 8,
+                "ref": "R7"
+              },
+              {
+                "t": "columnas",
+                "j": 8,
+                "ref": "R7",
+                "d": 1
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-297",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 297,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "1": 15,
+          "4": 5,
+          "6": 24,
+          "7": 7,
+          "8": 32,
+          "9": 22,
+          "R7": 19,
+          "R9": 34
+        },
+        "problemas": [],
+        "culpable": 7,
+        "sobran": [],
+        "declaracionesParaCulpable": 4,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          1,
+          9,
+          "R7",
+          "R9",
+          7,
+          4,
+          6,
+          8
+        ],
+        "rondas": 5,
+        "momentoResponsable": 3,
+        "culpableAlFinal": true,
+        "dificultad": "Media",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    },
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 1,
+          "casilla": "C5"
+        },
+        "fijos": [
+          {
+            "id": 1,
+            "casilla": "C5"
+          },
+          {
+            "id": 3,
+            "casilla": "E6"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "E3"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "C6"
+          }
+        ],
+        "contacto": [
+          "F1",
+          "C6"
+        ],
+        "jugadores": [
+          {
+            "id": 1,
+            "texto": "La imagen confirma mi posición en C5.",
+            "declaracion": []
+          },
+          {
+            "id": 3,
+            "texto": "La imagen confirma mi posición en E6.",
+            "declaracion": []
+          },
+          {
+            "id": 11,
+            "texto": "estaba una columna a la izquierda de Ochoa.",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 11,
+                "ref": 1,
+                "d": -1
+              }
+            ]
+          },
+          {
+            "id": 7,
+            "texto": "estaba dos filas por detrás de Brito; además, estaba más a la izquierda que Montal (rival).",
+            "declaracion": [
+              {
+                "t": "filas",
+                "j": 7,
+                "ref": 2,
+                "d": 2
+              },
+              {
+                "t": "izq",
+                "j": 7,
+                "ref": "R9"
+              }
+            ]
+          },
+          {
+            "id": 9,
+            "texto": "no estaba en el círculo central.",
+            "declaracion": [
+              {
+                "t": "noZona",
+                "j": 9,
+                "z": "circulo"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "texto": "estaba lejos de Serrano (rival), sin tocar su casilla.",
+            "declaracion": [
+              {
+                "t": "noPegado",
+                "j": 2,
+                "ref": "R7"
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-68",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 68,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "1": 26,
+          "2": 5,
+          "3": 34,
+          "7": 12,
+          "9": 9,
+          "11": 19,
+          "R7": 16,
+          "R9": 32
+        },
+        "problemas": [],
+        "culpable": 2,
+        "sobran": [],
+        "declaracionesParaCulpable": 3,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          1,
+          3,
+          "R7",
+          "R9",
+          7,
+          2,
+          9,
+          11
+        ],
+        "rondas": 6,
+        "momentoResponsable": 3,
+        "culpableAlFinal": true,
+        "dificultad": "Media",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    },
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 11,
+          "casilla": "E4"
+        },
+        "fijos": [
+          {
+            "id": 11,
+            "casilla": "E4"
+          },
+          {
+            "id": 8,
+            "casilla": "A1"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "F2"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "E1"
+          }
+        ],
+        "contacto": [
+          "E1",
+          "F3"
+        ],
+        "jugadores": [
+          {
+            "id": 11,
+            "texto": "La imagen confirma mi posición en E4.",
+            "declaracion": []
+          },
+          {
+            "id": 8,
+            "texto": "La imagen confirma mi posición en A1.",
+            "declaracion": []
+          },
+          {
+            "id": 9,
+            "texto": "estaba una columna a la izquierda de Montal (rival).",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 9,
+                "ref": "R9",
+                "d": -1
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "texto": "estaba tres columnas a la izquierda de Serrano (rival).",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 3,
+                "ref": "R7",
+                "d": -3
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "texto": "estaba en el campo rival.",
+            "declaracion": [
+              {
+                "t": "zona",
+                "j": 1,
+                "z": "campoRival"
+              }
+            ]
+          },
+          {
+            "id": 10,
+            "texto": "estaba tres filas por delante de Lozano; además, estaba más a la derecha que Quintana.",
+            "declaracion": [
+              {
+                "t": "filas",
+                "j": 10,
+                "ref": 9,
+                "d": -3
+              },
+              {
+                "t": "der",
+                "j": 10,
+                "ref": 3
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-254",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 254,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "1": 7,
+          "3": 26,
+          "8": 0,
+          "9": 33,
+          "10": 17,
+          "11": 22,
+          "R7": 11,
+          "R9": 4
+        },
+        "problemas": [],
+        "culpable": 10,
+        "sobran": [],
+        "declaracionesParaCulpable": 3,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          11,
+          8,
+          "R7",
+          "R9",
+          10,
+          1,
+          9,
+          3
+        ],
+        "rondas": 4,
+        "momentoResponsable": 3,
+        "culpableAlFinal": true,
+        "dificultad": "Fácil",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    },
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 10,
+          "casilla": "C5"
+        },
+        "fijos": [
+          {
+            "id": 10,
+            "casilla": "C5"
+          },
+          {
+            "id": 2,
+            "casilla": "A2"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "D6"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "F2"
+          }
+        ],
+        "contacto": [
+          "F2",
+          "E6"
+        ],
+        "jugadores": [
+          {
+            "id": 10,
+            "texto": "La imagen confirma mi posición en C5.",
+            "declaracion": []
+          },
+          {
+            "id": 2,
+            "texto": "La imagen confirma mi posición en A2.",
+            "declaracion": []
+          },
+          {
+            "id": 8,
+            "texto": "no estaba en la banda derecha.",
+            "declaracion": [
+              {
+                "t": "noZona",
+                "j": 8,
+                "z": "bandaDer"
+              }
+            ]
+          },
+          {
+            "id": 11,
+            "texto": "estaba en nuestro campo.",
+            "declaracion": [
+              {
+                "t": "zona",
+                "j": 11,
+                "z": "campoPropio"
+              }
+            ]
+          },
+          {
+            "id": 15,
+            "texto": "estaba una columna a la derecha de Requena.",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 15,
+                "ref": 10,
+                "d": 1
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "texto": "estaba dos columnas a la izquierda de Serrano (rival); además, estaba una fila por detrás de Montal (rival).",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 5,
+                "ref": "R7",
+                "d": -2
+              },
+              {
+                "t": "filas",
+                "j": 5,
+                "ref": "R9",
+                "d": 1
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-173",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 173,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "2": 6,
+          "5": 13,
+          "8": 34,
+          "10": 26,
+          "11": 23,
+          "15": 3,
+          "R7": 33,
+          "R9": 11
+        },
+        "problemas": [],
+        "culpable": 8,
+        "sobran": [],
+        "declaracionesParaCulpable": 3,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          10,
+          2,
+          "R7",
+          "R9",
+          5,
+          8,
+          11,
+          15
+        ],
+        "rondas": 4,
+        "momentoResponsable": 2,
+        "culpableAlFinal": true,
+        "dificultad": "Fácil",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    },
+    {
+      "caso": {
+        "reglasVersion": 2,
+        "tamano": 6,
+        "tipo": "propia",
+        "fijo": {
+          "id": 5,
+          "casilla": "F5"
+        },
+        "fijos": [
+          {
+            "id": 5,
+            "casilla": "F5"
+          },
+          {
+            "id": 4,
+            "casilla": "B3"
+          }
+        ],
+        "rivales": [
+          {
+            "id": "R7",
+            "dorsal": 7,
+            "nombre": "Serrano (rival)",
+            "casilla": "B5"
+          },
+          {
+            "id": "R9",
+            "dorsal": 9,
+            "nombre": "Montal (rival)",
+            "casilla": "A1"
+          }
+        ],
+        "contacto": [
+          "D4",
+          "A1"
+        ],
+        "jugadores": [
+          {
+            "id": 5,
+            "texto": "La imagen confirma mi posición en F5.",
+            "declaracion": []
+          },
+          {
+            "id": 4,
+            "texto": "La imagen confirma mi posición en B3.",
+            "declaracion": []
+          },
+          {
+            "id": 7,
+            "texto": "estaba lejos de Cuesta, sin tocar su casilla.",
+            "declaracion": [
+              {
+                "t": "noPegado",
+                "j": 7,
+                "ref": 4
+              }
+            ]
+          },
+          {
+            "id": 10,
+            "texto": "estaba una columna a la izquierda de Brito.",
+            "declaracion": [
+              {
+                "t": "columnas",
+                "j": 10,
+                "ref": 2,
+                "d": -1
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "texto": "estaba una fila por detrás de Serrano (rival).",
+            "declaracion": [
+              {
+                "t": "filas",
+                "j": 1,
+                "ref": "R7",
+                "d": 1
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "texto": "estaba más a la derecha que Vidal.",
+            "declaracion": [
+              {
+                "t": "der",
+                "j": 2,
+                "ref": 7
+              }
+            ]
+          }
+        ],
+        "familiaLogica": "busqueda-99317-120",
+        "generacion": {
+          "semilla": 99317,
+          "intento": 120,
+          "revisionEditorial": "pendiente",
+          "rivalesUtiles": true
+        }
+      },
+      "calidad": {
+        "unica": true,
+        "solucion": {
+          "1": 30,
+          "2": 10,
+          "4": 13,
+          "5": 29,
+          "7": 2,
+          "10": 21,
+          "R7": 25,
+          "R9": 0
+        },
+        "problemas": [],
+        "culpable": 10,
+        "sobran": [],
+        "declaracionesParaCulpable": 4,
+        "totalDeclaraciones": 4,
+        "sinTantear": true,
+        "ordenDeduccion": [
+          4,
+          5,
+          "R7",
+          "R9",
+          1,
+          7,
+          10,
+          2
+        ],
+        "rondas": 7,
+        "momentoResponsable": 5,
+        "culpableAlFinal": true,
+        "dificultad": "Media",
+        "metodo": "Propagación simultánea de candidatos"
+      }
+    }
+  ]
+}

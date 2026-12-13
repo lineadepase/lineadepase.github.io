@@ -1,0 +1,839 @@
+{
+  "aviso": "Material editorial separado. No modifica fechas, reglas, declaraciones ni soluciones. Los hechos originales se conservan literalmente; las nuevas introducciones necesitan revisión editorial antes de integrarlas. Los números son los del catálogo web, no el orden del cuaderno.",
+  "prologo": "El Atlético Ribera tiene una vitrina, doce sillas distintas en el vestuario y una cámara que lleva tres temporadas grabando con la fecha equivocada.\n\nHasta hace una semana, todo eso se consideraba patrimonio del club. Después llegó la reunión de la directiva.\n\nEl presidente dejó una carpeta sobre la mesa.\n\n—Quiero saber por qué encajamos estos goles.\n\nEl míster abrió la carpeta. Dentro había un recibo de rotuladores, dos alineaciones y una servilleta con algo que podía ser un sistema defensivo o un pedido de croquetas.\n\n—Tenemos varias teorías —dijo.\n\nTenían cuarenta y seis.\n\nHabía goles en propia, marcas que se habían ido de paseo y salidas que nadie recordaba haber ordenado. En cada vídeo faltaba algo: una esquina del campo, un dorsal, el instante del desvío. En las explicaciones, en cambio, no faltaba nadie. Todos tenían una.\n\nOchoa necesitaba ambas manos para demostrar cuánto le habían tapado. Cuesta había pedido que constara en acta que «estar cerca» no significaba «tener la culpa». Toral hablaba de responsabilidad colectiva. Requena preguntaba si la responsabilidad colectiva también tenía que correr hacia atrás.\n\nAsí que el club te ha contratado para analizar las jugadas. El sueldo se hablará más adelante. La pizarra ya es tuya, siempre que no gastes el rotulador rojo.\n\nTu trabajo es reconstruir qué pasó. En cada expediente encontrarás un fragmento del campo, algunas posiciones confirmadas y las declaraciones de quienes estaban en la jugada. Cruza sus versiones, coloca las camisetas y averigua quién cometió el error.\n\nLos partidos son de once contra once. Tú revisarás solo a los protagonistas del recorte de cámara: no hace falta colocar a los veintidós para entender un gol.\n\nEn los casos normales, los datos de las declaraciones son verdaderos. Si alguien miente, el expediente lo avisará. Las bromas del vestuario acompañan la historia; las pistas estarán señaladas aparte.\n\nCada día abriremos un expediente del archivo. Resolverlo no borrará el gol del marcador, pero puede evitar que el míster vuelva a dibujar exactamente la misma flecha.\n\nEl delegado ya está en la puerta.\n\n—¿Empezamos? Antes de que decidan que la culpa es de la cámara.",
+  "presentacionBreve": "Te han contratado para poner orden en el archivo del Atlético Ribera. Un vídeo incompleto, varias posiciones conocidas y seis jugadores con explicaciones de sobra. Reconstruye la jugada y demuestra quién cometió el error.",
+  "casos": [
+    {
+      "numeroWeb": 1,
+      "fechaPublicacion": "2026-12-12",
+      "tituloPropuesto": "El córner del termo",
+      "introduccionNarrativa": "El delegado dejó el termo junto a la cámara y fue a buscar vasos. Cuando volvió, había café en la mesa y un gol en nuestra portería. El míster pide revisar la jugada; el delegado pide que nadie utilice la palabra «derrame».",
+      "hechosComprobadosOriginales": "Minuto 89. Córner del Vallejo, rechace, y el balón acaba en nuestra portería. La imagen no deja ver quién lo tocó, pero sí dónde: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "CD Vallejo",
+        "minuto": 89,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 2,
+      "fechaPublicacion": "2026-12-13",
+      "tituloPropuesto": "La servilleta táctica",
+      "introduccionNarrativa": "El plan para defender la contra estaba dibujado en una servilleta. El problema es que el míster también había apuntado allí el pedido del bar. Ahora toca averiguar qué ocurrió en el campo antes de decidir si había que cerrar espacios o traer tres tortillas.",
+      "hechosComprobadosOriginales": "Contraataque del Almenar, centro raso y el balón se cuela tras tocar en uno de los nuestros, en C5 o D5. Cuatro bajaban escalonados y cada uno se fijó en el de delante.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Real Almenar",
+        "minuto": 67,
+        "marcador": "0-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 3,
+      "fechaPublicacion": "2026-12-14",
+      "tituloPropuesto": "La excursión del portero",
+      "introduccionNarrativa": "El banquillo oyó una voz, vio movimiento y empezó a dar instrucciones al mismo tiempo. Después del gol, todos aseguran que su instrucción era la buena. La cámara no conserva las opiniones: conserva una parte de la jugada. Con eso tendrás que trabajar.",
+      "hechosComprobadosOriginales": "{1} salió a por un balón largo y no llegó. El rebote acabó en nuestra portería después de tocar en alguien situado en C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "UD Cierzo",
+        "minuto": 23,
+        "marcador": "0-0"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 4,
+      "fechaPublicacion": "2026-12-15",
+      "tituloPropuesto": "Salir jugando, por favor",
+      "introduccionNarrativa": "El míster había pedido una salida limpia. Después de la pérdida, el utilero apareció con una fregona. Nadie quiere explicarle la diferencia todavía: primero hay que ordenar las posiciones y después discutir qué entendió cada uno por «limpia».",
+      "hechosComprobadosOriginales": "Sacábamos el balón jugado desde atrás con la defensa adelantada. Alguien lo perdió en C3 o D3 y la contra acabó en gol.",
+      "tipoOriginal": "perdida",
+      "partidoOriginal": {
+        "rival": "Sporting Barrancas",
+        "minuto": 55,
+        "marcador": "2-2"
+      },
+      "zonaOriginal": [
+        "C3",
+        "D3"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 5,
+      "fechaPublicacion": "2026-12-16",
+      "tituloPropuesto": "La lista de invitados",
+      "introduccionNarrativa": "El delegado encontró en el banquillo una lista con los invitados del presidente. El entrenador creyó que era el reparto de marcas. Aún no sabemos si alguien llegó a leerla; sí sabemos que hubo un rematador al que nadie consiguió molestar.",
+      "hechosComprobadosOriginales": "Falta lateral. Su 9 se queda solo en D6 y remata a placer. Quien tenía que marcarlo estaba justo delante, en C5, D5 o E5.",
+      "tipoOriginal": "marca",
+      "partidoOriginal": {
+        "rival": "CF Peñaplata",
+        "minuto": 81,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 6,
+      "fechaPublicacion": "2026-12-17",
+      "tituloPropuesto": "La banda de acceso libre",
+      "introduccionNarrativa": "Un aficionado comparó nuestra banda con una puerta automática. La directiva estudia cobrar entrada; el míster prefiere estudiar el centro. Los jugadores están dispuestos a explicar dónde estaban, siempre que no se les pida volver a correr la jugada.",
+      "hechosComprobadosOriginales": "Su lateral sube por nuestra banda derecha y centra sin oposición. Quien tenía que salir a presionarlo estaba en F4, F5 o F6.",
+      "tipoOriginal": "centro",
+      "partidoOriginal": {
+        "rival": "CD Monteagudo",
+        "minuto": 74,
+        "marcador": "0-0"
+      },
+      "zonaOriginal": [
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 7,
+      "fechaPublicacion": "2026-12-18",
+      "tituloPropuesto": "El brazo del banquillo",
+      "introduccionNarrativa": "La protesta por el gol fue la acción más coordinada del partido. El delegado propone entrenarla los martes. El míster ha pedido guardar los brazos y sacar la pizarra: antes de protestar otra vez quiere entender qué pasó con la línea.",
+      "hechosComprobadosOriginales": "Tirábamos la línea del fuera de juego y su delantero se quedó solo ante {1}. Alguien se quedó atrás, en la línea B5–E5, y lo habilitó.",
+      "tipoOriginal": "fuera",
+      "partidoOriginal": {
+        "rival": "Racing Albarda",
+        "minuto": 38,
+        "marcador": "1-0"
+      },
+      "zonaOriginal": [
+        "B5",
+        "C5",
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 8,
+      "fechaPublicacion": "2026-12-19",
+      "tituloPropuesto": "La declaración sin firma",
+      "introduccionNarrativa": "En la carpeta del partido apareció una declaración sin firma. El míster anunció que alguien estaba mintiendo y el vestuario empezó a hablar de impresoras. Hoy el expediente exige más cuidado: habrá que comprobar qué versión no puede sostenerse.",
+      "hechosComprobadosOriginales": "Último minuto de la vuelta contra el Vallejo, otro rechace y otro gol en propia en C5 o D5. Esta vez, el responsable no dice la verdad: su declaración es falsa. Todas las demás son ciertas.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "CD Vallejo",
+        "minuto": 90,
+        "marcador": "2-2"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 9,
+      "fechaPublicacion": "2026-12-20",
+      "tituloPropuesto": "La orden de salir",
+      "introduccionNarrativa": "En la grabación del banquillo se oye «¡sal!». El delegado cree que alguien estaba preparando un bocadillo. El entrenador insiste en que hablaba de fútbol. La discusión sobre el audio puede esperar; el hueco que dejó aquella salida, no.",
+      "hechosComprobadosOriginales": "Uno de los nuestros salió a por el balón a destiempo y dejó un hueco a su espalda por el que entró el pase del gol. Salió desde C4 o D4.",
+      "tipoOriginal": "salida",
+      "partidoOriginal": {
+        "rival": "UD Cierzo",
+        "minuto": 61,
+        "marcador": "1-2"
+      },
+      "zonaOriginal": [
+        "C4",
+        "D4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 10,
+      "fechaPublicacion": "2026-12-21",
+      "tituloPropuesto": "El banderín torcido",
+      "introduccionNarrativa": "La cinta del archivo lleva una nota sobre un banderín torcido. El míster lo había incluido entre las posibles explicaciones del gol. Tú decides empezar por las camisetas: el banderín, de momento, no ha presentado ninguna declaración.",
+      "hechosComprobadosOriginales": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 58,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 11,
+      "fechaPublicacion": "2026-12-22",
+      "tituloPropuesto": "La pizarra de quita y pon",
+      "introduccionNarrativa": "Antes del partido se cambiaron los imanes de la pizarra. Después, todos aseguran que su marca debía de ser otro imán. El utilero ha traído pegamento, pero quizá resulte más útil averiguar quién estaba realmente en la zona del remate.",
+      "hechosComprobadosOriginales": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
+      "tipoOriginal": "marca",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 80,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 12,
+      "fechaPublicacion": "2026-12-23",
+      "tituloPropuesto": "El mensaje del intermedio",
+      "introduccionNarrativa": "En el descanso, el míster mandó un mensaje al grupo: «Con calma». Alguien respondió con un pulgar y alguien preguntó por las camisetas de recambio. La pérdida de balón quedó grabada; la interpretación del mensaje sigue pendiente de debate.",
+      "hechosComprobadosOriginales": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
+      "tipoOriginal": "perdida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 48,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C3",
+        "D4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 13,
+      "fechaPublicacion": "2026-12-24",
+      "tituloPropuesto": "La caseta de los comentarios",
+      "introduccionNarrativa": "La radio del campo describió el centro con tanta tranquilidad que parecía estar dando el tiempo. En nuestro banquillo no compartían el pronóstico. El delegado ha guardado la grabación: hoy toca separar lo que se dijo de lo que ocurrió.",
+      "hechosComprobadosOriginales": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
+      "tipoOriginal": "centro",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 58,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "F3",
+        "F4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 14,
+      "fechaPublicacion": "2026-12-25",
+      "tituloPropuesto": "La bufanda del presidente",
+      "introduccionNarrativa": "El presidente se levantó convencido de que iban a anular el gol y su bufanda quedó enganchada en el asiento. El acta recoge el gol. De la bufanda solo se ocupa el delegado. A ti te corresponde reconstruir la línea del equipo.",
+      "hechosComprobadosOriginales": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
+      "tipoOriginal": "fuera",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 66,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "B5",
+        "C5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 15,
+      "fechaPublicacion": "2026-12-26",
+      "tituloPropuesto": "El suplente de la pizarra",
+      "introduccionNarrativa": "El segundo entrenador no encontraba el rotulador y explicó la jugada con una cuchara. El míster sostiene que se entendía perfectamente. Después de aquella salida, el club ha decidido que conviene recuperar las coordenadas antes que comprar otra cubertería.",
+      "hechosComprobadosOriginales": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
+      "tipoOriginal": "salida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 77,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D4",
+        "E4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 16,
+      "fechaPublicacion": "2026-12-27",
+      "tituloPropuesto": "La foto del saque",
+      "introduccionNarrativa": "El delegado consiguió una foto del saque anterior al gol. Está borrosa, pero el patrocinador sale estupendamente. El presidente ya la quiere para un cartel; tú prefieres mirar qué información aporta sobre el desvío.",
+      "hechosComprobadosOriginales": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 75,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 17,
+      "fechaPublicacion": "2026-12-28",
+      "tituloPropuesto": "El balón del aniversario",
+      "introduccionNarrativa": "El club estrenó un balón conmemorativo y el presidente pidió que «pasara a la historia». Después del gol, el míster ha solicitado que las instrucciones institucionales sean más precisas. El balón sigue en el archivo; las explicaciones están llegando ahora.",
+      "hechosComprobadosOriginales": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 81,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 18,
+      "fechaPublicacion": "2026-12-29",
+      "tituloPropuesto": "El cartel de se busca",
+      "introduccionNarrativa": "Tras el remate, un aficionado escribió «se busca una marca» en una cartulina. El delegado la guardó porque por detrás había una lista de material. El míster te entrega ambas cosas: quizá puedas recuperar la marca antes que los petos.",
+      "hechosComprobadosOriginales": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
+      "tipoOriginal": "marca",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 55,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 19,
+      "fechaPublicacion": "2026-12-30",
+      "tituloPropuesto": "La charla del patrocinador",
+      "introduccionNarrativa": "El patrocinador había pedido un equipo que cuidara sus posesiones. El tesorero pensó en las cuentas; el míster pensó en el balón. El rival aprovechó la pérdida y ahora hay una carpeta para cada interpretación.",
+      "hechosComprobadosOriginales": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
+      "tipoOriginal": "perdida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 40,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C3",
+        "D4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 20,
+      "fechaPublicacion": "2026-12-31",
+      "tituloPropuesto": "El paraguas del banquillo",
+      "introduccionNarrativa": "El paraguas del delegado ocupaba más sitio que la nevera. Después del centro, el vestuario quiso incorporarlo a la lista de sospechosos. La cámara muestra lo suficiente para investigar a los jugadores. El paraguas queda fuera del interrogatorio.",
+      "hechosComprobadosOriginales": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
+      "tipoOriginal": "centro",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 47,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "F3",
+        "F4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 21,
+      "fechaPublicacion": "2027-01-01",
+      "tituloPropuesto": "El cronista optimista",
+      "introduccionNarrativa": "El cronista del club ya tenía escrito «defensa perfectamente coordinada». Cuando concedieron el gol, añadió un signo de interrogación. El míster le ha pedido que no publique todavía: primero tienes que comprobar cómo estaba formada aquella línea.",
+      "hechosComprobadosOriginales": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
+      "tipoOriginal": "fuera",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 83,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "B5",
+        "C5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 22,
+      "fechaPublicacion": "2027-01-02",
+      "tituloPropuesto": "La libreta del segundo",
+      "introduccionNarrativa": "En la libreta del segundo entrenador aparece «salida valiente» y, debajo, una palabra tachada. El míster quiere saber cuál era. Tú quieres saber qué espacio se abrió en el campo. Por una vez, las dos preguntas pueden esperar su turno.",
+      "hechosComprobadosOriginales": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
+      "tipoOriginal": "salida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 40,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D4",
+        "E4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 23,
+      "fechaPublicacion": "2027-01-03",
+      "tituloPropuesto": "La repetición del bar",
+      "introduccionNarrativa": "El vídeo se estaba revisando en el bar del campo. Alguien pidió repetir la jugada y le sirvieron otro café. Has conseguido llevarte el archivo antes de que la cuenta creciera más. Ahora falta identificar el desvío.",
+      "hechosComprobadosOriginales": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 68,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 24,
+      "fechaPublicacion": "2027-01-04",
+      "tituloPropuesto": "Los dorsales en la colada",
+      "introduccionNarrativa": "El utilero estaba clasificando camisetas mientras el banquillo discutía las marcas. Su explicación fue mucho más ordenada que la del equipo. No resolveremos el caso por quién habla mejor: habrá que cruzar las posiciones.",
+      "hechosComprobadosOriginales": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
+      "tipoOriginal": "marca",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 70,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 25,
+      "fechaPublicacion": "2027-01-05",
+      "tituloPropuesto": "El pase del aplauso",
+      "introduccionNarrativa": "El míster aplaudió la intención del pase. Después del contraataque aclaró que aplaudir no era aprobar el resultado. Los jugadores llevan un rato discutiendo la diferencia. En el archivo hay datos más útiles que esa discusión.",
+      "hechosComprobadosOriginales": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
+      "tipoOriginal": "perdida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 65,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C3",
+        "D4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 26,
+      "fechaPublicacion": "2027-01-06",
+      "tituloPropuesto": "El turno del bocadillo",
+      "introduccionNarrativa": "El delegado abrió su bocadillo justo cuando empezó el centro. Dice que puede atender a dos cosas a la vez. El míster le ha encargado demostrarlo localizando el vídeo, mientras tú te ocupas de las posiciones.",
+      "hechosComprobadosOriginales": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
+      "tipoOriginal": "centro",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 48,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "F3",
+        "F4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 27,
+      "fechaPublicacion": "2027-01-07",
+      "tituloPropuesto": "La cuerda de los conos",
+      "introduccionNarrativa": "En el entrenamiento anterior habían unido los conos con una cuerda para trabajar la línea. El utilero pregunta si hay que llevarla también a los partidos. La respuesta depende menos de la cuerda que de averiguar qué camiseta se quedó donde no debía.",
+      "hechosComprobadosOriginales": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
+      "tipoOriginal": "fuera",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 69,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "B5",
+        "C5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 28,
+      "fechaPublicacion": "2027-01-08",
+      "tituloPropuesto": "La flecha de la cuchara",
+      "introduccionNarrativa": "El míster explicó la salida durante la comida, utilizando una cuchara como flecha. El delegado recuerda perfectamente dónde estaba el pan. Por suerte, las declaraciones de los protagonistas contienen datos bastante más aprovechables.",
+      "hechosComprobadosOriginales": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
+      "tipoOriginal": "salida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 38,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D4",
+        "E4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 29,
+      "fechaPublicacion": "2027-01-09",
+      "tituloPropuesto": "La cámara del aniversario",
+      "introduccionNarrativa": "Una familia estaba grabando un saludo para el aniversario del club cuando captó el gol. El presidente ha pedido conservar el saludo. El entrenador ha pedido conservar el empleo. Tú has pedido conservar el archivo original para revisar el toque.",
+      "hechosComprobadosOriginales": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 53,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 30,
+      "fechaPublicacion": "2027-01-10",
+      "tituloPropuesto": "El acta de los imanes",
+      "introduccionNarrativa": "Después del remate, Cuesta propuso levantar acta sobre el uso de los imanes. El delegado preguntó quién iba a firmar. La investigación puede empezar sin formularios: basta con colocar a cada uno donde realmente estaba.",
+      "hechosComprobadosOriginales": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
+      "tipoOriginal": "marca",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 64,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 31,
+      "fechaPublicacion": "2027-01-11",
+      "tituloPropuesto": "La contraseña del wifi",
+      "introduccionNarrativa": "El delegado bautizó el wifi del campo como «NoPerderElBalon». La contraseña no consiguió impedir la pérdida. El míster propone añadir mayúsculas; tú propones revisar las declaraciones antes de llamar a un técnico.",
+      "hechosComprobadosOriginales": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
+      "tipoOriginal": "perdida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 77,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C3",
+        "D4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 32,
+      "fechaPublicacion": "2027-01-12",
+      "tituloPropuesto": "La pancarta enrollada",
+      "introduccionNarrativa": "La pancarta de la grada estaba enrollada cuando llegó el centro. Al desplegarla apareció «cerramos todos juntos». El vestuario pidió que se considerara una recomendación. En tu pizarra, las recomendaciones no sustituyen a las posiciones.",
+      "hechosComprobadosOriginales": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
+      "tipoOriginal": "centro",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 68,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "F3",
+        "F4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 33,
+      "fechaPublicacion": "2027-01-13",
+      "tituloPropuesto": "El silbato de repuesto",
+      "introduccionNarrativa": "El delegado encontró un silbato de repuesto y alguien quiso usarlo para señalar el fuera de juego desde el banquillo. La idea duró menos que la discusión posterior al gol. Tienes la grabación para aclarar lo que ocurrió con la línea.",
+      "hechosComprobadosOriginales": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
+      "tipoOriginal": "fuera",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 82,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "B5",
+        "C5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 34,
+      "fechaPublicacion": "2027-01-14",
+      "tituloPropuesto": "El plano de la lavandería",
+      "introduccionNarrativa": "El segundo entrenador buscaba el esquema de la salida y encontró un plano de la lavandería. Nadie sabe cuánto tiempo estuvieron comentándolo. El archivo del partido ofrece una base más sólida para averiguar quién dejó el hueco.",
+      "hechosComprobadosOriginales": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
+      "tipoOriginal": "salida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 54,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D4",
+        "E4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 35,
+      "fechaPublicacion": "2027-01-15",
+      "tituloPropuesto": "La pelota del escaparate",
+      "introduccionNarrativa": "El patrocinador quería exponer el balón después del partido. El delegado pregunta si debe poner una placa explicando el gol. El míster prefiere que la placa sea pequeña. Primero tendrás que aclarar de quién fue aquel desvío.",
+      "hechosComprobadosOriginales": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 58,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 36,
+      "fechaPublicacion": "2027-01-16",
+      "tituloPropuesto": "El reparto del autobús",
+      "introduccionNarrativa": "En el autobús se discutían dos repartos: los asientos y las marcas. El conductor solo quería saber quién llevaba la nevera. El rival resolvió su remate sin participar en ninguna discusión; ahora te toca ordenar la parte que importa al caso.",
+      "hechosComprobadosOriginales": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
+      "tipoOriginal": "marca",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 55,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 37,
+      "fechaPublicacion": "2027-01-17",
+      "tituloPropuesto": "La nota adhesiva",
+      "introduccionNarrativa": "El míster escribió «asegurar» en una nota y la pegó en la pizarra. Después de la pérdida, el utilero la trasladó a la puerta del almacén. Allí funciona estupendamente. En el campo habrá que investigar qué falló.",
+      "hechosComprobadosOriginales": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
+      "tipoOriginal": "perdida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 49,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C3",
+        "D4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 38,
+      "fechaPublicacion": "2027-01-18",
+      "tituloPropuesto": "La ventanilla de la taquilla",
+      "introduccionNarrativa": "La persona de la taquilla oyó el gol, vio el gesto del entrenador y cerró la ventanilla por prudencia. No hace falta interrogarla: los protagonistas del centro ya han declarado y sus posiciones deberían permitir reconstruirlo.",
+      "hechosComprobadosOriginales": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
+      "tipoOriginal": "centro",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 67,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "F3",
+        "F4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 39,
+      "fechaPublicacion": "2027-01-19",
+      "tituloPropuesto": "La línea del mantel",
+      "introduccionNarrativa": "Durante la revisión, el míster intentó explicar el fuera de juego con las rayas del mantel. El presidente movió el plato y desapareció un defensa. Has pedido una pizarra donde las posiciones no dependan del postre.",
+      "hechosComprobadosOriginales": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
+      "tipoOriginal": "fuera",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 53,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "B5",
+        "C5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 40,
+      "fechaPublicacion": "2027-01-20",
+      "tituloPropuesto": "El banquillo de repuesto",
+      "introduccionNarrativa": "El club estaba reparando una tabla del banquillo y el delegado había extendido por allí sus herramientas. Después de la salida, el entrenador pidió otra clase de reparación. Las herramientas no sirven para cambiar el gol; tus conclusiones sí pueden aclararlo.",
+      "hechosComprobadosOriginales": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
+      "tipoOriginal": "salida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 71,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D4",
+        "E4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 41,
+      "fechaPublicacion": "2027-01-21",
+      "tituloPropuesto": "El micrófono abierto",
+      "introduccionNarrativa": "El micrófono de la megafonía se quedó abierto durante la revisión del gol. La grada escuchó varias teorías y una petición de azúcar. Antes de que alguna teoría se convierta en la versión oficial del club, conviene comprobar las declaraciones.",
+      "hechosComprobadosOriginales": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
+      "tipoOriginal": "propia",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 47,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C5",
+        "D5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 42,
+      "fechaPublicacion": "2027-01-22",
+      "tituloPropuesto": "El inventario de las marcas",
+      "introduccionNarrativa": "El delegado estaba contando petos cuando el míster pidió contar las marcas perdidas. Ha preparado dos columnas para no mezclarlas. Tú tienes que poner nombre a la del remate, sin convertir el inventario en una lista de culpables al azar.",
+      "hechosComprobadosOriginales": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
+      "tipoOriginal": "marca",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 37,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D5",
+        "E5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 43,
+      "fechaPublicacion": "2027-01-23",
+      "tituloPropuesto": "El termo de vuelta",
+      "introduccionNarrativa": "El termo vuelve a aparecer en una foto del archivo. El delegado lo reconoce inmediatamente; a los futbolistas les está costando más reconocer sus responsabilidades en la pérdida. Esta vez has apartado el café antes de abrir la pizarra.",
+      "hechosComprobadosOriginales": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
+      "tipoOriginal": "perdida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 67,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "C3",
+        "D4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 44,
+      "fechaPublicacion": "2027-01-24",
+      "tituloPropuesto": "El ensayo del himno",
+      "introduccionNarrativa": "La peña estaba ensayando una versión más corta del himno. El centro y el gol interrumpieron la prueba. El presidente quiere saber por dónde iban; el míster quiere saber por dónde entró la jugada. Solo una de esas preguntas pertenece a tu expediente.",
+      "hechosComprobadosOriginales": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
+      "tipoOriginal": "centro",
+      "partidoOriginal": {
+        "rival": "Unión Brumera",
+        "minuto": 35,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "F3",
+        "F4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 45,
+      "fechaPublicacion": "2027-01-25",
+      "tituloPropuesto": "La foto de plantilla",
+      "introduccionNarrativa": "El fotógrafo pidió al equipo que mantuviera la línea en la foto oficial. Al revisar este gol, el míster decidió pedirle consejo. La foto puede esperar: las posiciones de la jugada tienen que reconstruirse con sus propias pruebas.",
+      "hechosComprobadosOriginales": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
+      "tipoOriginal": "fuera",
+      "partidoOriginal": {
+        "rival": "Deportivo Valdecauce",
+        "minuto": 60,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "B5",
+        "C5"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    },
+    {
+      "numeroWeb": 46,
+      "fechaPublicacion": "2027-01-26",
+      "tituloPropuesto": "La carpeta que por fin cierra",
+      "introduccionNarrativa": "Es el último expediente de esta caja. El delegado asegura que las siguientes carpetas están ordenadas; una de ellas acaba de caerse sola. Antes de abrir otra temporada de explicaciones, toca aclarar el hueco que dejó esta salida.",
+      "hechosComprobadosOriginales": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
+      "tipoOriginal": "salida",
+      "partidoOriginal": {
+        "rival": "Sporting del Olmedal",
+        "minuto": 82,
+        "marcador": "1-1"
+      },
+      "zonaOriginal": [
+        "D4",
+        "E4"
+      ],
+      "estado": "borrador editorial; no integrado; conservar declaraciones y volver a verificar antes de publicar"
+    }
+  ]
+}

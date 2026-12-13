@@ -1,76 +1,59 @@
-// Prueba de extremo a extremo: juega todos los casos en un navegador real.
-// Requiere Playwright:  npm install playwright && npx playwright install chromium
-// Uso: node herramientas/probar.js
-const http = require('http'), fs = require('fs'), path = require('path'), vm = require('vm');
-const { chromium } = require(process.env.FOOTBOKU_PLAYWRIGHT || 'playwright');
-const F = require('../motor.js');
-const raiz = path.join(__dirname, '..');
-const ctx = { window: {} };
-for (const f of ['plantilla.js', 'casos.js']) vm.runInNewContext(fs.readFileSync(path.join(raiz, f), 'utf8'), ctx);
-const PL = ctx.window.FOOTBOKU_PLANTILLA, casos = ctx.window.FOOTBOKU_CASOS;
-const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const server = http.createServer((q, r) => {
-  const f = path.join(raiz, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
-  if (!f.startsWith(raiz) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'Content-Type': tipos[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+/* Pruebas del prototipo Acusa y demuestra, con Chromium de Playwright de desarrollo.
+   node herramientas/probar.js. La web no requiere esta dependencia. */
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const F= require('../motor.js');
+const {chromium}=require(process.env.FOOTBOKU_PLAYWRIGHT||'playwright'),Base=require('../motor.js'),root=path.join(__dirname,'..'),ctx={window:{}};
+for(const name of ['plantilla.js','casos.js'])vm.runInNewContext(fs.readFileSync(path.join(root,name),'utf8'),ctx);
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=http.createServer((q,r)=>{
+ const name=decodeURIComponent(new URL(q.url,'http://local').pathname),file=path.resolve(root,'.'+name.replace(/\/$/,'/index.html'));
+ if(path.relative(root,file).startsWith('..')||!fs.existsSync(file)||!fs.statSync(file).isFile()){r.writeHead(404);r.end();return;}
+ r.writeHead(200,{'Content-Type':types[path.extname(file)]||'text/plain'});fs.createReadStream(file).pipe(r);
 });
-
-(async () => {
-  await new Promise(ok => server.listen(0, ok));
-  const base = `http://localhost:${server.address().port}/`;
-  const navegador = await chromium.launch();
-  let fallos = 0;
-  for (const bruto of casos) {
-    const c = F.preparar(JSON.parse(JSON.stringify(bruto)), PL);
-    const sol = F.soluciones(c, null, 2)[0], resp = F.culpableDe(c, sol);
-    const page = await navegador.newPage({ viewport: { width: 1200, height: 1400 } });
-    const errores = []; page.on('pageerror', e => errores.push(e.message));
-    // Simula la fecha del caso y marca el tutorial como visto
-    await page.addInitScript(fecha => {
-      const R = Date, t = new R(fecha + 'T10:00:00').getTime();
-      window.Date = class extends R { constructor(...a) { super(...(a.length ? a : [t])); } static now() { return t; } };
-      localStorage.setItem('footboku-tutorial-visto', 'true');
-    }, c.fecha);
-    try {
-      await page.goto(base);
-      const titulo = await page.textContent('#title');
-      if (titulo !== c.titulo) throw new Error(`Se esperaba «${c.titulo}» y se muestra «${titulo}»`);
-      if (!(await page.textContent('#ranking')).includes('Aún no')) throw new Error('La clasificación revela casos sin resolver');
-      await page.click('#hint');
-      for (const id of c.ids) if (id !== c.fijo.id) {
-        await page.click(`#players .player:has(.number:text-is("${id}"))`);
-        await page.click(`#board .cell:nth-child(${sol[id] + 1})`);
-      }
-      await page.click('#check');
-      if (await page.isHidden('#accusation')) throw new Error('La solución correcta no se acepta: ' + await page.textContent('#status'));
-      const otro = c.ids.find(id => id !== resp);
-      await page.click(`#accuse-choices button:has-text("${c.jugadores.find(p => p.id === otro).nombre}")`);
-      await page.click(`#accuse-choices button:has-text("${c.jugadores.find(p => p.id === resp).nombre}")`);
-      if (await page.isHidden('#win')) throw new Error('No aparece la pantalla de victoria');
-      const share = await page.textContent('#share-preview');
-      if (!share.includes(`#${c.numero}`)) throw new Error('El texto para compartir no es correcto');
-      if (!share.includes(`?caso=${c.numero}`)) throw new Error('Falta el enlace permanente al caso');
-      if (!(await page.isDisabled('#undo'))) throw new Error('Se permite deshacer después de ganar');
-      if (share.includes(c.jugadores.find(p => p.id === resp).nombre)) throw new Error('El texto para compartir revela al responsable');
-      const ranking = await page.textContent('#ranking');
-      if (!ranking.includes(c.jugadores.find(p => p.id === resp).nombre)) throw new Error('El responsable no aparece en la clasificación');
-      if (errores.length) throw new Error('Errores de JavaScript: ' + errores.join(' | '));
-      console.log(`✓ #${c.numero} ${c.titulo} · ${c.jugadores.find(p => p.id === resp).nombre}`);
-    } catch (e) { fallos++; console.log(`✗ #${c.numero} ${c.titulo}: ${e.message}`); }
-    await page.close();
-  }
-  // Caso futuro bloqueado, tutorial y móvil
-  const p = await navegador.newPage({ viewport: { width: 375, height: 800 } });
-  await p.addInitScript(() => { const R = Date, t = new R('2026-12-12T10:00:00').getTime(); window.Date = class extends R { constructor(...a) { super(...(a.length ? a : [t])); } static now() { return t; } }; });
-  await p.goto(base + '?caso=9');
-  const bloqueado = (await p.textContent('#title')) !== casos.find(x => x.numero === 9).titulo;
-  const tutorial = await p.evaluate(() => document.getElementById('tutorial').open);
-  const desborda = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  console.log(`${bloqueado ? '✓' : '✗'} Los casos futuros no se pueden abrir`);
-  console.log(`${tutorial ? '✓' : '✗'} El tutorial aparece en la primera visita`);
-  console.log(`${!desborda ? '✓' : '✗'} En móvil (375 px) no hay desbordamiento horizontal`);
-  if (!bloqueado || !tutorial || desborda) fallos++;
-  await navegador.close(); server.close();
-  console.log(fallos ? `\n${fallos} pruebas fallidas` : '\nTodo correcto');
-  process.exit(fallos ? 1 : 0);
-})().catch(e => { console.error(e); server.close(); process.exit(1); });
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base=`http://127.0.0.1:${server.address().port}/`,browser=await chromium.launch();let failures=0;
+ const create=async date=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},timezoneId:'Europe/Madrid'}),p=await context.newPage();
+  await p.clock.install({time:new Date(date+'T12:00:00+01:00')});await p.addInitScript(()=>localStorage.setItem('footboku-v4-tutorial-visto','true'));
+  return {context,p};
+ };
+ const place=async(p,id,i)=>{await p.locator(`#players .player:has(.number:text-is("${id}"))`).click();await p.locator('#board .cell').nth(i).click();};
+ const proof=async(p,c,id,i)=>{await p.locator('#accuse-choices button').filter({hasText:c.jugadores.find(p=>p.id===id).nombre}).click();await p.locator(`#proof-cell button[data-cell="${i}"]`).click();await p.locator('#proof-confirm').click();};
+ for(const raw of ctx.window.FOOTBOKU_CASOS){
+  const F=Base.para(raw.tamano || 6);
+  const c=F.preparar(JSON.parse(JSON.stringify(raw)),ctx.window.FOOTBOKU_PLANTILLA),sol=F.soluciones(c,null,1)[0],culpable=F.culpableDe(c,sol),{context,p}=await create(c.fecha),errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  try{
+   await p.goto(base+'?caso='+c.numero);assert.equal(await p.locator('#title').textContent(),c.titulo);assert.match(await p.locator('#ranking').innerText(),/Aún no/);
+   for(const id of ['hint','pencil'])assert.equal(await p.locator('#'+id).isEnabled(),true,'Ayuda retirada por el día');
+   if(c.mentiroso)assert.equal(await p.locator('#early').isVisible(),false);
+   if(!c.mentiroso&&c.numero%3===0){
+    await p.locator('#early').click();assert.equal(await p.locator('#proof-confirm').isDisabled(),true);await proof(p,c,culpable,sol[culpable]);assert.equal(await p.locator('#win').isVisible(),true);assert.equal(await p.locator('#board .jersey').count(),Object.keys(c.posicionesFijas).length,'Autocompletado no solicitado');
+    await p.reload();assert.equal(await p.locator('#win').isVisible(),true);assert.equal(await p.locator('#board .jersey').count(),Object.keys(c.posicionesFijas).length);
+    await p.locator('.more').evaluate(el=>el.open=true);await p.locator('#reveal-rest').click();assert.equal(await p.locator('#board .jersey').count(),c.activos.length);
+   }else{
+    if(!c.mentiroso&&c.numero%3===1&&c.reglasVersion!==2){
+     const id=c.ids.find(id=>id!==c.fijo.id),bad=[...Array(36).keys()].find(i=>i!==sol[id]&&F.row(i)!==F.row(c.fijoIdx)&&F.col(i)!==F.col(c.fijoIdx));
+     await place(p,id,bad);await p.locator('#early').click();await proof(p,c,culpable,sol[culpable]);assert.equal(await p.locator('#win').isVisible(),false,'Gana con posiciones incorrectas');assert.equal(await p.locator('#board .jersey').count(),2);
+     await p.locator('#undo').click();assert.equal(await p.locator('#early').isVisible(),false,'Deshacer recupera el intento');
+     await p.locator('#reset').click();await p.locator('#reset-yes').click();assert.equal(await p.locator('#early').isVisible(),false,'Reiniciar recupera el intento');
+     await p.reload();assert.equal(await p.locator('#early').isVisible(),false,'Recargar recupera el intento');
+    }
+    for(const id of c.activos.filter(id=>!Object.hasOwn(c.posicionesFijas,id)))await place(p,id,sol[id]);
+    await p.locator('#check').click();await proof(p,c,culpable,sol[culpable]);assert.equal(await p.locator('#win').isVisible(),true);
+    await p.reload();assert.equal(await p.locator('#win').isVisible(),true,'Se pierde la victoria tras una acusación inicial fallida');
+   }
+   assert.equal(await p.locator('#undo').isDisabled(),true);assert.equal(await p.locator('.step-controls button').count(),2,'Falta la repetición en dos pasos');assert.match(await p.locator('#share-preview').textContent(),new RegExp('caso='+c.numero));assert.equal(await p.locator('#early').isVisible(),false);assert.deepEqual(errors,[]);
+   console.log(`✓ #${c.numero}: hipótesis, casilla, coherencia, intento persistente y cierre`);
+  }catch(e){failures++;console.error('✗ #'+c.numero+': '+e.message);}
+  await context.close();
+ }
+ const {context,p}=await create('2026-12-13');
+ try{
+  await p.goto(base+'?caso=2');assert.match(await p.locator('#temporada').textContent(),/0\/2/,'Objetivo inicial imposible');
+  await p.goto(base+'?caso=8');assert.equal(await p.locator('#title').textContent(),ctx.window.FOOTBOKU_CASOS.find(c=>c.numero===2).titulo,'Se abrió un caso futuro');
+  await p.goto(base+'?caso=8&simular=2026-12-19');assert.equal(await p.locator('#title').textContent(),ctx.window.FOOTBOKU_CASOS.find(c=>c.numero===8).titulo);assert.match(await p.locator('.laboratorio').innerText(),/Fecha simulada/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);console.log('✓ Semana inicial, futuro bloqueado, reloj local explícito y móvil');
+ }catch(e){failures++;console.error(e.message);}
+ await context.close();await browser.close();server.close();if(failures)process.exitCode=1;console.log(failures?`${failures} fallos`:'Todo correcto');
+})().catch(e=>{console.error(e);server.close();process.exit(1);});

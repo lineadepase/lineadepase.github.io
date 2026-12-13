@@ -15,7 +15,8 @@ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'footboku-reserva-'));
 try{
  fs.mkdirSync(path.join(temp,'herramientas'));
  for(const name of ['motor.js','plantilla.js','casos.js'])fs.copyFileSync(path.join(root,name),path.join(temp,name));
- for(const name of ['reserva.js','importar.js','verificar.js'])fs.copyFileSync(path.join(__dirname,name),path.join(temp,'herramientas',name));
+ if(fs.existsSync(path.join(root,'version.json')))fs.copyFileSync(path.join(root,'version.json'),path.join(temp,'version.json'));
+ for(const name of ['reserva.js','reserva-ribera.js','generar-rivales.js','calidad.js','verificar-calidad.js','metadatos.js','importar.js','verificar.js'])fs.copyFileSync(path.join(__dirname,name),path.join(temp,'herramientas',name));
  const run=(name,args=[])=>execFileSync(process.execPath,[path.join(temp,'herramientas',name),...args],{cwd:temp,stdio:'inherit',timeout:12*60*1000});
  if(last<minimum){
   const count=Math.round((Date.parse(target)-Date.parse(last))/86400000);
@@ -23,15 +24,19 @@ try{
   const seed=crypto.createHash('sha256').update(last+'|'+target+'|footboku-v3').digest().readUInt32BE(0)%2147483646+1;
   run('reserva.js',[String(count),F.siguienteFecha(last),String(seed),'reserva.json','150000']);
   run('importar.js',['reserva.json']);
-  run('verificar.js');
+  run('verificar.js');run('verificar-calidad.js');
   if(fs.readFileSync(file,'utf8')!==original)throw Error('El catálogo cambió durante la generación; no se sobrescribe');
   fs.writeFileSync(file+'.tmp',fs.readFileSync(path.join(temp,'casos.js')));fs.renameSync(file+'.tmp',file);
+  require('./metadatos').actualizar(root);
   console.log('Reserva ampliada hasta '+target+'; lote verificado e incorporado.');
  }else{
-  run('verificar.js');console.log('Reserva suficiente: hasta '+last+'; sin cambios.');
+  run('verificar.js');run('verificar-calidad.js');console.log('Reserva suficiente: hasta '+last+'; sin cambios.');
  }
  const final={window:{}};vm.runInNewContext(fs.readFileSync(file,'utf8'),final);
  const end=final.window.FOOTBOKU_CASOS.map(c=>c.fecha).sort().at(-1);
  const status={version:3,fechaComprobacion:today,ultimoCaso:end,diasPorDelante:Math.round((Date.parse(end)-Date.parse(today))/86400000),minimo:30,objetivo:45};
  fs.writeFileSync(path.join(root,'estado-reserva.json'),JSON.stringify(status,null,2)+'\n');
-}finally{fs.rmSync(temp,{recursive:true,force:true});}
+}finally{
+ if(path.dirname(path.resolve(temp))!==path.resolve(os.tmpdir()) || !path.basename(temp).startsWith('footboku-reserva-'))throw Error('Ruta temporal fuera del ámbito de limpieza');
+ fs.rmSync(temp,{recursive:true,force:true});
+}

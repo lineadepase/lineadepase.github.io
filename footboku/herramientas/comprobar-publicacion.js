@@ -1,11 +1,16 @@
 // Confirma los archivos reales de producción frente al catálogo del checkout.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),F=require('../motor.js');
-const base='https://lineadepase.com/footboku/';
+const base=(process.env.FOOTBOKU_BASE_URL||'https://lineadepase.com/footboku/').replace(/\/?$/,'/');
 (async()=>{
  const load=async file=>{const r=await fetch(base+file+'?comprobacion='+Date.now(),{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});if(!r.ok){const e=Error(file+': HTTP '+r.status);e.status=r.status;throw e;}return r.text();};
  const html=await load('index.html');if(!html.includes('juego.js')||!html.includes('id="board"'))throw Error('La página pública no contiene el juego de investigación');
  const hash=s=>crypto.createHash('sha256').update(s.replace(/\r\n/g,'\n').trimEnd()).digest('hex');
- for(const file of ['motor.js','casos.js','juego.js'])if(hash(await load(file))!==hash(fs.readFileSync(path.join(__dirname,'..',file),'utf8')))throw Error(file+' público no coincide con lo verificado');
+ const scripts=[...html.matchAll(/<script\s+src="([^"]+)"/g)].map(m=>m[1]);
+ const archivos=[...new Set(['index.html','estilos.css','motor.js','casos.js','juego.js','plantilla.js','temporada.js','historia.js','semana.js','perfil.js','preferencias.js','sw.js','manifest.webmanifest','version.json',...scripts])];
+ const remotos=[];
+ // Limita conexiones simultáneas también en servidores de prueba pequeños.
+ for(let k=0;k<archivos.length;k+=4)remotos.push(...await Promise.all(archivos.slice(k,k+4).map(f=>f==='index.html'?html:load(f))));
+ for(let k=0;k<archivos.length;k++)if(hash(remotos[k])!==hash(fs.readFileSync(path.join(__dirname,'..',archivos[k]),'utf8')))throw Error(archivos[k]+' público no coincide con lo verificado');
  console.log('Producción verificada: juego y catálogo coinciden; fecha Madrid '+F.hoyISO()+'.');
 })().catch(async e=>{
  // El dominio rechaza las IP de algunos ejecutores de GitHub con HTTP 403.

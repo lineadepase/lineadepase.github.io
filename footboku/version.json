@@ -1,0 +1,10 @@
+{
+  "version": "0.4.1",
+  "fecha": "2026-12-13",
+  "canal": "produccion",
+  "arquitectura": "HTML, CSS y JavaScript estáticos",
+  "casosWeb": 46,
+  "casosPapel": 4,
+  "catalogoSHA256": "d3f03b23dbd86046b23f679bd2d01aa4260ef24a09bfe0e447a2e8c53760e24d",
+  "revisionProgreso": "exacta-v1"
+}
