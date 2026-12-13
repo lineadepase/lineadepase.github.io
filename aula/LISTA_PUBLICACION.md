@@ -1,6 +1,6 @@
 # Lista de publicación — actualización 10.74.0
 
-**Estado actual:** la versión 10.73.0 está publicada y verificada. La 10.74.0 está en preparación.
+**Estado actual:** la versión 10.74.0 está publicada y verificada en lineadepase.com.
 
 
 ## Paquete 10.74.0
@@ -10,9 +10,10 @@
 - [x] Enlazar la página desde la portada, transparencia y plan de investigación.
 - [x] Añadir la página pública al sitemap y a los controles de enlaces del Aula.
 - [x] Evitar que el cambio del sitemap ejecute una regeneración estadística ajena al Aula.
-- [ ] Revisar el texto con aficionados sin formación en análisis de datos.
-- [ ] Obtener revisiones independientes futbolística, estadística y de derechos.
-- [ ] Ejecutar CI de publicación y confirmar la ficha imprimible y el sitemap en producción.
+- [ ] Revisar el texto con aficionados sin formación en análisis de datos; pendiente de convocatoria y observaciones.
+- [ ] Obtener revisiones independientes futbolística, estadística y de derechos; no recibidas todavía.
+- [x] Ejecutar CI de publicación y confirmar la ficha imprimible y el sitemap en producción.
+- [x] Integrar el paquete y verificar las rutas públicas, los recursos CSS/JS y el PDF.
 ## Paquete 10.73.0
 
 - [x] Reemplazar las fichas repetidas por una comparación de muestras, Brier, diferencia, incertidumbre y límites.
