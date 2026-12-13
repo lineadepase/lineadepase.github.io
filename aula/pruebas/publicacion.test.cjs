@@ -110,7 +110,8 @@ test("la guía pública enlaza la ficha metodológica y los documentos descargab
   assert.match(guide, /href="transparencia\.html">Método, resultados y revisiones pendientes/);
   assert.match(transparency, /revisión externa futbolística y estadística/);
   assert.match(transparency, /StatsBomb Open Data/);
-  assert.match(transparency, /Modelo 0,1809 · referencia por zona 0,1767 · referencia global 0,1751/);
+  assert.match(transparency, /0,1809 frente a 0,1767/);
+  assert.match(transparency, /Referencia por zona; global: 0,1751/);
   assert.match(transparency, /StatsBomb.*No se han utilizado/);
   assert.match(transparency, /href="registro-revision-metodologica-licencias\.md" download/);
   assert.match(transparency, /href="transparencia\.pdf" download/);
@@ -597,7 +598,7 @@ test("el registro público no presenta borradores como revisiones independientes
   assert.ok(Object.hasOwn(manifiesto.files, "pruebas/registro-publico.test.cjs"));
 });
 
-test("las fichas comparables de transparencia coinciden con las muestras y métricas fuente", () => {
+test("la comparación de transparencia coincide con las muestras y métricas fuente", () => {
   const pagina = read("transparencia.html");
   const lalaiga = JSON.parse(read("investigacion-real/resultados-laliga-2017-2018.json"));
   const premier = JSON.parse(read("investigacion-real/resultados-validacion-externa.json"));
@@ -605,22 +606,37 @@ test("las fichas comparables de transparencia coinciden con las muestras y métr
   const afriskaut = JSON.parse(read("investigacion-real/resultados-validacion-afriskaut.json"));
   const miles = (valor) => String(valor).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const decimal = (valor) => valor.toFixed(4).replace(".", ",");
+  const diferencia = (modelo, referencia) => decimal(
+    Number(decimal(modelo).replace(",", ".")) - Number(decimal(referencia).replace(",", ".")),
+  ).replace("-", "−");
 
-  assert.equal((pagina.match(/class="study-summary"/g) || []).length, 4);
+  assert.equal((pagina.match(/<tr><th scope="row"><a href="(?:estudio-pases|validacion-competicion|validacion-dfl|validacion-afriskaut)\.html">/g) || []).length, 4);
   for (const fragmento of [
-    `${miles(lalaiga.muestra.pasesExamen)} pases · ${lalaiga.muestra.partidosExamen} partidos`,
-    `${miles(premier.muestra.pruebaExterna.pases)} pases · ${premier.muestra.pruebaExterna.partidos} partidos`,
-    `${miles(dfl.muestra.prueba.pases)} pases · ${dfl.muestra.prueba.partidos} partidos`,
-    `${miles(afriskaut.muestra.pases.incluidos)} pases · ${afriskaut.muestra.partidosConOrientacionYDatosUtilizables} de ${afriskaut.muestra.inventario} partidos`,
+    `${miles(lalaiga.muestra.pasesExamen)} pases<br>${lalaiga.muestra.partidosExamen} partidos`,
+    `${miles(premier.muestra.pruebaExterna.pases)} pases<br>${premier.muestra.pruebaExterna.partidos} partidos`,
+    `${miles(dfl.muestra.prueba.pases)} pases<br>${dfl.muestra.prueba.partidos} partidos`,
+    `${miles(afriskaut.muestra.pases.incluidos)} pases<br>${afriskaut.muestra.partidosConOrientacionYDatosUtilizables} de ${afriskaut.muestra.inventario} partidos`,
     decimal(lalaiga.resultados.modelo.brier), decimal(lalaiga.resultados.referencia.brier),
     decimal(premier.resultados.modelo.brier), decimal(premier.resultados.referenciaPorZona.brier),
     decimal(dfl.resultados.modelo.brier), decimal(dfl.resultados.referenciaPorZona.brier),
     decimal(afriskaut.resultados.modelo.brier), decimal(afriskaut.resultados.referenciaPorZona.brier),
     decimal(afriskaut.resultados.referenciaGlobal.brier),
-  ]) assert.ok(pagina.includes(fragmento), `Falta en las fichas comparables el dato fuente «${fragmento}».`);
+    diferencia(lalaiga.resultados.modelo.brier, lalaiga.resultados.referencia.brier),
+    diferencia(premier.resultados.modelo.brier, premier.resultados.referenciaPorZona.brier),
+    diferencia(dfl.resultados.modelo.brier, dfl.resultados.referenciaPorZona.brier),
+    diferencia(afriskaut.resultados.modelo.brier, afriskaut.resultados.referenciaPorZona.brier),
+  ]) assert.ok(pagina.includes(fragmento), `Falta en la tabla comparativa el dato fuente «${fragmento}».`);
 
-  assert.match(pagina, /Intervalo bootstrap del 95 % por partido/);
-  assert.match(pagina, /No se calculó un intervalo de incertidumbre/);
-  assert.match(pagina, /El modelo tuvo más error/);
-  assert.match(pagina, /se consultó durante el desarrollo/);
+  assert.match(pagina, /Intervalo 95 %:/);
+  assert.match(pagina, /Sin intervalo; comparación descriptiva/);
+  assert.match(pagina, /El modelo tuvo más error que las dos referencias/);
+  assert.match(pagina, /se consultó durante el desarrollo/i);
+  assert.match(pagina, /href="glosario\.html#brier">Brier/);
+  assert.match(pagina, /href="glosario\.html#bootstrap">bootstrap/);
+  assert.match(pagina, /href="plantilla-revision-externa\.md" download/);
+  const glosario = read("glosario.html");
+  for (const id of ["brier", "bootstrap", "intervalo-incertidumbre", "prueba-externa"]) {
+    assert.match(glosario, new RegExp(`id="${id}"`));
+  }
+  assert.match(read("plantilla-revision-externa.md"), /Empieza en blanco|dejar claro qué material/i);
 });

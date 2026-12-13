@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Glosario claro de machine learning, datos y análisis de fútbol de Línea de Pase.">
+  <meta name="description" content="Glosario claro de machine learning, datos y análisis de fútbol, con términos para entender los resultados de Línea de Pase.">
+  <meta name="application-version" content="10.73.0">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Glosario de datos y fútbol · Línea de Pase</title>
   <link rel="stylesheet" href="aula.css">
-  <link rel="stylesheet" href="glosario.css">
+  <link rel="stylesheet" href="glosario.css?v=10.73.0">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://lineadepase.com/aula/glosario.html">
-<meta property="og:title" content="Glosario de datos y fútbol"><meta property="og:description" content="Glosario claro de machine learning, datos y análisis de fútbol de Línea de Pase."><meta property="og:type" content="website"><meta property="og:url" content="https://lineadepase.com/aula/glosario.html"><meta property="og:locale" content="es_ES"><meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.72.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.72.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.72.0"><meta name="twitter:image:alt" content="Tarjeta de Línea de Pase sobre machine learning y fútbol, con un campo esquemático"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1"><link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1"><link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1"><link rel="stylesheet" href="linea2-aula.css?v=10.72.0"></head>
+<meta property="og:title" content="Glosario de datos y fútbol"><meta property="og:description" content="Glosario claro de machine learning, datos y análisis de fútbol, con términos para entender los resultados de Línea de Pase."><meta property="og:type" content="website"><meta property="og:url" content="https://lineadepase.com/aula/glosario.html"><meta property="og:locale" content="es_ES"><meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.73.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.73.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.73.0"><meta name="twitter:image:alt" content="Tarjeta de Línea de Pase sobre machine learning y fútbol, con un campo esquemático"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1"><link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261209aula1"><link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261209aula1"><link rel="stylesheet" href="linea2-aula.css?v=10.73.0"></head>
 <body id="top" class="aula-page">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header><nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a><details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details><details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details></nav>
@@ -40,7 +41,7 @@
           <input id="glossarySearch" type="search" autocomplete="off" placeholder="Por ejemplo: error, entrenamiento o goles esperados">
           <button class="secondary" type="button" data-glossary-clear hidden>Borrar búsqueda</button>
         </div>
-        <p id="glossaryResult" class="glossary-search-result" role="status" aria-live="polite">Hay 13 definiciones disponibles.</p>
+        <p id="glossaryResult" class="glossary-search-result" role="status" aria-live="polite">Hay 17 definiciones disponibles.</p>
       </div>
       <dl class="glossary-grid">
         <div id="machine-learning"><dt>Machine learning o aprendizaje automático</dt><dd>Métodos que ajustan relaciones a partir de ejemplos para estimar casos nuevos. El programa calcula patrones; no entiende el partido ni decide por sí solo.</dd></div>
@@ -49,12 +50,16 @@
         <div id="objetivo"><dt>Objetivo</dt><dd>El resultado concreto que se intenta estimar, por ejemplo, pases completados por 90. No debe incluir información que aún no existía cuando se habría hecho la predicción.</dd></div>
         <div id="entrenamiento"><dt>Entrenamiento</dt><dd>Etapa en que el método ajusta sus parámetros con ejemplos conocidos. No es lo mismo que enseñarle una lista de nombres ni que comprobar su calidad.</dd></div>
         <div id="validacion"><dt>Validación y prueba</dt><dd>La validación ayuda a elegir entre opciones durante el desarrollo. La prueba reserva casos distintos para medir el método ya decidido. Si se reutiliza el examen para elegir, deja de ser independiente.</dd></div>
+        <div id="prueba-externa"><dt>Prueba externa</dt><dd>Evaluación con partidos o una fuente que el modelo no usó para ajustarse. Sirve para comprobar si conserva su comportamiento en ese conjunto; por sí sola no demuestra que funcionará en todas las ligas o temporadas.</dd></div>
         <div id="sobreajuste"><dt>Sobreajuste</dt><dd>El modelo se ajusta demasiado a detalles de los ejemplos de entrenamiento y falla más con casos nuevos. Por eso se compara su resultado en datos reservados.</dd></div>
         <div id="probabilidad"><dt>Probabilidad</dt><dd>Una estimación de posibilidad, no una promesa. Con muchos casos comparables, las frecuencias pueden acercarse a las probabilidades; una serie pequeña puede apartarse bastante.</dd></div>
         <div id="xg"><dt>xG o goles esperados</dt><dd>Probabilidad estimada de que un tiro termine en gol, según sus características. Un xG de 0,2 equivale aproximadamente a dos goles por cada diez tiros comparables a largo plazo, no garantiza el resultado de un tiro concreto.</dd></div>
         <div id="calibracion"><dt>Calibración</dt><dd>Comprobación de si las probabilidades anunciadas se parecen a lo que ocurre en muchos casos comparables. Decir 70 % no significa acertar siempre siete de los diez próximos casos.</dd></div>
         <div id="mae"><dt>MAE o error absoluto medio</dt><dd>Promedio de las distancias entre estimaciones y resultados. Si el MAE es 4 pases por 90, el error medio en esa muestra fue de cuatro pases por 90; no es un porcentaje.</dd></div>
         <div id="referencia"><dt>Referencia sencilla o baseline</dt><dd>Una alternativa básica con la que comparar el modelo, como repetir una media reciente. Si el modelo complejo no la supera en una prueba justa, no hay evidencia de que aporte esa mejora.</dd></div>
+        <div id="brier"><dt>Brier</dt><dd>Una medida del error de las probabilidades. En la misma tarea y muestra, un valor menor indica que las probabilidades quedaron más cerca de lo que ocurrió. No se expresa como porcentaje de aciertos y no basta para decidir si un modelo sirve en un club.</dd></div>
+        <div id="bootstrap"><dt>Bootstrap por partido</dt><dd>Una forma de estimar cuánto podría variar una diferencia al repetir el cálculo con grupos de partidos tomados de nuevo. Aquí se remuestrean partidos completos para no tratar cada pase como si fuera independiente. No añade temporadas nuevas ni corrige límites del diseño original.</dd></div>
+        <div id="intervalo-incertidumbre"><dt>Intervalo de incertidumbre</dt><dd>Un rango de valores compatibles con el procedimiento usado para estimar la variación. No es una garantía de que el valor verdadero esté dentro ni cubre errores de etiquetas, cambios de proveedor u otras decisiones del estudio.</dd></div>
         <div id="sintetico"><dt>Dato sintético</dt><dd>Dato inventado o generado para enseñar y probar una interfaz. No describe a un futbolista real ni sirve para concluir que un modelo funcionará en una competición.</dd></div>
       </dl>
       <p class="glossary-empty" data-glossary-empty hidden>No encontramos ninguna definición. Prueba con otra palabra o borra la búsqueda para volver a verlas todas.</p>
@@ -62,7 +67,7 @@
     <section class="chapter sources">
       <h2>Cómo usar este glosario</h2>
       <p>Las definiciones ayudan a seguir el contenido; no sustituyen la descripción del modelo, la fuente, la muestra o el contexto de cada análisis.</p>
-      <p><a href="index.html#experimento">Probar el modelo de la guía</a> · <a href="practicas.html#azar">Practicar con xG</a> · <a href="guia-rapida-cifras.pdf" download="Guia-rapida-para-leer-cifras-Linea-de-Pase.pdf">Descargar la hoja rápida imprimible</a>.</p>
+      <p><a href="transparencia.html#comparacion-rapida">Comparar los cuatro análisis del Aula</a> · <a href="index.html#experimento">Probar el modelo de la guía</a> · <a href="practicas.html#azar">Practicar con xG</a> · <a href="guia-rapida-cifras.pdf" download="Guia-rapida-para-leer-cifras-Linea-de-Pase.pdf">Descargar la hoja rápida imprimible</a>.</p>
       <p>Contacto: <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p>
     </section>
   </main>

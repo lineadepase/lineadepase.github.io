@@ -9,7 +9,7 @@ test("el glosario busca sin tildes, muestra el vacío y permite borrar el filtro
   const result = page.locator("#glossaryResult");
   const clear = page.getByRole("button", { name: "Borrar búsqueda" });
 
-  await expect(page.locator(".glossary-grid > div:visible")).toHaveCount(13);
+  await expect(page.locator(".glossary-grid > div:visible")).toHaveCount(17);
   await search.fill("calibracion");
   await expect(page.locator("#calibracion")).toBeVisible();
   await expect(page.locator(".glossary-grid > div:visible")).toHaveCount(1);
@@ -21,8 +21,8 @@ test("el glosario busca sin tildes, muestra el vacío y permite borrar el filtro
 
   await clear.click();
   await expect(search).toHaveValue("");
-  await expect(page.locator(".glossary-grid > div:visible")).toHaveCount(13);
-  await expect(result).toHaveText("Hay 13 definiciones disponibles.");
+  await expect(page.locator(".glossary-grid > div:visible")).toHaveCount(17);
+  await expect(result).toHaveText("Hay 17 definiciones disponibles.");
 });
 
 test("el glosario conserva sus definiciones cuando JavaScript está desactivado", async ({ browser }) => {
@@ -31,7 +31,7 @@ test("el glosario conserva sus definiciones cuando JavaScript está desactivado"
 
   await page.goto("/aula/glosario.html");
   await expect(page.locator("[data-glossary-search]")).toBeHidden();
-  await expect(page.locator(".glossary-grid > div")).toHaveCount(13);
+  await expect(page.locator(".glossary-grid > div")).toHaveCount(17);
   await expect(page.locator("#calibracion")).toBeVisible();
 
   await context.close();

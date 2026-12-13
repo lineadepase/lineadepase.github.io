@@ -1,8 +1,21 @@
-# Lista de publicación — actualización 10.72.0
+# Lista de publicación — actualización 10.73.0
 
-**Estado actual:** la versión 10.71.0 está publicada y verificada en lineadepase.com. La versión 10.72.0 está preparada en esta rama y aún no se ha desplegado.
+**Estado actual:** la versión 10.72.0 está publicada y verificada en lineadepase.com. La versión 10.73.0 está preparada en esta rama y aún no se ha desplegado.
+
+## Paquete 10.73.0
+
+- [x] Reemplazar las fichas repetidas por una comparación de muestras, Brier, diferencia, incertidumbre y límites.
+- [x] Añadir enlaces contextuales y definiciones de Brier, bootstrap, intervalo de incertidumbre y prueba externa.
+- [x] Preparar una hoja descargable en blanco para documentar alcance, observaciones y decisiones de una revisión externa.
+- [x] Sincronizar la versión pública, el estado del registro y los documentos editoriales.
+- [x] Regenerar el PDF de transparencia desde la página actualizada.
+- [ ] Confirmar en lectura externa que la tabla se entiende sin conocimientos de estadística.
+- [ ] Obtener revisión independiente de fútbol, método y derechos.
+- [ ] Integrar y comprobar la versión 10.73.0 en el dominio.
 
 ## Paquete 10.72.0
+
+- [x] Integrar y comprobar la versión 10.72.0 en el dominio.
 
 - [x] Ordenar las cuatro fichas de resultados por diseño, muestra, Brier y alcance.
 - [x] Aclarar cómo se interpreta un Brier más bajo y cuándo existe un intervalo bootstrap.
@@ -10,7 +23,6 @@
 - [x] Detectar números de contacto con algunos prefijos internacionales y cubrirlos con pruebas.
 - [x] Actualizar la página y regenerar el PDF de transparencia.
 - [ ] Revisar con lectores si las diferencias entre examen temporal, transferencia y pilotos se entienden.
-- [ ] Integrar y comprobar la versión 10.72.0 en el dominio.
 
 ## Paquete 10.71.0
 
