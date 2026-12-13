@@ -106,6 +106,10 @@ test("la guía pública enlaza la ficha metodológica y los documentos descargab
   assert.match(dataSources, /Licencia MIT/);
   assert.match(dataSources, /CC BY-NC 4\.0/);
   assert.match(dataSources, /StatsBomb todavía no ha respondido/i);
+  assert.match(dataSources, /prohíbe facilitar los datos a terceros y explotar comercialmente tanto los datos como los análisis derivados/i);
+  assert.match(dataSources, /retirar archivos descargables evita una forma directa de redistribución, pero no resuelve por sí solo todos los permisos/i);
+  assert.match(dataSources, /href="https:\/\/github\.com\/hudl\/open-data\/blob\/master\/LICENSE\.pdf"/);
+  assert.match(dataSources, /no se ha utilizado en los análisis publicados del Aula/i);
   assert.match(dataSources, /href="transparencia\.html">Ver el estado de método y revisión/);
   assert.match(guide, /href="transparencia\.html">Método, resultados y revisiones pendientes/);
   assert.match(transparency, /revisión externa futbolística y estadística/);

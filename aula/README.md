@@ -2,6 +2,11 @@
 
 Entrega técnica 10.74.0, del 13 de diciembre de 2026. Estado: beta educativa publicada y verificada en lineadepase.com. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
+## Preparación del paquete 10.75.0
+- La guía de fuentes explica que el acuerdo de StatsBomb distingue entre compartir análisis públicamente, redistribuir los datos y explotar comercialmente datos o resultados derivados.
+- Se enlazan el acuerdo oficial y el README, se deja claro que la falta de una descarga no resuelve todos los permisos y se confirma que el Aula no usa datos de StatsBomb.
+- Se advierte que las condiciones no definen todos los supuestos de monetización de una web; cualquier uso dudoso requiere confirmación escrita.
+
 
 ## Novedades de 10.74.0
 - Se preparan cuatro fichas imprimibles con la muestra, la separación entre ajuste y examen, las métricas y el límite principal de cada estudio.
