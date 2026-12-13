@@ -1,6 +1,6 @@
 # Lista de publicación — actualización 10.73.0
 
-**Estado actual:** la versión 10.72.0 está publicada y verificada en lineadepase.com. La versión 10.73.0 está preparada en esta rama y aún no se ha desplegado.
+**Estado actual:** la versión 10.73.0 está publicada y verificada en lineadepase.com.
 
 ## Paquete 10.73.0
 
@@ -9,9 +9,11 @@
 - [x] Preparar una hoja descargable en blanco para documentar alcance, observaciones y decisiones de una revisión externa.
 - [x] Sincronizar la versión pública, el estado del registro y los documentos editoriales.
 - [x] Regenerar el PDF de transparencia desde la página actualizada.
+- [x] Pasar la suite de sitio y laboratorio en GitHub antes de integrar.
+- [x] Comprobar la tabla, el glosario, la hoja descargable y el PDF en producción tras la integración.
 - [ ] Confirmar en lectura externa que la tabla se entiende sin conocimientos de estadística.
 - [ ] Obtener revisión independiente de fútbol, método y derechos.
-- [ ] Integrar y comprobar la versión 10.73.0 en el dominio.
+- [x] Integrar y comprobar la versión 10.73.0 en el dominio.
 
 ## Paquete 10.72.0
 
