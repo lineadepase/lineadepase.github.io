@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-15",
+  "hora": "21:00",
+  "competicion": "Copa del Rey",
+  "fase": "Dieciseisavos de final",
+  "local": "Real Zaragoza",
+  "visitante": "FC Barcelona",
+  "estadio": "Ibercaja Estadio",
+  "dato_clave": "El Zaragoza llega con 9 goles a favor y ninguno en contra en esta Copa: 4-0 al Tudelano y 5-0 al Burgos.",
+  "pregunta": "¿Hasta dónde puede aguantar el líder de Primera Federación ante el Barcelona?",
+  "rival_externo": {
+    "posicion": 1,
+    "puntos": 48,
+    "gf": 68,
+    "gc": 18,
+    "forma": ["V", "V", "V", "V", "V"],
+    "liga": "LaLiga · J17",
+    "fuente": "https://www.laliga.com/laliga-easports/clasificacion ; https://www.fcbarcelona.es/es/futbol/primer-equipo/clasificacion (actualizada 13/12/2026 15:38) ; https://www.fotmob.com/es/teams/8634/overview/barcelona"
+  }
+}
