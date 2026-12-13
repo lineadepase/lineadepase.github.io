@@ -36,7 +36,20 @@
    "visitante": "FC Barcelona",
    "competicion": "Copa del Rey",
    "jornada": null,
-   "tv": []
+   "tv": [
+    {
+     "canal": "La 1 (TVE)",
+     "abierto": true
+    },
+    {
+     "canal": "RTVE Play",
+     "abierto": true
+    },
+    {
+     "canal": "TV3 (Cataluña)",
+     "abierto": true
+    }
+   ]
   },
   {
    "id": 16599909,
