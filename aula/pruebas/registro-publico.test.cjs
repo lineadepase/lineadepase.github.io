@@ -80,6 +80,8 @@ test("detecta datos de contacto en descripciones antes de generar la publicació
     ["alcance", "Consulta recibida en scout@example.org"],
     ["evidencia", "Perfil revisado: https://example.org/perfil/123"],
     ["cambios", "Contacto telefónico +34 600 123 456"],
+    ["alcance", "Número de contacto: +1 (202) 555-0101"],
+    ["evidencia", "Llamada internacional: 0044 20 7946 0958"],
   ]) {
     const entrada = revision();
     entrada[campo] = texto;

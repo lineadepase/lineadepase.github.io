@@ -1,14 +1,24 @@
-# Lista de publicación — actualización 10.71.0
+# Lista de publicación — actualización 10.72.0
 
-**Estado actual:** la versión 10.70.0 está publicada y verificada en lineadepase.com. La versión 10.71.0 está preparada en esta rama y aún no se ha desplegado.
+**Estado actual:** la versión 10.71.0 está publicada y verificada en lineadepase.com. La versión 10.72.0 está preparada en esta rama y aún no se ha desplegado.
+
+## Paquete 10.72.0
+
+- [x] Ordenar las cuatro fichas de resultados por diseño, muestra, Brier y alcance.
+- [x] Aclarar cómo se interpreta un Brier más bajo y cuándo existe un intervalo bootstrap.
+- [x] Añadir una prueba que contrasta muestras y métricas con los JSON publicados.
+- [x] Detectar números de contacto con algunos prefijos internacionales y cubrirlos con pruebas.
+- [x] Actualizar la página y regenerar el PDF de transparencia.
+- [ ] Revisar con lectores si las diferencias entre examen temporal, transferencia y pilotos se entienden.
+- [ ] Integrar y comprobar la versión 10.72.0 en el dominio.
 
 ## Paquete 10.71.0
 
 - [x] Bloquear la generación del registro si una descripción contiene un correo, una dirección web o un posible teléfono.
-- [x] Añadir casos de prueba para esos tres patrones y mantener el registro público vacío.
+- [x] Añadir pruebas para teléfonos locales e internacionales y mantener el registro público vacío.
 - [x] Explicar en transparencia qué detecta el control automático y qué sigue requiriendo revisión manual.
 - [ ] Revisar manualmente las descripciones y aprobar cada entrada real antes de publicarla.
-- [ ] Integrar y comprobar la versión 10.71.0 en el dominio.
+- [x] Integrar y comprobar la versión 10.71.0 en el dominio.
 
 ## Paquete 10.70.0
 

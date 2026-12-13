@@ -6,6 +6,7 @@ const camposIdentidad = /^(nombre|nombreCompleto|revisor|identidad|email|correo|
 const patronesIdentificativosTexto = [
   [/[\w.+-]+@[\w.-]+\.[A-Z]{2,}/i, "posible correo electrónico"],
   [/(?:https?:\/\/|www\.)\S+/i, "posible dirección web o perfil personal"],
+  [/(?<!\w)(?:\+\d{1,3}|00\d{1,3})(?:[ .()-]*\d){6,12}(?!\w)/, "posible teléfono con prefijo internacional"],
   [/(?<!\d)(?:\+?34[\s.-]?)?[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}(?!\d)/, "posible número de teléfono"],
 ];
 const camposObligatorios = ["id", "fecha", "areas", "alcance", "decision", "evidencia", "cambios", "estado"];
@@ -103,7 +104,7 @@ function renderizarSeccion(registro) {
   return `<div class="public-review-log" aria-labelledby="registro-revisiones-publicas">
         <h3 id="registro-revisiones-publicas">Registro público de revisiones y decisiones</h3>
         ${contenido}
-        <p>El registro excluye identificadores y comentarios originales. Antes de generarlo se buscan correos, direcciones web y posibles teléfonos; las descripciones resumidas también requieren una revisión manual para detectar nombres u otros datos personales o confidenciales.</p>
+        <p>El registro excluye identificadores y comentarios originales. Antes de generarlo se buscan correos, direcciones web y posibles teléfonos, incluidos algunos formatos internacionales. Las descripciones resumidas también requieren una revisión manual para detectar nombres u otros datos personales o confidenciales.</p>
         <a href="registro-revisiones-publicas.json" download>Descargar registro estructurado (JSON)</a>
       </div>`;
 }
