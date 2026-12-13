@@ -1,8 +1,8 @@
 {
   "version": 3,
-  "fechaComprobacion": "2026-12-12",
+  "fechaComprobacion": "2026-12-13",
   "ultimoCaso": "2027-01-26",
-  "diasPorDelante": 45,
+  "diasPorDelante": 44,
   "minimo": 30,
   "objetivo": 45
 }
