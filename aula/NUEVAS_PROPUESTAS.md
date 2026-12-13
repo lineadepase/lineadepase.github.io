@@ -1,6 +1,6 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Versión publicada:** 10.74.0 · **En preparación:** 10.75.0 · **Fecha:** 13 de diciembre de 2026
+**Versión publicada:** 10.75.0 · **Fecha:** 13 de diciembre de 2026
 **Estado:** beta educativa publicada y verificada en lineadepase.com. Las siguientes tareas requieren lectores o especialistas independientes.
 
 
