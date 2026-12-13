@@ -1,6 +1,6 @@
 # Línea de pase — aula de machine learning
 
-Entrega técnica preparada 10.73.0, del 13 de diciembre de 2026. Estado: propuesta en revisión; no desplegada. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.73.0, del 13 de diciembre de 2026. Estado: beta educativa publicada y verificada en lineadepase.com. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
 ## Novedades de 10.73.0
 - La transparencia presenta una tabla comparativa con muestras, Brier, referencias, diferencias y límites principales. La tabla advierte que los cuatro conjuntos no son directamente clasificables entre sí.
