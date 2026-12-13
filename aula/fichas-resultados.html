@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Cuatro fichas para entender cómo se evaluaron los análisis de pases, qué partidos se usaron y qué conclusiones permiten sus resultados.">
+  <meta name="author" content="Línea de Pase">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Cuatro pruebas, cuatro alcances · Línea de Pase</title>
+  <link rel="canonical" href="https://lineadepase.com/aula/fichas-resultados.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="aula.css">
+  <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.74.0">
+  <link rel="stylesheet" href="fichas-resultados.css?v=10.74.0">
+  <meta property="og:title" content="Cuatro pruebas, cuatro alcances · Línea de Pase">
+  <meta property="og:description" content="Qué se entrenó, qué datos se reservaron para el examen y qué puede concluirse de cada evaluación.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lineadepase.com/aula/fichas-resultados.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.74.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.74.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.74.0">
+  <meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
+</head>
+<body id="top" class="aula-page">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a>
+    <span class="edition">Del campo al dato.</span>
+    <a href="/pasaporte/">Mi recorrido ↗</a>
+  </header>
+  <nav class="nav site-nav" aria-label="Navegación principal">
+    <a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a>
+    <details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details>
+    <details class="nav-group is-active" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="index.html" aria-current="page">Aula de datos<span>Machine learning para aficionados</span></a></div></details>
+  </nav>
+  <aside class="beta-banner" role="note" aria-label="Aviso de versión beta"><span class="beta-badge">VERSIÓN BETA</span><p>El Aula sigue en revisión. Si detectas un error o una explicación poco clara, escribe a <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a>.</p></aside>
+
+  <main id="contenido">
+    <section class="hero facts-intro">
+      <p class="eyebrow">RESUMEN PARA LECTORES · DATOS: STATSBOMB NO UTILIZADOS</p>
+      <h1>Cuatro pruebas, cuatro alcances</h1>
+      <p class="lead">Estas fichas muestran con qué partidos se ajustó una estimación de éxito del pase, en cuáles se examinó y cuánto nos permiten afirmar los resultados.</p>
+      <p><strong>Ajustar</strong> es aprender una fórmula con ejemplos que ya tienen respuesta. <strong>Examinar</strong> es pedirle una estimación sobre otros partidos y compararla con lo que ocurrió. Si la máquina ya vio esos partidos al aprender, el examen deja de ser independiente.</p>
+      <div class="actions"><button class="button" type="button" id="printSheets">Imprimir o guardar las fichas como PDF</button><a class="button secondary" href="transparencia.html">Ver cifras, fuentes y revisiones pendientes</a><a class="button secondary" href="index.html">Volver al Aula</a></div>
+      <p class="print-tip">Al imprimir, elige «Guardar como PDF» si quieres conservar una copia digital. Cada ficha empieza en una página nueva.</p>
+    </section>
+
+    <section class="chapter split-explainer" aria-labelledby="como-leer">
+      <p class="eyebrow">ANTES DE MIRAR LAS CIFRAS</p>
+      <h2 id="como-leer">El examen debe usar partidos que no enseñaron a la fórmula</h2>
+      <p>La separación se hace con partidos completos: así, jugadas del mismo encuentro no aparecen a ambos lados. En las dos primeras pruebas se conserva la fuente; en las otras dos también cambian el proveedor y el contexto.</p>
+      <div class="split-legend" aria-label="Leyenda del esquema"><span class="legend-train">Ajuste: ejemplos para aprender</span><span class="legend-test">Examen: partidos reservados</span></div>
+      <div class="split-list">
+        <article class="split-row"><h3>LaLiga · prueba temporal</h3><div class="split-flow" role="img" aria-label="299 partidos anteriores para ajustar la fórmula; 81 partidos posteriores, aún de LaLiga 2017/18, para examinarla"><span class="flow-part train">LaLiga<br>2017/18<br><strong>299 partidos</strong><small>ajuste</small></span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-part test">LaLiga<br>2017/18<br><strong>81 partidos</strong><small>examen posterior</small></span></div><p>El corte va por fecha dentro de una misma temporada.</p></article>
+        <article class="split-row"><h3>Premier League · prueba entre competiciones</h3><div class="split-flow" role="img" aria-label="380 partidos de LaLiga para ajustar; los 380 partidos de Premier League 2017/18 para examinar"><span class="flow-part train">LaLiga<br><strong>380 partidos</strong><small>ajuste</small></span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-part test">Premier League<br><strong>380 partidos</strong><small>examen</small></span></div><p>Cambia la competición, pero se mantienen la temporada y la colección de eventos.</p></article>
+        <article class="split-row"><h3>DFL · piloto con otra fuente</h3><div class="split-flow" role="img" aria-label="380 partidos de LaLiga 2017/18 para ajustar; siete partidos DFL 2022/23 para examinar"><span class="flow-part train">LaLiga 2017/18<br><strong>380 partidos</strong><small>ajuste</small></span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-part test">DFL 2022/23<br><strong>7 partidos</strong><small>examen</small></span></div><p>Cambian temporada, competición y proveedor; el tamaño pequeño limita lo que se puede concluir.</p></article>
+        <article class="split-row"><h3>Afriskaut · evaluación exploratoria</h3><div class="split-flow" role="img" aria-label="380 partidos de LaLiga 2017/18 para ajustar; 85 partidos Afriskaut utilizables de un inventario de 136 para examinar"><span class="flow-part train">LaLiga 2017/18<br><strong>380 partidos</strong><small>ajuste</small></span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-part test">Afriskaut 2024<br><strong>85 de 136 partidos</strong><small>examen; 51 excluidos</small></span></div><p>Se excluyeron 51 partidos sin orientación utilizable; la prueba corregida fue exploratoria y no ciega.</p></article>
+      </div>
+      <p class="notice"><strong>Matiz importante:</strong> reservar los partidos durante el ajuste no significa que el examen sea una confirmación independiente. En LaLiga se consultó el resultado mientras se desarrollaba el análisis; la prueba Afriskaut fue exploratoria y no ciega.</p>
+    </section>
+
+    <section class="study-sheet" aria-labelledby="ficha-laliga">
+      <div class="sheet-heading"><p class="eyebrow">FICHA 1 · MISMA COMPETICIÓN, FECHAS POSTERIORES</p><h2 id="ficha-laliga">LaLiga 2017/18</h2><p>¿La ubicación inicial ayuda a estimar si un pase será completado?</p></div>
+      <div class="sheet-flow"><span class="sheet-stage train-stage"><strong>Para ajustar</strong>299 partidos · 249.749 pases<br><small>18 ago 2017 – 1 abr 2018</small></span><span class="sheet-arrow" aria-hidden="true">→</span><span class="sheet-stage test-stage"><strong>Para examinar</strong>81 partidos · 68.973 pases<br><small>2 abr – 20 may 2018</small></span></div>
+      <div class="metric-pair"><div><span>Brier del modelo</span><strong>0,1301</strong></div><div><span>Referencia sencilla</span><strong>0,1358</strong></div><div><span>Diferencia</span><strong>−0,0057</strong></div></div>
+      <p class="sheet-reading"><strong>Lectura:</strong> la fórmula tuvo menos error probabilístico que asignar la misma tasa general a todos los pases de examen. La diferencia es modesta y solo describe estos partidos.</p>
+      <p class="sheet-limit"><strong>Límite clave:</strong> el resultado se consultó durante el desarrollo. El corte temporal separó los partidos del ajuste, pero no dejó una confirmación nueva y ciega. No prueba utilidad para valorar jugadores ni para decidir fichajes.</p>
+      <a class="sheet-link" href="estudio-pases.html">Método, gráficos y código del estudio →</a>
+    </section>
+
+    <section class="study-sheet" aria-labelledby="ficha-premier">
+      <div class="sheet-heading"><p class="eyebrow">FICHA 2 · OTRA COMPETICIÓN, MISMA TEMPORADA Y FUENTE</p><h2 id="ficha-premier">LaLiga → Premier League 2017/18</h2><p>¿Cómo se comporta la fórmula española al aplicarla a los partidos ingleses?</p></div>
+      <div class="sheet-flow"><span class="sheet-stage train-stage"><strong>Para ajustar</strong>LaLiga · 380 partidos<br><small>318.722 pases · temporada 2017/18</small></span><span class="sheet-arrow" aria-hidden="true">→</span><span class="sheet-stage test-stage"><strong>Para examinar</strong>Premier League · 380 partidos<br><small>328.657 pases · temporada 2017/18</small></span></div>
+      <div class="metric-pair"><div><span>Brier del modelo</span><strong>0,1381</strong></div><div><span>Referencia por zona</span><strong>0,1422</strong></div><div><span>Diferencia</span><strong>−0,0041</strong></div></div>
+      <p class="sheet-reading"><strong>Lectura:</strong> en este examen, el error fue algo menor que con la referencia que asigna a cada pase la tasa española de su zona inicial. El protocolo se fijó antes de calcular el resultado inglés.</p>
+      <p class="sheet-limit"><strong>Límite clave:</strong> solo cambia la competición. Se mantienen temporada y proveedor atribuido al conjunto; por tanto, no es una prueba de otra época o de otra fuente, ni acredita rendimiento en otras ligas.</p>
+      <a class="sheet-link" href="validacion-competicion.html">Método, gráficos y código del estudio →</a>
+    </section>
+
+    <section class="study-sheet" aria-labelledby="ficha-dfl">
+      <div class="sheet-heading"><p class="eyebrow">FICHA 3 · PILOTO CON OTRA TEMPORADA Y PROVEEDOR</p><h2 id="ficha-dfl">Eventos DFL 2022/23</h2><p>¿La fórmula mantiene una señal al aplicarse a una muestra alemana posterior?</p></div>
+      <div class="sheet-flow"><span class="sheet-stage train-stage"><strong>Para ajustar</strong>LaLiga 2017/18 · 380 partidos<br><small>318.722 pases</small></span><span class="sheet-arrow" aria-hidden="true">→</span><span class="sheet-stage test-stage"><strong>Para examinar</strong>2 Bundesliga + 5 de 2. Bundesliga<br><small>7 partidos · 5.241 pases</small></span></div>
+      <div class="metric-pair"><div><span>Brier del modelo</span><strong>0,1563</strong></div><div><span>Referencia por zona</span><strong>0,1578</strong></div><div><span>Diferencia</span><strong>−0,0016</strong></div></div>
+      <p class="sheet-reading"><strong>Lectura:</strong> la diferencia frente a la referencia por zona es pequeña. Con solo siete encuentros, no se calculó un intervalo que permita resumir con solidez cuánto variaría entre partidos.</p>
+      <p class="sheet-limit"><strong>Límite clave:</strong> cambian temporada, competición y proveedor a la vez. El piloto ayuda a detectar cuestiones para estudiar; no permite separar qué cambio explica el resultado ni generalizar a una liga completa.</p>
+      <a class="sheet-link" href="validacion-dfl.html">Método, gráficos y código del estudio →</a>
+    </section>
+
+    <section class="study-sheet" aria-labelledby="ficha-afriskaut">
+      <div class="sheet-heading"><p class="eyebrow">FICHA 4 · EVALUACIÓN EXPLORATORIA, NO CIEGA</p><h2 id="ficha-afriskaut">Datos Afriskaut 2024</h2><p>¿Se mantiene el resultado con una fuente y una competición distintas?</p></div>
+      <div class="sheet-flow"><span class="sheet-stage train-stage"><strong>Para ajustar</strong>LaLiga 2017/18 · 380 partidos<br><small>318.722 pases</small></span><span class="sheet-arrow" aria-hidden="true">→</span><span class="sheet-stage test-stage"><strong>Para examinar</strong>85 de 136 partidos utilizables<br><small>26.815 pases · 51 excluidos</small></span></div>
+      <div class="metric-pair"><div><span>Brier del modelo</span><strong>0,1809</strong></div><div><span>Referencia por zona</span><strong>0,1767</strong></div><div><span>Diferencia</span><strong>+0,0042</strong></div></div>
+      <p class="sheet-reading"><strong>Lectura:</strong> el modelo tuvo más error que la referencia por zona y que la referencia global. En esta muestra no se confirma la mejora observada en pruebas anteriores.</p>
+      <p class="sheet-limit"><strong>Límite clave:</strong> faltaba orientación utilizable en 51 partidos. La orientación se corrigió después de la primera puntuación; el resultado corregido es exploratorio y no ciego. No se debe generalizar a otras temporadas o competiciones.</p>
+      <a class="sheet-link" href="validacion-afriskaut.html">Método, gráficos y código del estudio →</a>
+    </section>
+
+    <section class="chapter final-reading" aria-labelledby="conclusion-fichas">
+      <p class="eyebrow">QUÉ NOS ENSEÑA LA COMPARACIÓN</p><h2 id="conclusion-fichas">Un resultado puede cambiar cuando cambia el contexto</h2>
+      <p>Las dos primeras pruebas muestran un error algo menor que sus referencias en las muestras examinadas. En el pequeño piloto DFL, la diferencia fue reducida; en Afriskaut, el modelo tuvo más error. En conjunto, no hay una mejora constante que permita recomendar esta fórmula para un club.</p>
+      <p>El siguiente avance no consiste en escoger la cifra más favorable. Hace falta definir otra prueba antes de mirar sus resultados, contar con una muestra mayor y comparable, aclarar los derechos y pedir revisión independiente.</p>
+      <p class="source-line"><strong>Fuente:</strong> análisis agregados descritos en las páginas enlazadas; datos de eventos atribuidos a sus fuentes originales. StatsBomb no se ha utilizado. La diferencia Brier es modelo menos referencia: un valor negativo indica menos error en esa muestra; uno positivo, más.</p>
+      <div class="actions"><a class="button" href="transparencia.html">Consultar fuentes, métricas y tareas pendientes</a><a class="button secondary" href="revision-externa.html">Abrir el formulario de revisión independiente</a></div>
+    </section>
+  </main>
+  <footer><p><a href="index.html">Aula de datos</a> · <a href="transparencia.html">Transparencia</a> · <a href="fuentes-datos.html">Fuentes de datos</a> · <a href="privacidad.html">Privacidad</a></p><p>Línea de Pase · Recurso educativo en beta.</p><p><a href="mailto:contacto@lineadepase.com">Contacto</a></p><a href="#top">Volver arriba</a></footer>
+  <a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a>
+  <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+  <script src="/assets/linea2-scrolltop.js" defer></script>
+  <script src="/assets/linea2-navigation.js" defer></script>
+  <script src="fichas-resultados.js?v=10.74.0" defer></script>
+</body>
+</html>

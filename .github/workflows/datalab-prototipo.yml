@@ -19,7 +19,6 @@ on:
       - 'proyectos/real-zaragoza/graficos/previa/**'
       - 'proyectos/real-zaragoza/jornada-14.html'
       - 'proyectos/real-zaragoza/jugador-del-mes.html'
-      - 'sitemap.xml'
       - 'datos/linea2-catalogo.json'
       - 'assets/archivo-visual.js'
       - 'assets/archivo-visual.css'
@@ -31,7 +30,6 @@ on:
       - 'herramientas/auditar_canonicos.py'
       - 'archivo-visual/index.html'
       - 'herramientas/actualizar_seo.py'
-      - '.github/workflows/datalab-prototipo.yml'
   pull_request:
     branches: [main]
     paths:
@@ -51,7 +49,6 @@ on:
       - 'proyectos/real-zaragoza/graficos/previa/**'
       - 'proyectos/real-zaragoza/jornada-14.html'
       - 'proyectos/real-zaragoza/jugador-del-mes.html'
-      - 'sitemap.xml'
       - 'datos/linea2-catalogo.json'
       - 'assets/archivo-visual.js'
       - 'assets/archivo-visual.css'
@@ -63,7 +60,6 @@ on:
       - 'herramientas/auditar_canonicos.py'
       - 'archivo-visual/index.html'
       - 'herramientas/actualizar_seo.py'
-      - '.github/workflows/datalab-prototipo.yml'
 permissions:
   contents: read
 jobs:
