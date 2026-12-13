@@ -318,6 +318,80 @@
         "licencia": "Uso propio de Línea de pase",
         "tintar": true
       }
+    },
+    "fc-barcelona": {
+      "nombre": "FC Barcelona",
+      "alias": [
+        "Barcelona",
+        "Barça",
+        "FCB"
+      ],
+      "ciudad": "Barcelona",
+      "estadio": null,
+      "colores": {
+        "principal": "#b50041",
+        "secundario": "#004ca0",
+        "verificado": true,
+        "fuente": "Grana y azul tomados del escudo proporcionado por Ángel (13/12/2026)"
+      },
+      "escudo": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 13/12/2026",
+        "consultado": "2026-12-13",
+        "verificado": true,
+        "archivo": "recursos/escudos/fc-barcelona.png",
+        "sha256": "e713405c77bab0089bc2482ea3c2d4056f7dbe1ad45ee0b62014783fae06da87",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "nota": "Fondo negro de la captura quitado y recortado al escudo."
+      },
+      "monumentos": [],
+      "skyline": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 13/12/2026",
+        "consultado": "2026-12-13",
+        "verificado": true,
+        "nombre": "Skyline de Barcelona",
+        "archivo": "recursos/skylines/barcelona.png",
+        "sha256": "24cc58ceabaf1f7d3924cc70505e85c49046ed11728ae2930040243a4a19cf7a",
+        "licencia": "Uso propio de Línea de pase",
+        "tintar": true,
+        "nota": "Silueta negra sobre fondo claro pasada a transparente; no se ha redibujado."
+      }
+    },
+    "hercules-cf": {
+      "nombre": "Hércules CF",
+      "alias": [
+        "Hércules",
+        "Hercules CF",
+        "Hercules"
+      ],
+      "ciudad": "Alicante",
+      "estadio": null,
+      "colores": {
+        "principal": "#3c5693",
+        "secundario": "#ffffff",
+        "verificado": true,
+        "fuente": "Azul y blanco tomados del escudo proporcionado por Ángel (13/12/2026)"
+      },
+      "escudo": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 13/12/2026",
+        "consultado": "2026-12-13",
+        "verificado": true,
+        "archivo": "recursos/escudos/hercules-cf.png",
+        "sha256": "dbefafe22392ad4076052614c64d5923091e18036519d2e82e710ec84ab83d50",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "nota": "Bandas negras de la captura y fondo blanco exterior quitados; recortado al escudo."
+      },
+      "monumentos": [],
+      "skyline": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 13/12/2026",
+        "consultado": "2026-12-13",
+        "verificado": true,
+        "nombre": "Skyline de Alicante",
+        "archivo": "recursos/skylines/alicante.png",
+        "sha256": "434a9da8820551102e3a48adae127c9d18e611b2d3d3a90257152523aab95f06",
+        "licencia": "Uso propio de Línea de pase",
+        "tintar": true,
+        "nota": "Silueta negra sobre fondo claro pasada a transparente; no se ha redibujado."
+      }
     }
   },
   "estadios": {
