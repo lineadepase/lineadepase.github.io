@@ -1,6 +1,12 @@
 # Línea de pase — aula de machine learning
 
-Entrega técnica 10.70.0, del 12 de diciembre de 2026. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica preparada 10.73.0, del 13 de diciembre de 2026. Estado: propuesta en revisión; no desplegada. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+
+## Novedades de 10.73.0
+- La transparencia presenta una tabla comparativa con muestras, Brier, referencias, diferencias y límites principales. La tabla advierte que los cuatro conjuntos no son directamente clasificables entre sí.
+- El glosario explica Brier, bootstrap por partido, intervalos de incertidumbre y prueba externa, y se enlaza desde la comparación.
+- Una hoja descargable en blanco permite documentar revisiones externas y su seguimiento. No se incluyen respuestas ni resultados ficticios.
+- La revisión automática contrasta las cifras de páginas y PDF con los resultados JSON.
 
 ## Novedades de 10.70.0
 - La sección pública de revisiones se genera a partir del JSON aprobado y el control automático compara ambos contenidos para detectar páginas desfasadas.

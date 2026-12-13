@@ -12,21 +12,21 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="aula.css">
   <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
-  <link rel="stylesheet" href="linea2-aula.css?v=10.72.0">
-  <link rel="stylesheet" href="transparencia.css?v=10.72.0">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.73.0">
+  <link rel="stylesheet" href="transparencia.css?v=10.73.0">
   <meta property="og:title" content="Transparencia de los análisis · Línea de Pase">
   <meta property="og:description" content="Fuentes, resultados, permisos declarados y revisiones que todavía faltan.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://lineadepase.com/aula/transparencia.html">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.72.0">
-  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.72.0">
+  <meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.73.0">
+  <meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.73.0">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.72.0">
+  <meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.73.0">
   <meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol">
 </head>
 <body id="top" class="aula-page">
@@ -85,12 +85,24 @@
     <section class="chapter" aria-labelledby="resultados-publicados">
       <p class="eyebrow">RESULTADOS, CON SU ALCANCE</p>
       <h2 id="resultados-publicados">Qué dicen las pruebas y qué no dicen</h2>
-      <p>Las cuatro fichas usan el mismo orden para facilitar la lectura. El Brier resume el error de las probabilidades: cuanto menor, mejor. El tipo de prueba y su muestra importan tanto como la cifra.</p>
-      <div class="transparency-results">
-        <article><h3>LaLiga · 2017/18</h3><dl class="study-summary"><div><dt>Diseño</dt><dd>Examen temporal de partidos posteriores al corte de entrenamiento.</dd></div><div><dt>Muestra</dt><dd>68.973 pases · 81 partidos.</dd></div><div><dt>Brier</dt><dd>Modelo 0,1301 · referencia global 0,1358. Intervalo bootstrap del 95 % por partido: −0,0065 a −0,0051.</dd></div><div><dt>Alcance</dt><dd>El examen se consultó durante el desarrollo. No es una confirmación independiente ni prueba otras temporadas.</dd></div></dl><a href="estudio-pases.html">Método, resultados y límites</a></article>
-        <article><h3>Premier League · 2017/18</h3><dl class="study-summary"><div><dt>Diseño</dt><dd>Prueba en otra competición sin reajustar el modelo.</dd></div><div><dt>Muestra</dt><dd>328.657 pases · 380 partidos.</dd></div><div><dt>Brier</dt><dd>Modelo 0,1381 · referencia por zona 0,1422. Intervalo bootstrap del 95 % por partido: −0,0044 a −0,0040.</dd></div><div><dt>Alcance</dt><dd>Comparte temporada y proveedor con el entrenamiento; solo cambia la competición.</dd></div></dl><a href="validacion-competicion.html">Método, resultados y límites</a></article>
-        <article><h3>DFL · 2022/23</h3><dl class="study-summary"><div><dt>Diseño</dt><dd>Piloto con siete partidos de otra temporada y fuente.</dd></div><div><dt>Muestra</dt><dd>5.241 pases · 7 partidos.</dd></div><div><dt>Brier</dt><dd>Modelo 0,1563 · referencia por zona 0,1578; reducción relativa cercana al 1 %.</dd></div><div><dt>Alcance</dt><dd>No se calculó un intervalo de incertidumbre. Las comparaciones por partido son descriptivas y la muestra es pequeña.</dd></div></dl><a href="validacion-dfl.html">Método, resultados y límites</a></article>
-        <article><h3>Afriskaut · 2024</h3><dl class="study-summary"><div><dt>Diseño</dt><dd>Evaluación exploratoria tras corregir la orientación; no fue ciega.</dd></div><div><dt>Muestra</dt><dd>26.815 pases · 85 de 136 partidos.</dd></div><div><dt>Brier</dt><dd>Modelo 0,1809 · referencia por zona 0,1767 · referencia global 0,1751. El modelo tuvo más error.</dd></div><div><dt>Alcance</dt><dd>Intervalo bootstrap del 95 % frente a la referencia zonal: +0,0035 a +0,0049. No debe generalizarse a otras fuentes.</dd></div></dl><a href="validacion-afriskaut.html">Método, resultados y límites</a></article>
+      <p>La tabla reúne los cuatro resultados en el mismo orden para facilitar la comparación. El <a href="glosario.html#brier">Brier</a> resume el error de las probabilidades: cuanto menor, mejor. El tipo de prueba y su muestra importan tanto como la cifra.</p>
+      <div class="comparison-quick" id="comparacion-rapida" aria-labelledby="comparacion-titulo">
+        <h3 id="comparacion-titulo">Comparación de un vistazo</h3>
+        <p>La tabla ayuda a leer los cuatro estudios sin convertirlos en una clasificación. Cada fuente tiene etiquetas y contexto distintos; el Brier solo se compara dentro de cada fila. La diferencia se calcula restando las cifras redondeadas que aparecen en la tabla.</p>
+        <div class="transparency-table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable: comparación de los cuatro estudios">
+          <table class="transparency-table">
+            <caption>Qué se evaluó, qué cifras se obtuvieron y qué permiten decir</caption>
+            <thead><tr><th scope="col">Estudio</th><th scope="col">Muestra examinada</th><th scope="col">Brier: modelo frente a referencia</th><th scope="col">Diferencia e incertidumbre</th><th scope="col">Lectura y límite principal</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="estudio-pases.html">LaLiga · 2017/18</a></th><td>68.973 pases<br>81 partidos</td><td>0,1301 frente a 0,1358<br><small>Referencia global</small></td><td>−0,0057<br><small>Intervalo 95 %: −0,0065 a −0,0051</small></td><td>Menor error en este examen temporal. Se consultó durante el desarrollo; no confirma otras temporadas.</td></tr>
+              <tr><th scope="row"><a href="validacion-competicion.html">Premier League · 2017/18</a></th><td>328.657 pases<br>380 partidos</td><td>0,1381 frente a 0,1422<br><small>Referencia por zona</small></td><td>−0,0041<br><small>Intervalo 95 %: −0,0044 a −0,0040</small></td><td>Menor error en otra competición. Comparte temporada y proveedor con el entrenamiento.</td></tr>
+              <tr><th scope="row"><a href="validacion-dfl.html">DFL · 2022/23</a></th><td>5.241 pases<br>7 partidos</td><td>0,1563 frente a 0,1578<br><small>Referencia por zona</small></td><td>−0,0015<br><small>Sin intervalo; comparación descriptiva</small></td><td>Diferencia pequeña en un piloto. Siete partidos no permiten estimar con solidez la variación.</td></tr>
+              <tr><th scope="row"><a href="validacion-afriskaut.html">Afriskaut · 2024</a></th><td>26.815 pases<br>85 de 136 partidos</td><td>0,1809 frente a 0,1767<br><small>Referencia por zona; global: 0,1751</small></td><td>+0,0042<br><small>Intervalo 95 %: +0,0035 a +0,0049</small></td><td>El modelo tuvo más error que las dos referencias. La evaluación fue exploratoria y no ciega.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="comparison-swipe-hint">En una pantalla estrecha, desplaza la tabla horizontalmente para leer todas las columnas.</p>
+        <p class="table-reading-note"><strong>Cómo leerla:</strong> en la columna de diferencia se resta el Brier mostrado para la referencia al Brier mostrado para el modelo. Un número negativo indica menos error del modelo en esa muestra; uno positivo, más error. Los intervalos se estiman con las puntuaciones sin redondear y remuestreando partidos, por eso su centro puede no coincidir exactamente con la diferencia visible. Los términos <a href="glosario.html#brier">Brier</a>, <a href="glosario.html#bootstrap">bootstrap</a> e <a href="glosario.html#intervalo-incertidumbre">intervalo de incertidumbre</a> se explican en el glosario.</p>
       </div>
       <aside class="study-uncertainty" aria-label="Cómo leer los intervalos de incertidumbre"><strong>Cómo leer el intervalo</strong><p>En estos análisis, la diferencia es el Brier del modelo menos el Brier de la referencia. Un resultado negativo significa que el modelo tuvo menos error en esos partidos; uno positivo, más. Para estimar cuánto cambia esa diferencia entre partidos, se repitió el cálculo 5.000 veces tomando encuentros completos; esta técnica se llama <em>bootstrap</em>. El rango resultante no cubre otras temporadas ni todas las decisiones del análisis. En el piloto DFL, con siete partidos, no se calculó un intervalo.</p></aside>
       <p class="notice"><strong>Conclusión común:</strong> estos resultados no demuestran que el modelo valore jugadores, recomiende fichajes o mejore decisiones de un club. Para sostener una afirmación así harían falta datos autorizados, una evaluación más amplia y revisión independiente.</p>
@@ -106,8 +118,8 @@
         <li><strong>Prueba con aficionados:</strong> observar si personas sin experiencia en big data entienden la explicación y distinguir sus comentarios de una validación del modelo.</li>
       </ol>
       <p>Estas revisiones no se darán por hechas hasta que consten quién las realizó, cuándo, qué material examinó y qué cambios recomendó.</p>
-      <p>Para que una revisión externa sea más fácil de devolver, hay un formulario separado por áreas. Cada especialista puede rellenar solo la parte que conoce y descargar sus respuestas sin enviarlas al sitio.</p>
-      <div class="actions"><a class="button" href="revision-externa.html">Abrir el formulario de revisión independiente</a><a class="button secondary" href="consolidar-revisiones.html">Consolidar respuestas recibidas</a><a class="button secondary" href="registro-revision-metodologica-licencias.md" download>Descargar el registro detallado de revisión</a><a class="button secondary" href="fuentes-datos.html">Volver a la guía de fuentes</a></div>
+      <p>Para que una revisión externa sea más fácil de devolver, hay un formulario por áreas y una hoja de seguimiento descargable. Se puede evaluar solo el área de experiencia propia y dejar constancia de los hallazgos sin publicar datos personales.</p>
+      <div class="actions"><a class="button" href="revision-externa.html">Abrir el formulario de revisión independiente</a><a class="button secondary" href="plantilla-revision-externa.md" download>Descargar hoja de seguimiento</a><a class="button secondary" href="consolidar-revisiones.html">Consolidar respuestas recibidas</a><a class="button secondary" href="registro-revision-metodologica-licencias.md" download>Descargar el registro detallado de revisión</a><a class="button secondary" href="fuentes-datos.html">Volver a la guía de fuentes</a></div>
       <!-- INICIO REGISTRO PÚBLICO GENERADO -->
       <div class="public-review-log" aria-labelledby="registro-revisiones-publicas">
         <h3 id="registro-revisiones-publicas">Registro público de revisiones y decisiones</h3>
@@ -116,7 +128,7 @@
         <a href="registro-revisiones-publicas.json" download>Descargar registro estructurado (JSON)</a>
       </div>
       <!-- FIN REGISTRO PÚBLICO GENERADO -->
-      <p class="transparency-date">Estado actualizado: 12 de diciembre de 2026 · Aula 10.70.0 · versión beta.</p>
+      <p class="transparency-date">Estado actualizado: 13 de diciembre de 2026 · Aula 10.73.0 · versión beta.</p>
     </section>
   </main>
   <footer><p><a href="index.html">Aula de datos</a> · <a href="fuentes-datos.html">Fuentes de datos</a> · <a href="investigacion.html">Cómo plantear una investigación</a> · <a href="privacidad.html">Privacidad</a></p><p>Línea de Pase · Recurso educativo en beta.</p><p><a href="mailto:contacto@lineadepase.com">Contacto</a></p><a href="#top">Volver arriba</a></footer>

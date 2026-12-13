@@ -1,7 +1,26 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Versión preparada:** 10.72.0 · **Fecha:** 13 de diciembre de 2026
-**Estado:** beta educativa. La versión 10.71.0 quedó publicada y verificada en lineadepase.com. La 10.72.0 está preparada en esta rama; su publicación depende de integrar el cambio.
+**Versión preparada:** 10.73.0 · **Fecha:** 13 de diciembre de 2026
+**Estado:** beta educativa. La versión 10.72.0 está publicada y verificada en lineadepase.com. La 10.73.0 está preparada en esta rama; su publicación depende de integrar el cambio.
+
+## Paquete 10.73.0: comparar cifras y explicar los términos
+
+La transparencia sustituye las fichas repetidas por una tabla de lectura rápida con el tamaño de cada muestra, Brier del modelo y su referencia, diferencia, intervalo cuando se calculó y el límite principal. El texto advierte que los cuatro conjuntos no forman una clasificación directa: cambian la fuente, la temporada y el diseño.
+
+El glosario incorpora definiciones de Brier, bootstrap por partido, intervalo de incertidumbre y prueba externa. Los resultados enlazan directamente con esas explicaciones. También se ofrece una hoja descargable para anotar el alcance de una revisión, la evidencia y el seguimiento; empieza en blanco y permite omitir identidad.
+
+La ficha de transparencia, el PDF y el estado de publicación se sincronizan con 10.73.0. El registro público sigue vacío: la plantilla no es una revisión ni afirma que se haya hecho una.
+
+**Pendiente humano:** revisar si la nueva tabla se entiende sin formación estadística; solicitar la revisión futbolística, estadística y de derechos; y mantener las conclusiones exploratorias mientras no se documenten esas revisiones. StatsBomb continúa sin autorización y sus datos siguen fuera del análisis.
+
+## Siguientes paquetes propuestos
+
+1. **Revisión independiente:** invitar a especialistas, recibir respuestas voluntarias y documentar alcance, evidencias, cambios y posibles conflictos sin publicar datos identificativos.
+2. **Lectura con aficionados:** observar a 3–5 personas sin experiencia en big data, registrar dónde dudan y qué términos interpretan distinto. Describirlo como prueba exploratoria, no como encuesta representativa.
+3. **Protocolo de evaluación futura:** antes de incorporar otra muestra, fijar por escrito pregunta, etiquetas, partición por partido/temporada, métricas, referencias, exclusiones y criterio de éxito. Solo usar datos cuyos permisos cubran el análisis y la publicación previstos.
+4. **Seguimiento de calidad:** cuando existan datos autorizados y observaciones de revisores, añadir un resumen versionado de cambios, sin convertir métricas históricas en una afirmación de utilidad para clubes.
+
+Los dos primeros paquetes necesitan personas externas y no se pueden completar de forma automática. El tercero depende de encontrar y autorizar una muestra adecuada.
 
 ## Paquete 10.72.0: comparar resultados con el mismo marco
 

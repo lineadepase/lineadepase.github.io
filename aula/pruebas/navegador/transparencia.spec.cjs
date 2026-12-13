@@ -6,12 +6,18 @@ test("la página de transparencia distingue datos, resultados y revisión pendie
   await expect(page.getByText("Revisión humana pendiente")).toBeVisible();
   await expect(page.getByRole("rowheader", { name: "StatsBomb Open Data" })).toBeVisible();
   await expect(page.getByRole("rowheader", { name: "Afriskaut · Dynasty Scouting League 2024" })).toBeVisible();
-  await expect(page.getByText(/Modelo 0,1809 · referencia por zona 0,1767 · referencia global 0,1751/)).toBeVisible();
+  await expect(page.getByRole("rowheader", { name: "Afriskaut · 2024" }).locator("..")).toContainText("0,1809 frente a 0,1767");
+  await expect(page.getByRole("rowheader", { name: "Afriskaut · 2024" }).locator("..")).toContainText("0,1751");
   await expect(page.getByText("El Brier resume el error de las probabilidades: cuanto menor, mejor.")).toBeVisible();
-  await expect(page.locator(".study-summary")).toHaveCount(4);
+  await expect(page.locator("#comparacion-rapida tbody tr")).toHaveCount(4);
+  await expect(page.getByRole("table", { name: "Qué se evaluó, qué cifras se obtuvieron y qué permiten decir" })).toBeVisible();
+  await expect(page.getByRole("rowheader", { name: "DFL · 2022/23" }).locator(".." )).toContainText("Sin intervalo; comparación descriptiva");
+  await expect(page.getByRole("rowheader", { name: "Afriskaut · 2024" }).locator(".." )).toContainText("El modelo tuvo más error que las dos referencias");
+  await expect(page.locator("#comparacion-rapida").getByRole("link", { name: "Brier" })).toHaveAttribute("href", "glosario.html#brier");
+  await expect(page.locator("#comparacion-rapida").getByRole("link", { name: "bootstrap" })).toHaveAttribute("href", "glosario.html#bootstrap");
   await expect(page.getByRole("complementary", { name: "Cómo leer los intervalos de incertidumbre" })).toContainText("tomando encuentros completos");
   await expect(page.getByRole("link", { name: "Descargar el registro detallado de revisión" })).toHaveAttribute("download", "");
-  await expect(page.getByRole("link", { name: "Método, resultados y límites" }).nth(2)).toHaveAttribute("href", "validacion-dfl.html");
+  await expect(page.getByRole("link", { name: "DFL · 2022/23" })).toHaveAttribute("href", "validacion-dfl.html");
   const pdf = await request.get("/aula/transparencia.pdf");
   expect(pdf.ok()).toBeTruthy();
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
@@ -31,13 +37,14 @@ test("las tablas y fichas de resultados se pueden leer en móvil sin ensanchar l
   const dimensiones = await page.evaluate(() => ({
     documento: document.documentElement.scrollWidth,
     ventana: document.documentElement.clientWidth,
-    tabla: document.querySelector(".transparency-table-wrap").scrollWidth,
-    fichas: document.querySelector(".transparency-results").scrollWidth,
+    tabla: document.querySelector(".comparison-quick .transparency-table-wrap").scrollWidth,
+    fichas: document.querySelector(".comparison-quick").scrollWidth,
   }));
   expect(dimensiones.documento).toBe(dimensiones.ventana);
   expect(dimensiones.tabla).toBeGreaterThan(dimensiones.ventana);
   expect(dimensiones.fichas).toBeLessThanOrEqual(dimensiones.ventana);
-  await expect(page.locator(".study-summary").first()).toBeVisible();
+  await expect(page.locator("#comparacion-rapida tbody tr").first()).toBeVisible();
+  await expect(page.getByText("En una pantalla estrecha, desplaza la tabla horizontalmente para leer todas las columnas.")).toBeVisible();
 });
 
 test("la impresión conserva el título y el estado de revisión", async ({ page }) => {
