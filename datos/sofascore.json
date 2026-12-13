@@ -58,7 +58,20 @@
    "visitante": "Hércules CF",
    "competicion": "Primera Federación",
    "jornada": 17,
-   "tv": []
+   "tv": [
+    {
+     "canal": "DAZN",
+     "abierto": false
+    },
+    {
+     "canal": "FANPlay (Esp)",
+     "abierto": false
+    },
+    {
+     "canal": "Footballclub",
+     "abierto": false
+    }
+   ]
   },
   {
    "id": 16599927,
