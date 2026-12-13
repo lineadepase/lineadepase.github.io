@@ -94,3 +94,7 @@ La imagen principal resume; el detalle completo va en la web y en las imágenes 
 - **Historia 9:16** (`previa_historia.png`, 1080×1920): cuenta atrás arriba («FALTAN N DÍAS», «MAÑANA», «HOY ES EL DÍA»), la portada 4:5 completa en el centro y, debajo, «A SEGUIR» y «EN JUEGO». Si el partido ya se jugó, se bloquea.
 - **Web 16:9**: «A SEGUIR» y «EN JUEGO» van bajo el dato clave. La 4:5 no los lleva (no hay sitio); están en el pie de la publicación.
 - **En juego al día**: en liga, la clasificación tiene que ser la de la jornada anterior al partido; si no, se bloquea. Por eso la previa se genera la semana del partido.
+
+## Nombres de los equipos (13/12/2026, indicación de Ángel)
+
+En las plantillas (imágenes de previa y de resultado) se usa siempre el **nombre oficial** del equipo, el campo `nombre` de `plantilla-resultado/equipos.json`, nunca un apodo ni una forma abreviada. En los textos que acompañan a las publicaciones y en la web se puede usar también la forma con la que se conoce al equipo (el Barça, el Castilla, el Hércules, el efesé, el Pucela...), siempre que quede claro de quién se habla.

@@ -172,3 +172,7 @@ Requisitos: Python con `pillow`, `numpy`, `pandas` y `playwright` (Chromium; `CH
 - Misma puntuación que el jugador del partido, sumada en los partidos de liga del mes y expresada **por 90 minutos**. Solo optan quienes jugaron al menos la mitad de los minutos posibles (180' en un mes de 4 partidos).
 - Salidas: 4:5 (Instagram), 16:9 (web, LinkedIn y Facebook) y `textos_jugador_mes_<mes>.json` con texto alternativo, pie y top 3.
 - Uso: `python3 jugador_del_mes.py 2026-11`. Se genera el día 1 de cada mes con el mes anterior.
+
+## Nombres de los equipos (13/12/2026, indicación de Ángel)
+
+En las plantillas (imágenes de previa y de resultado) se usa siempre el **nombre oficial** del equipo, el campo `nombre` de `plantilla-resultado/equipos.json`, nunca un apodo ni una forma abreviada. En los textos que acompañan a las publicaciones y en la web se puede usar también la forma con la que se conoce al equipo (el Barça, el Castilla, el Hércules, el efesé, el Pucela...), siempre que quede claro de quién se habla.
