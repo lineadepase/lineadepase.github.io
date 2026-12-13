@@ -61,8 +61,11 @@ def zonas_de_matriz(caracteristicas: np.ndarray) -> np.ndarray:
 
 
 def comprobar_protocolo() -> str:
-    """Detiene el análisis si el protocolo previo ha cambiado desde su fijación."""
-    huella = sha256(PROTOCOLO)
+    """Verifica el protocolo fijado, sin confundir finales de línea entre sistemas."""
+    # Git puede materializar este Markdown con CRLF en Windows y LF en Linux.
+    # Se normalizan solo esos finales para mantener una misma huella del texto.
+    texto = PROTOCOLO.read_text(encoding="utf-8")
+    huella = hashlib.sha256(texto.encode("utf-8")).hexdigest()
     if huella != PROTOCOLO_SHA256:
         raise RuntimeError("El protocolo no coincide con la versión fijada antes de calcular la prueba externa.")
     return huella

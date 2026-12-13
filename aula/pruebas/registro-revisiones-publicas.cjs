@@ -1,6 +1,13 @@
 // Define y presenta el registro que se muestra en transparencia.
 const estadosRegistro = new Set(["sin-revisiones-publicadas", "revisiones-publicadas"]);
 const camposIdentidad = /^(nombre|nombreCompleto|revisor|identidad|email|correo|entidad|afiliacion)$/i;
+// Estas comprobaciones detectan identificadores frecuentes en campos libres;
+// no sustituyen la lectura humana ni pretenden reconocer nombres propios.
+const patronesIdentificativosTexto = [
+  [/[\w.+-]+@[\w.-]+\.[A-Z]{2,}/i, "posible correo electrónico"],
+  [/(?:https?:\/\/|www\.)\S+/i, "posible dirección web o perfil personal"],
+  [/(?<!\d)(?:\+?34[\s.-]?)?[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}(?!\d)/, "posible número de teléfono"],
+];
 const camposObligatorios = ["id", "fecha", "areas", "alcance", "decision", "evidencia", "cambios", "estado"];
 const areasPermitidas = new Set(["Método y estadística", "Interpretación futbolística", "Fuentes y derechos"]);
 const decisionesPermitidas = new Set(["Aceptar", "Aceptar parcialmente", "No aceptar", "Pendiente"]);
@@ -26,6 +33,13 @@ function revisarCamposIdentidad(valor, ruta = "registro") {
   }
 }
 
+function revisarTextoPublico(valor, ruta) {
+  if (typeof valor !== "string") return;
+  for (const [patron, tipo] of patronesIdentificativosTexto) {
+    exigir(!patron.test(valor), `Revisa ${ruta}: se detectó un ${tipo}; elimina los datos personales antes de publicar.`);
+  }
+}
+
 function validarRegistro(registro, versionEsperada) {
   exigir(registro?.formato === "linea-de-pase.registro-decisiones-publicas.v1", "El formato del registro público no coincide.");
   exigir(registro.version === versionEsperada, `La versión del registro (${registro.version}) no coincide con site-config.js (${versionEsperada}).`);
@@ -48,6 +62,7 @@ function validarRegistro(registro, versionEsperada) {
     for (const campo of ["alcance", "decision", "evidencia", "cambios", "estado"]) {
       exigir(typeof revision[campo] === "string" && revision[campo].trim().length > 0, `${revision.id}: completa «${campo}».`);
     }
+    for (const campo of ["alcance", "evidencia", "cambios"]) revisarTextoPublico(revision[campo], `${revision.id}.${campo}`);
   }
 }
 
@@ -88,7 +103,7 @@ function renderizarSeccion(registro) {
   return `<div class="public-review-log" aria-labelledby="registro-revisiones-publicas">
         <h3 id="registro-revisiones-publicas">Registro público de revisiones y decisiones</h3>
         ${contenido}
-        <p>El registro excluye identificadores y comentarios originales. Las descripciones resumidas se deben revisar manualmente para evitar datos personales o confidenciales.</p>
+        <p>El registro excluye identificadores y comentarios originales. Antes de generarlo se buscan correos, direcciones web y posibles teléfonos; las descripciones resumidas también requieren una revisión manual para detectar nombres u otros datos personales o confidenciales.</p>
         <a href="registro-revisiones-publicas.json" download>Descargar registro estructurado (JSON)</a>
       </div>`;
 }

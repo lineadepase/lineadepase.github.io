@@ -1,6 +1,14 @@
-# Lista de publicación — actualización 10.70.0
+# Lista de publicación — actualización 10.71.0
 
-**Estado actual:** beta educativa preparada en el repositorio de trabajo; no desplegada ni comprobada en lineadepase.com.
+**Estado actual:** la versión 10.70.0 está publicada y verificada en lineadepase.com. La versión 10.71.0 está preparada en esta rama y aún no se ha desplegado.
+
+## Paquete 10.71.0
+
+- [x] Bloquear la generación del registro si una descripción contiene un correo, una dirección web o un posible teléfono.
+- [x] Añadir casos de prueba para esos tres patrones y mantener el registro público vacío.
+- [x] Explicar en transparencia qué detecta el control automático y qué sigue requiriendo revisión manual.
+- [ ] Revisar manualmente las descripciones y aprobar cada entrada real antes de publicarla.
+- [ ] Integrar y comprobar la versión 10.71.0 en el dominio.
 
 ## Paquete 10.70.0
 
@@ -10,7 +18,7 @@
 - [x] Probar registros vacíos, datos válidos, fechas y estados incoherentes, claves identificativas y contenido HTML.
 - [x] Regenerar y validar el PDF de transparencia con la misma fuente de información.
 - [ ] Revisar manualmente las descripciones de cualquier revisión real antes de publicarla.
-- [ ] Confirmar la versión en el dominio tras el despliegue; esta rama local aún no está publicada.
+- [x] Confirmar la versión 10.70.0 en el dominio y comprobar páginas, recursos y ausencia de archivos de prueba.
 
 ## Paquete 10.69.0
 

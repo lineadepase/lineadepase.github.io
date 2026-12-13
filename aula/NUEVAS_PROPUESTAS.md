@@ -1,7 +1,15 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Versión preparada:** 10.70.0 · **Fecha:** 12 de diciembre de 2026
-**Estado:** beta educativa. Esta versión se ha preparado y verificado en el repositorio de trabajo; no se ha desplegado ni se ha comprobado qué versión sirve el dominio.
+**Versión preparada:** 10.71.0 · **Fecha:** 12 de diciembre de 2026
+**Estado:** beta educativa. La versión 10.70.0 quedó publicada y verificada en lineadepase.com. La 10.71.0 está preparada en esta rama; su publicación depende de integrar el cambio.
+
+## Paquete 10.71.0: reducir el riesgo de publicar datos de contacto
+
+El registro público de revisiones ahora detecta correos, direcciones web y posibles teléfonos escritos en los campos de descripción. Si encuentra uno, bloquea la generación y señala el campo que debe revisarse. Las pruebas cubren los tres casos y confirman que el registro público sigue vacío.
+
+La comprobación es preventiva: puede pasar por alto otros identificadores, como nombres propios o detalles contextuales, y puede señalar texto legítimo que se parezca a un teléfono. Antes de publicar una revisión sigue siendo necesaria la revisión humana de privacidad y la aprobación de la persona responsable.
+
+La versión anterior se verificó en producción mediante el auditor remoto: páginas y recursos públicos coincidieron con sus huellas, y los archivos internos de prueba no fueron accesibles.
 
 ## Paquete 10.70.0: sincronizar el registro, la web y el PDF
 
