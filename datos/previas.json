@@ -18,7 +18,7 @@
     "alto": 941,
     "alt": "Imagen del resultado: medallón con los escudos del Real Madrid Castilla y del Real Zaragoza a los lados de un balón, el marcador 0-2, el Estadio Alfredo Di Stéfano arriba, los goles de Pau Sans en el minuto 18 y de Saidu en el 81, la posesión (54 % - 46 %), los tiros (10 - 15), Rubén Díez como jugador del partido según los datos y la franja «12/12/2026 · Primera Federación · Jornada 16».",
     "pie": "Imagen del resultado de Línea de pase.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j16\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j16\">El Castilla siguió sin marcar y el líder ganó 0–2</h2><p>El Real Zaragoza ganó 0–2 al Real Madrid Castilla en el Estadio Alfredo Di Stéfano. Pau Sans marcó en el minuto 18 tras un pase de Rubén Díez y Saidu cabeceó un córner del mismo Díez hacia el 81. Antes, hacia el minuto 9, se anuló un gol de Ureña por una falta previa sobre el portero.</p><p>El Real Zaragoza suma 37 puntos en dieciséis jornadas y 18 de 27 fuera de casa, con diez porterías a cero en liga. El Castilla encadena cuatro partidos sin marcar.</p><p>Según FlashScore, el Castilla tuvo el 54 % de posesión y el Zaragoza tiró más (15 a 10, 6 a 5 a puerta); el xG fue de 1,07 a 0,91. Son cifras de un solo proveedor.</p><p class=\"nota\">Corte liguero: jornada 16, 12 de diciembre de 2026. La clasificación tras la jornada 16 se añadirá cuando terminen Real Murcia–Real Jaén y Hércules–UD Ibiza.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j16\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j16\">El Castilla siguió sin marcar y el líder ganó 0–2</h2><p>El Real Zaragoza ganó 0–2 al Real Madrid Castilla en el Estadio Alfredo Di Stéfano. Pau Sans marcó en el minuto 18 tras un pase de Rubén Díez y Saidu cabeceó un córner del mismo Díez hacia el 81. Antes, hacia el minuto 9, se anuló un gol de Ureña por una falta previa sobre el portero.</p><p>El Real Zaragoza suma 37 puntos en dieciséis jornadas y 18 de 27 fuera de casa, con diez porterías a cero en liga. El Castilla encadena cuatro partidos sin marcar.</p><p>Según FlashScore, el Castilla tuvo el 54 % de posesión y el Zaragoza tiró más (15 a 10, 6 a 5 a puerta); el xG fue de 1,07 a 0,91. Son cifras de un solo proveedor.</p><p class=\"nota\">Corte liguero: jornada 16, 12 de diciembre de 2026. La clasificación tras la jornada 16 ya está completa: el Real Zaragoza sigue primero con 37 puntos, seis más que el Cartagena.</p></section>",
     "rival": "Real Madrid Castilla",
     "hora": "21:00",
     "estadio": "Estadio Alfredo Di Stéfano",
@@ -26,7 +26,7 @@
     "fuente_partido": "https://www.aragondigital.es/articulo/real-zaragoza/real-zaragoza-conoce-dia-horario-visita-filial-real-madrid-valdebebas/202611251324221024200.html",
     "estados_previa": {
       "confirmado": "El Real Zaragoza ganó 0–2 al Real Madrid Castilla en el Estadio Alfredo Di Stéfano.",
-      "pendiente": "La clasificación tras la jornada 16, a falta de dos partidos del domingo 13.",
+      "pendiente": "Las métricas avanzadas del grupo tras la jornada 16: la página del grupo 2 las mantiene hasta la jornada 14.",
       "despues": "El Castilla no marcó por cuarto partido seguido; el Real Zaragoza suma 18 de 27 puntos fuera."
     },
     "imagen_social": "assets/compartir/previa-castilla-real-zaragoza-j16-social.jpg",
