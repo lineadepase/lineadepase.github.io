@@ -1,6 +1,6 @@
 # Línea de pase — aula de machine learning
 
-Entrega técnica 10.76.0, del 15 de diciembre de 2026. Cambios preparados para revisión; todavía no desplegados. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.76.0, del 15 de diciembre de 2026. Beta educativa publicada y verificada en lineadepase.com. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
 ## Novedades de 10.76.0
 - La guía de fuentes explica que el acuerdo de StatsBomb distingue entre compartir análisis públicamente, redistribuir los datos y explotar comercialmente datos o resultados derivados.

@@ -1,6 +1,6 @@
 # Lista de publicación — paquete 10.76.0
 
-El paquete está preparado para revisión. La publicación y su comprobación remota siguen pendientes.
+La versión 10.76.0 está publicada en lineadepase.com. La comprobación remota verificó 30 páginas, 170 recursos y la ausencia pública de 65 archivos de pruebas.
 
 - [x] Ejecutar el estudio xG con 293 partidos y presentar las limitaciones de Euro 2024.
 - [x] Ejecutar las cinco evaluaciones de pases con 1.826 partidos.
@@ -8,7 +8,7 @@ El paquete está preparado para revisión. La publicación y su comprobación re
 - [x] Excluir datos locales del sitio y añadir control automático de archivos identificables de StatsBomb.
 - [x] Comprobar las páginas nuevas en escritorio y móvil con revisión automática de accesibilidad.
 - [ ] Confirmar que el uso de los resultados StatsBomb es no comercial o disponer de autorización escrita para el uso comercial.
-- [ ] Revisar el resultado del despliegue y las huellas públicas.
+- [x] Revisar el resultado del despliegue y las huellas públicas.
 - [ ] Obtener revisión metodológica y futbolística independiente y evaluación con lectores.
 
 ## Paquete 10.75.0
