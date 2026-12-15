@@ -117,7 +117,7 @@ function reemplazarSeccion(html, registro) {
 
 function extraerSeccion(html) {
   const patron = new RegExp(`${inicioMarcador}([\\s\\S]*?)${finMarcador}`);
-  return html.match(patron)?.[1]?.trim() || null;
+  return html.match(patron)?.[1]?.replace(/\r\n/g, "\n").trim() || null;
 }
 
 module.exports = { validarRegistro, renderizarSeccion, reemplazarSeccion, extraerSeccion, inicioMarcador, finMarcador };

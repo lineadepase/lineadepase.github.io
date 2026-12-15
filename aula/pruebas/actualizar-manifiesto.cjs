@@ -37,6 +37,19 @@ for (const file of ["validador-csv-esquema.js", "esquema-eventos-csv.json", "pru
 
 for (const file of ["validacion-afriskaut.html", "validacion-afriskaut.css", "validacion-afriskaut.pdf", "share-card-afriskaut.png", "pruebas/generar-share-card-afriskaut.py", "investigacion-real/protocolo-validacion-afriskaut.md", "investigacion-real/resultados-validacion-afriskaut.json", "investigacion-real/validar_afriskaut.py", "investigacion-real/test_validar_afriskaut.py", "pruebas/navegador/validacion-afriskaut.spec.cjs", "pruebas/navegador/generar-validacion-afriskaut-pdf.cjs", "pruebas/navegador/actualizar-metadatos-validacion-afriskaut.py"]) { manifest.files[file] ||= ""; }
 
+for (const file of ["cinco-ligas.html", "estudio-xg-360.html", "logo-statsbomb.png", "xg-360-brier.png",
+  "xg-360-calibracion.png", "investigacion-real/estado-cientifico-y-mejoras.md",
+  "investigacion-real/inventario-statsbomb-open-data.md", "investigacion-real/protocolo-transferencia-cinco-ligas.md",
+  "investigacion-real/resultados-transferencia-cinco-ligas.json", "investigacion-real/validar_cinco_ligas.py",
+  "investigacion-real/publicar_cinco_ligas.py", "investigacion-real/statsbomb_xg/README.md",
+  "investigacion-real/statsbomb_xg/protocolo-xg-360.md", "investigacion-real/statsbomb_xg/datos.py",
+  "investigacion-real/statsbomb_xg/variables.py", "investigacion-real/statsbomb_xg/modelo.py",
+  "investigacion-real/statsbomb_xg/ejecutar.py", "investigacion-real/statsbomb_xg/graficos.py",
+  "investigacion-real/statsbomb_xg/inspeccionar_muestra.py",
+  "investigacion-real/statsbomb_xg/publicar_resumen.py", "investigacion-real/statsbomb_xg/requirements.txt",
+  "pruebas/auditar-datos-statsbomb-publicos.py", "pruebas/navegador/cinco-ligas.spec.cjs",
+  "pruebas/navegador/estudio-xg-360.spec.cjs"]) manifest.files[file] ||= "";
+
 for (const file of Object.keys(manifest.files)) {
   manifest.files[file] = crypto.createHash("sha256").update(staged(file)).digest("hex");
 }
