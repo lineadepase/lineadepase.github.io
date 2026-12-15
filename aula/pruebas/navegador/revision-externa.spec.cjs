@@ -9,7 +9,7 @@ test("la revisión externa exporta las observaciones sin transmitirlas", async (
   await page.goto("/aula/revision-externa.html");
   await expect(page.getByRole("heading", { level: 1, name: "Formulario para una revisión independiente" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Abrir la herramienta de consolidación" })).toHaveAttribute("href", "consolidar-revisiones.html");
-  await expect(page.getByText(/StatsBomb no se ha utilizado en estos análisis/)).toBeVisible();
+  await expect(page.getByText(/El estudio exploratorio de xG utiliza StatsBomb Open Data/)).toBeVisible();
   await page.getByLabel("Área o experiencia profesional (opcional)").fill("Métodos cuantitativos");
   await page.getByLabel("¿La pregunta, la etiqueta de pase completado y las exclusiones están definidas con claridad?").selectOption("Requiere ajuste");
   await page.getByLabel("Observaciones metodológicas y evidencia concreta").fill("Aclarar cómo se asigna el resultado del pase.");
