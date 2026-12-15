@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-12-15",
+  "competicion": "Copa del Rey",
+  "fase": "Dieciseisavos",
+  "local": "Real Zaragoza",
+  "visitante": "FC Barcelona",
+  "goles_local": 0,
+  "goles_visitante": 3,
+  "estadio": "Ibercaja Estadio",
+  "estado": "finalizado",
+  "goles": [
+    {
+      "equipo": "visitante",
+      "jugador": "G. Jesus",
+      "minuto": "7"
+    },
+    {
+      "equipo": "visitante",
+      "jugador": "Karim Adeyemi",
+      "minuto": "12"
+    },
+    {
+      "equipo": "visitante",
+      "jugador": "G. Jesus",
+      "minuto": "42"
+    }
+  ],
+  "rojas": [
+    {
+      "equipo": "visitante",
+      "jugador": "João Cancelo",
+      "minuto": "66"
+    }
+  ],
+  "fuentes": [
+    {
+      "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/real-zaragoza-cae-orgullo-barca-despide-copa-rey/20261215230204164710.html",
+      "marcador": "0-3",
+      "consultado": "2026-12-15"
+    },
+    {
+      "url": "https://unitel.bo/noticias/agencias/0-3-un-triplete-de-asistencias-de-cancelo-acaba-con-el-idilio-del-zaragoza-en-la-copa-PG25546810",
+      "marcador": "0-3",
+      "consultado": "2026-12-15"
+    },
+    {
+      "url": "https://www.flashscore.com/match/CpKK1jqK/",
+      "marcador": "0-3",
+      "consultado": "2026-12-15"
+    }
+  ],
+  "cifras": {
+    "posesion_local": 34,
+    "posesion_visitante": 66,
+    "tiros_local": 14,
+    "tiros_visitante": 9
+  },
+  "mvp": {
+    "jugador": "Yussif Saidu",
+    "justificacion": "el que más tiró, 4 faltas recibidas"
+  }
+}

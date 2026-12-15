@@ -1,5 +1,60 @@
 [
   {
+    "pagina": "proyectos/real-zaragoza/previa-copa-barcelona-20261215.html",
+    "alias": [],
+    "fecha_partido": "2026-12-15",
+    "fecha_publicacion": "2026-12-15",
+    "fecha_actualizacion": "2026-12-15",
+    "titulo": "Real Zaragoza 0–3 FC Barcelona: tres centros de Cancelo cierran la Copa",
+    "etiqueta": "Copa del Rey · Dieciseisavos de final · Resultado final",
+    "resumen": "Los tres goles llegaron antes del descanso, de cabeza y a centro de Cancelo. El Zaragoza tiró más, la segunda parte acabó 0–0 y el estadio batió su récord de asistencia.",
+    "pregunta_abierta": "¿Hasta dónde puede aguantar el líder de Primera Federación ante el Barcelona?",
+    "fuera_de_plano": "Los tiros, la posesión y los disparos a puerta son de FlashScore y otras fuentes cuentan de forma distinta los tiros por jugador. Un solo partido entre equipos separados por dos categorías no permite sacar conclusiones sobre el nivel del Zaragoza en la liga.",
+    "imagen": "proyectos/real-zaragoza/graficos/resultado/real-zaragoza-barcelona-copa-2026-12-15-plantilla.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "alt": "Plantilla de resultado de Línea de pase: Real Zaragoza 0–3 FC Barcelona en la Copa del Rey, con goles de Gabriel Jesus en los minutos 7 y 42 y Adeyemi en el 12, expulsión de Cancelo en el 66, posesión 34 %–66 %, tiros 14–9 y Yussif Saidu como jugador del partido.",
+    "pie": "Imagen de resultado de Línea de pase.",
+    "rival": "FC Barcelona",
+    "hora": "21:00",
+    "competicion": "Copa del Rey · Dieciseisavos de final",
+    "estadio": "Ibercaja Estadio",
+    "postpartido_url": "proyectos/real-zaragoza/previa-copa-barcelona-20261215.html",
+    "resultado_confirmado": {
+      "marcador": "0–3",
+      "fecha_verificacion": "2026-12-15T23:26:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Sport Aragón: crónica del partido (0-3)",
+          "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/real-zaragoza-cae-orgullo-barca-despide-copa-rey/20261215230204164710.html"
+        },
+        {
+          "nombre": "FlashScore: ficha y estadísticas (0-3)",
+          "url": "https://www.flashscore.com/match/CpKK1jqK/"
+        }
+      ],
+      "respuesta_pregunta": "Hasta el minuto 7 en el marcador. El Barcelona hizo tres goles antes del descanso y la eliminatoria quedó resuelta. Después, con cambios en los dos equipos y el Barça con diez desde el 66, el Zaragoza no volvió a encajar y la segunda parte terminó 0–0.",
+      "momentos_clave": [
+        {
+          "minuto": "7",
+          "marcador": "0–1",
+          "hecho": "Gabriel Jesus cabeceó al segundo palo el primer centro de Cancelo."
+        },
+        {
+          "minuto": "42",
+          "marcador": "0–3",
+          "hecho": "Gabriel Jesus, otra vez de cabeza, firmó el tercero tras una falta que el Zaragoza protestó."
+        },
+        {
+          "minuto": "66",
+          "marcador": "0–3",
+          "hecho": "Cancelo, autor de las tres asistencias, vio la roja directa y el Barcelona se quedó con diez."
+        }
+      ]
+    },
+    "jornada": "Copa-3"
+  },
+  {
     "jornada": 16,
     "pagina": "proyectos/real-zaragoza/previa-jornada-16.html",
     "alias": [

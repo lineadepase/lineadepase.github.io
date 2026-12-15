@@ -558,11 +558,11 @@ class CandidateTests(unittest.TestCase):
         self.assertLess(feed.index('home-update--featured'), feed.index('home-update--secondary'))
         self.assertIn('/proyectos/real-zaragoza/jornada-16.html', feed)
         self.assertIn('/proyectos/real-zaragoza/jornada-15.html', feed)
-        self.assertIn('/proyectos/real-zaragoza/previa-copa-burgos-20261203.html', feed)
+        self.assertIn('/proyectos/real-zaragoza/previa-copa-barcelona-20261215.html', feed)
         self.assertIn('/proyectos/real-zaragoza/graficos/jornada-16/resultado-castilla-zaragoza.webp', feed)
         self.assertIn('alt="Imagen del resultado: medallón con los escudos del Real Madrid Castilla', feed)
         self.assertIn('13/12/2026', feed)
-        self.assertIn('04/12/2026', feed)
+        self.assertIn('15/12/2026', feed)
 
     def test_portada_reemplaza_el_campo_decorativo_por_accesos_reales_y_marca_actualidad(self):
         from linea2_candidata import prepare_home_orientation
