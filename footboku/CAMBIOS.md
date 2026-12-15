@@ -1,38 +1,67 @@
-# Footboku · versión corregida
+# Footboku 0.4.1 · Revisión de 0.4.0
 
-12 de diciembre de 2026. Entrega basada en el documento de Claude, con la misma arquitectura estática. Actualización de publicación: la versión de investigación está publicada en lineadepase.com/footboku/. La reserva inicial se ha ampliado a 46 casos, hasta el 26 de enero de 2027, y GitHub comprueba dos veces al día que queden 30–45 días. Los 31 posts del 13–19 de diciembre se han migrado y verificado en Metricool. El workflow 49031619137 ha terminado correctamente; el ejecutor confirma Pages por API cuando el dominio devuelve 403, sin afirmar acceso al juego desde esa IP. El acceso real y los archivos públicos se han comprobado desde el entorno local. El resto del documento conserva los resultados de la revisión inicial de 16 casos.
+## Resultado
 
-## Correcciones aplicadas
+Se han corregido fallos de conservación del progreso y de validación. Las 46 jugadas conservan sus posiciones, declaraciones lógicas y soluciones. La revisión no añade otra mecánica ni cambia la dificultad a propósito. Sigue siendo una web estática sin dependencias de ejecución.
 
-- `juego.js`: clasificación solo con casos resueltos localmente; enlace permanente `?caso=N` en texto e imagen; deshacer bloqueado tras ganar; repetición que conserva el primer resultado; recuperación de estadísticas y partidas incompletas; cronómetro visible; racha y calendario en Madrid; aviso de cambio de día sin sustituir la partida abierta; estados antes del estreno y después del último caso.
-- `motor.js`: deducción por rondas simultáneas, independiente del orden de jugadores; comprobación real del mentiroso mediante descarte de hipótesis y contradicciones locales; registro de candidatos, técnicas y momento en que queda un solo responsable posible; validación estructural y ayudas graduales.
-- `index.html`, `estilos.css`, `juego.js`: entrenamiento interactivo de dos movimientos; referencias entre compañeros resaltadas; prueba de la repetición y flecha ilustrativa según jugada; tres niveles de ayuda; personalidad en ficha y desenlace; animación breve respetando movimiento reducido; clasificación vacía legible en móvil; enlace a Línea de Pase.
-- `sw.js`: solo gestiona recursos del juego, conserva cachés ajenas y no almacena errores HTTP; escrituras con `waitUntil`; enlace del archivo disponible sin conexión tras la primera visita.
-- Recursos: iconos PNG de 192 y 512, imagen social y metadatos absolutos para `https://lineadepase.com/footboku/`.
-- `casos.js`: conserva los nueve originales y añade siete casos generados del 21 al 27 de diciembre. Los nuevos tienen seis tipos de jugada y estructuras aleatorias, no simples cambios de nombres. Su revisión editorial figura como pendiente.
-- Herramientas: generación de lotes, importación comprobada, exportación, cuaderno PDF y pruebas ampliadas. La web no incorpora dependencias; Playwright y ReportLab son herramientas opcionales de desarrollo/editoriales.
+| Fallo encontrado | Corrección y comprobación |
+| --- | --- |
+| Restaurar una copia anterior podía reabrir un caso ya resuelto. | La combinación conserva la victoria y su certificado, primer resultado, intento, ayudas y tiempo. Regresión en Chromium, Firefox y WebKit. |
+| La firma geométrica permitía confundir tableros equivalentes con progreso compatible. | Se separan firma de variedad y revisión exacta. Una permutación de jugadores mantiene la primera pero cambia la segunda; la copia se rechaza para el tablero cambiado. |
+| Las copias necesitaban una transición compatible. | Nuevo formato 2 con revisiones exactas. Se admite el formato de 0.4.0 solo si coincide con la identidad conocida de aquella edición. Probado en los tres motores. |
+| Los casos mal formados podían provocar excepciones en las herramientas. | Se rechazan listas inválidas, fotos repetidas/contradictorias, zonas incoherentes y modos no válidos con mensajes de validación. |
+| Un archivo semanal guardado como `null` podía romper el expediente al desbloquearlo. | Se normaliza la lectura y se conserva la posibilidad de resolverlo. Regresión en los tres motores. |
+| Tras resolver, cambiar el reloj o revelar el campo rompía los botones de la repetición. | Los controles se enlazan al SVG nuevo en cada redibujado y conservan el paso elegido. Fallo reproducido en 0.4.0 y corregido en los tres motores. |
+| Un catálogo antiguo durante una actualización podía hacer que se guardara un estado incompatible. | Si falta la revisión completa, se ofrece recargar antes de leer o escribir progreso. Probado que el dato anterior queda intacto. |
+| Una importación calculaba campos y luego reutilizaba el texto original del catálogo. | Ahora se serializa el catálogo validado completo, con todas sus revisiones y metadatos. |
+| El despliegue solo comprobaba tres archivos. | Ahora verifica HTML, estilos, todos los scripts de la página y otros recursos de versión. Un CSS servido distinto hace fallar el control. Conexiones limitadas para servidores pequeños. |
+| Las imágenes de redes asumían 6×6 y una sola posición conocida. | Generador adaptado a 6×6/7×7/8×8, rivales y todas las posiciones confirmadas, sin incluir posiciones deducidas. Muestras generadas para los casos 13, 14 y 15. |
 
-## Comprobado
+Se refuerza además la revalidación de recursos online del service worker, las fechas de las copias y la cancelación de lecturas de archivos. La caché permanece separada de otras aplicaciones.
 
-- Verificador: 16/16 casos con solución única; sin declaraciones redundantes; responsable requiere cuatro o cinco de cinco declaraciones.
-- Enumerador independiente en Python: 14.400 tableros por caso; coincide con las 16 soluciones y mínimos de declaraciones.
-- Motor: los 16 terminan por el método admitido, incluido el mentiroso; reordenar jugadores y restricciones conserva rondas y dificultad. Pruebas de fecha en invierno y verano.
-- `herramientas/probar.js`: juega los 16 casos, acusación errónea y correcta, victoria, enlaces, clasificación y bloqueo de deshacer; tutorial, futuro y móvil.
-- Regresiones adicionales de navegador: almacenamiento incompleto, tres niveles de ayuda, referencias, estreno, fin del calendario, medianoche de Madrid desde Los Ángeles, entrenamiento, cachés ajenas, 404 y modo sin conexión.
-- Cuaderno: PDF de 21 páginas con nueve casos; renderizado y revisión visual de páginas de juego y solución, incluida la del mentiroso.
+## Qué está comprobado
 
-## Límites y revisión humana pendiente
+- 46 casos: solución única, deducción admitida, necesidad de pistas y ausencia de duplicados por las simetrías verificadas.
+- Las revisiones exactas de los 46 casos coinciden con la edición 0.4.0; no se han cambiado sus soluciones.
+- 104 expedientes semanales y pruebas de perfiles y simetrías.
+- Recorrido de los 46 casos en Chromium; regresiones y preferencias en Chromium, Firefox y WebKit, entre 320 y 1280 píxeles.
+- Restauración de una copia antigua sin perder una victoria; importación de una copia 0.4.0 compatible; recuperación del archivo semanal inválido.
+- HTML autónomo y caché sin conexión. El test offline registra explícitamente el worker en localhost.
+- Candidata pública servida localmente: funciona sin el cartel privado, mantiene un historial separado y su comprobador detecta un CSS desactualizado.
+- Un lote importado en una copia deja 47 casos distintos con revisiones completas y huella de catálogo actualizada.
 
-La dificultad es orientativa. No se ha medido diversión, duración ni retención con personas. El criterio «responsable al final» significa que exige al menos cuatro de las cinco declaraciones: no garantiza que nadie pueda identificarlo antes de completar la última camiseta. El informe conserva además la ronda en que queda un único candidato a responsable.
+Los informes y pruebas reproducibles están en `comprobaciones/` y `juego/herramientas/`.
 
-El modo mentiroso emplea hipótesis explícitas y contradicción local; no se presenta como idéntico al modo normal ni como demostración de que cualquier persona lo resolverá fácilmente. El motor admite la falsedad de una declaración compuesta cuando al menos una de sus afirmaciones es falsa.
+## Qué falta para publicar
 
-Las flechas son ilustrativas y no añaden restricciones. Los casos futuros están en un archivo JavaScript público y un usuario técnico puede inspeccionarlos. Ocultarlos de verdad requeriría cambiar el sistema de publicación.
+1. **Integrar la candidata en una rama del repositorio y pasar GitHub Actions.** Está preparada en `web/`: carpeta `footboku/`, generador de redes en `herramientas/footboku_redes.py` y workflow `.github/workflows/footboku.yml`. No basta con copiar solo `index.html` o `juego.js`. La ejecución real en GitHub aún no se ha hecho.
+2. **Una prueba breve en dispositivos físicos y con jugadores.** Al menos un iPhone y un Android; comprobar lectura, colocación, acusación, compartir y conservación al volver. Probar también el caso 15 y uno grande. La diversión y el tiempo humano no se deducen de las pruebas automáticas. Para publicar como beta puedes recoger estas observaciones durante el estreno; no se afirma que la validación humana ya esté hecha.
+3. **Coordinar calendario, historial y redes.** El catálogo conserva las fechas 12/12/2026–26/01/2027. La candidata pública usa `footboku-v4-*` para no interpretar como iguales los casos de la web anterior. Sus datos no se borran. Las copias compatibles de las pruebas se importan expresamente. Regenerar las imágenes con el nuevo catálogo y actualizar la automatización que usa Metricool antes de reutilizar publicaciones programadas.
+4. **Comprobar el despliegue real.** Abrir `https://lineadepase.com/footboku/`, resolver/guardar/recargar y ejecutar el comprobador sobre el checkout que se haya publicado. Desde este entorno no se ha podido confirmar el acceso externo: hubo errores de red, lo que no demuestra un fallo de la web. La prueba local no sustituye este paso.
 
-Los siete relatos nuevos son borradores generados. Conviene revisar naturalidad, variedad, nombres y sentido futbolístico antes de publicarlos. El PDF es una muestra con identidad propia, no una copia del diseño de Murdoku ni un libro terminado para venta.
+La copia local del repositorio consultada estaba en `2934b676`. Se han preparado los archivos de integración fuera de ella; no se han aplicado cambios a Git, Pages, Metricool ni a las publicaciones existentes. Antes de integrar debe compararse con la rama vigente de GitHub.
 
-Antes de publicar: `node herramientas/verificar.js` y las pruebas de navegador. La entrega contiene los archivos completos, no parches.
+## Entrega
 
-## Cuaderno revisado
+- `Footboku-0.4.1-prueba.html`: prueba autónoma, sin instalar nada.
+- `juego/`: fuentes completas privadas. Mantienen el espacio de progreso de 0.4.0 cuando el caso es compatible.
+- `web/`: candidata de publicación, con los modos públicos preparados; no está desplegada.
+- `Codigo-completo.md`: fuentes completas para revisar, no fragmentos.
+- `cuadernos/`: los cuatro casos en papel conservados de 0.4.0, ya que las jugadas no cambian.
+- `comprobaciones/`: evidencias; no contienen opiniones de personas reales.
 
-Campo vectorial con dos porterías y red, áreas, áreas pequeñas, puntos de penalti, arcos y córners. Las áreas se adaptan al tablero y conservan B5–E6 y B1–E2. Introducciones humorísticas separadas de los hechos, declaraciones junto al campo y espacio para notas. Dos salidas: color y tinta reducida. Ambas muestras tienen nueve casos, soluciones al final y 21 páginas. La lógica de los casos no ha cambiado.
+## Antes del merge de publicación
+
+```bash
+node footboku/herramientas/verificar.js
+node footboku/herramientas/verificar-calidad.js
+node footboku/herramientas/pruebas-motor.js
+node footboku/herramientas/pruebas-perfil.js
+node footboku/herramientas/pruebas-revision.js
+node footboku/herramientas/pruebas-simetrias.js
+node footboku/herramientas/probar.js
+python footboku/herramientas/probar-calidad.py evidencias-calidad
+python footboku/herramientas/probar-auditoria.py evidencias-auditoria
+```
+
+Tras publicar, ejecutar `node footboku/herramientas/comprobar-publicacion.js`. Las pruebas de navegador requieren Playwright de desarrollo. Las fuentes y el juego no necesitan frameworks ni servidor propio.

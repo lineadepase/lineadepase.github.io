@@ -1,4548 +1,5760 @@
-/* Footboku · casos publicados
-   Cada caso se activa en su fecha (hora de Europe/Madrid). Antes de subir uno nuevo:
-   node herramientas/verificar.js
-   Jugadores: se identifican por dorsal (ver plantilla.js). En los textos, {4} = apellido del dorsal 4.
-   Restricciones (j = quien declara, ref = jugador de referencia):
-   zona / noZona {z}: area, areaRival, circulo, bandaDer, bandaIzq, campoPropio, campoRival
-   filas {ref,d}: d<0 por delante, d>0 por detrás · izq / der {ref} · columnas {ref,d}: d<0 a la izquierda
-   pegado / noPegado {ref}: casilla contigua, también en diagonal
-   tipo: propia, marca, perdida, centro, fuera, salida. La zona clave va en contacto.
-   mentiroso: true → el responsable miente y todos los demás dicen la verdad.
-   rivales (opcional): [{ nombre, dorsal, casilla }] fichas rojas de referencia. */
+/* Edición corregida: firma geométrica e identidad exacta separadas. */
 window.FOOTBOKU_CASOS = [
   {
-    numero: 1, fecha: '2026-12-12', tipo: 'propia', titulo: 'Gol en propia.',
-    partido: { rival: 'CD Vallejo', minuto: 89, marcador: '1-1' },
-    entradilla: 'Minuto 89. Córner del Vallejo, rechace, y el balón acaba en nuestra portería. La imagen no deja ver quién lo tocó, pero sí dónde: C5 o D5.',
-    contacto: ['C5', 'D5'], fijo: { id: 11, casilla: 'A1' },
-    pistaInicial: '{2}, {4} y {9} están encadenados por filas. ¿En qué fila puede estar {2} para que todos quepan y {1} siga en nuestro campo?',
-    jugadores: [
-      { id: 1, texto: '¡Yo estaba en nuestro campo, defendiendo con mi vida!', declaracion: [{ t: 'zona', j: 1, z: 'campoPropio' }] },
-      { id: 2, texto: 'Acababa de volver… Estaba dos columnas a la derecha de {6}.', declaracion: [{ t: 'columnas', j: 2, ref: 6, d: 2 }] },
-      { id: 4, texto: 'Que conste en acta: estaba dos filas por detrás de {2} y una columna a su izquierda.', declaracion: [{ t: 'filas', j: 4, ref: 2, d: 2 }, { t: 'columnas', j: 4, ref: 2, d: -1 }] },
-      { id: 6, texto: 'Estaba en el círculo central. Exactamente dentro del círculo.', declaracion: [{ t: 'zona', j: 6, z: 'circulo' }] },
-      { id: 9, texto: 'Bajé a defender, que no se repita: estaba una fila por detrás de {4}.', declaracion: [{ t: 'filas', j: 9, ref: 4, d: 1 }] },
-      { id: 11, texto: 'Estaba en A1. Creo. Sí, en A1.' }
+    "numero": 1,
+    "fecha": "2026-12-12",
+    "tipo": "propia",
+    "titulo": "El córner del termo",
+    "partido": {
+      "rival": "CD Vallejo",
+      "minuto": 89,
+      "marcador": "1-1"
+    },
+    "entradilla": "Minuto 89. Córner del Vallejo, rechace, y el balón acaba en nuestra portería. La imagen no deja ver quién lo tocó, pero sí dónde: C5 o D5.",
+    "contacto": [
+      "C5",
+      "D5"
     ],
-    cierre: 'El delantero bajó a ayudar y el rechace le pegó a él.',
-    razonamiento: [
-      '{2}, {4} y {9} forman una cadena: {4} dos filas por detrás de {2} y {9} una más. {2} no puede estar en la fila 1, que es de {11}. Si estuviera en la 3, {4} y {9} ocuparían las filas 5 y 6 y {1} no tendría sitio en nuestro campo. Por tanto: {2} en la fila 2, {4} en la 4 y {9} en la 5.',
-      '{6}, en el círculo central, queda en la fila 3. {1}, en la 6.',
-      'Si {6} estuviera en C3, {2} iría a E2 y {4} a D4. A {9} y {1} solo les quedarían las columnas B y F, y nadie estaría en la zona clave. Así que {6} está en D3, {2} en F2 y {4} en E4.',
-      'Quedan las columnas B y C para {9} (fila 5) y {1} (fila 6). Alguien tiene que estar en C5 o D5: {9} en C5 y {1} en B6.'
-    ]
+    "fijo": {
+      "id": 11,
+      "casilla": "A1"
+    },
+    "pistaInicial": "{2}, {4} y {9} están encadenados por filas. ¿En qué fila puede estar {2} para que todos quepan y {1} siga en nuestro campo?",
+    "jugadores": [
+      {
+        "id": 1,
+        "texto": "¡Yo estaba en nuestro campo, defendiendo con mi vida!",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 1,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 2,
+        "texto": "Acababa de volver… Estaba dos columnas a la derecha de {6}.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 2,
+            "ref": 6,
+            "d": 2
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      },
+      {
+        "id": 4,
+        "texto": "Que conste en acta: estaba dos filas por detrás de {2} y una columna a su izquierda.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 4,
+            "ref": 2,
+            "d": 2
+          },
+          {
+            "t": "columnas",
+            "j": 4,
+            "ref": 2,
+            "d": -1
+          }
+        ],
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 6,
+        "texto": "Estaba en el círculo central. Exactamente dentro del círculo.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 6,
+            "z": "circulo"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 9,
+        "texto": "Bajé a defender, que no se repita: estaba una fila por detrás de {4}.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": 4,
+            "d": 1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 11,
+        "texto": "Estaba en A1. Creo. Sí, en A1.",
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      }
+    ],
+    "cierre": "El delantero bajó a ayudar y el rechace le pegó a él.",
+    "razonamiento": [
+      "{2}, {4} y {9} forman una cadena: {4} dos filas por detrás de {2} y {9} una más. {2} no puede estar en la fila 1, que es de {11}. Si estuviera en la 3, {4} y {9} ocuparían las filas 5 y 6 y {1} no tendría sitio en nuestro campo. Por tanto: {2} en la fila 2, {4} en la 4 y {9} en la 5.",
+      "{6}, en el círculo central, queda en la fila 3. {1}, en la 6.",
+      "Si {6} estuviera en C3, {2} iría a E2 y {4} a D4. A {9} y {1} solo les quedarían las columnas B y F, y nadie estaría en la zona clave. Así que {6} está en D3, {2} en F2 y {4} en E4.",
+      "Quedan las columnas B y C para {9} (fila 5) y {1} (fila 6). Alguien tiene que estar en C5 o D5: {9} en C5 y {1} en B6."
+    ],
+    "relato": "El delegado dejó el termo junto a la cámara y fue a buscar vasos. Cuando volvió, había café en la mesa y un gol en nuestra portería. El míster pide revisar la jugada; el delegado pide que nadie utilice la palabra «derrame».",
+    "firma": "ea4aa7b49e4ad827a1262d5489b32f9ef6f0b223004afe0a075589b004078e9d",
+    "dificultad": "Difícil",
+    "revision": "ee7118ac88a18c480ae531d3b2a93842db4178282e7e6778150035f3672b5540",
+    "compatibilidad040": {
+      "firma": "ea4aa7b49e4ad827a1262d5489b32f9ef6f0b223004afe0a075589b004078e9d",
+      "revision": "ee7118ac88a18c480ae531d3b2a93842db4178282e7e6778150035f3672b5540"
+    }
   },
   {
-    numero: 2, fecha: '2026-12-13', tipo: 'propia', titulo: 'La escalera.',
-    partido: { rival: 'Real Almenar', minuto: 67, marcador: '0-1' },
-    entradilla: 'Contraataque del Almenar, centro raso y el balón se cuela tras tocar en uno de los nuestros, en C5 o D5. Cuatro bajaban escalonados y cada uno se fijó en el de delante.',
-    contacto: ['C5', 'D5'], fijo: { id: 1, casilla: 'B6' },
-    pistaInicial: '{10}, {3}, {5} y {8} ocupan cuatro filas seguidas. Con {1} en la fila 6, ¿dónde puede empezar esa escalera?',
-    jugadores: [
-      { id: 1, texto: 'Bajo palos, en B6. Un muro.' },
-      { id: 3, texto: 'Una fila por detrás de {10}.', declaracion: [{ t: 'filas', j: 3, ref: 10, d: 1 }] },
-      { id: 5, texto: 'Íbamos escalonados, señores. Yo, una fila por detrás de {3}.', declaracion: [{ t: 'filas', j: 5, ref: 3, d: 1 }] },
-      { id: 8, texto: '¡Bajaba contentísimo, una fila por detrás de {5}!', declaracion: [{ t: 'filas', j: 8, ref: 5, d: 1 }] },
-      { id: 10, texto: 'Estaba una columna a la izquierda de {5}. Creando, como siempre.', declaracion: [{ t: 'columnas', j: 10, ref: 5, d: -1 }] },
-      { id: 7, texto: '¡Una columna a la derecha de {5}, listo para salir a la contra!', declaracion: [{ t: 'columnas', j: 7, ref: 5, d: 1 }] }
+    "numero": 2,
+    "fecha": "2026-12-13",
+    "tipo": "propia",
+    "titulo": "La servilleta táctica",
+    "partido": {
+      "rival": "Real Almenar",
+      "minuto": 67,
+      "marcador": "0-1"
+    },
+    "entradilla": "Contraataque del Almenar, centro raso y el balón se cuela tras tocar en uno de los nuestros, en C5 o D5. Cuatro bajaban escalonados y cada uno se fijó en el de delante.",
+    "contacto": [
+      "C5",
+      "D5"
     ],
-    cierre: '{8} llegaba lanzado y no pudo apartarse.',
-    razonamiento: [
-      '{10}, {3}, {5} y {8} ocupan cuatro filas seguidas. {1} tiene la 6, así que la escalera empieza en la fila 1 o en la 2.',
-      'Si empezara en la 1, {7} ocuparía la fila 5 y tendría que estar en la zona clave, en C o D. Entonces {5} estaría en B o C y {10}, en A o B. Con {1} en B, no hay combinación posible. La escalera empieza en la fila 2: {10} en la 2, {3} en la 3, {5} en la 4, {8} en la 5 y {7} en la 1.',
-      '{8} es el único de la fila 5, así que está en C5 o D5. {10}, {5} y {7} ocupan tres columnas seguidas sin usar la B de {1} ni la de {8}. Solo es posible con {8} en C y el trío en D, E y F.',
-      '{10} en D2, {5} en E4, {7} en F1, {3} en A3 y {8} en C5.'
-    ]
+    "fijo": {
+      "id": 1,
+      "casilla": "B6"
+    },
+    "pistaInicial": "{10}, {3}, {5} y {8} ocupan cuatro filas seguidas. Con {1} en la fila 6, ¿dónde puede empezar esa escalera?",
+    "jugadores": [
+      {
+        "id": 1,
+        "texto": "Bajo palos, en B6. Un muro.",
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      },
+      {
+        "id": 3,
+        "texto": "Una fila por detrás de {10}.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": 10,
+            "d": 1
+          }
+        ],
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 5,
+        "texto": "Íbamos escalonados, señores. Yo, una fila por detrás de {3}.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": 3,
+            "d": 1
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "¡Bajaba contentísimo, una fila por detrás de {5}!",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 8,
+            "ref": 5,
+            "d": 1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "Estaba una columna a la izquierda de {5}. Creando, como siempre.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 10,
+            "ref": 5,
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "¡Una columna a la derecha de {5}, listo para salir a la contra!",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 7,
+            "ref": 5,
+            "d": 1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "cierre": "{8} llegaba lanzado y no pudo apartarse.",
+    "razonamiento": [
+      "{10}, {3}, {5} y {8} ocupan cuatro filas seguidas. {1} tiene la 6, así que la escalera empieza en la fila 1 o en la 2.",
+      "Si empezara en la 1, {7} ocuparía la fila 5 y tendría que estar en la zona clave, en C o D. Entonces {5} estaría en B o C y {10}, en A o B. Con {1} en B, no hay combinación posible. La escalera empieza en la fila 2: {10} en la 2, {3} en la 3, {5} en la 4, {8} en la 5 y {7} en la 1.",
+      "{8} es el único de la fila 5, así que está en C5 o D5. {10}, {5} y {7} ocupan tres columnas seguidas sin usar la B de {1} ni la de {8}. Solo es posible con {8} en C y el trío en D, E y F.",
+      "{10} en D2, {5} en E4, {7} en F1, {3} en A3 y {8} en C5."
+    ],
+    "relato": "El plan para defender la contra estaba dibujado en una servilleta. El problema es que el míster también había apuntado allí el pedido del bar. Ahora toca averiguar qué ocurrió en el campo antes de decidir si había que cerrar espacios o traer tres tortillas.",
+    "firma": "4fed72862aae4748b339727147f29d9a519bed2e89daf177b8ac0dfbf85bd333",
+    "dificultad": "Difícil",
+    "revision": "93511e0da7fce6b669c54d28ed05f3b3180f1d419b10ac8f002b01047a0d16f6",
+    "compatibilidad040": {
+      "firma": "4fed72862aae4748b339727147f29d9a519bed2e89daf177b8ac0dfbf85bd333",
+      "revision": "93511e0da7fce6b669c54d28ed05f3b3180f1d419b10ac8f002b01047a0d16f6"
+    }
   },
   {
-    numero: 3, fecha: '2026-12-14', tipo: 'propia', titulo: 'La salida del portero.',
-    partido: { rival: 'UD Cierzo', minuto: 23, marcador: '0-0' },
-    entradilla: '{1} salió a por un balón largo y no llegó. El rebote acabó en nuestra portería después de tocar en alguien situado en C5 o D5.',
-    contacto: ['C5', 'D5'], fijo: { id: 7, casilla: 'F2' },
-    pistaInicial: '{6} y {9} están en las filas 1–3 y {7} ya ocupa la 2. Piensa dónde puede estar {4} si está pegado a {6}.',
-    jugadores: [
-      { id: 1, texto: '¡Salí como un león! No estaba en nuestra área, eso seguro.', declaracion: [{ t: 'noZona', j: 1, z: 'area' }] },
-      { id: 2, texto: 'Volvía a toda pastilla. Estaba más a la izquierda que {6} y no estaba pegado a {4}.', declaracion: [{ t: 'izq', j: 2, ref: 6 }, { t: 'noPegado', j: 2, ref: 4 }] },
-      { id: 4, texto: 'Estaba pegado a {6}. Cubriendo, como corresponde a mi puesto.', declaracion: [{ t: 'pegado', j: 4, ref: 6 }] },
-      { id: 6, texto: 'No estaba en nuestro campo. Probabilidad: cero.', declaracion: [{ t: 'noZona', j: 6, z: 'campoPropio' }] },
-      { id: 7, texto: '¡Arriba, en F2, preparado para la contra!' },
-      { id: 9, texto: 'Estaba en el campo rival, que es donde se marcan los goles.', declaracion: [{ t: 'zona', j: 9, z: 'campoRival' }] }
+    "numero": 3,
+    "fecha": "2026-12-14",
+    "tipo": "propia",
+    "titulo": "La excursión del portero",
+    "partido": {
+      "rival": "UD Cierzo",
+      "minuto": 23,
+      "marcador": "0-0"
+    },
+    "entradilla": "{1} salió a por un balón largo y no llegó. El rebote acabó en nuestra portería después de tocar en alguien situado en C5 o D5.",
+    "contacto": [
+      "C5",
+      "D5"
     ],
-    cierre: '{2} cerró hacia dentro para cubrir la portería vacía y el rebote le dio en la pierna.',
-    razonamiento: [
-      '{9} y {6} están en el campo rival (filas 1–3), pero la fila 2 es de {7}. {4} está pegado a {6} y no puede subir a la fila 2 ni a la 1, así que {6} está en la fila 3, {9} en la 1 y {4} en la 4.',
-      '{2} y {1} se reparten las filas 5 y 6. {1} no está en nuestra área: tiene que estar en la columna A, porque la F es de {7}.',
-      'Alguien debe estar en C5 o D5, y {1}, en la columna A, no puede. {2} está en la fila 5, dentro de la zona; {1}, en A6.',
-      '{2} no está pegado a {4}, que está en la fila 4. Si {2} estuviera en D5, {6} tendría que estar en E y {4} no tendría columna válida. Por tanto: {2} en C5, {6} en D3, {4} en E4 y {9} en B1.'
-    ]
+    "fijo": {
+      "id": 7,
+      "casilla": "F2"
+    },
+    "pistaInicial": "{6} y {9} están en las filas 1–3 y {7} ya ocupa la 2. Piensa dónde puede estar {4} si está pegado a {6}.",
+    "jugadores": [
+      {
+        "id": 1,
+        "texto": "¡Salí como un león! No estaba en nuestra área, eso seguro.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 1,
+            "z": "area"
+          }
+        ],
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 2,
+        "texto": "Volvía a toda pastilla. Estaba más a la izquierda que {6} y no estaba pegado a {4}.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 2,
+            "ref": 6
+          },
+          {
+            "t": "noPegado",
+            "j": 2,
+            "ref": 4
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 4,
+        "texto": "Estaba pegado a {6}. Cubriendo, como corresponde a mi puesto.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 4,
+            "ref": 6
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 6,
+        "texto": "No estaba en nuestro campo. Probabilidad: cero.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 6,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "¡Arriba, en F2, preparado para la contra!",
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 9,
+        "texto": "Estaba en el campo rival, que es donde se marcan los goles.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 9,
+            "z": "campoRival"
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      }
+    ],
+    "cierre": "{2} cerró hacia dentro para cubrir la portería vacía y el rebote le dio en la pierna.",
+    "razonamiento": [
+      "{9} y {6} están en el campo rival (filas 1–3), pero la fila 2 es de {7}. {4} está pegado a {6} y no puede subir a la fila 2 ni a la 1, así que {6} está en la fila 3, {9} en la 1 y {4} en la 4.",
+      "{2} y {1} se reparten las filas 5 y 6. {1} no está en nuestra área: tiene que estar en la columna A, porque la F es de {7}.",
+      "Alguien debe estar en C5 o D5, y {1}, en la columna A, no puede. {2} está en la fila 5, dentro de la zona; {1}, en A6.",
+      "{2} no está pegado a {4}, que está en la fila 4. Si {2} estuviera en D5, {6} tendría que estar en E y {4} no tendría columna válida. Por tanto: {2} en C5, {6} en D3, {4} en E4 y {9} en B1."
+    ],
+    "relato": "El banquillo oyó una voz, vio movimiento y empezó a dar instrucciones al mismo tiempo. Después del gol, todos aseguran que su instrucción era la buena. La cámara no conserva las opiniones: conserva una parte de la jugada. Con eso tendrás que trabajar.",
+    "firma": "4a129c7d064536bc0051ae620a49e3593e0e20a99b22303ce9f3d84a0741a4aa",
+    "dificultad": "Media",
+    "revision": "ac6635ad61be172876167dda70ed7a2b48efa880748f2ab08be80f5b615a433a",
+    "compatibilidad040": {
+      "firma": "4a129c7d064536bc0051ae620a49e3593e0e20a99b22303ce9f3d84a0741a4aa",
+      "revision": "ac6635ad61be172876167dda70ed7a2b48efa880748f2ab08be80f5b615a433a"
+    }
   },
   {
-    numero: 4, fecha: '2026-12-15', tipo: 'perdida', titulo: 'La salida de balón.',
-    partido: { rival: 'Sporting Barrancas', minuto: 55, marcador: '2-2' },
-    entradilla: 'Sacábamos el balón jugado desde atrás con la defensa adelantada. Alguien lo perdió en C3 o D3 y la contra acabó en gol.',
-    contacto: ['C3', 'D3'], fijo: { id: 9, casilla: 'F1' },
-    pistaInicial: '{6} está en nuestra área, y {3} y {4} se escalonan por delante de él. ¿Puede {6} estar en la fila 6 sin dejar a {1} fuera de nuestro campo?',
-    jugadores: [
-      { id: 1, texto: '¡Estaba en nuestro campo, dos columnas a la derecha de {6}, vigilándolo todo!', declaracion: [{ t: 'zona', j: 1, z: 'campoPropio' }, { t: 'columnas', j: 1, ref: 6, d: 2 }] },
-      { id: 3, texto: 'Una fila por delante de {6}.', declaracion: [{ t: 'filas', j: 3, ref: 6, d: -1 }] },
-      { id: 4, texto: 'Estaba una fila por delante de {3}. Y el pase me llegó mal, que conste.', declaracion: [{ t: 'filas', j: 4, ref: 3, d: -1 }] },
-      { id: 6, texto: 'Me incrusté entre los centrales: estaba en nuestra área. Movimiento de manual.', declaracion: [{ t: 'zona', j: 6, z: 'area' }] },
-      { id: 7, texto: '¡Más a la derecha que {6}, abierto y pidiéndola!', declaracion: [{ t: 'der', j: 7, ref: 6 }] },
-      { id: 9, texto: 'Arriba, en F1, esperando el balón largo. Que nunca llegó.' }
+    "numero": 4,
+    "fecha": "2026-12-15",
+    "tipo": "perdida",
+    "titulo": "Salir jugando, por favor",
+    "partido": {
+      "rival": "Sporting Barrancas",
+      "minuto": 55,
+      "marcador": "2-2"
+    },
+    "entradilla": "Sacábamos el balón jugado desde atrás con la defensa adelantada. Alguien lo perdió en C3 o D3 y la contra acabó en gol.",
+    "contacto": [
+      "C3",
+      "D3"
     ],
-    cierre: '{4} se animó a conducir y le robaron con toda la defensa por delante del balón.',
-    razonamiento: [
-      '{6} está en nuestra área, en la fila 5 o en la 6. Si estuviera en la 6, {3} ocuparía la 5 y {4} la 4, y {1} no tendría fila en nuestro campo. Por tanto: {6} en la fila 5, {3} en la 4, {4} en la 3, {1} en la 6 y {7} en la 2.',
-      '{4} es el único de la fila 3, así que es quien está en la zona de la pérdida: C3 o D3.',
-      'La columna A tiene que estar ocupada por alguien. {6} está en el área (B–E), {1} está a su derecha, {7} también y {4} está en C o D. Solo puede ser {3}: A4.',
-      'Si {6} estuviera en C5, {1} iría a E6 y {4} a D3, y a {7} solo le quedaría la columna B, a la izquierda de {6}. Imposible. {6} en B5, {1} en D6, {4} en C3 y {7} en E2.'
-    ]
+    "fijo": {
+      "id": 9,
+      "casilla": "F1"
+    },
+    "pistaInicial": "{6} está en nuestra área, y {3} y {4} se escalonan por delante de él. ¿Puede {6} estar en la fila 6 sin dejar a {1} fuera de nuestro campo?",
+    "jugadores": [
+      {
+        "id": 1,
+        "texto": "¡Estaba en nuestro campo, dos columnas a la derecha de {6}, vigilándolo todo!",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 1,
+            "z": "campoPropio"
+          },
+          {
+            "t": "columnas",
+            "j": 1,
+            "ref": 6,
+            "d": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "Una fila por delante de {6}.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": 6,
+            "d": -1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 4,
+        "texto": "Estaba una fila por delante de {3}. Y el pase me llegó mal, que conste.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 4,
+            "ref": 3,
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      },
+      {
+        "id": 6,
+        "texto": "Me incrusté entre los centrales: estaba en nuestra área. Movimiento de manual.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 6,
+            "z": "area"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 7,
+        "texto": "¡Más a la derecha que {6}, abierto y pidiéndola!",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 7,
+            "ref": 6
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      },
+      {
+        "id": 9,
+        "texto": "Arriba, en F1, esperando el balón largo. Que nunca llegó.",
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      }
+    ],
+    "cierre": "{4} se animó a conducir y le robaron con toda la defensa por delante del balón.",
+    "razonamiento": [
+      "{6} está en nuestra área, en la fila 5 o en la 6. Si estuviera en la 6, {3} ocuparía la 5 y {4} la 4, y {1} no tendría fila en nuestro campo. Por tanto: {6} en la fila 5, {3} en la 4, {4} en la 3, {1} en la 6 y {7} en la 2.",
+      "{4} es el único de la fila 3, así que es quien está en la zona de la pérdida: C3 o D3.",
+      "La columna A tiene que estar ocupada por alguien. {6} está en el área (B–E), {1} está a su derecha, {7} también y {4} está en C o D. Solo puede ser {3}: A4.",
+      "Si {6} estuviera en C5, {1} iría a E6 y {4} a D3, y a {7} solo le quedaría la columna B, a la izquierda de {6}. Imposible. {6} en B5, {1} en D6, {4} en C3 y {7} en E2."
+    ],
+    "relato": "El míster había pedido una salida limpia. Después de la pérdida, el utilero apareció con una fregona. Nadie quiere explicarle la diferencia todavía: primero hay que ordenar las posiciones y después discutir qué entendió cada uno por «limpia».",
+    "firma": "7e448315c5da010083e6c34118f1a7f9cfe57bd0b310fc241e9f816008a764f8",
+    "dificultad": "Difícil",
+    "revision": "2aa33d6a2f6ae8972b9bf4b8401e0ecdf96d6ce716f2262c5fd770db6087bfa0",
+    "compatibilidad040": {
+      "firma": "7e448315c5da010083e6c34118f1a7f9cfe57bd0b310fc241e9f816008a764f8",
+      "revision": "2aa33d6a2f6ae8972b9bf4b8401e0ecdf96d6ce716f2262c5fd770db6087bfa0"
+    }
   },
   {
-    numero: 5, fecha: '2026-12-16', tipo: 'marca', titulo: 'El segundo palo.',
-    partido: { rival: 'CF Peñaplata', minuto: 81, marcador: '1-1' },
-    entradilla: 'Falta lateral. Su 9 se queda solo en D6 y remata a placer. Quien tenía que marcarlo estaba justo delante, en C5, D5 o E5.',
-    contacto: ['C5', 'D5', 'E5'], fijo: { id: 9, casilla: 'B2' },
-    rivales: [{ nombre: 'Rematador rival', dorsal: '9', casilla: 'D6' }],
-    pistaInicial: '{11} es fácil de situar. Después, piensa en las parejas {7}–{5} y {2}–{8}: cada una ocupa dos filas separadas por otra.',
-    jugadores: [
-      { id: 2, texto: 'No estaba en la banda derecha. Raro en mí, lo sé.', declaracion: [{ t: 'noZona', j: 2, z: 'bandaDer' }] },
-      { id: 5, texto: 'Salimos al corte: estaba dos filas por delante de {7} y más a la izquierda que {2}.', declaracion: [{ t: 'filas', j: 5, ref: 7, d: -2 }, { t: 'izq', j: 5, ref: 2 }] },
-      { id: 8, texto: '¡No estaba en la banda derecha y estaba dos filas por delante de {2}! Qué buen día hace.', declaracion: [{ t: 'noZona', j: 8, z: 'bandaDer' }, { t: 'filas', j: 8, ref: 2, d: -2 }] },
-      { id: 7, texto: '¡Bajé volando, pero no estaba pegado a {2}!', declaracion: [{ t: 'noPegado', j: 7, ref: 2 }] },
-      { id: 9, texto: 'Estaba arriba, en B2, de vacaciones.' },
-      { id: 11, texto: 'Estaba más a la izquierda que {9}. Eso lo tengo claro. Creo.', declaracion: [{ t: 'izq', j: 11, ref: 9 }] }
+    "numero": 5,
+    "fecha": "2026-12-16",
+    "tipo": "marca",
+    "titulo": "La lista de invitados",
+    "partido": {
+      "rival": "CF Peñaplata",
+      "minuto": 81,
+      "marcador": "1-1"
+    },
+    "entradilla": "Falta lateral. Su 9 se queda solo en D6 y remata a placer. Quien tenía que marcarlo estaba justo delante, en C5, D5 o E5.",
+    "contacto": [
+      "C5",
+      "D5",
+      "E5"
     ],
-    cierre: 'El lateral se fue al balón y dejó libre al rematador a su espalda.',
-    razonamiento: [
-      '{11} está a la izquierda de {9} (columna B): columna A. {2} y {8} no están en la banda derecha y {5} está a la izquierda de {2}, así que la columna F es de {7}.',
-      '{9} tiene la fila 2. Las parejas {7}–{5} y {2}–{8} necesitan dos filas separadas por otra. Las combinaciones posibles son 3–1 con 6–4, o 5–3 con 6–4. En la primera, {11} ocuparía A5 y nadie estaría en la zona clave. Por tanto: filas 5–3 y 6–4, y {11} en A1.',
-      'Si {7} estuviera en la fila 5, sería F5, fuera de la zona, y {2} quedaría en la 6: nadie en la zona. {7} en F6, {5} en la fila 4, {2} en la 5 y {8} en la 3.',
-      '{2} debe estar en la zona y no puede estar pegado a {7}, así que no está en E5: está en C5 o D5. {5}, a su izquierda y en una de las columnas libres (C, D o E), solo puede estar en C. {2} en D5 y {8} en E3.'
-    ]
+    "fijo": {
+      "id": 9,
+      "casilla": "B2"
+    },
+    "rivales": [
+      {
+        "nombre": "Rematador rival",
+        "dorsal": "9",
+        "casilla": "D6"
+      }
+    ],
+    "pistaInicial": "{11} es fácil de situar. Después, piensa en las parejas {7}–{5} y {2}–{8}: cada una ocupa dos filas separadas por otra.",
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "No estaba en la banda derecha. Raro en mí, lo sé.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 2,
+            "z": "bandaDer"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 5,
+        "texto": "Salimos al corte: estaba dos filas por delante de {7} y más a la izquierda que {2}.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": 7,
+            "d": -2
+          },
+          {
+            "t": "izq",
+            "j": 5,
+            "ref": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      },
+      {
+        "id": 8,
+        "texto": "¡No estaba en la banda derecha y estaba dos filas por delante de {2}! Qué buen día hace.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 8,
+            "z": "bandaDer"
+          },
+          {
+            "t": "filas",
+            "j": 8,
+            "ref": 2,
+            "d": -2
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 7,
+        "texto": "¡Bajé volando, pero no estaba pegado a {2}!",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 7,
+            "ref": 2
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      },
+      {
+        "id": 9,
+        "texto": "Estaba arriba, en B2, de vacaciones.",
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 11,
+        "texto": "Estaba más a la izquierda que {9}. Eso lo tengo claro. Creo.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 11,
+            "ref": 9
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "cierre": "El lateral se fue al balón y dejó libre al rematador a su espalda.",
+    "razonamiento": [
+      "{11} está a la izquierda de {9} (columna B): columna A. {2} y {8} no están en la banda derecha y {5} está a la izquierda de {2}, así que la columna F es de {7}.",
+      "{9} tiene la fila 2. Las parejas {7}–{5} y {2}–{8} necesitan dos filas separadas por otra. Las combinaciones posibles son 3–1 con 6–4, o 5–3 con 6–4. En la primera, {11} ocuparía A5 y nadie estaría en la zona clave. Por tanto: filas 5–3 y 6–4, y {11} en A1.",
+      "Si {7} estuviera en la fila 5, sería F5, fuera de la zona, y {2} quedaría en la 6: nadie en la zona. {7} en F6, {5} en la fila 4, {2} en la 5 y {8} en la 3.",
+      "{2} debe estar en la zona y no puede estar pegado a {7}, así que no está en E5: está en C5 o D5. {5}, a su izquierda y en una de las columnas libres (C, D o E), solo puede estar en C. {2} en D5 y {8} en E3."
+    ],
+    "relato": "El delegado encontró en el banquillo una lista con los invitados del presidente. El entrenador creyó que era el reparto de marcas. Aún no sabemos si alguien llegó a leerla; sí sabemos que hubo un rematador al que nadie consiguió molestar.",
+    "firma": "c5ad2925e19c3bcff372c8daf0889254a734239ca2f6823f782871c0ad0381fd",
+    "dificultad": "Media",
+    "revision": "a07729974baa9985fc9ba763e0809263d00c533c457a2b9499307e2b759134f9",
+    "compatibilidad040": {
+      "firma": "c5ad2925e19c3bcff372c8daf0889254a734239ca2f6823f782871c0ad0381fd",
+      "revision": "a07729974baa9985fc9ba763e0809263d00c533c457a2b9499307e2b759134f9"
+    }
   },
   {
-    numero: 6, fecha: '2026-12-17', tipo: 'centro', titulo: 'Centro desde la derecha.',
-    partido: { rival: 'CD Monteagudo', minuto: 74, marcador: '0-0' },
-    entradilla: 'Su lateral sube por nuestra banda derecha y centra sin oposición. Quien tenía que salir a presionarlo estaba en F4, F5 o F6.',
-    contacto: ['F4', 'F5', 'F6'], fijo: { id: 9, casilla: 'A2' },
-    rivales: [{ nombre: 'Lateral rival', dorsal: '3', casilla: 'F6' }],
-    pistaInicial: '{10} está pegado a {9} y {6} está justo detrás de él. Empieza por ahí.',
-    jugadores: [
-      { id: 1, texto: '¡Dos columnas a la derecha de {9}, colocadísimo!', declaracion: [{ t: 'columnas', j: 1, ref: 9, d: 2 }] },
-      { id: 15, texto: 'Perdón… Estaba dos filas por delante de {1}.', declaracion: [{ t: 'filas', j: 15, ref: 1, d: -2 }] },
-      { id: 6, texto: 'Una fila por detrás de {9}. Exactamente una.', declaracion: [{ t: 'filas', j: 6, ref: 9, d: 1 }] },
-      { id: 7, texto: '¡Volvía, volvía, volvía! Una columna a la derecha de {15}.', declaracion: [{ t: 'columnas', j: 7, ref: 15, d: 1 }] },
-      { id: 9, texto: 'Arriba, en A2. Alguien tiene que esperar los goles.' },
-      { id: 10, texto: 'Estaba pegado a {9}. Esperando que me la dieran, claro.', declaracion: [{ t: 'pegado', j: 10, ref: 9 }] }
+    "numero": 6,
+    "fecha": "2026-12-17",
+    "tipo": "centro",
+    "titulo": "La banda de acceso libre",
+    "partido": {
+      "rival": "CD Monteagudo",
+      "minuto": 74,
+      "marcador": "0-0"
+    },
+    "entradilla": "Su lateral sube por nuestra banda derecha y centra sin oposición. Quien tenía que salir a presionarlo estaba en F4, F5 o F6.",
+    "contacto": [
+      "F4",
+      "F5",
+      "F6"
     ],
-    cierre: 'El extremo volvía tarde y no llegó a cerrar el centro.',
-    razonamiento: [
-      '{6} está una fila por detrás de {9}: fila 3. {1}, dos columnas a la derecha de {9}: columna C.',
-      '{10} está pegado a {9} (A2). Sin usar la columna A ni las filas 2 y 3, solo le queda B1.',
-      'Quedan las filas 4, 5 y 6 para {15}, {7} y {1}. {15} está dos filas por delante de {1}: {1} en la fila 6, {15} en la 4 y {7} en la 5. {1} en C6.',
-      '{6}, {15} y {7} se reparten las columnas D, E y F. {7} está a la derecha de {15}, así que {15} no puede ocupar la F. Si la F fuera de {6} (F3), nadie estaría en la zona clave. {7} en F5, {15} en E4 y {6} en D3.'
-    ]
+    "fijo": {
+      "id": 9,
+      "casilla": "A2"
+    },
+    "rivales": [
+      {
+        "nombre": "Lateral rival",
+        "dorsal": "3",
+        "casilla": "F6"
+      }
+    ],
+    "pistaInicial": "{10} está pegado a {9} y {6} está justo detrás de él. Empieza por ahí.",
+    "jugadores": [
+      {
+        "id": 1,
+        "texto": "¡Dos columnas a la derecha de {9}, colocadísimo!",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 1,
+            "ref": 9,
+            "d": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      },
+      {
+        "id": 15,
+        "texto": "Perdón… Estaba dos filas por delante de {1}.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 15,
+            "ref": 1,
+            "d": -2
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "Una fila por detrás de {9}. Exactamente una.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 6,
+            "ref": 9,
+            "d": 1
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      },
+      {
+        "id": 7,
+        "texto": "¡Volvía, volvía, volvía! Una columna a la derecha de {15}.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 7,
+            "ref": 15,
+            "d": 1
+          }
+        ],
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 9,
+        "texto": "Arriba, en A2. Alguien tiene que esperar los goles.",
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 10,
+        "texto": "Estaba pegado a {9}. Esperando que me la dieran, claro.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 10,
+            "ref": 9
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "cierre": "El extremo volvía tarde y no llegó a cerrar el centro.",
+    "razonamiento": [
+      "{6} está una fila por detrás de {9}: fila 3. {1}, dos columnas a la derecha de {9}: columna C.",
+      "{10} está pegado a {9} (A2). Sin usar la columna A ni las filas 2 y 3, solo le queda B1.",
+      "Quedan las filas 4, 5 y 6 para {15}, {7} y {1}. {15} está dos filas por delante de {1}: {1} en la fila 6, {15} en la 4 y {7} en la 5. {1} en C6.",
+      "{6}, {15} y {7} se reparten las columnas D, E y F. {7} está a la derecha de {15}, así que {15} no puede ocupar la F. Si la F fuera de {6} (F3), nadie estaría en la zona clave. {7} en F5, {15} en E4 y {6} en D3."
+    ],
+    "relato": "Un aficionado comparó nuestra banda con una puerta automática. La directiva estudia cobrar entrada; el míster prefiere estudiar el centro. Los jugadores están dispuestos a explicar dónde estaban, siempre que no se les pida volver a correr la jugada.",
+    "firma": "e26b1fdd6e6c5305f91aaaa2ed253657b18a40330de6ea31a92885804b896b89",
+    "dificultad": "Fácil",
+    "revision": "990649eac5af574b7043a57641b02bd4a33cc713ebbb4c27f11fb19f1322ba78",
+    "compatibilidad040": {
+      "firma": "e26b1fdd6e6c5305f91aaaa2ed253657b18a40330de6ea31a92885804b896b89",
+      "revision": "990649eac5af574b7043a57641b02bd4a33cc713ebbb4c27f11fb19f1322ba78"
+    }
   },
   {
-    numero: 7, fecha: '2026-12-18', tipo: 'fuera', titulo: 'La línea rota.',
-    partido: { rival: 'Racing Albarda', minuto: 38, marcador: '1-0' },
-    entradilla: 'Tirábamos la línea del fuera de juego y su delantero se quedó solo ante {1}. Alguien se quedó atrás, en la línea B5–E5, y lo habilitó.',
-    contacto: ['B5', 'C5', 'D5', 'E5'], fijo: { id: 9, casilla: 'B2' },
-    rivales: [{ nombre: 'Delantero rival', dorsal: '11', casilla: 'D4' }],
-    pistaInicial: '{10} y {5} se pueden situar a partir de {9}. Luego piensa en qué filas caben {1} y {3}.',
-    jugadores: [
-      { id: 1, texto: '¿En el círculo central? ¡Ni de broma! Estaba una columna a la derecha de {5}.', declaracion: [{ t: 'noZona', j: 1, z: 'circulo' }, { t: 'columnas', j: 1, ref: 5, d: 1 }] },
-      { id: 3, texto: 'Una fila por delante de {5}.', declaracion: [{ t: 'filas', j: 3, ref: 5, d: -1 }] },
-      { id: 5, texto: 'Estábamos en nuestra área, una columna a la derecha de {9}. Tirando la línea, como siempre.', declaracion: [{ t: 'zona', j: 5, z: 'area' }, { t: 'columnas', j: 5, ref: 9, d: 1 }] },
-      { id: 7, texto: '¡En la banda derecha, pegado a la cal!', declaracion: [{ t: 'zona', j: 7, z: 'bandaDer' }] },
-      { id: 9, texto: 'Yo estaba arriba, en B2. El fuera de juego es cosa de los de atrás.' },
-      { id: 10, texto: 'Más a la derecha que {3} y una fila por delante de {9}. Arriba, donde vive el talento.', declaracion: [{ t: 'der', j: 10, ref: 3 }, { t: 'filas', j: 10, ref: 9, d: -1 }] }
+    "numero": 7,
+    "fecha": "2026-12-18",
+    "tipo": "fuera",
+    "titulo": "El brazo del banquillo",
+    "partido": {
+      "rival": "Racing Albarda",
+      "minuto": 38,
+      "marcador": "1-0"
+    },
+    "entradilla": "Tirábamos la línea del fuera de juego y su delantero se quedó solo ante {1}. Alguien se quedó atrás, en la línea B5–E5, y lo habilitó.",
+    "contacto": [
+      "B5",
+      "C5",
+      "D5",
+      "E5"
     ],
-    cierre: 'El capitán se quedó un paso por detrás de la línea y habilitó al delantero.',
-    razonamiento: [
-      '{10} está una fila por delante de {9}: fila 1. {5} está en nuestra área y una columna a la derecha de {9}: columna C, en la fila 5 o en la 6.',
-      '{1} está una columna a la derecha de {5}: columna D. Las filas 1 y 2 están ocupadas y D3 y D4 son del círculo central, así que {1} está en D5 o D6.',
-      'Si {5} estuviera en C6, {3} ocuparía la fila 5 y {1} se quedaría sin fila. Por tanto: {5} en C5, {3} en la fila 4 y {1} en D6.',
-      '{7}, en la banda derecha, ocupa la única fila libre: F3. A {3} le quedan las columnas A y E. Si estuviera en E, {10}, que está a su derecha, necesitaría la F, que es de {7}. {3} en A4 y {10} en E1. {5} es el único en la línea B5–E5.'
-    ]
+    "fijo": {
+      "id": 9,
+      "casilla": "B2"
+    },
+    "rivales": [
+      {
+        "nombre": "Delantero rival",
+        "dorsal": "11",
+        "casilla": "D4"
+      }
+    ],
+    "pistaInicial": "{10} y {5} se pueden situar a partir de {9}. Luego piensa en qué filas caben {1} y {3}.",
+    "jugadores": [
+      {
+        "id": 1,
+        "texto": "¿En el círculo central? ¡Ni de broma! Estaba una columna a la derecha de {5}.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 1,
+            "z": "circulo"
+          },
+          {
+            "t": "columnas",
+            "j": 1,
+            "ref": 5,
+            "d": 1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 3,
+        "texto": "Una fila por delante de {5}.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": 5,
+            "d": -1
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      },
+      {
+        "id": 5,
+        "texto": "Estábamos en nuestra área, una columna a la derecha de {9}. Tirando la línea, como siempre.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 5,
+            "z": "area"
+          },
+          {
+            "t": "columnas",
+            "j": 5,
+            "ref": 9,
+            "d": 1
+          }
+        ],
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 7,
+        "texto": "¡En la banda derecha, pegado a la cal!",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 7,
+            "z": "bandaDer"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 9,
+        "texto": "Yo estaba arriba, en B2. El fuera de juego es cosa de los de atrás.",
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "Más a la derecha que {3} y una fila por delante de {9}. Arriba, donde vive el talento.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 10,
+            "ref": 3
+          },
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": 9,
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      }
+    ],
+    "cierre": "El capitán se quedó un paso por detrás de la línea y habilitó al delantero.",
+    "razonamiento": [
+      "{10} está una fila por delante de {9}: fila 1. {5} está en nuestra área y una columna a la derecha de {9}: columna C, en la fila 5 o en la 6.",
+      "{1} está una columna a la derecha de {5}: columna D. Las filas 1 y 2 están ocupadas y D3 y D4 son del círculo central, así que {1} está en D5 o D6.",
+      "Si {5} estuviera en C6, {3} ocuparía la fila 5 y {1} se quedaría sin fila. Por tanto: {5} en C5, {3} en la fila 4 y {1} en D6.",
+      "{7}, en la banda derecha, ocupa la única fila libre: F3. A {3} le quedan las columnas A y E. Si estuviera en E, {10}, que está a su derecha, necesitaría la F, que es de {7}. {3} en A4 y {10} en E1. {5} es el único en la línea B5–E5."
+    ],
+    "relato": "La protesta por el gol fue la acción más coordinada del partido. El delegado propone entrenarla los martes. El míster ha pedido guardar los brazos y sacar la pizarra: antes de protestar otra vez quiere entender qué pasó con la línea.",
+    "firma": "ea98685086ce0d99af54875b2f862e0e56ac565c3e47a700a34abe0c639835ae",
+    "dificultad": "Media",
+    "revision": "591258ae1cf14c9d65a149c0d18192b392783eeee935715d98b79e3fa1b4f272",
+    "compatibilidad040": {
+      "firma": "ea98685086ce0d99af54875b2f862e0e56ac565c3e47a700a34abe0c639835ae",
+      "revision": "591258ae1cf14c9d65a149c0d18192b392783eeee935715d98b79e3fa1b4f272"
+    }
   },
   {
-    numero: 8, fecha: '2026-12-19', tipo: 'propia', mentiroso: true, titulo: 'Alguien miente.',
-    partido: { rival: 'CD Vallejo', minuto: 90, marcador: '2-2' },
-    entradilla: 'Último minuto de la vuelta contra el Vallejo, otro rechace y otro gol en propia en C5 o D5. Esta vez, el responsable no dice la verdad: su declaración es falsa. Todas las demás son ciertas.',
-    contacto: ['C5', 'D5'], fijo: { id: 5, casilla: 'E4' },
-    pistaInicial: 'Fíjate en {9} y {6}: los dos dicen estar pegados al otro. ¿Puede mentir alguno de ellos?',
-    jugadores: [
-      { id: 2, texto: '¿En el área rival? Esta vez no, lo prometo.', declaracion: [{ t: 'noZona', j: 2, z: 'areaRival' }] },
-      { id: 5, texto: 'Estábamos en E4, como manda la pizarra.' },
-      { id: 6, texto: 'Estaba pegado a {9} y dos columnas a la derecha de {10}. Datos verificables.', declaracion: [{ t: 'pegado', j: 6, ref: 9 }, { t: 'columnas', j: 6, ref: 10, d: 2 }] },
-      { id: 9, texto: 'Estaba pegado a {6}. Palabra de delantero.', declaracion: [{ t: 'pegado', j: 9, ref: 6 }] },
-      { id: 10, texto: 'Dos filas por delante de {6}, esperando para crear.', declaracion: [{ t: 'filas', j: 10, ref: 6, d: -2 }] },
-      { id: 11, texto: 'Yo estaba dos columnas a la derecha de {6}, lejos de todo el lío.', declaracion: [{ t: 'columnas', j: 11, ref: 6, d: 2 }] }
+    "numero": 8,
+    "fecha": "2026-12-19",
+    "tipo": "propia",
+    "mentiroso": true,
+    "titulo": "La declaración sin firma",
+    "partido": {
+      "rival": "CD Vallejo",
+      "minuto": 90,
+      "marcador": "2-2"
+    },
+    "entradilla": "Último minuto de la vuelta contra el Vallejo, otro rechace y otro gol en propia en C5 o D5. Esta vez, el responsable no dice la verdad: su declaración es falsa. Todas las demás son ciertas.",
+    "contacto": [
+      "C5",
+      "D5"
     ],
-    cierre: '{11} ni siquiera sabía dónde estaba, pero el balón sí lo encontró.',
-    razonamiento: [
-      '{9} y {6} dicen estar pegados el uno al otro. Si uno mintiera, la frase del otro, que es verdad, haría cierta también la suya. Ninguno de los dos es el mentiroso.',
-      '{2} tampoco: el responsable está en la fila 5, y allí su frase («no estaba en el área rival») sería verdad.',
-      'Si mintiera {10}, estaría en C5 o D5 y {6}, dos columnas a su derecha, caería en la columna E (la de {5}) o en la F, con {11} fuera del campo. Imposible.',
-      'Si mintiera {6}, estaría en D5 (en C5, {11} caería en la E de {5}), {11} en la F, {9} en C6 y {10} en A3. A {2} solo le quedaría B1 o B2, dentro del área rival. Imposible.',
-      'El mentiroso es {11}. Con los demás diciendo la verdad: {6} en la fila 3 y {10} en la 1, {9} pegado a {6} en la fila 2, {2} en la 6. La única combinación de columnas es {10} A1, {9} B2, {6} C3, {11} D5 y {2} F6.'
-    ]
+    "fijo": {
+      "id": 5,
+      "casilla": "E4"
+    },
+    "pistaInicial": "Fíjate en {9} y {6}: los dos dicen estar pegados al otro. ¿Puede mentir alguno de ellos?",
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "¿En el área rival? Esta vez no, lo prometo.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 2,
+            "z": "areaRival"
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      },
+      {
+        "id": 5,
+        "texto": "Estábamos en E4, como manda la pizarra.",
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 6,
+        "texto": "Estaba pegado a {9} y dos columnas a la derecha de {10}. Datos verificables.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 6,
+            "ref": 9
+          },
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": 10,
+            "d": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 9,
+        "texto": "Estaba pegado a {6}. Palabra de delantero.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 9,
+            "ref": 6
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "Dos filas por delante de {6}, esperando para crear.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": 6,
+            "d": -2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      },
+      {
+        "id": 11,
+        "texto": "Yo estaba dos columnas a la derecha de {6}, lejos de todo el lío.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 11,
+            "ref": 6,
+            "d": 2
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "cierre": "{11} ni siquiera sabía dónde estaba, pero el balón sí lo encontró.",
+    "razonamiento": [
+      "{9} y {6} dicen estar pegados el uno al otro. Si uno mintiera, la frase del otro, que es verdad, haría cierta también la suya. Ninguno de los dos es el mentiroso.",
+      "{2} tampoco: el responsable está en la fila 5, y allí su frase («no estaba en el área rival») sería verdad.",
+      "Si mintiera {10}, estaría en C5 o D5 y {6}, dos columnas a su derecha, caería en la columna E (la de {5}) o en la F, con {11} fuera del campo. Imposible.",
+      "Si mintiera {6}, estaría en D5 (en C5, {11} caería en la E de {5}), {11} en la F, {9} en C6 y {10} en A3. A {2} solo le quedaría B1 o B2, dentro del área rival. Imposible.",
+      "El mentiroso es {11}. Con los demás diciendo la verdad: {6} en la fila 3 y {10} en la 1, {9} pegado a {6} en la fila 2, {2} en la 6. La única combinación de columnas es {10} A1, {9} B2, {6} C3, {11} D5 y {2} F6."
+    ],
+    "relato": "En la carpeta del partido apareció una declaración sin firma. El míster anunció que alguien estaba mintiendo y el vestuario empezó a hablar de impresoras. Hoy el expediente exige más cuidado: habrá que comprobar qué versión no puede sostenerse.",
+    "firma": "8c80952eeff9c29428e7c29ea40931641a9b48a7e3a5292089be3bae28dc571a",
+    "dificultad": "Difícil",
+    "revision": "27d8bac20f4beb1248d328832767286b4642a34ee9c54f7fcb9ae518f808ad1b",
+    "compatibilidad040": {
+      "firma": "8c80952eeff9c29428e7c29ea40931641a9b48a7e3a5292089be3bae28dc571a",
+      "revision": "27d8bac20f4beb1248d328832767286b4642a34ee9c54f7fcb9ae518f808ad1b"
+    }
   },
   {
-    numero: 9, fecha: '2026-12-20', tipo: 'salida', titulo: 'A destiempo.',
-    partido: { rival: 'UD Cierzo', minuto: 61, marcador: '1-2' },
-    entradilla: 'Uno de los nuestros salió a por el balón a destiempo y dejó un hueco a su espalda por el que entró el pase del gol. Salió desde C4 o D4.',
-    contacto: ['C4', 'D4'], fijo: { id: 9, casilla: 'B1' },
-    pistaInicial: 'Empieza por {6}. ¿Qué pasaría si estuviera en la fila 4?',
-    jugadores: [
-      { id: 2, texto: 'Estaba dos filas por detrás de {15}. ¡Por una vez, atrás!', declaracion: [{ t: 'filas', j: 2, ref: 15, d: 2 }] },
-      { id: 4, texto: 'No estaba en el campo rival. Mi sitio es atrás, como debe ser.', declaracion: [{ t: 'noZona', j: 4, z: 'campoRival' }] },
-      { id: 6, texto: 'Estaba en el círculo central. Ni un centímetro fuera.', declaracion: [{ t: 'zona', j: 6, z: 'circulo' }] },
-      { id: 9, texto: 'Arriba, en B1. Hoy no me toca a mí.' },
-      { id: 11, texto: 'Estaba una columna a la izquierda de {9}. Lo vi en la repetición.', declaracion: [{ t: 'columnas', j: 11, ref: 9, d: -1 }] },
-      { id: 15, texto: 'Perdón, perdón… Estaba pegado a {4}.', declaracion: [{ t: 'pegado', j: 15, ref: 4 }] }
+    "numero": 9,
+    "fecha": "2026-12-20",
+    "tipo": "salida",
+    "titulo": "La orden de salir",
+    "partido": {
+      "rival": "UD Cierzo",
+      "minuto": 61,
+      "marcador": "1-2"
+    },
+    "entradilla": "Uno de los nuestros salió a por el balón a destiempo y dejó un hueco a su espalda por el que entró el pase del gol. Salió desde C4 o D4.",
+    "contacto": [
+      "C4",
+      "D4"
     ],
-    cierre: 'El canterano salió a presionar sin que nadie le cubriera la espalda.',
-    razonamiento: [
-      '{11} está una columna a la izquierda de {9}: columna A. {6}, en el círculo central, está en la fila 3 o en la 4.',
-      'Si {6} estuviera en la fila 4, {15} y {2} (dos filas por detrás) ocuparían la 3 y la 5, y {4}, pegado a {15} y en nuestro campo, necesitaría la fila 4, que estaría ocupada. Por tanto, {6} está en la fila 3.',
-      'Con las filas 2, 4, 5 y 6 libres, {15} y {2} solo pueden ocupar la 4 y la 6 (si {15} estuviera en la 2, {4} no podría estar pegado a él en nuestro campo). {4} queda en la 5 y {11} en la 2.',
-      '{15} es el único de la fila 4, así que es quien salió desde C4 o D4. {6} ocupa la otra de las columnas C y D. {4} está pegado a {15}, en una columna entre la C y la F. Solo funciona con {15} en D4 y {4} en E5. {6} en C3 y {2} en F6.'
-    ]
-  },
-{
-  "numero": 10,
-  "fecha": "2026-12-21",
-  "tipo": "propia",
-  "titulo": "El rechace del córner",
-  "contacto": [
-    "C5",
-    "D5"
-  ],
-  "entradilla": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 58,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 2,
-    "casilla": "B6"
-  },
-  "jugadores": [
-    {
-      "id": 4,
-      "texto": "estaba en el campo rival; además, estaba lejos de Arnáiz, sin tocar su casilla.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 4,
-          "z": "campoRival"
-        },
-        {
-          "t": "noPegado",
-          "j": 4,
-          "ref": 11
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "estaba más a la izquierda que Cuesta.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 3,
-          "ref": 4
-        }
-      ]
-    },
-    {
+    "fijo": {
       "id": 9,
-      "texto": "estaba en el campo rival; además, estaba una fila por detrás de Ochoa.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 9,
-          "z": "campoRival"
-        },
-        {
-          "t": "filas",
-          "j": 9,
-          "ref": 1,
-          "d": 1
-        }
-      ]
+      "casilla": "B1"
     },
-    {
-      "id": 11,
-      "texto": "estaba dos columnas a la derecha de Ochoa.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 11,
-          "ref": 1,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "Estaba en B6. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 1,
-      "texto": "estaba dos columnas a la derecha de Brito.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 1,
-          "ref": 2,
-          "d": 2
-        }
-      ]
+    "pistaInicial": "Empieza por {6}. ¿Qué pasaría si estuviera en la fila 4?",
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "Estaba dos filas por detrás de {15}. ¡Por una vez, atrás!",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 2,
+            "ref": 15,
+            "d": 2
+          }
+        ],
+        "comentario": "Esto con el vídeo a velocidad normal parecía una buena idea."
+      },
+      {
+        "id": 4,
+        "texto": "No estaba en el campo rival. Mi sitio es atrás, como debe ser.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 4,
+            "z": "campoRival"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 6,
+        "texto": "Estaba en el círculo central. Ni un centímetro fuera.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 6,
+            "z": "circulo"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 9,
+        "texto": "Arriba, en B1. Hoy no me toca a mí.",
+        "comentario": "Yo colaboro, pero que conste en acta que venía de correr."
+      },
+      {
+        "id": 11,
+        "texto": "Estaba una columna a la izquierda de {9}. Lo vi en la repetición.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 11,
+            "ref": 9,
+            "d": -1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 15,
+        "texto": "Perdón, perdón… Estaba pegado a {4}.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 15,
+            "ref": 4
+          }
+        ],
+        "comentario": "Mi abogado dice que estar cerca no demuestra nada. Mi abogado es Cuesta."
+      }
+    ],
+    "cierre": "El canterano salió a presionar sin que nadie le cubriera la espalda.",
+    "razonamiento": [
+      "{11} está una columna a la izquierda de {9}: columna A. {6}, en el círculo central, está en la fila 3 o en la 4.",
+      "Si {6} estuviera en la fila 4, {15} y {2} (dos filas por detrás) ocuparían la 3 y la 5, y {4}, pegado a {15} y en nuestro campo, necesitaría la fila 4, que estaría ocupada. Por tanto, {6} está en la fila 3.",
+      "Con las filas 2, 4, 5 y 6 libres, {15} y {2} solo pueden ocupar la 4 y la 6 (si {15} estuviera en la 2, {4} no podría estar pegado a él en nuestro campo). {4} queda en la 5 y {11} en la 2.",
+      "{15} es el único de la fila 4, así que es quien salió desde C4 o D4. {6} ocupa la otra de las columnas C y D. {4} está pegado a {15}, en una columna entre la C y la F. Solo funciona con {15} en D4 y {4} en E5. {6} en C3 y {2} en F6."
+    ],
+    "relato": "En la grabación del banquillo se oye «¡sal!». El delegado cree que alguien estaba preparando un bocadillo. El entrenador insiste en que hablaba de fútbol. La discusión sobre el audio puede esperar; el hueco que dejó aquella salida, no.",
+    "firma": "5e5e06dd200dfd863950733d4c737ad78a46a0e0e7b169d69481baecb18e512f",
+    "dificultad": "Difícil",
+    "revision": "8ee19ed4b2a75d6ba3f11b58f630f74ec70e1f673b12e40f9338772a45c1f5df",
+    "compatibilidad040": {
+      "firma": "5e5e06dd200dfd863950733d4c737ad78a46a0e0e7b169d69481baecb18e512f",
+      "revision": "8ee19ed4b2a75d6ba3f11b58f630f74ec70e1f673b12e40f9338772a45c1f5df"
     }
-  ],
-  "generacion": {
-    "semilla": 24680,
-    "intento": 51,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 5 casillas. Declaración de Lozano; Declaración de Arnáiz; Declaración de Ochoa. Posibles: D1, D2, D3, D4, D5.",
-    "Ronda 1: Quintana, de 36 a 20 casillas. Declaración de Quintana; Fila y columna reservadas para Brito. Posibles: A1, C1, D1, E1, A2, C2, D2, E2, A3, C3, D3, E3, A4, C4, D4, E4, A5, C5, D5, E5.",
-    "Ronda 1: Cuesta, de 36 a 12 casillas. Declaración de Cuesta; Declaración de Quintana; Fila y columna reservadas para Brito. Posibles: C1, D1, E1, F1, C2, D2, E2, F2, C3, D3, E3, F3.",
-    "Ronda 1: Lozano, de 36 a 10 casillas. Declaración de Lozano; Fila y columna reservadas para Brito. Posibles: A2, C2, D2, E2, F2, A3, C3, D3, E3, F3.",
-    "Ronda 1: Arnáiz, de 36 a 20 casillas. Declaración de Arnáiz; Fila y columna reservadas para Brito. Posibles: C1, D1, E1, F1, C2, D2, E2, F2, C3, D3, E3, F3, C4, D4, E4, F4, C5, D5, E5, F5.",
-    "Ronda 2: Ochoa, de 5 a 2 casillas. Declaración de Lozano. Posibles: D1, D2.",
-    "Ronda 2: Quintana, de 20 a 15 casillas. Fila y columna reservadas para Ochoa. Posibles: A1, C1, E1, A2, C2, E2, A3, C3, E3, A4, C4, E4, A5, C5, E5.",
-    "Ronda 2: Cuesta, de 12 a 9 casillas. Fila y columna reservadas para Ochoa. Posibles: C1, E1, F1, C2, E2, F2, C3, E3, F3.",
-    "Ronda 2: Lozano, de 10 a 8 casillas. Declaración de Lozano. Posibles: A2, C2, E2, F2, A3, C3, E3, F3.",
-    "Ronda 2: Arnáiz, de 20 a 5 casillas. Declaración de Arnáiz. Posibles: F1, F2, F3, F4, F5.",
-    "Ronda 3: Quintana, de 15 a 1 casillas. Filas o columnas reservadas por otros compañeros; Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 3: Cuesta, de 9 a 6 casillas. Declaración de Cuesta. Posibles: C1, E1, C2, E2, C3, E3.",
-    "Ronda 3: Lozano, de 8 a 6 casillas. Fila y columna reservadas para Arnáiz. Posibles: A2, C2, E2, A3, C3, E3.",
-    "Ronda 3: Arnáiz, de 5 a 2 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F4, F5.",
-    "Ronda 4: Cuesta, de 6 a 3 casillas. Declaración de Quintana. Posibles: E1, E2, E3.",
-    "Ronda 4: Lozano, de 6 a 2 casillas. Fila y columna reservadas para Quintana; Filas o columnas reservadas por otros compañeros. Posibles: A2, A3.",
-    "Ronda 4: Arnáiz, de 2 a 1 casillas. Fila y columna reservadas para Quintana. Posibles: F4.",
-    "Ronda 5: Cuesta, de 3 a 2 casillas. Declaración de Cuesta. Posibles: E1, E2.",
-    "Ronda 6: Lozano, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A3.",
-    "Ronda 7: Ochoa, de 2 a 1 casillas. Declaración de Lozano. Posibles: D2.",
-    "Ronda 8: Cuesta, de 2 a 1 casillas. Fila y columna reservadas para Ochoa. Posibles: E1."
-  ]
-},
-{
-  "numero": 11,
-  "fecha": "2026-12-22",
-  "tipo": "marca",
-  "titulo": "Solo en el segundo palo",
-  "contacto": [
-    "D5",
-    "E5"
-  ],
-  "entradilla": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 80,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 5,
-    "casilla": "B2"
-  },
-  "jugadores": [
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
       "id": 5,
-      "texto": "Estaba en B2. Se ve en la imagen.",
-      "declaracion": []
+      "casilla": "A4"
     },
-    {
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "A4"
+      },
+      {
+        "id": 2,
+        "casilla": "C1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E5"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C6"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "C6"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en A4.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en C1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 4,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 4,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 9,
+        "texto": "no estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 9,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "estaba más a la derecha que Arnáiz.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 6,
+            "ref": 11
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 11,
+        "texto": "estaba dos filas por detrás de Brito.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 11,
+            "ref": 2,
+            "d": 2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-1088",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 1088,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "957ec28cc29dbe9a4911764af8b732bd93384c2ef146e97c50978125d2ae2417"
+    },
+    "numero": 10,
+    "fecha": "2026-12-21",
+    "titulo": "El banderín torcido",
+    "relato": "La cinta del archivo lleva una nota sobre un banderín torcido. El míster lo había incluido entre las posibles explicaciones del gol. Tú decides empezar por las camisetas: el banderín, de momento, no ha presentado ninguna declaración.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 58,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del último toque en D6 o C6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "957ec28cc29dbe9a4911764af8b732bd93384c2ef146e97c50978125d2ae2417",
+    "dificultad": "Fácil",
+    "revision": "2e0532729b853953d9c176b18efd1fb4a816701d2edabdd5de512961dab8ace5",
+    "compatibilidad040": {
+      "firma": "957ec28cc29dbe9a4911764af8b732bd93384c2ef146e97c50978125d2ae2417",
+      "revision": "2e0532729b853953d9c176b18efd1fb4a816701d2edabdd5de512961dab8ace5"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
+      "id": 5,
+      "casilla": "C1"
+    },
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "C1"
+      },
+      {
+        "id": 6,
+        "casilla": "F2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C6"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "C6"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en C1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en F2.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 9,
+        "texto": "estaba tres filas por detrás de Toral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": 5,
+            "d": 3
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 3,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 3,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 2,
+        "texto": "estaba tres columnas a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 2,
+            "ref": "R7",
+            "d": -3
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 7,
+        "texto": "estaba más a la derecha que Lozano.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 7,
+            "ref": 9
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-334",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 334,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "dd168bae70267154514cecef27182cdbc1bd3293eabbe4d457dbdf9346a4775f"
+    },
+    "numero": 11,
+    "fecha": "2026-12-22",
+    "titulo": "La pizarra de quita y pon",
+    "relato": "Antes del partido se cambiaron los imanes de la pizarra. Después, todos aseguran que su marca debía de ser otro imán. El utilero ha traído pegamento, pero quizá resulte más útil averiguar quién estaba realmente en la zona del remate.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 80,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del rematador en D6 o C6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "dd168bae70267154514cecef27182cdbc1bd3293eabbe4d457dbdf9346a4775f",
+    "dificultad": "Fácil",
+    "revision": "f18090c9145371da9bb95f00c89413c6b1e216dcb2d09aca96b159a78f9de79f",
+    "compatibilidad040": {
+      "firma": "dd168bae70267154514cecef27182cdbc1bd3293eabbe4d457dbdf9346a4775f",
+      "revision": "f18090c9145371da9bb95f00c89413c6b1e216dcb2d09aca96b159a78f9de79f"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 9,
+      "casilla": "C2"
+    },
+    "fijos": [
+      {
+        "id": 9,
+        "casilla": "C2"
+      },
+      {
+        "id": 11,
+        "casilla": "B6"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "A1"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C4"
+      }
+    ],
+    "contacto": [
+      "C4",
+      "D3"
+    ],
+    "jugadores": [
+      {
+        "id": 9,
+        "texto": "La imagen confirma mi posición en C2.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en B6.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "no estaba en la banda derecha.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 5,
+            "z": "bandaDer"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 2,
+        "texto": "estaba más a la derecha que Salcedo.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 2,
+            "ref": 8
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 15,
+        "texto": "estaba dos filas por detrás de Lozano; además, estaba dos columnas a la derecha de Lozano.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 15,
+            "ref": 9,
+            "d": 2
+          },
+          {
+            "t": "columnas",
+            "j": 15,
+            "ref": 9,
+            "d": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 8,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 8,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-541",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 541,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "1b2b571741baf8b9dc7e9d05a67a226f7470bfd29be2ea613ae0b2554d030051"
+    },
+    "numero": 12,
+    "fecha": "2026-12-23",
+    "titulo": "El mensaje del intermedio",
+    "relato": "En el descanso, el míster mandó un mensaje al grupo: «Con calma». Alguien respondió con un pulgar y alguien preguntó por las camisetas de recambio. La pérdida de balón quedó grabada; la interpretación del mensaje sigue pendiente de debate.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 48,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la pérdida en C4 o D3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "1b2b571741baf8b9dc7e9d05a67a226f7470bfd29be2ea613ae0b2554d030051",
+    "dificultad": "Media",
+    "revision": "04924ebe49963a1368ff40d2067eaa49ecdcbd81a4f48b24119cb3dd38d059e4",
+    "compatibilidad040": {
+      "firma": "1b2b571741baf8b9dc7e9d05a67a226f7470bfd29be2ea613ae0b2554d030051",
+      "revision": "04924ebe49963a1368ff40d2067eaa49ecdcbd81a4f48b24119cb3dd38d059e4"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 8,
+    "tipo": "centro",
+    "fijo": {
+      "id": 7,
+      "casilla": "B1"
+    },
+    "fijos": [
+      {
+        "id": 7,
+        "casilla": "B1"
+      },
+      {
+        "id": 15,
+        "casilla": "C3"
+      },
+      {
+        "id": 5,
+        "casilla": "A5"
+      },
+      {
+        "id": 1,
+        "casilla": "G7"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "H3"
+      }
+    ],
+    "contacto": [
+      "H3",
+      "H4"
+    ],
+    "jugadores": [
+      {
+        "id": 7,
+        "texto": "La imagen confirma mi posición en B1.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 15,
+        "texto": "La imagen confirma mi posición en C3.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en A5.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 1,
+        "texto": "La imagen confirma mi posición en G7.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 8,
+        "texto": "estaba en nuestra área.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 8,
+            "z": "area"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "estaba una columna a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": "R7",
+            "d": 1
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "estaba dos filas por delante de Arnáiz.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": 11,
+            "d": -2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 11,
+        "texto": "estaba tres columnas a la izquierda de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 11,
+            "ref": "R9",
+            "d": -3
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-1247",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 1247,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "c225742817528c13a1505eb4c5c089d7899f5c29d62fd5e8733b2608f832f34a"
+    },
+    "numero": 13,
+    "fecha": "2026-12-24",
+    "titulo": "La caseta de los comentarios",
+    "relato": "La radio del campo describió el centro con tanta tranquilidad que parecía estar dando el tiempo. En nuestro banquillo no compartían el pronóstico. El delegado ha guardado la grabación: hoy toca separar lo que se dijo de lo que ocurrió.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 58,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del centro en H3 o H4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "c225742817528c13a1505eb4c5c089d7899f5c29d62fd5e8733b2608f832f34a",
+    "dificultad": "Fácil",
+    "revision": "fe2fc65e0637d4185d1d3e5de82a91642c5a1ba1578ab5c2475c667bcb836b4c",
+    "compatibilidad040": {
+      "firma": "c225742817528c13a1505eb4c5c089d7899f5c29d62fd5e8733b2608f832f34a",
+      "revision": "fe2fc65e0637d4185d1d3e5de82a91642c5a1ba1578ab5c2475c667bcb836b4c"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 7,
+    "tipo": "fuera",
+    "fijo": {
+      "id": 1,
+      "casilla": "B7"
+    },
+    "fijos": [
+      {
+        "id": 1,
+        "casilla": "B7"
+      },
+      {
+        "id": 11,
+        "casilla": "D1"
+      },
+      {
+        "id": 10,
+        "casilla": "F4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "B1"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "G6"
+      }
+    ],
+    "contacto": [
+      "G5",
+      "G6"
+    ],
+    "jugadores": [
+      {
+        "id": 1,
+        "texto": "La imagen confirma mi posición en B7.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en D1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en F4.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 15,
+        "texto": "estaba más a la izquierda que Requena.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 15,
+            "ref": 10
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "estaba una fila por detrás de Arnáiz; además, estaba más a la izquierda que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": 11,
+            "d": 1
+          },
+          {
+            "t": "izq",
+            "j": 5,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 4,
+        "texto": "estaba en el campo rival.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 4,
+            "z": "campoRival"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos columnas a la derecha de Cuesta.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 9,
+            "ref": 4,
+            "d": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-180",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 180,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "52561fb26bf9d14680ffcb70f13dda97da7b57c7dd885b4e4d79e3424e52e01f"
+    },
+    "numero": 14,
+    "fecha": "2026-12-25",
+    "titulo": "La bufanda del presidente",
+    "relato": "El presidente se levantó convencido de que iban a anular el gol y su bufanda quedó enganchada en el asiento. El acta recoge el gol. De la bufanda solo se ocupa el delegado. A ti te corresponde reconstruir la línea del equipo.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 66,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la línea en G5 o G6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "52561fb26bf9d14680ffcb70f13dda97da7b57c7dd885b4e4d79e3424e52e01f",
+    "dificultad": "Fácil",
+    "revision": "3784f95d6cf891964a2221b4115a6a0b58c860a83324151b5f877e3ad82c9e93",
+    "compatibilidad040": {
+      "firma": "52561fb26bf9d14680ffcb70f13dda97da7b57c7dd885b4e4d79e3424e52e01f",
+      "revision": "3784f95d6cf891964a2221b4115a6a0b58c860a83324151b5f877e3ad82c9e93"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
+      "id": 6,
+      "casilla": "E1"
+    },
+    "fijos": [
+      {
+        "id": 6,
+        "casilla": "E1"
+      },
+      {
+        "id": 3,
+        "casilla": "D4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "posibles": [
+          "D1",
+          "C5"
+        ],
+        "texto": "La foto me sitúa en D1 o C5. Cruza las declaraciones para decidir."
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D5"
+      }
+    ],
+    "contacto": [
+      "C6",
+      "D5"
+    ],
+    "jugadores": [
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en E1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en D4.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "estaba dos filas por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 7,
+            "ref": "R7",
+            "d": 2
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 2,
+        "texto": "estaba dos columnas a la derecha de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 2,
+            "ref": "R9",
+            "d": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "no estaba pegado a Vidal.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 8,
+            "ref": 7
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 1,
+        "texto": "estaba una columna a la derecha de Salcedo.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 1,
+            "ref": 8,
+            "d": 1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-414",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 414,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "14f8b5487166c230ed6c4d72a2b3b8586553038433f750d807be6ab0a1d23562"
+    },
+    "numero": 15,
+    "fecha": "2026-12-26",
+    "titulo": "El suplente de la pizarra",
+    "relato": "El segundo entrenador no encontraba el rotulador y explicó la jugada con una cuchara. El míster sostiene que se entendía perfectamente. Después de aquella salida, el club ha decidido que conviene recuperar las coordenadas antes que comprar otra cubertería.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 77,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la salida en C6 o D5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "14f8b5487166c230ed6c4d72a2b3b8586553038433f750d807be6ab0a1d23562",
+    "dificultad": "Media",
+    "revision": "2b70e41b28761640ee548bc72acd1e6a68af28bf5eee0695b12ed1e1978ec44b",
+    "compatibilidad040": {
+      "firma": "14f8b5487166c230ed6c4d72a2b3b8586553038433f750d807be6ab0a1d23562",
+      "revision": "2b70e41b28761640ee548bc72acd1e6a68af28bf5eee0695b12ed1e1978ec44b"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
+      "id": 5,
+      "casilla": "B3"
+    },
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "B3"
+      },
+      {
+        "id": 7,
+        "casilla": "E4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E6"
+      }
+    ],
+    "contacto": [
+      "D5",
+      "E6"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en B3.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "La imagen confirma mi posición en E4.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos filas por delante de Serrano (rival); además, estaba una columna a la izquierda de Toral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": "R7",
+            "d": -2
+          },
+          {
+            "t": "columnas",
+            "j": 9,
+            "ref": 5,
+            "d": -1
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 6,
+        "texto": "no estaba pegado a Brito.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 6,
+            "ref": 2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 2,
+        "texto": "estaba más a la derecha que Mayoral.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 2,
+            "ref": 6
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 10,
+        "texto": "estaba una columna a la derecha de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 10,
+            "ref": "R9",
+            "d": 1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-313",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 313,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "e73519be0ad94691c6068fa7f3c08f1c1968a054c1e35cc9681ce7f8d43837e3"
+    },
+    "numero": 16,
+    "fecha": "2026-12-27",
+    "titulo": "La foto del saque",
+    "relato": "El delegado consiguió una foto del saque anterior al gol. Está borrosa, pero el patrocinador sale estupendamente. El presidente ya la quiere para un cartel; tú prefieres mirar qué información aporta sobre el desvío.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 75,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del último toque en D5 o E6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "e73519be0ad94691c6068fa7f3c08f1c1968a054c1e35cc9681ce7f8d43837e3",
+    "dificultad": "Media",
+    "revision": "76ef4baccc417d655e6cd1cb23091f68385e364e77b3b01fcf7c480179df8802",
+    "compatibilidad040": {
+      "firma": "e73519be0ad94691c6068fa7f3c08f1c1968a054c1e35cc9681ce7f8d43837e3",
+      "revision": "76ef4baccc417d655e6cd1cb23091f68385e364e77b3b01fcf7c480179df8802"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
       "id": 8,
-      "texto": "estaba una columna a la derecha de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 8,
-          "ref": 5,
-          "d": 1
-        }
-      ]
+      "casilla": "A4"
     },
-    {
-      "id": 7,
-      "texto": "estaba dos filas por delante de Quintana.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 7,
-          "ref": 3,
-          "d": -2
-        }
-      ]
+    "fijos": [
+      {
+        "id": 8,
+        "casilla": "A4"
+      },
+      {
+        "id": 6,
+        "casilla": "E1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "A5"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D6"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "D5"
+    ],
+    "jugadores": [
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en A4.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en E1.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la izquierda que Lozano.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 3,
+            "ref": 9
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 9,
+        "texto": "estaba una fila por detrás de Mayoral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": 6,
+            "d": 1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 11,
+        "texto": "estaba en el campo rival.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 11,
+            "z": "campoRival"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "estaba dos columnas a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 5,
+            "ref": "R7",
+            "d": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-509",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 509,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "abe9b1d1c39ca6617a3e7e835cc8939473a0bf0301865507972fddcd09437995"
     },
-    {
-      "id": 11,
-      "texto": "estaba en nuestra área.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 11,
-          "z": "area"
-        }
-      ]
+    "numero": 17,
+    "fecha": "2026-12-28",
+    "titulo": "El balón del aniversario",
+    "relato": "El club estrenó un balón conmemorativo y el presidente pidió que «pasara a la historia». Después del gol, el míster ha solicitado que las instrucciones institucionales sean más precisas. El balón sigue en el archivo; las explicaciones están llegando ahora.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 81,
+      "marcador": "1-1"
     },
-    {
-      "id": 3,
-      "texto": "estaba una fila por delante de Brito.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 3,
-          "ref": 2,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba dos columnas a la izquierda de Vidal.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 2,
-          "ref": 7,
-          "d": -2
-        }
-      ]
+    "entradilla": "El vídeo sitúa zona del último toque en D6 o D5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "abe9b1d1c39ca6617a3e7e835cc8939473a0bf0301865507972fddcd09437995",
+    "dificultad": "Fácil",
+    "revision": "5a9c66fbf396528e8b59c31a0cc0e76864ee64a2f6fd0439a1008c1acef38710",
+    "compatibilidad040": {
+      "firma": "abe9b1d1c39ca6617a3e7e835cc8939473a0bf0301865507972fddcd09437995",
+      "revision": "5a9c66fbf396528e8b59c31a0cc0e76864ee64a2f6fd0439a1008c1acef38710"
     }
-  ],
-  "generacion": {
-    "semilla": 24680,
-    "intento": 245,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 12 casillas. Declaración de Quintana; Declaración de Brito; Fila y columna reservadas para Toral. Posibles: A3, C3, D3, A4, C4, D4, A5, C5, D5, A6, C6, D6.",
-    "Ronda 1: Quintana, de 36 a 15 casillas. Declaración de Vidal; Declaración de Quintana; Fila y columna reservadas para Toral. Posibles: A3, C3, D3, E3, F3, A4, C4, D4, E4, F4, A5, C5, D5, E5, F5.",
-    "Ronda 1: Vidal, de 36 a 12 casillas. Declaración de Vidal; Declaración de Brito; Fila y columna reservadas para Toral. Posibles: C1, D1, E1, F1, C3, D3, E3, F3, C4, D4, E4, F4.",
-    "Ronda 1: Salcedo, de 36 a 5 casillas. Declaración de Salcedo. Posibles: C1, C3, C4, C5, C6.",
-    "Ronda 1: Arnáiz, de 36 a 6 casillas. Declaración de Arnáiz; Fila y columna reservadas para Toral. Posibles: C5, D5, E5, C6, D6, E6.",
-    "Ronda 2: Brito, de 12 a 6 casillas. Declaración de Quintana; Fila y columna reservadas para Salcedo. Posibles: A4, D4, A5, D5, A6, D6.",
-    "Ronda 2: Quintana, de 15 a 8 casillas. Declaración de Vidal; Fila y columna reservadas para Salcedo. Posibles: A3, D3, E3, F3, A5, D5, E5, F5.",
-    "Ronda 2: Vidal, de 12 a 4 casillas. Declaración de Vidal; Declaración de Brito; Fila y columna reservadas para Salcedo. Posibles: E1, F1, E3, F3.",
-    "Ronda 2: Arnáiz, de 6 a 4 casillas. Fila y columna reservadas para Salcedo. Posibles: D5, E5, D6, E6.",
-    "Ronda 3: Brito, de 6 a 2 casillas. Declaración de Quintana; Declaración de Brito. Posibles: D4, D6.",
-    "Ronda 3: Vidal, de 4 a 2 casillas. Declaración de Brito. Posibles: F1, F3.",
-    "Ronda 4: Quintana, de 8 a 2 casillas. Declaración de Vidal; Declaración de Quintana; Filas o columnas reservadas por otros compañeros. Posibles: A3, A5.",
-    "Ronda 4: Arnáiz, de 4 a 2 casillas. Fila y columna reservadas para Brito. Posibles: E5, E6.",
-    "Ronda 5: Arnáiz, de 2 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: E5.",
-    "Ronda 6: Quintana, de 2 a 1 casillas. Fila y columna reservadas para Arnáiz. Posibles: A3.",
-    "Ronda 6: Vidal, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F1.",
-    "Ronda 6: Salcedo, de 5 a 2 casillas. Fila y columna reservadas para Arnáiz; Filas o columnas reservadas por otros compañeros. Posibles: C4, C6.",
-    "Ronda 7: Brito, de 2 a 1 casillas. Declaración de Quintana. Posibles: D4.",
-    "Ronda 8: Salcedo, de 2 a 1 casillas. Fila y columna reservadas para Brito. Posibles: C6."
-  ]
-},
-{
-  "numero": 12,
-  "fecha": "2026-12-23",
-  "tipo": "perdida",
-  "titulo": "Una salida demasiado alegre",
-  "contacto": [
-    "C3",
-    "D4"
-  ],
-  "entradilla": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 48,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 8,
-    "casilla": "F2"
-  },
-  "jugadores": [
-    {
-      "id": 4,
-      "texto": "estaba en la banda izquierda.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 4,
-          "z": "bandaIzq"
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "texto": "estaba una fila por detrás de Cuesta.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 6,
-          "ref": 4,
-          "d": 1
-        }
-      ]
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
       "id": 5,
-      "texto": "estaba más a la derecha que Mayoral; además, estaba una fila por detrás de Ibarra.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 5,
-          "ref": 6
-        },
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 15,
-          "d": 1
-        }
-      ]
+      "casilla": "E4"
     },
-    {
-      "id": 9,
-      "texto": "estaba una columna a la derecha de Ibarra.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 9,
-          "ref": 15,
-          "d": 1
-        }
-      ]
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "E4"
+      },
+      {
+        "id": 2,
+        "casilla": "F1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C6"
+      }
+    ],
+    "contacto": [
+      "C6",
+      "C5"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en E4.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en F1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 8,
+        "texto": "estaba más a la izquierda que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 8,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 10,
+        "texto": "no estaba en el círculo central; además, estaba tres filas por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 10,
+            "z": "circulo"
+          },
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": "R7",
+            "d": -3
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 4,
+        "texto": "no estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 4,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "no estaba pegado a Salcedo.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 3,
+            "ref": 8
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-394",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 394,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "8e8dc69a6abdf54c9123f49ffc748a54b63e51dab24c45da717c83fcc3c8aad1"
     },
-    {
-      "id": 15,
-      "texto": "estaba más a la izquierda que Mayoral.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 15,
-          "ref": 6
-        }
-      ]
+    "numero": 18,
+    "fecha": "2026-12-29",
+    "titulo": "El cartel de se busca",
+    "relato": "Tras el remate, un aficionado escribió «se busca una marca» en una cartulina. El delegado la guardó porque por detrás había una lista de material. El míster te entrega ambas cosas: quizá puedas recuperar la marca antes que los petos.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 55,
+      "marcador": "1-1"
     },
-    {
+    "entradilla": "El vídeo sitúa zona del rematador en C6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "8e8dc69a6abdf54c9123f49ffc748a54b63e51dab24c45da717c83fcc3c8aad1",
+    "dificultad": "Fácil",
+    "revision": "817123dff90a043059b9b4ab8e876c6bd2f5a8bb175a8c7b35c06a8c6b16bb41",
+    "compatibilidad040": {
+      "firma": "8e8dc69a6abdf54c9123f49ffc748a54b63e51dab24c45da717c83fcc3c8aad1",
+      "revision": "817123dff90a043059b9b4ab8e876c6bd2f5a8bb175a8c7b35c06a8c6b16bb41"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 2,
+      "casilla": "E1"
+    },
+    "fijos": [
+      {
+        "id": 2,
+        "casilla": "E1"
+      },
+      {
+        "id": 3,
+        "casilla": "B2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C3"
+      }
+    ],
+    "contacto": [
+      "D3",
+      "C3"
+    ],
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en E1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en B2.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 6,
+        "texto": "estaba más a la derecha que Requena.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 6,
+            "ref": 10
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 15,
+        "texto": "estaba más a la derecha que Mayoral.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 15,
+            "ref": 6
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 7,
+        "texto": "estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 7,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "estaba una fila por delante de Mayoral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": 6,
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-2081",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 2081,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "e5cd86960e57864bd9e4a07938c132e7e14b69efc30efcfd3e570b2f36abadfb"
+    },
+    "numero": 19,
+    "fecha": "2026-12-30",
+    "titulo": "La charla del patrocinador",
+    "relato": "El patrocinador había pedido un equipo que cuidara sus posesiones. El tesorero pensó en las cuentas; el míster pensó en el balón. El rival aprovechó la pérdida y ahora hay una carpeta para cada interpretación.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 40,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la pérdida en D3 o C3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "e5cd86960e57864bd9e4a07938c132e7e14b69efc30efcfd3e570b2f36abadfb",
+    "dificultad": "Media",
+    "revision": "dae6d7d5059ced731caa3687a8eb778c4cbfc438380544d9437a41f74bae6de4",
+    "compatibilidad040": {
+      "firma": "e5cd86960e57864bd9e4a07938c132e7e14b69efc30efcfd3e570b2f36abadfb",
+      "revision": "dae6d7d5059ced731caa3687a8eb778c4cbfc438380544d9437a41f74bae6de4"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
       "id": 8,
-      "texto": "Estaba en F2. Se ve en la imagen.",
-      "declaracion": []
+      "casilla": "E6"
+    },
+    "fijos": [
+      {
+        "id": 8,
+        "casilla": "E6"
+      },
+      {
+        "id": 15,
+        "casilla": "D5"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "A3"
+      }
+    ],
+    "contacto": [
+      "A3",
+      "A2"
+    ],
+    "jugadores": [
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en E6.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 15,
+        "texto": "La imagen confirma mi posición en D5.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 9,
+        "texto": "estaba más a la izquierda que Ibarra.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 9,
+            "ref": 15
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 7,
+        "texto": "estaba dos columnas a la derecha de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 7,
+            "ref": "R9",
+            "d": 2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 6,
+        "texto": "estaba una columna a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": "R7",
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 5,
+        "texto": "estaba dos filas por delante de Mayoral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": 6,
+            "d": -2
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-214",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 214,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "a321d1795bb3dc5569cb039361b8ab659abb2e95a91216dfad9b64c246451fa1"
+    },
+    "numero": 20,
+    "fecha": "2026-12-31",
+    "titulo": "El paraguas del banquillo",
+    "relato": "El paraguas del delegado ocupaba más sitio que la nevera. Después del centro, el vestuario quiso incorporarlo a la lista de sospechosos. La cámara muestra lo suficiente para investigar a los jugadores. El paraguas queda fuera del interrogatorio.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 47,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del centro en A3 o A2. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "a321d1795bb3dc5569cb039361b8ab659abb2e95a91216dfad9b64c246451fa1",
+    "dificultad": "Media",
+    "revision": "ddb2f30ce03d8eb981075ce445589d29e8dc314c458431034f172728134d3bfa",
+    "compatibilidad040": {
+      "firma": "a321d1795bb3dc5569cb039361b8ab659abb2e95a91216dfad9b64c246451fa1",
+      "revision": "ddb2f30ce03d8eb981075ce445589d29e8dc314c458431034f172728134d3bfa"
     }
-  ],
-  "generacion": {
-    "semilla": 24680,
-    "intento": 562,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Cuesta, de 36 a 4 casillas. Declaración de Cuesta; Declaración de Mayoral; Fila y columna reservadas para Salcedo. Posibles: A1, A3, A4, A5.",
-    "Ronda 1: Toral, de 36 a 16 casillas. Declaración de Toral; Fila y columna reservadas para Salcedo. Posibles: B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5, B6, C6, D6, E6.",
-    "Ronda 1: Mayoral, de 36 a 16 casillas. Declaración de Mayoral; Declaración de Toral; Declaración de Ibarra; Fila y columna reservadas para Salcedo. Posibles: B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5, B6, C6, D6, E6.",
-    "Ronda 1: Lozano, de 36 a 20 casillas. Declaración de Lozano; Fila y columna reservadas para Salcedo. Posibles: B1, C1, D1, E1, B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5, B6, C6, D6, E6.",
-    "Ronda 1: Ibarra, de 36 a 20 casillas. Declaración de Toral; Declaración de Lozano; Fila y columna reservadas para Salcedo. Posibles: A1, B1, C1, D1, E1, A3, B3, C3, D3, E3, A4, B4, C4, D4, E4, A5, B5, C5, D5, E5.",
-    "Ronda 2: Cuesta, de 4 a 3 casillas. Declaración de Mayoral. Posibles: A3, A4, A5.",
-    "Ronda 2: Toral, de 16 a 9 casillas. Declaración de Toral. Posibles: C4, D4, E4, C5, D5, E5, C6, D6, E6.",
-    "Ronda 2: Mayoral, de 16 a 9 casillas. Declaración de Mayoral; Declaración de Toral. Posibles: B4, C4, D4, B5, C5, D5, B6, C6, D6.",
-    "Ronda 2: Ibarra, de 20 a 9 casillas. Declaración de Toral; Declaración de Lozano; Fila y columna reservadas para Cuesta. Posibles: B3, C3, D3, B4, C4, D4, B5, C5, D5.",
-    "Ronda 3: Mayoral, de 9 a 6 casillas. Declaración de Ibarra. Posibles: C4, D4, C5, D5, C6, D6.",
-    "Ronda 3: Lozano, de 20 a 3 casillas. Declaración de Lozano; Filas o columnas reservadas por otros compañeros. Posibles: C1, D1, E1.",
-    "Ronda 3: Ibarra, de 9 a 6 casillas. Declaración de Ibarra. Posibles: B3, C3, B4, C4, B5, C5.",
-    "Ronda 4: Toral, de 9 a 6 casillas. Declaración de Toral. Posibles: D4, E4, D5, E5, D6, E6.",
-    "Ronda 4: Lozano, de 3 a 2 casillas. Declaración de Lozano. Posibles: C1, D1.",
-    "Ronda 4: Ibarra, de 6 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B3, B4, B5.",
-    "Ronda 5: Toral, de 6 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: E4, E5, E6.",
-    "Ronda 5: Lozano, de 2 a 1 casillas. Declaración de Lozano. Posibles: C1.",
-    "Ronda 6: Mayoral, de 6 a 1 casillas. Fila y columna reservadas para Lozano; Solo este jugador puede ocupar la zona clave. Posibles: D4.",
-    "Ronda 7: Cuesta, de 3 a 1 casillas. Declaración de Mayoral. Posibles: A3.",
-    "Ronda 7: Toral, de 3 a 1 casillas. Declaración de Toral; Filas o columnas reservadas por otros compañeros. Posibles: E6.",
-    "Ronda 7: Ibarra, de 3 a 2 casillas. Declaración de Ibarra. Posibles: B3, B5.",
-    "Ronda 8: Ibarra, de 2 a 1 casillas. Declaración de Toral. Posibles: B5."
-  ]
-},
-{
-  "numero": 13,
-  "fecha": "2026-12-24",
-  "tipo": "centro",
-  "titulo": "El centro que nadie tapó",
-  "contacto": [
-    "F3",
-    "F4"
-  ],
-  "entradilla": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 58,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 5,
-    "casilla": "D5"
-  },
-  "jugadores": [
-    {
-      "id": 5,
-      "texto": "Estaba en D5. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 9,
-      "texto": "estaba una columna a la derecha de Ochoa; además, estaba una fila por detrás de Quintana.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 9,
-          "ref": 1,
-          "d": 1
-        },
-        {
-          "t": "filas",
-          "j": 9,
-          "ref": 3,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba más a la derecha que Quintana.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 10,
-          "ref": 3
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "estaba una fila por detrás de Ochoa.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 3,
-          "ref": 1,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba más a la izquierda que Lozano.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 4,
-          "ref": 9
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba dos columnas a la izquierda de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 1,
-          "ref": 5,
-          "d": -2
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 24680,
-    "intento": 1231,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 4 casillas. Declaración de Lozano; Declaración de Quintana; Declaración de Ochoa. Posibles: B1, B2, B3, B4.",
-    "Ronda 1: Quintana, de 36 a 12 casillas. Declaración de Lozano; Declaración de Requena; Declaración de Quintana; Fila y columna reservadas para Toral. Posibles: A2, B2, C2, E2, A3, B3, C3, E3, A4, B4, C4, E4.",
-    "Ronda 1: Cuesta, de 36 a 20 casillas. Declaración de Cuesta; Fila y columna reservadas para Toral. Posibles: A1, B1, C1, E1, A2, B2, C2, E2, A3, B3, C3, E3, A4, B4, C4, E4, A6, B6, C6, E6.",
-    "Ronda 1: Lozano, de 36 a 16 casillas. Declaración de Lozano; Fila y columna reservadas para Toral. Posibles: B2, C2, E2, F2, B3, C3, E3, F3, B4, C4, E4, F4, B6, C6, E6, F6.",
-    "Ronda 1: Requena, de 36 a 20 casillas. Declaración de Requena; Fila y columna reservadas para Toral. Posibles: B1, C1, E1, F1, B2, C2, E2, F2, B3, C3, E3, F3, B4, C4, E4, F4, B6, C6, E6, F6.",
-    "Ronda 2: Ochoa, de 4 a 3 casillas. Declaración de Quintana. Posibles: B1, B2, B3.",
-    "Ronda 2: Quintana, de 12 a 6 casillas. Declaración de Lozano; Declaración de Quintana. Posibles: A2, C2, E2, A3, C3, E3.",
-    "Ronda 2: Cuesta, de 20 a 15 casillas. Fila y columna reservadas para Ochoa. Posibles: A1, C1, E1, A2, C2, E2, A3, C3, E3, A4, C4, E4, A6, C6, E6.",
-    "Ronda 2: Lozano, de 16 a 2 casillas. Declaración de Lozano. Posibles: C3, C4.",
-    "Ronda 2: Requena, de 20 a 15 casillas. Fila y columna reservadas para Ochoa. Posibles: C1, E1, F1, C2, E2, F2, C3, E3, F3, C4, E4, F4, C6, E6, F6.",
-    "Ronda 3: Ochoa, de 3 a 2 casillas. Declaración de Quintana. Posibles: B1, B2.",
-    "Ronda 3: Quintana, de 6 a 4 casillas. Declaración de Lozano. Posibles: A2, E2, A3, E3.",
-    "Ronda 3: Cuesta, de 15 a 5 casillas. Declaración de Cuesta. Posibles: A1, A2, A3, A4, A6.",
-    "Ronda 3: Requena, de 15 a 2 casillas. Fila y columna reservadas para Lozano; Filas o columnas reservadas por otros compañeros; Solo este jugador puede ocupar la zona clave. Posibles: F3, F4.",
-    "Ronda 4: Ochoa, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B1.",
-    "Ronda 4: Quintana, de 4 a 1 casillas. Fila y columna reservadas para Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: E2.",
-    "Ronda 4: Cuesta, de 5 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A6.",
-    "Ronda 5: Lozano, de 2 a 1 casillas. Declaración de Lozano. Posibles: C3.",
-    "Ronda 6: Requena, de 2 a 1 casillas. Fila y columna reservadas para Lozano. Posibles: F4."
-  ]
-},
-{
-  "numero": 14,
-  "fecha": "2026-12-25",
-  "tipo": "fuera",
-  "titulo": "Un paso de más",
-  "contacto": [
-    "B5",
-    "C5"
-  ],
-  "entradilla": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 66,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 7,
-    "casilla": "D1"
-  },
-  "jugadores": [
-    {
-      "id": 7,
-      "texto": "Estaba en D1. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 2,
-      "texto": "estaba dos filas por delante de Quintana.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 2,
-          "ref": 3,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba una columna a la izquierda de Quintana.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 4,
-          "ref": 3,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "estaba más a la derecha que Brito.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 3,
-          "ref": 2
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "texto": "estaba dos columnas a la derecha de Ochoa.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 6,
-          "ref": 1,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba una fila por detrás de Vidal.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 7,
-          "d": 1
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 24680,
-    "intento": 2476,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 3 casillas. Declaración de Mayoral; Declaración de Ochoa. Posibles: A2, B2, C2.",
-    "Ronda 1: Brito, de 36 a 12 casillas. Declaración de Brito; Declaración de Quintana; Fila y columna reservadas para Vidal. Posibles: A2, B2, C2, E2, A3, B3, C3, E3, A4, B4, C4, E4.",
-    "Ronda 1: Quintana, de 36 a 16 casillas. Declaración de Brito; Declaración de Cuesta; Fila y columna reservadas para Vidal. Posibles: B3, C3, E3, F3, B4, C4, E4, F4, B5, C5, E5, F5, B6, C6, E6, F6.",
-    "Ronda 1: Cuesta, de 36 a 20 casillas. Declaración de Cuesta; Fila y columna reservadas para Vidal. Posibles: A2, B2, C2, E2, A3, B3, C3, E3, A4, B4, C4, E4, A5, B5, C5, E5, A6, B6, C6, E6.",
-    "Ronda 1: Mayoral, de 36 a 15 casillas. Declaración de Mayoral; Fila y columna reservadas para Vidal. Posibles: C2, E2, F2, C3, E3, F3, C4, E4, F4, C5, E5, F5, C6, E6, F6.",
-    "Ronda 2: Ochoa, de 3 a 2 casillas. Declaración de Mayoral. Posibles: A2, C2.",
-    "Ronda 2: Brito, de 12 a 8 casillas. Fila y columna reservadas para Ochoa. Posibles: A3, B3, C3, E3, A4, B4, C4, E4.",
-    "Ronda 2: Quintana, de 16 a 9 casillas. Declaración de Brito; Declaración de Cuesta. Posibles: B4, C4, F4, B5, C5, F5, B6, C6, F6.",
-    "Ronda 2: Cuesta, de 20 a 12 casillas. Declaración de Cuesta; Fila y columna reservadas para Ochoa. Posibles: A3, B3, E3, A4, B4, E4, A5, B5, E5, A6, B6, E6.",
-    "Ronda 2: Mayoral, de 15 a 8 casillas. Declaración de Mayoral. Posibles: C3, E3, C4, E4, C5, E5, C6, E6.",
-    "Ronda 3: Quintana, de 9 a 2 casillas. Declaración de Brito; Filas o columnas reservadas por otros compañeros. Posibles: F5, F6.",
-    "Ronda 4: Cuesta, de 12 a 4 casillas. Declaración de Cuesta. Posibles: E3, E4, E5, E6.",
-    "Ronda 5: Ochoa, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A2.",
-    "Ronda 5: Brito, de 8 a 2 casillas. Fila y columna reservadas para Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: B3, B4.",
-    "Ronda 5: Mayoral, de 8 a 1 casillas. Fila y columna reservadas para Cuesta; Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 6: Quintana, de 2 a 1 casillas. Fila y columna reservadas para Mayoral. Posibles: F6.",
-    "Ronda 6: Cuesta, de 4 a 2 casillas. Fila y columna reservadas para Mayoral; Filas o columnas reservadas por otros compañeros. Posibles: E3, E4.",
-    "Ronda 7: Brito, de 2 a 1 casillas. Declaración de Brito. Posibles: B4.",
-    "Ronda 8: Cuesta, de 2 a 1 casillas. Fila y columna reservadas para Brito. Posibles: E3."
-  ]
-},
-{
-  "numero": 15,
-  "fecha": "2026-12-26",
-  "tipo": "salida",
-  "titulo": "El hueco a la espalda",
-  "contacto": [
-    "D4",
-    "E4"
-  ],
-  "entradilla": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 77,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 3,
-    "casilla": "B5"
-  },
-  "jugadores": [
-    {
-      "id": 3,
-      "texto": "Estaba en B5. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 6,
-      "texto": "estaba más a la izquierda que Brito.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 6,
-          "ref": 2
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba una fila por detrás de Mayoral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 9,
-          "ref": 6,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la derecha de Lozano.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 9,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba una fila por detrás de Vidal.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 2,
-          "ref": 7,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "texto": "estaba dos columnas a la derecha de Brito; además, estaba en la banda derecha.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 11,
-          "ref": 2,
-          "d": 2
-        },
-        {
-          "t": "zona",
-          "j": 11,
-          "z": "bandaDer"
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 24680,
-    "intento": 2625,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 8 casillas. Declaración de Mayoral; Declaración de Brito; Declaración de Arnáiz; Fila y columna reservadas para Quintana. Posibles: C2, D2, C3, D3, C4, D4, C6, D6.",
-    "Ronda 1: Mayoral, de 36 a 16 casillas. Declaración de Mayoral; Declaración de Lozano; Fila y columna reservadas para Quintana. Posibles: A1, C1, D1, E1, A2, C2, D2, E2, A3, C3, D3, E3, A4, C4, D4, E4.",
-    "Ronda 1: Vidal, de 36 a 16 casillas. Declaración de Vidal; Declaración de Brito; Fila y columna reservadas para Quintana. Posibles: C1, D1, E1, F1, C2, D2, E2, F2, C3, D3, E3, F3, C4, D4, E4, F4.",
-    "Ronda 1: Lozano, de 36 a 12 casillas. Declaración de Lozano; Declaración de Vidal; Fila y columna reservadas para Quintana. Posibles: A2, C2, D2, A3, C3, D3, A4, C4, D4, A6, C6, D6.",
-    "Ronda 1: Arnáiz, de 36 a 5 casillas. Declaración de Arnáiz; Fila y columna reservadas para Quintana. Posibles: F1, F2, F3, F4, F6.",
-    "Ronda 2: Brito, de 8 a 3 casillas. Declaración de Brito; Declaración de Arnáiz. Posibles: D2, D3, D4.",
-    "Ronda 2: Mayoral, de 16 a 6 casillas. Declaración de Mayoral; Declaración de Lozano. Posibles: A1, C1, A2, C2, A3, C3.",
-    "Ronda 2: Vidal, de 16 a 6 casillas. Declaración de Vidal; Declaración de Brito; Fila y columna reservadas para Arnáiz. Posibles: C1, E1, C2, E2, C3, E3.",
-    "Ronda 2: Lozano, de 12 a 9 casillas. Declaración de Lozano. Posibles: A2, C2, D2, A3, C3, D3, A4, C4, D4.",
-    "Ronda 3: Vidal, de 6 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: E1, E2, E3.",
-    "Ronda 3: Lozano, de 9 a 6 casillas. Declaración de Vidal. Posibles: A2, C2, A3, C3, A4, C4.",
-    "Ronda 3: Arnáiz, de 5 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F6.",
-    "Ronda 4: Brito, de 3 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: D4.",
-    "Ronda 4: Lozano, de 6 a 3 casillas. Declaración de Vidal. Posibles: C2, C3, C4.",
-    "Ronda 5: Mayoral, de 6 a 3 casillas. Declaración de Lozano. Posibles: A1, A2, A3.",
-    "Ronda 5: Vidal, de 3 a 1 casillas. Declaración de Brito. Posibles: E3.",
-    "Ronda 5: Lozano, de 3 a 2 casillas. Fila y columna reservadas para Brito. Posibles: C2, C3.",
-    "Ronda 6: Mayoral, de 3 a 1 casillas. Declaración de Lozano; Filas o columnas reservadas por otros compañeros. Posibles: A1.",
-    "Ronda 6: Lozano, de 2 a 1 casillas. Declaración de Vidal. Posibles: C2."
-  ]
-},
-{
-  "numero": 16,
-  "fecha": "2026-12-27",
-  "tipo": "propia",
-  "titulo": "El rechace del córner",
-  "contacto": [
-    "C5",
-    "D5"
-  ],
-  "entradilla": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 75,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 15,
-    "casilla": "B4"
-  },
-  "jugadores": [
-    {
-      "id": 3,
-      "texto": "estaba una columna a la derecha de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 3,
-          "ref": 5,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "Estaba en B4. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 6,
-      "texto": "no estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 6,
-          "z": "campoPropio"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba una columna a la derecha de Mayoral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 6,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "texto": "estaba más a la derecha que Vidal.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 5,
-          "ref": 7
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba dos filas por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 4,
-          "ref": 5,
-          "d": 2
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 24680,
-    "intento": 3077,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Quintana, de 36 a 20 casillas. Declaración de Quintana; Fila y columna reservadas para Ibarra. Posibles: C1, D1, E1, F1, C2, D2, E2, F2, C3, D3, E3, F3, C5, D5, E5, F5, C6, D6, E6, F6.",
-    "Ronda 1: Cuesta, de 36 a 15 casillas. Declaración de Cuesta; Fila y columna reservadas para Ibarra. Posibles: A3, C3, D3, E3, F3, A5, C5, D5, E5, F5, A6, C6, D6, E6, F6.",
-    "Ronda 1: Toral, de 36 a 9 casillas. Declaración de Quintana; Declaración de Toral; Declaración de Cuesta; Fila y columna reservadas para Ibarra. Posibles: C1, D1, E1, C2, D2, E2, C3, D3, E3.",
-    "Ronda 1: Mayoral, de 36 a 12 casillas. Declaración de Mayoral; Declaración de Vidal; Fila y columna reservadas para Ibarra. Posibles: A1, C1, D1, E1, A2, C2, D2, E2, A3, C3, D3, E3.",
-    "Ronda 1: Vidal, de 36 a 15 casillas. Declaración de Vidal; Declaración de Toral; Fila y columna reservadas para Ibarra. Posibles: C1, D1, E1, C2, D2, E2, C3, D3, E3, C5, D5, E5, C6, D6, E6.",
-    "Ronda 2: Quintana, de 20 a 15 casillas. Declaración de Quintana. Posibles: D1, E1, F1, D2, E2, F2, D3, E3, F3, D5, E5, F5, D6, E6, F6.",
-    "Ronda 2: Cuesta, de 15 a 10 casillas. Declaración de Cuesta. Posibles: A3, C3, D3, E3, F3, A5, C5, D5, E5, F5.",
-    "Ronda 2: Toral, de 9 a 4 casillas. Declaración de Toral; Declaración de Cuesta. Posibles: D1, E1, D3, E3.",
-    "Ronda 2: Mayoral, de 12 a 6 casillas. Declaración de Vidal. Posibles: C1, D1, C2, D2, C3, D3.",
-    "Ronda 2: Vidal, de 15 a 5 casillas. Declaración de Vidal; Declaración de Toral. Posibles: D1, D2, D3, D5, D6.",
-    "Ronda 3: Quintana, de 15 a 5 casillas. Declaración de Quintana; Filas o columnas reservadas por otros compañeros. Posibles: F1, F2, F3, F5, F6.",
-    "Ronda 3: Cuesta, de 10 a 2 casillas. Fila y columna reservadas para Vidal; Filas o columnas reservadas por otros compañeros. Posibles: A3, A5.",
-    "Ronda 3: Toral, de 4 a 2 casillas. Declaración de Toral. Posibles: E1, E3.",
-    "Ronda 3: Mayoral, de 6 a 3 casillas. Declaración de Vidal. Posibles: C1, C2, C3.",
-    "Ronda 4: Vidal, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: D5.",
-    "Ronda 5: Quintana, de 5 a 1 casillas. Fila y columna reservadas para Vidal; Filas o columnas reservadas por otros compañeros. Posibles: F6.",
-    "Ronda 5: Cuesta, de 2 a 1 casillas. Fila y columna reservadas para Vidal. Posibles: A3.",
-    "Ronda 5: Toral, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: E1.",
-    "Ronda 5: Mayoral, de 3 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: C2."
-  ]
-},
-{
-  "numero": 17,
-  "fecha": "2026-12-28",
-  "tipo": "propia",
-  "titulo": "El rechace del córner",
-  "contacto": [
-    "C5",
-    "D5"
-  ],
-  "entradilla": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 81,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 7,
-    "casilla": "F1"
-  },
-  "jugadores": [
-    {
-      "id": 15,
-      "texto": "estaba dos filas por detrás de Mayoral; además, estaba más a la derecha que Lozano.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 15,
-          "ref": 6,
-          "d": 2
-        },
-        {
-          "t": "der",
-          "j": 15,
-          "ref": 9
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba una columna a la derecha de Mayoral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 9,
-          "ref": 6,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "no estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 1,
-          "z": "campoPropio"
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "texto": "estaba en la banda izquierda.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 11,
-          "z": "bandaIzq"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "Estaba en F1. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 6,
-      "texto": "estaba dos columnas a la izquierda de Ochoa; además, no estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 6,
-          "ref": 1,
-          "d": -2
-        },
-        {
-          "t": "noZona",
-          "j": 6,
-          "z": "campoPropio"
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 148,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 6 casillas. Declaración de Ochoa; Declaración de Mayoral; Fila y columna reservadas para Vidal. Posibles: C2, D2, E2, C3, D3, E3.",
-    "Ronda 1: Mayoral, de 36 a 8 casillas. Declaración de Ibarra; Declaración de Lozano; Declaración de Mayoral; Fila y columna reservadas para Vidal. Posibles: A2, B2, C2, D2, A3, B3, C3, D3.",
-    "Ronda 1: Lozano, de 36 a 20 casillas. Declaración de Ibarra; Declaración de Lozano; Fila y columna reservadas para Vidal. Posibles: B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5, B6, C6, D6, E6.",
-    "Ronda 1: Arnáiz, de 36 a 5 casillas. Declaración de Arnáiz; Fila y columna reservadas para Vidal. Posibles: A2, A3, A4, A5, A6.",
-    "Ronda 1: Ibarra, de 36 a 16 casillas. Declaración de Ibarra; Fila y columna reservadas para Vidal. Posibles: B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5, B6, C6, D6, E6.",
-    "Ronda 2: Mayoral, de 8 a 4 casillas. Declaración de Mayoral; Fila y columna reservadas para Arnáiz. Posibles: B2, C2, B3, C3.",
-    "Ronda 2: Lozano, de 20 a 9 casillas. Declaración de Ibarra; Filas o columnas reservadas por otros compañeros. Posibles: B4, C4, D4, B5, C5, D5, B6, C6, D6.",
-    "Ronda 2: Arnáiz, de 5 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A4, A5, A6.",
-    "Ronda 2: Ibarra, de 16 a 6 casillas. Declaración de Ibarra. Posibles: C4, D4, E4, C5, D5, E5.",
-    "Ronda 3: Ochoa, de 6 a 4 casillas. Declaración de Mayoral. Posibles: D2, E2, D3, E3.",
-    "Ronda 3: Lozano, de 9 a 6 casillas. Declaración de Lozano. Posibles: C4, D4, C5, D5, C6, D6.",
-    "Ronda 4: Mayoral, de 4 a 2 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B2, B3.",
-    "Ronda 4: Ibarra, de 6 a 4 casillas. Declaración de Ibarra. Posibles: D4, E4, D5, E5.",
-    "Ronda 5: Ochoa, de 4 a 2 casillas. Declaración de Mayoral. Posibles: D2, D3.",
-    "Ronda 5: Lozano, de 6 a 3 casillas. Declaración de Lozano. Posibles: C4, C5, C6.",
-    "Ronda 6: Ibarra, de 4 a 2 casillas. Fila y columna reservadas para Ochoa. Posibles: E4, E5.",
-    "Ronda 7: Lozano, de 3 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 8: Arnáiz, de 3 a 1 casillas. Fila y columna reservadas para Lozano; Filas o columnas reservadas por otros compañeros. Posibles: A6.",
-    "Ronda 8: Ibarra, de 2 a 1 casillas. Declaración de Ibarra. Posibles: E4.",
-    "Ronda 9: Mayoral, de 2 a 1 casillas. Declaración de Ibarra. Posibles: B2.",
-    "Ronda 10: Ochoa, de 2 a 1 casillas. Declaración de Mayoral. Posibles: D3."
-  ]
-},
-{
-  "numero": 18,
-  "fecha": "2026-12-29",
-  "tipo": "marca",
-  "titulo": "Solo en el segundo palo",
-  "contacto": [
-    "D5",
-    "E5"
-  ],
-  "entradilla": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 55,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 7,
-    "casilla": "F6"
-  },
-  "jugadores": [
-    {
-      "id": 5,
-      "texto": "estaba dos filas por detrás de Mayoral; además, no estaba en el campo rival.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 6,
-          "d": 2
-        },
-        {
-          "t": "noZona",
-          "j": 5,
-          "z": "campoRival"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "estaba más a la derecha que Ochoa.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 3,
-          "ref": 1
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "texto": "estaba más a la izquierda que Mayoral.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 11,
-          "ref": 6
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "Estaba en F6. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 6,
-      "texto": "estaba dos columnas a la izquierda de Ochoa.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 6,
-          "ref": 1,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba una fila por detrás de Mayoral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 6,
-          "d": 1
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 561,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 12 casillas. Declaración de Quintana; Declaración de Mayoral; Declaración de Ochoa; Fila y columna reservadas para Vidal. Posibles: C2, D2, E2, C3, D3, E3, C4, D4, E4, C5, D5, E5.",
-    "Ronda 1: Quintana, de 36 a 20 casillas. Declaración de Quintana; Fila y columna reservadas para Vidal. Posibles: B1, C1, D1, E1, B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5.",
-    "Ronda 1: Toral, de 36 a 10 casillas. Declaración de Toral; Fila y columna reservadas para Vidal. Posibles: A4, B4, C4, D4, E4, A5, B5, C5, D5, E5.",
-    "Ronda 1: Mayoral, de 36 a 12 casillas. Declaración de Toral; Declaración de Arnáiz; Declaración de Mayoral. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3, B4, C4, D4.",
-    "Ronda 1: Arnáiz, de 36 a 25 casillas. Declaración de Arnáiz; Fila y columna reservadas para Vidal. Posibles: A1, B1, C1, D1, E1, A2, B2, C2, D2, E2, A3, B3, C3, D3, E3, A4, B4, C4, D4, E4, A5, B5, C5, D5, E5.",
-    "Ronda 2: Ochoa, de 12 a 4 casillas. Declaración de Quintana; Declaración de Mayoral. Posibles: D2, D3, D4, D5.",
-    "Ronda 2: Quintana, de 20 a 10 casillas. Declaración de Quintana. Posibles: D1, E1, D2, E2, D3, E3, D4, E4, D5, E5.",
-    "Ronda 2: Mayoral, de 12 a 4 casillas. Declaración de Toral; Declaración de Mayoral. Posibles: B2, C2, B3, C3.",
-    "Ronda 2: Arnáiz, de 25 a 15 casillas. Declaración de Arnáiz. Posibles: A1, B1, C1, A2, B2, C2, A3, B3, C3, A4, B4, C4, A5, B5, C5.",
-    "Ronda 3: Ochoa, de 4 a 2 casillas. Declaración de Ochoa. Posibles: D3, D4.",
-    "Ronda 3: Quintana, de 10 a 5 casillas. Declaración de Quintana. Posibles: E1, E2, E3, E4, E5.",
-    "Ronda 3: Toral, de 10 a 6 casillas. Fila y columna reservadas para Ochoa; Filas o columnas reservadas por otros compañeros. Posibles: A4, B4, C4, A5, B5, C5.",
-    "Ronda 3: Mayoral, de 4 a 2 casillas. Declaración de Mayoral. Posibles: B2, B3.",
-    "Ronda 3: Arnáiz, de 15 a 10 casillas. Declaración de Arnáiz. Posibles: A1, B1, A2, B2, A3, B3, A4, B4, A5, B5.",
-    "Ronda 4: Quintana, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: E5.",
-    "Ronda 4: Toral, de 6 a 2 casillas. Declaración de Toral; Filas o columnas reservadas por otros compañeros. Posibles: C4, C5.",
-    "Ronda 4: Arnáiz, de 10 a 5 casillas. Declaración de Arnáiz. Posibles: A1, A2, A3, A4, A5.",
-    "Ronda 5: Ochoa, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: D3.",
-    "Ronda 5: Toral, de 2 a 1 casillas. Fila y columna reservadas para Quintana. Posibles: C4.",
-    "Ronda 5: Mayoral, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B2.",
-    "Ronda 5: Arnáiz, de 5 a 1 casillas. Fila y columna reservadas para Quintana; Filas o columnas reservadas por otros compañeros. Posibles: A1."
-  ]
-},
-{
-  "numero": 19,
-  "fecha": "2026-12-30",
-  "tipo": "perdida",
-  "titulo": "Una salida demasiado alegre",
-  "contacto": [
-    "C3",
-    "D4"
-  ],
-  "entradilla": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 40,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 8,
-    "casilla": "E1"
-  },
-  "jugadores": [
-    {
-      "id": 9,
-      "texto": "estaba lejos de Toral, sin tocar su casilla.",
-      "declaracion": [
-        {
-          "t": "noPegado",
-          "j": 9,
-          "ref": 5
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba dos filas por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 10,
-          "ref": 5,
-          "d": 2
-        }
-      ]
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "fuera",
+    "fijo": {
       "id": 8,
-      "texto": "Estaba en E1. Se ve en la imagen.",
-      "declaracion": []
+      "casilla": "C3"
     },
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la derecha de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 5,
-          "d": 2
-        }
-      ]
+    "fijos": [
+      {
+        "id": 8,
+        "casilla": "C3"
+      },
+      {
+        "id": 5,
+        "casilla": "F4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "A5"
+      }
+    ],
+    "contacto": [
+      "A5",
+      "A6"
+    ],
+    "jugadores": [
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en C3.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en F4.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 6,
+        "texto": "estaba una columna a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": "R7",
+            "d": -1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "no estaba pegado a Brito.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 10,
+            "ref": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "estaba una fila por delante de Salcedo.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 7,
+            "ref": 8,
+            "d": -1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 2,
+        "texto": "estaba una columna a la izquierda de Salcedo.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 2,
+            "ref": 8,
+            "d": -1
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-463",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 463,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "d820053d614f8e16bb26a86721d15be33a0be644c76c5ef62eb805f49883badc"
     },
-    {
-      "id": 5,
-      "texto": "estaba una columna a la izquierda de Lozano.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 5,
-          "ref": 9,
-          "d": -1
-        }
-      ]
+    "numero": 21,
+    "fecha": "2027-01-01",
+    "titulo": "El cronista optimista",
+    "relato": "El cronista del club ya tenía escrito «defensa perfectamente coordinada». Cuando concedieron el gol, añadió un signo de interrogación. El míster le ha pedido que no publique todavía: primero tienes que comprobar cómo estaba formada aquella línea.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 83,
+      "marcador": "1-1"
     },
-    {
-      "id": 4,
-      "texto": "estaba más a la izquierda que Vidal.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 4,
-          "ref": 7
-        }
-      ]
+    "entradilla": "El vídeo sitúa zona de la línea en A5 o A6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "d820053d614f8e16bb26a86721d15be33a0be644c76c5ef62eb805f49883badc",
+    "dificultad": "Fácil",
+    "revision": "81c38232730581ffa7c51c0b9b9c7657579c4d68b0b8ce4811d186d0eb30aa4e",
+    "compatibilidad040": {
+      "firma": "d820053d614f8e16bb26a86721d15be33a0be644c76c5ef62eb805f49883badc",
+      "revision": "81c38232730581ffa7c51c0b9b9c7657579c4d68b0b8ce4811d186d0eb30aa4e"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 1936,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Cuesta, de 36 a 20 casillas. Declaración de Cuesta; Fila y columna reservadas para Salcedo. Posibles: A2, B2, C2, D2, A3, B3, C3, D3, A4, B4, C4, D4, A5, B5, C5, D5, A6, B6, C6, D6.",
-    "Ronda 1: Toral, de 36 a 12 casillas. Declaración de Requena; Declaración de Vidal; Fila y columna reservadas para Salcedo. Posibles: A2, B2, C2, D2, A3, B3, C3, D3, A4, B4, C4, D4.",
-    "Ronda 1: Vidal, de 36 a 15 casillas. Declaración de Vidal; Fila y columna reservadas para Salcedo. Posibles: C2, D2, F2, C3, D3, F3, C4, D4, F4, C5, D5, F5, C6, D6, F6.",
-    "Ronda 1: Lozano, de 36 a 20 casillas. Declaración de Toral; Fila y columna reservadas para Salcedo. Posibles: B2, C2, D2, F2, B3, C3, D3, F3, B4, C4, D4, F4, B5, C5, D5, F5, B6, C6, D6, F6.",
-    "Ronda 1: Requena, de 36 a 20 casillas. Declaración de Requena; Fila y columna reservadas para Salcedo. Posibles: A3, B3, C3, D3, F3, A4, B4, C4, D4, F4, A5, B5, C5, D5, F5, A6, B6, C6, D6, F6.",
-    "Ronda 2: Toral, de 12 a 6 casillas. Declaración de Vidal; Declaración de Toral. Posibles: A2, B2, A3, B3, A4, B4.",
-    "Ronda 2: Lozano, de 20 a 15 casillas. Declaración de Toral. Posibles: B2, C2, D2, B3, C3, D3, B4, C4, D4, B5, C5, D5, B6, C6, D6.",
-    "Ronda 2: Requena, de 20 a 15 casillas. Declaración de Requena. Posibles: A4, B4, C4, D4, F4, A5, B5, C5, D5, F5, A6, B6, C6, D6, F6.",
-    "Ronda 3: Vidal, de 15 a 10 casillas. Declaración de Vidal. Posibles: C2, D2, C3, D3, C4, D4, C5, D5, C6, D6.",
-    "Ronda 3: Lozano, de 15 a 9 casillas. Declaración de Lozano; Declaración de Toral. Posibles: B2, C2, C3, B4, C4, B5, C5, B6, C6.",
-    "Ronda 4: Cuesta, de 20 a 15 casillas. Declaración de Cuesta. Posibles: A2, B2, C2, A3, B3, C3, A4, B4, C4, A5, B5, C5, A6, B6, C6.",
-    "Ronda 4: Requena, de 15 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F4, F5, F6.",
-    "Ronda 5: Vidal, de 10 a 5 casillas. Filas o columnas reservadas por otros compañeros. Posibles: D2, D3, D4, D5, D6.",
-    "Ronda 6: Toral, de 6 a 3 casillas. Declaración de Vidal. Posibles: B2, B3, B4.",
-    "Ronda 7: Cuesta, de 15 a 5 casillas. Fila y columna reservadas para Toral; Filas o columnas reservadas por otros compañeros. Posibles: A2, A3, A4, A5, A6.",
-    "Ronda 7: Lozano, de 9 a 4 casillas. Declaración de Lozano. Posibles: C2, C4, C5, C6.",
-    "Ronda 8: Vidal, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: D4.",
-    "Ronda 9: Cuesta, de 5 a 4 casillas. Declaración de Cuesta. Posibles: A2, A3, A5, A6.",
-    "Ronda 9: Toral, de 3 a 2 casillas. Declaración de Vidal. Posibles: B2, B3.",
-    "Ronda 9: Lozano, de 4 a 3 casillas. Fila y columna reservadas para Vidal. Posibles: C2, C5, C6.",
-    "Ronda 9: Requena, de 3 a 2 casillas. Fila y columna reservadas para Vidal. Posibles: F5, F6.",
-    "Ronda 10: Toral, de 2 a 1 casillas. Declaración de Requena. Posibles: B3.",
-    "Ronda 10: Lozano, de 3 a 2 casillas. Declaración de Lozano. Posibles: C5, C6.",
-    "Ronda 10: Requena, de 2 a 1 casillas. Declaración de Requena. Posibles: F5.",
-    "Ronda 11: Cuesta, de 4 a 1 casillas. Fila y columna reservadas para Toral; Fila y columna reservadas para Requena; Filas o columnas reservadas por otros compañeros. Posibles: A2.",
-    "Ronda 11: Lozano, de 2 a 1 casillas. Fila y columna reservadas para Requena. Posibles: C6."
-  ]
-},
-{
-  "numero": 20,
-  "fecha": "2026-12-31",
-  "tipo": "centro",
-  "titulo": "El centro que nadie tapó",
-  "contacto": [
-    "F3",
-    "F4"
-  ],
-  "entradilla": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 47,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 9,
-    "casilla": "A6"
-  },
-  "jugadores": [
-    {
-      "id": 9,
-      "texto": "Estaba en A6. Se ve en la imagen.",
-      "declaracion": []
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
+      "id": 5,
+      "casilla": "A3"
     },
-    {
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "A3"
+      },
+      {
+        "id": 6,
+        "casilla": "F2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E4"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "F5"
+      }
+    ],
+    "contacto": [
+      "F5",
+      "E6"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en A3.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en F2.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 11,
+        "texto": "estaba una fila por delante de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 11,
+            "ref": "R9",
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "estaba una columna a la derecha de Arnáiz.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 7,
+            "ref": 11,
+            "d": 1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 3,
+        "texto": "no estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 3,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 4,
+        "texto": "estaba tres columnas a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 4,
+            "ref": "R7",
+            "d": -3
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-434",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 434,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "8749804449145c7db293e400dde988c14e2678952baafad3a2c20ca623587156"
+    },
+    "numero": 22,
+    "fecha": "2027-01-02",
+    "titulo": "La libreta del segundo",
+    "relato": "En la libreta del segundo entrenador aparece «salida valiente» y, debajo, una palabra tachada. El míster quiere saber cuál era. Tú quieres saber qué espacio se abrió en el campo. Por una vez, las dos preguntas pueden esperar su turno.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 40,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la salida en F5 o E6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "8749804449145c7db293e400dde988c14e2678952baafad3a2c20ca623587156",
+    "dificultad": "Fácil",
+    "revision": "6d8596f34c06b2d119995a720217497520d53801c2efeec5e2df405b9d7b87af",
+    "compatibilidad040": {
+      "firma": "8749804449145c7db293e400dde988c14e2678952baafad3a2c20ca623587156",
+      "revision": "6d8596f34c06b2d119995a720217497520d53801c2efeec5e2df405b9d7b87af"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
       "id": 2,
-      "texto": "estaba dos columnas a la derecha de Lozano; además, estaba una fila por detrás de Vidal.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 2,
-          "ref": 9,
-          "d": 2
-        },
-        {
-          "t": "filas",
-          "j": 2,
-          "ref": 7,
-          "d": 1
-        }
-      ]
+      "casilla": "E2"
     },
-    {
+    "fijos": [
+      {
+        "id": 2,
+        "casilla": "E2"
+      },
+      {
+        "id": 7,
+        "casilla": "C4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C5"
+      }
+    ],
+    "contacto": [
+      "C5",
+      "B5"
+    ],
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en E2.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 7,
+        "texto": "La imagen confirma mi posición en C4.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 8,
+        "texto": "no estaba en el círculo central; además, no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 8,
+            "z": "circulo"
+          },
+          {
+            "t": "noPegado",
+            "j": 8,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "no estaba pegado a Vidal.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 6,
+            "ref": 7
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 11,
+        "texto": "estaba una columna a la derecha de Brito.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 11,
+            "ref": 2,
+            "d": 1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 15,
+        "texto": "estaba más a la derecha que Mayoral.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 15,
+            "ref": 6
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-441",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 441,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "1be2f56d4e509abc6be9b3b8d50d755ba6d916619b7e2b586d1ad6e3e545f459"
+    },
+    "numero": 23,
+    "fecha": "2027-01-03",
+    "titulo": "La repetición del bar",
+    "relato": "El vídeo se estaba revisando en el bar del campo. Alguien pidió repetir la jugada y le sirvieron otro café. Has conseguido llevarte el archivo antes de que la cuenta creciera más. Ahora falta identificar el desvío.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 68,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del último toque en C5 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "1be2f56d4e509abc6be9b3b8d50d755ba6d916619b7e2b586d1ad6e3e545f459",
+    "dificultad": "Media",
+    "revision": "523379ca25d1faf420ddd556adf5caedc0b0d0bd5389b848cbdc2ddad261a72f",
+    "compatibilidad040": {
+      "firma": "1be2f56d4e509abc6be9b3b8d50d755ba6d916619b7e2b586d1ad6e3e545f459",
+      "revision": "523379ca25d1faf420ddd556adf5caedc0b0d0bd5389b848cbdc2ddad261a72f"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
       "id": 11,
-      "texto": "estaba dos filas por delante de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 11,
-          "ref": 5,
-          "d": -2
-        }
-      ]
+      "casilla": "E4"
     },
-    {
-      "id": 6,
-      "texto": "no estaba en la banda derecha.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 6,
-          "z": "bandaDer"
-        }
-      ]
+    "fijos": [
+      {
+        "id": 11,
+        "casilla": "E4"
+      },
+      {
+        "id": 5,
+        "casilla": "A2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F1"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C5"
+      }
+    ],
+    "contacto": [
+      "C6",
+      "C5"
+    ],
+    "jugadores": [
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en E4.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 15,
+        "texto": "estaba pegado a Salcedo.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 15,
+            "ref": 8
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 9,
+        "texto": "estaba una fila por delante de Arnáiz.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": 11,
+            "d": -1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 8,
+        "texto": "estaba más a la izquierda que Ibarra.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 8,
+            "ref": 15
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 4,
+        "texto": "no estaba pegado a Toral.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 4,
+            "ref": 5
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-96",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 96,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "3578354d089dac8ad9e4e3487e36a88585d51211f6a235ff1b9ff9f14f967849"
     },
-    {
-      "id": 7,
-      "texto": "estaba una columna a la izquierda de Brito.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 2,
-          "d": -1
-        }
-      ]
+    "numero": 24,
+    "fecha": "2027-01-04",
+    "titulo": "Los dorsales en la colada",
+    "relato": "El utilero estaba clasificando camisetas mientras el banquillo discutía las marcas. Su explicación fue mucho más ordenada que la del equipo. No resolveremos el caso por quién habla mejor: habrá que cruzar las posiciones.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 70,
+      "marcador": "1-1"
     },
-    {
-      "id": 5,
-      "texto": "estaba dos columnas a la derecha de Vidal.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 5,
-          "ref": 7,
-          "d": 2
-        }
-      ]
+    "entradilla": "El vídeo sitúa zona del rematador en C6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "3578354d089dac8ad9e4e3487e36a88585d51211f6a235ff1b9ff9f14f967849",
+    "dificultad": "Media",
+    "revision": "32d9f3c8082875b1d9baadcc43c196a0147e6099ed62737b4f83d2caad2c9ad9",
+    "compatibilidad040": {
+      "firma": "3578354d089dac8ad9e4e3487e36a88585d51211f6a235ff1b9ff9f14f967849",
+      "revision": "32d9f3c8082875b1d9baadcc43c196a0147e6099ed62737b4f83d2caad2c9ad9"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 2888,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 4 casillas. Declaración de Brito. Posibles: C2, C3, C4, C5.",
-    "Ronda 1: Toral, de 36 a 12 casillas. Declaración de Arnáiz; Declaración de Toral; Fila y columna reservadas para Lozano. Posibles: C3, D3, E3, F3, C4, D4, E4, F4, C5, D5, E5, F5.",
-    "Ronda 1: Mayoral, de 36 a 20 casillas. Declaración de Mayoral; Fila y columna reservadas para Lozano. Posibles: B1, C1, D1, E1, B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5.",
-    "Ronda 1: Vidal, de 36 a 15 casillas. Declaración de Brito; Declaración de Vidal; Declaración de Toral; Fila y columna reservadas para Lozano. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3, B4, C4, D4, B5, C5, D5.",
-    "Ronda 1: Arnáiz, de 36 a 20 casillas. Declaración de Arnáiz; Fila y columna reservadas para Lozano. Posibles: B1, C1, D1, E1, F1, B2, C2, D2, E2, F2, B3, C3, D3, E3, F3, B4, C4, D4, E4, F4.",
-    "Ronda 2: Toral, de 12 a 9 casillas. Declaración de Toral. Posibles: D3, E3, F3, D4, E4, F4, D5, E5, F5.",
-    "Ronda 2: Mayoral, de 20 a 15 casillas. Fila y columna reservadas para Brito. Posibles: B1, D1, E1, B2, D2, E2, B3, D3, E3, B4, D4, E4, B5, D5, E5.",
-    "Ronda 2: Vidal, de 15 a 4 casillas. Declaración de Brito; Declaración de Vidal. Posibles: B1, B2, B3, B4.",
-    "Ronda 2: Arnáiz, de 20 a 12 casillas. Declaración de Arnáiz; Fila y columna reservadas para Brito. Posibles: B1, D1, E1, F1, B2, D2, E2, F2, B3, D3, E3, F3.",
-    "Ronda 3: Toral, de 9 a 3 casillas. Declaración de Toral. Posibles: D3, D4, D5.",
-    "Ronda 3: Mayoral, de 15 a 10 casillas. Fila y columna reservadas para Vidal. Posibles: D1, E1, D2, E2, D3, E3, D4, E4, D5, E5.",
-    "Ronda 3: Arnáiz, de 12 a 9 casillas. Fila y columna reservadas para Vidal. Posibles: D1, E1, F1, D2, E2, F2, D3, E3, F3.",
-    "Ronda 4: Mayoral, de 10 a 5 casillas. Fila y columna reservadas para Toral. Posibles: E1, E2, E3, E4, E5.",
-    "Ronda 4: Arnáiz, de 9 a 1 casillas. Declaración de Arnáiz; Filas o columnas reservadas por otros compañeros; Solo este jugador puede ocupar la zona clave. Posibles: F3.",
-    "Ronda 5: Brito, de 4 a 3 casillas. Fila y columna reservadas para Arnáiz. Posibles: C2, C4, C5.",
-    "Ronda 5: Toral, de 3 a 1 casillas. Declaración de Arnáiz. Posibles: D5.",
-    "Ronda 5: Mayoral, de 5 a 4 casillas. Fila y columna reservadas para Arnáiz. Posibles: E1, E2, E4, E5.",
-    "Ronda 5: Vidal, de 4 a 3 casillas. Fila y columna reservadas para Arnáiz. Posibles: B1, B2, B4.",
-    "Ronda 6: Brito, de 3 a 1 casillas. Declaración de Brito; Fila y columna reservadas para Toral. Posibles: C2.",
-    "Ronda 6: Mayoral, de 4 a 3 casillas. Fila y columna reservadas para Toral. Posibles: E1, E2, E4.",
-    "Ronda 6: Vidal, de 3 a 2 casillas. Declaración de Brito. Posibles: B1, B4.",
-    "Ronda 7: Mayoral, de 3 a 2 casillas. Fila y columna reservadas para Brito. Posibles: E1, E4.",
-    "Ronda 7: Vidal, de 2 a 1 casillas. Declaración de Brito. Posibles: B1.",
-    "Ronda 8: Mayoral, de 2 a 1 casillas. Fila y columna reservadas para Vidal. Posibles: E4."
-  ]
-},
-{
-  "numero": 21,
-  "fecha": "2027-01-01",
-  "tipo": "fuera",
-  "titulo": "Un paso de más",
-  "contacto": [
-    "B5",
-    "C5"
-  ],
-  "entradilla": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 83,
-    "marcador": "1-1"
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 6,
+      "casilla": "A6"
+    },
+    "fijos": [
+      {
+        "id": 6,
+        "casilla": "A6"
+      },
+      {
+        "id": 10,
+        "casilla": "E1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C4"
+      }
+    ],
+    "contacto": [
+      "C4",
+      "C3"
+    ],
+    "jugadores": [
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en A6.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en E1.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "no estaba en el círculo central.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 8,
+            "z": "circulo"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 4,
+        "texto": "estaba una fila por delante de Salcedo.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 4,
+            "ref": 8,
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "estaba una columna a la izquierda de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 7,
+            "ref": "R9",
+            "d": -1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 15,
+        "texto": "no estaba en el círculo central.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 15,
+            "z": "circulo"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-675",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 675,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "59718130323a9647bcee8a37fa8c2964c66af386bdd96b7b912c8c17b6ce44ec"
+    },
+    "numero": 25,
+    "fecha": "2027-01-05",
+    "titulo": "El pase del aplauso",
+    "relato": "El míster aplaudió la intención del pase. Después del contraataque aclaró que aplaudir no era aprobar el resultado. Los jugadores llevan un rato discutiendo la diferencia. En el archivo hay datos más útiles que esa discusión.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 65,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la pérdida en C4 o C3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "59718130323a9647bcee8a37fa8c2964c66af386bdd96b7b912c8c17b6ce44ec",
+    "dificultad": "Media",
+    "revision": "f4d5e6be7feef2a3c2ae5a228f3bbb9f2705343a571a799cda1b768c3649bb0b",
+    "compatibilidad040": {
+      "firma": "59718130323a9647bcee8a37fa8c2964c66af386bdd96b7b912c8c17b6ce44ec",
+      "revision": "f4d5e6be7feef2a3c2ae5a228f3bbb9f2705343a571a799cda1b768c3649bb0b"
+    }
   },
-  "fijo": {
-    "id": 7,
-    "casilla": "E2"
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
+      "id": 6,
+      "casilla": "A1"
+    },
+    "fijos": [
+      {
+        "id": 6,
+        "casilla": "A1"
+      },
+      {
+        "id": 11,
+        "casilla": "D3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "F5"
+      }
+    ],
+    "contacto": [
+      "F4",
+      "F5"
+    ],
+    "jugadores": [
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en A1.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en D3.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 4,
+        "texto": "estaba una fila por delante de Vidal.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 4,
+            "ref": 7,
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 8,
+        "texto": "estaba en el área rival.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 8,
+            "z": "areaRival"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "estaba dos columnas a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 5,
+            "ref": "R7",
+            "d": -2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 7,
+        "texto": "estaba más a la derecha que Salcedo.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 7,
+            "ref": 8
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-843",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 843,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "a12feea58daa925d5ead9b6a716ba2098204fda8599dafb85710b44da70d0bbb"
+    },
+    "numero": 26,
+    "fecha": "2027-01-06",
+    "titulo": "El turno del bocadillo",
+    "relato": "El delegado abrió su bocadillo justo cuando empezó el centro. Dice que puede atender a dos cosas a la vez. El míster le ha encargado demostrarlo localizando el vídeo, mientras tú te ocupas de las posiciones.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 48,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del centro en F4 o F5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "a12feea58daa925d5ead9b6a716ba2098204fda8599dafb85710b44da70d0bbb",
+    "dificultad": "Media",
+    "revision": "eb7786172e710f7c7b26896dbcda73422655e416c40b0271538671c4a6a25082",
+    "compatibilidad040": {
+      "firma": "a12feea58daa925d5ead9b6a716ba2098204fda8599dafb85710b44da70d0bbb",
+      "revision": "eb7786172e710f7c7b26896dbcda73422655e416c40b0271538671c4a6a25082"
+    }
   },
-  "jugadores": [
-    {
-      "id": 5,
-      "texto": "estaba una fila por delante de Salcedo.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 8,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba más a la izquierda que Salcedo.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 4,
-          "ref": 8
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "Estaba en E2. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "fuera",
+    "fijo": {
       "id": 11,
-      "texto": "estaba más a la derecha que Salcedo.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 11,
-          "ref": 8
-        }
-      ]
+      "casilla": "B1"
     },
-    {
-      "id": 8,
-      "texto": "no estaba en nuestra área.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 8,
-          "z": "area"
-        }
-      ]
+    "fijos": [
+      {
+        "id": 11,
+        "casilla": "B1"
+      },
+      {
+        "id": 15,
+        "casilla": "A3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "F5"
+      }
+    ],
+    "contacto": [
+      "F6",
+      "F5"
+    ],
+    "jugadores": [
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en B1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 15,
+        "texto": "La imagen confirma mi posición en A3.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 3,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "estaba más a la izquierda que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 5,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 7,
+        "texto": "estaba una fila por detrás de Quintana.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 7,
+            "ref": 3,
+            "d": 1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 6,
+        "texto": "estaba dos columnas a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": "R7",
+            "d": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-324",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 324,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "1867607cdd7f5158ea792e3c69816d1458e6116c778a9c4eedaf4d1d72a309c5"
     },
-    {
-      "id": 15,
-      "texto": "estaba más a la derecha que Vidal; además, estaba una fila por detrás de Arnáiz.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 15,
-          "ref": 7
-        },
-        {
-          "t": "filas",
-          "j": 15,
-          "ref": 11,
-          "d": 1
-        }
-      ]
+    "numero": 27,
+    "fecha": "2027-01-07",
+    "titulo": "La cuerda de los conos",
+    "relato": "En el entrenamiento anterior habían unido los conos con una cuerda para trabajar la línea. El utilero pregunta si hay que llevarla también a los partidos. La respuesta depende menos de la cuerda que de averiguar qué camiseta se quedó donde no debía.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 69,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la línea en F6 o F5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "1867607cdd7f5158ea792e3c69816d1458e6116c778a9c4eedaf4d1d72a309c5",
+    "dificultad": "Fácil",
+    "revision": "2958bd8085d906dfc868ec0cecdbee403b60fd0448697354ef08feced2154421",
+    "compatibilidad040": {
+      "firma": "1867607cdd7f5158ea792e3c69816d1458e6116c778a9c4eedaf4d1d72a309c5",
+      "revision": "2958bd8085d906dfc868ec0cecdbee403b60fd0448697354ef08feced2154421"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 3290,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Cuesta, de 36 a 20 casillas. Declaración de Cuesta; Fila y columna reservadas para Vidal. Posibles: A1, B1, C1, D1, A3, B3, C3, D3, A4, B4, C4, D4, A5, B5, C5, D5, A6, B6, C6, D6.",
-    "Ronda 1: Toral, de 36 a 20 casillas. Declaración de Toral; Fila y columna reservadas para Vidal. Posibles: A1, B1, C1, D1, F1, A3, B3, C3, D3, F3, A4, B4, C4, D4, F4, A5, B5, C5, D5, F5.",
-    "Ronda 1: Salcedo, de 36 a 6 casillas. Declaración de Toral; Declaración de Cuesta; Declaración de Arnáiz; Declaración de Salcedo; Fila y columna reservadas para Vidal. Posibles: B3, C3, D3, B4, C4, D4.",
-    "Ronda 1: Arnáiz, de 36 a 16 casillas. Declaración de Arnáiz; Declaración de Ibarra; Fila y columna reservadas para Vidal. Posibles: B1, C1, D1, F1, B3, C3, D3, F3, B4, C4, D4, F4, B5, C5, D5, F5.",
-    "Ronda 1: Ibarra, de 36 a 4 casillas. Declaración de Ibarra. Posibles: F3, F4, F5, F6.",
-    "Ronda 2: Cuesta, de 20 a 15 casillas. Declaración de Cuesta. Posibles: A1, B1, C1, A3, B3, C3, A4, B4, C4, A5, B5, C5, A6, B6, C6.",
-    "Ronda 2: Toral, de 20 a 4 casillas. Declaración de Toral; Fila y columna reservadas para Ibarra. Posibles: A3, B3, C3, D3.",
-    "Ronda 2: Salcedo, de 6 a 3 casillas. Declaración de Toral. Posibles: B4, C4, D4.",
-    "Ronda 2: Arnáiz, de 16 a 6 casillas. Declaración de Arnáiz; Declaración de Ibarra. Posibles: C3, D3, C4, D4, C5, D5.",
-    "Ronda 2: Ibarra, de 4 a 3 casillas. Declaración de Ibarra. Posibles: F4, F5, F6.",
-    "Ronda 3: Cuesta, de 15 a 3 casillas. Declaración de Cuesta; Fila y columna reservadas para Toral; Filas o columnas reservadas por otros compañeros. Posibles: A1, B1, C1.",
-    "Ronda 3: Salcedo, de 3 a 2 casillas. Declaración de Arnáiz. Posibles: B4, C4.",
-    "Ronda 3: Arnáiz, de 6 a 2 casillas. Declaración de Arnáiz; Fila y columna reservadas para Toral. Posibles: C5, D5.",
-    "Ronda 3: Ibarra, de 3 a 1 casillas. Fila y columna reservadas para Salcedo; Filas o columnas reservadas por otros compañeros. Posibles: F6.",
-    "Ronda 4: Cuesta, de 3 a 2 casillas. Declaración de Cuesta. Posibles: A1, B1.",
-    "Ronda 4: Arnáiz, de 2 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 5: Cuesta, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A1.",
-    "Ronda 5: Toral, de 4 a 1 casillas. Fila y columna reservadas para Arnáiz; Filas o columnas reservadas por otros compañeros. Posibles: D3.",
-    "Ronda 5: Salcedo, de 2 a 1 casillas. Declaración de Arnáiz. Posibles: B4."
-  ]
-},
-{
-  "numero": 22,
-  "fecha": "2027-01-02",
-  "tipo": "salida",
-  "titulo": "El hueco a la espalda",
-  "contacto": [
-    "D4",
-    "E4"
-  ],
-  "entradilla": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 40,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 7,
-    "casilla": "A1"
-  },
-  "jugadores": [
-    {
-      "id": 6,
-      "texto": "estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 6,
-          "z": "campoPropio"
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "no estaba en nuestro campo; además, estaba dos filas por delante de Salcedo.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 1,
-          "z": "campoPropio"
-        },
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 8,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba una columna a la izquierda de Mayoral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 4,
-          "ref": 6,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "Estaba en A1. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 5,
-      "texto": "estaba dos columnas a la izquierda de Ochoa.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 5,
-          "ref": 1,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "texto": "estaba dos columnas a la izquierda de Cuesta.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 8,
-          "ref": 4,
-          "d": -2
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 3338,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 8 casillas. Declaración de Ochoa; Declaración de Toral; Fila y columna reservadas para Vidal. Posibles: C2, D2, E2, F2, C3, D3, E3, F3.",
-    "Ronda 1: Cuesta, de 36 a 15 casillas. Declaración de Cuesta; Declaración de Salcedo; Fila y columna reservadas para Vidal. Posibles: C2, D2, E2, C3, D3, E3, C4, D4, E4, C5, D5, E5, C6, D6, E6.",
-    "Ronda 1: Toral, de 36 a 15 casillas. Declaración de Toral; Fila y columna reservadas para Vidal. Posibles: B2, C2, D2, B3, C3, D3, B4, C4, D4, B5, C5, D5, B6, C6, D6.",
-    "Ronda 1: Mayoral, de 36 a 15 casillas. Declaración de Mayoral; Declaración de Cuesta. Posibles: B4, C4, D4, E4, F4, B5, C5, D5, E5, F5, B6, C6, D6, E6, F6.",
-    "Ronda 1: Salcedo, de 36 a 12 casillas. Declaración de Ochoa; Declaración de Salcedo; Fila y columna reservadas para Vidal. Posibles: B3, C3, D3, B4, C4, D4, B5, C5, D5, B6, C6, D6.",
-    "Ronda 2: Ochoa, de 8 a 6 casillas. Declaración de Toral. Posibles: D2, E2, F2, D3, E3, F3.",
-    "Ronda 2: Cuesta, de 15 a 10 casillas. Declaración de Salcedo. Posibles: D2, E2, D3, E3, D4, E4, D5, E5, D6, E6.",
-    "Ronda 2: Mayoral, de 15 a 9 casillas. Declaración de Cuesta. Posibles: D4, E4, F4, D5, E5, F5, D6, E6, F6.",
-    "Ronda 2: Salcedo, de 12 a 4 casillas. Declaración de Ochoa; Declaración de Salcedo. Posibles: B4, C4, B5, C5.",
-    "Ronda 3: Toral, de 15 a 10 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B2, C2, B3, C3, B4, C4, B5, C5, B6, C6.",
-    "Ronda 3: Mayoral, de 9 a 6 casillas. Declaración de Cuesta. Posibles: E4, F4, E5, F5, E6, F6.",
-    "Ronda 4: Ochoa, de 6 a 4 casillas. Declaración de Toral. Posibles: D2, E2, D3, E3.",
-    "Ronda 5: Mayoral, de 6 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F4, F5, F6.",
-    "Ronda 6: Cuesta, de 10 a 1 casillas. Declaración de Cuesta; Solo este jugador puede ocupar la zona clave. Posibles: E4.",
-    "Ronda 7: Ochoa, de 4 a 2 casillas. Fila y columna reservadas para Cuesta. Posibles: D2, D3.",
-    "Ronda 7: Toral, de 10 a 4 casillas. Fila y columna reservadas para Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: B2, C2, B3, C3.",
-    "Ronda 7: Mayoral, de 3 a 1 casillas. Declaración de Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: F6.",
-    "Ronda 7: Salcedo, de 4 a 1 casillas. Declaración de Salcedo. Posibles: C5.",
-    "Ronda 8: Ochoa, de 2 a 1 casillas. Declaración de Ochoa. Posibles: D3.",
-    "Ronda 8: Toral, de 4 a 2 casillas. Declaración de Toral. Posibles: B2, B3.",
-    "Ronda 9: Toral, de 2 a 1 casillas. Declaración de Toral. Posibles: B2."
-  ]
-},
-{
-  "numero": 23,
-  "fecha": "2027-01-03",
-  "tipo": "propia",
-  "titulo": "El rechace del córner",
-  "contacto": [
-    "C5",
-    "D5"
-  ],
-  "entradilla": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 68,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 15,
-    "casilla": "A2"
-  },
-  "jugadores": [
-    {
-      "id": 7,
-      "texto": "estaba pegado a Toral.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 7,
-          "ref": 5
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "texto": "no estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 8,
-          "z": "campoPropio"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba más a la derecha que Salcedo.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 2,
-          "ref": 8
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "Estaba en A2. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 5,
-      "texto": "estaba dos columnas a la derecha de Brito.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 5,
-          "ref": 2,
-          "d": 2
-        }
-      ]
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
       "id": 3,
-      "texto": "estaba una fila por detrás de Salcedo.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 3,
-          "ref": 8,
-          "d": 1
-        }
-      ]
+      "casilla": "A2"
+    },
+    "fijos": [
+      {
+        "id": 3,
+        "casilla": "A2"
+      },
+      {
+        "id": 9,
+        "casilla": "C3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E5"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "E5"
+    ],
+    "jugadores": [
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 9,
+        "texto": "La imagen confirma mi posición en C3.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 11,
+        "texto": "estaba tres filas por detrás de Cuesta.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 11,
+            "ref": 4,
+            "d": 3
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 10,
+        "texto": "estaba más a la izquierda que Arnáiz.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 10,
+            "ref": 11
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 1,
+        "texto": "estaba más a la izquierda que Requena.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 1,
+            "ref": 10
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 4,
+        "texto": "estaba más a la izquierda que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 4,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-1289",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 1289,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "d2d459984ff1168da872032969272d604a0bd957f81e0525e591c66bdb137d82"
+    },
+    "numero": 28,
+    "fecha": "2027-01-08",
+    "titulo": "La flecha de la cuchara",
+    "relato": "El míster explicó la salida durante la comida, utilizando una cuchara como flecha. El delegado recuerda perfectamente dónde estaba el pan. Por suerte, las declaraciones de los protagonistas contienen datos bastante más aprovechables.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 38,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la salida en D6 o E5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "d2d459984ff1168da872032969272d604a0bd957f81e0525e591c66bdb137d82",
+    "dificultad": "Media",
+    "revision": "ab5de6adb1b6e8170cc97b0ed440cab25bb5bd41d0dde3d1590ae465d1452813",
+    "compatibilidad040": {
+      "firma": "d2d459984ff1168da872032969272d604a0bd957f81e0525e591c66bdb137d82",
+      "revision": "ab5de6adb1b6e8170cc97b0ed440cab25bb5bd41d0dde3d1590ae465d1452813"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 3791,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 15 casillas. Declaración de Brito; Declaración de Toral; Fila y columna reservadas para Ibarra. Posibles: B1, C1, D1, B3, C3, D3, B4, C4, D4, B5, C5, D5, B6, C6, D6.",
-    "Ronda 1: Quintana, de 36 a 20 casillas. Declaración de Quintana; Fila y columna reservadas para Ibarra. Posibles: B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5, B6, C6, D6, E6, F6.",
-    "Ronda 1: Toral, de 36 a 20 casillas. Declaración de Toral; Fila y columna reservadas para Ibarra. Posibles: C1, D1, E1, F1, C3, D3, E3, F3, C4, D4, E4, F4, C5, D5, E5, F5, C6, D6, E6, F6.",
-    "Ronda 1: Vidal, de 36 a 25 casillas. Fila y columna reservadas para Ibarra. Posibles: B1, C1, D1, E1, F1, B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5, B6, C6, D6, E6, F6.",
-    "Ronda 1: Salcedo, de 36 a 8 casillas. Declaración de Salcedo; Declaración de Brito; Fila y columna reservadas para Ibarra. Posibles: B1, C1, D1, E1, B3, C3, D3, E3.",
-    "Ronda 2: Brito, de 15 a 10 casillas. Declaración de Brito. Posibles: C1, D1, C3, D3, C4, D4, C5, D5, C6, D6.",
-    "Ronda 2: Quintana, de 20 a 5 casillas. Declaración de Quintana. Posibles: B4, C4, D4, E4, F4.",
-    "Ronda 2: Toral, de 20 a 12 casillas. Declaración de Vidal; Declaración de Toral. Posibles: D3, E3, F3, D4, E4, F4, D5, E5, F5, D6, E6, F6.",
-    "Ronda 2: Vidal, de 25 a 20 casillas. Declaración de Vidal. Posibles: B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5, B6, C6, D6, E6, F6.",
-    "Ronda 2: Salcedo, de 8 a 2 casillas. Declaración de Brito; Declaración de Quintana. Posibles: B3, C3.",
-    "Ronda 3: Brito, de 10 a 2 casillas. Declaración de Brito; Fila y columna reservadas para Quintana; Filas o columnas reservadas por otros compañeros. Posibles: C1, D1.",
-    "Ronda 3: Toral, de 12 a 4 casillas. Declaración de Toral; Fila y columna reservadas para Quintana; Fila y columna reservadas para Salcedo. Posibles: E5, F5, E6, F6.",
-    "Ronda 3: Vidal, de 20 a 8 casillas. Declaración de Vidal; Fila y columna reservadas para Quintana; Fila y columna reservadas para Salcedo. Posibles: C5, D5, E5, F5, C6, D6, E6, F6.",
-    "Ronda 4: Vidal, de 8 a 1 casillas. Declaración de Vidal; Solo este jugador puede ocupar la zona clave. Posibles: D5.",
-    "Ronda 5: Brito, de 2 a 1 casillas. Fila y columna reservadas para Vidal. Posibles: C1.",
-    "Ronda 5: Quintana, de 5 a 2 casillas. Fila y columna reservadas para Vidal; Filas o columnas reservadas por otros compañeros. Posibles: E4, F4.",
-    "Ronda 5: Toral, de 4 a 1 casillas. Declaración de Vidal. Posibles: E6.",
-    "Ronda 5: Salcedo, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B3.",
-    "Ronda 6: Quintana, de 2 a 1 casillas. Fila y columna reservadas para Toral. Posibles: F4."
-  ]
-},
-{
-  "numero": 24,
-  "fecha": "2027-01-04",
-  "tipo": "marca",
-  "titulo": "Solo en el segundo palo",
-  "contacto": [
-    "D5",
-    "E5"
-  ],
-  "entradilla": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 70,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 9,
-    "casilla": "D6"
-  },
-  "jugadores": [
-    {
-      "id": 11,
-      "texto": "estaba dos columnas a la izquierda de Lozano.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 11,
-          "ref": 9,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "estaba dos columnas a la izquierda de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 15,
-          "ref": 5,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba dos filas por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 10,
-          "ref": 5,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba una fila por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 7,
-          "ref": 5,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "texto": "estaba una fila por detrás de Arnáiz.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 11,
-          "d": 1
-        }
-      ]
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
       "id": 9,
-      "texto": "Estaba en D6. Se ve en la imagen.",
-      "declaracion": []
+      "casilla": "D3"
+    },
+    "fijos": [
+      {
+        "id": 9,
+        "casilla": "D3"
+      },
+      {
+        "id": 5,
+        "casilla": "E4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D4"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C5"
+      }
+    ],
+    "contacto": [
+      "C5",
+      "C6"
+    ],
+    "jugadores": [
+      {
+        "id": 9,
+        "texto": "La imagen confirma mi posición en D3.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en E4.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "estaba tres filas por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": "R7",
+            "d": -3
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 2,
+        "texto": "no estaba pegado a Cuesta.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 2,
+            "ref": 4
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 8,
+        "texto": "estaba más a la derecha que Toral.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 8,
+            "ref": 5
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 4,
+        "texto": "estaba una columna a la izquierda de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 4,
+            "ref": "R9",
+            "d": -1
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-818",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 818,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "23224ce358be266050b371aeb6c10344033ea110a0996f38bdc1f862bbe634e6"
+    },
+    "numero": 29,
+    "fecha": "2027-01-09",
+    "titulo": "La cámara del aniversario",
+    "relato": "Una familia estaba grabando un saludo para el aniversario del club cuando captó el gol. El presidente ha pedido conservar el saludo. El entrenador ha pedido conservar el empleo. Tú has pedido conservar el archivo original para revisar el toque.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 53,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del último toque en C5 o C6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "23224ce358be266050b371aeb6c10344033ea110a0996f38bdc1f862bbe634e6",
+    "dificultad": "Fácil",
+    "revision": "a97bb0ff27d6c01b320f162b4ff94c7d03f77759cb27eb2c0d45d81408220cdb",
+    "compatibilidad040": {
+      "firma": "23224ce358be266050b371aeb6c10344033ea110a0996f38bdc1f862bbe634e6",
+      "revision": "a97bb0ff27d6c01b320f162b4ff94c7d03f77759cb27eb2c0d45d81408220cdb"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 3804,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Toral, de 36 a 9 casillas. Declaración de Ibarra; Declaración de Requena; Declaración de Toral; Fila y columna reservadas para Lozano. Posibles: C2, E2, F2, C3, E3, F3, C4, E4, F4.",
-    "Ronda 1: Vidal, de 36 a 20 casillas. Declaración de Vidal; Fila y columna reservadas para Lozano. Posibles: A2, B2, C2, E2, F2, A3, B3, C3, E3, F3, A4, B4, C4, E4, F4, A5, B5, C5, E5, F5.",
-    "Ronda 1: Requena, de 36 a 15 casillas. Declaración de Requena; Fila y columna reservadas para Lozano. Posibles: A3, B3, C3, E3, F3, A4, B4, C4, E4, F4, A5, B5, C5, E5, F5.",
-    "Ronda 1: Arnáiz, de 36 a 5 casillas. Declaración de Arnáiz. Posibles: B1, B2, B3, B4, B5.",
-    "Ronda 1: Ibarra, de 36 a 15 casillas. Declaración de Ibarra; Fila y columna reservadas para Lozano. Posibles: A1, B1, C1, A2, B2, C2, A3, B3, C3, A4, B4, C4, A5, B5, C5.",
-    "Ronda 2: Toral, de 9 a 4 casillas. Declaración de Ibarra; Declaración de Requena. Posibles: C2, E2, C3, E3.",
-    "Ronda 2: Vidal, de 20 a 12 casillas. Declaración de Vidal; Fila y columna reservadas para Arnáiz. Posibles: A3, C3, E3, F3, A4, C4, E4, F4, A5, C5, E5, F5.",
-    "Ronda 2: Requena, de 15 a 8 casillas. Declaración de Requena; Fila y columna reservadas para Arnáiz. Posibles: A4, C4, E4, F4, A5, C5, E5, F5.",
-    "Ronda 2: Arnáiz, de 5 a 3 casillas. Declaración de Toral. Posibles: B1, B2, B3.",
-    "Ronda 2: Ibarra, de 15 a 10 casillas. Declaración de Ibarra. Posibles: A1, C1, A2, C2, A3, C3, A4, C4, A5, C5.",
-    "Ronda 3: Vidal, de 12 a 8 casillas. Declaración de Vidal. Posibles: A3, C3, E3, F3, A4, C4, E4, F4.",
-    "Ronda 3: Arnáiz, de 3 a 2 casillas. Declaración de Toral. Posibles: B1, B2.",
-    "Ronda 4: Requena, de 8 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: E5.",
-    "Ronda 5: Toral, de 4 a 1 casillas. Declaración de Requena. Posibles: C3.",
-    "Ronda 5: Vidal, de 8 a 2 casillas. Fila y columna reservadas para Requena; Filas o columnas reservadas por otros compañeros. Posibles: F3, F4.",
-    "Ronda 5: Ibarra, de 10 a 4 casillas. Fila y columna reservadas para Requena; Filas o columnas reservadas por otros compañeros. Posibles: A1, A2, A3, A4.",
-    "Ronda 6: Vidal, de 2 a 1 casillas. Declaración de Vidal. Posibles: F4.",
-    "Ronda 6: Arnáiz, de 2 a 1 casillas. Declaración de Toral. Posibles: B2.",
-    "Ronda 6: Ibarra, de 4 a 2 casillas. Declaración de Ibarra; Filas o columnas reservadas por otros compañeros. Posibles: A1, A2.",
-    "Ronda 7: Ibarra, de 2 a 1 casillas. Fila y columna reservadas para Arnáiz. Posibles: A1."
-  ]
-},
-{
-  "numero": 25,
-  "fecha": "2027-01-05",
-  "tipo": "perdida",
-  "titulo": "Una salida demasiado alegre",
-  "contacto": [
-    "C3",
-    "D4"
-  ],
-  "entradilla": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 65,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 5,
-    "casilla": "E5"
-  },
-  "jugadores": [
-    {
-      "id": 2,
-      "texto": "estaba dos filas por delante de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 2,
-          "ref": 5,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba dos columnas a la izquierda de Cuesta.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 9,
-          "ref": 4,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "texto": "estaba en la banda derecha.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 6,
-          "z": "bandaDer"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba una fila por detrás de Lozano.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 4,
-          "ref": 9,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "texto": "Estaba en E5. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 1,
-      "texto": "estaba dos filas por detrás de Mayoral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 6,
-          "d": 2
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 4097,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 15 casillas. Declaración de Ochoa; Fila y columna reservadas para Toral. Posibles: A3, B3, C3, D3, F3, A4, B4, C4, D4, F4, A6, B6, C6, D6, F6.",
-    "Ronda 1: Brito, de 36 a 5 casillas. Declaración de Brito. Posibles: A3, B3, C3, D3, F3.",
-    "Ronda 1: Cuesta, de 36 a 12 casillas. Declaración de Lozano; Declaración de Cuesta; Fila y columna reservadas para Toral. Posibles: C2, D2, F2, C3, D3, F3, C4, D4, F4, C6, D6, F6.",
-    "Ronda 1: Mayoral, de 36 a 4 casillas. Declaración de Mayoral; Declaración de Ochoa. Posibles: F1, F2, F3, F4.",
-    "Ronda 1: Lozano, de 36 a 16 casillas. Declaración de Lozano; Declaración de Cuesta; Fila y columna reservadas para Toral. Posibles: A1, B1, C1, D1, A2, B2, C2, D2, A3, B3, C3, D3, A4, B4, C4, D4.",
-    "Ronda 2: Ochoa, de 15 a 8 casillas. Declaración de Ochoa; Fila y columna reservadas para Brito. Posibles: A4, B4, C4, D4, A6, B6, C6, D6.",
-    "Ronda 2: Brito, de 5 a 4 casillas. Fila y columna reservadas para Mayoral. Posibles: A3, B3, C3, D3.",
-    "Ronda 2: Cuesta, de 12 a 4 casillas. Declaración de Cuesta; Fila y columna reservadas para Brito; Fila y columna reservadas para Mayoral. Posibles: C2, D2, C4, D4.",
-    "Ronda 2: Mayoral, de 4 a 3 casillas. Declaración de Ochoa. Posibles: F1, F2, F4.",
-    "Ronda 2: Lozano, de 16 a 6 casillas. Declaración de Lozano; Declaración de Cuesta; Fila y columna reservadas para Brito. Posibles: A1, B1, D1, A2, B2, D2.",
-    "Ronda 3: Ochoa, de 8 a 4 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A6, B6, C6, D6.",
-    "Ronda 3: Cuesta, de 4 a 2 casillas. Declaración de Cuesta. Posibles: C2, D2.",
-    "Ronda 3: Mayoral, de 3 a 2 casillas. Declaración de Ochoa. Posibles: F2, F4.",
-    "Ronda 3: Lozano, de 6 a 2 casillas. Declaración de Lozano; Declaración de Cuesta. Posibles: A1, B1.",
-    "Ronda 4: Brito, de 4 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C3.",
-    "Ronda 4: Mayoral, de 2 a 1 casillas. Declaración de Ochoa. Posibles: F4.",
-    "Ronda 5: Ochoa, de 4 a 2 casillas. Fila y columna reservadas para Brito; Filas o columnas reservadas por otros compañeros. Posibles: A6, B6.",
-    "Ronda 5: Cuesta, de 2 a 1 casillas. Fila y columna reservadas para Brito. Posibles: D2.",
-    "Ronda 6: Lozano, de 2 a 1 casillas. Declaración de Lozano. Posibles: B1.",
-    "Ronda 7: Ochoa, de 2 a 1 casillas. Fila y columna reservadas para Lozano. Posibles: A6."
-  ]
-},
-{
-  "numero": 26,
-  "fecha": "2027-01-06",
-  "tipo": "centro",
-  "titulo": "El centro que nadie tapó",
-  "contacto": [
-    "F3",
-    "F4"
-  ],
-  "entradilla": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 48,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 2,
-    "casilla": "A2"
-  },
-  "jugadores": [
-    {
-      "id": 2,
-      "texto": "Estaba en A2. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 6,
-      "texto": "estaba pegado a Brito.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 6,
-          "ref": 2
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "estaba dos filas por delante de Ochoa.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 15,
-          "ref": 1,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "no estaba en la banda derecha.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 7,
-          "z": "bandaDer"
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba una columna a la derecha de Mayoral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 1,
-          "ref": 6,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "estaba una columna a la derecha de Ochoa; además, estaba una fila por detrás de Ochoa.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 3,
-          "ref": 1,
-          "d": 1
-        },
-        {
-          "t": "filas",
-          "j": 3,
-          "ref": 1,
-          "d": 1
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 4111,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 12 casillas. Declaración de Ibarra; Declaración de Ochoa; Declaración de Quintana. Posibles: B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5.",
-    "Ronda 1: Quintana, de 36 a 20 casillas. Declaración de Quintana; Fila y columna reservadas para Brito. Posibles: B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5, B6, C6, D6, E6, F6.",
-    "Ronda 1: Mayoral, de 36 a 2 casillas. Declaración de Mayoral. Posibles: B1, B3.",
-    "Ronda 1: Vidal, de 36 a 20 casillas. Declaración de Vidal; Fila y columna reservadas para Brito. Posibles: B1, C1, D1, E1, B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5, B6, C6, D6, E6.",
-    "Ronda 1: Ibarra, de 36 a 15 casillas. Declaración de Ibarra; Fila y columna reservadas para Brito. Posibles: B1, C1, D1, E1, F1, B3, C3, D3, E3, F3, B4, C4, D4, E4, F4.",
-    "Ronda 2: Ochoa, de 12 a 2 casillas. Declaración de Ibarra; Declaración de Ochoa. Posibles: C3, C5.",
-    "Ronda 2: Quintana, de 20 a 12 casillas. Declaración de Quintana. Posibles: C4, D4, E4, F4, C5, D5, E5, F5, C6, D6, E6, F6.",
-    "Ronda 2: Vidal, de 20 a 15 casillas. Fila y columna reservadas para Mayoral. Posibles: C1, D1, E1, C3, D3, E3, C4, D4, E4, C5, D5, E5, C6, D6, E6.",
-    "Ronda 2: Ibarra, de 15 a 8 casillas. Declaración de Ibarra; Fila y columna reservadas para Mayoral. Posibles: C1, D1, E1, F1, C3, D3, E3, F3.",
-    "Ronda 3: Ochoa, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: C5.",
-    "Ronda 3: Quintana, de 12 a 2 casillas. Declaración de Quintana. Posibles: D4, D6.",
-    "Ronda 3: Vidal, de 15 a 4 casillas. Fila y columna reservadas para Ochoa; Filas o columnas reservadas por otros compañeros. Posibles: D4, E4, D6, E6.",
-    "Ronda 3: Ibarra, de 8 a 6 casillas. Declaración de Ibarra. Posibles: D1, E1, F1, D3, E3, F3.",
-    "Ronda 4: Quintana, de 2 a 1 casillas. Declaración de Quintana. Posibles: D6.",
-    "Ronda 4: Vidal, de 4 a 2 casillas. Fila y columna reservadas para Quintana. Posibles: E4, E6.",
-    "Ronda 4: Ibarra, de 6 a 1 casillas. Declaración de Ibarra; Fila y columna reservadas para Quintana; Filas o columnas reservadas por otros compañeros. Posibles: F3.",
-    "Ronda 5: Mayoral, de 2 a 1 casillas. Fila y columna reservadas para Ibarra. Posibles: B1.",
-    "Ronda 5: Vidal, de 2 a 1 casillas. Fila y columna reservadas para Quintana. Posibles: E4."
-  ]
-},
-{
-  "numero": 27,
-  "fecha": "2027-01-07",
-  "tipo": "fuera",
-  "titulo": "Un paso de más",
-  "contacto": [
-    "B5",
-    "C5"
-  ],
-  "entradilla": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 69,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 15,
-    "casilla": "C6"
-  },
-  "jugadores": [
-    {
-      "id": 15,
-      "texto": "Estaba en C6. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 1,
-      "texto": "estaba una fila por delante de Mayoral; además, estaba más a la derecha que Requena.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 6,
-          "d": -1
-        },
-        {
-          "t": "der",
-          "j": 1,
-          "ref": 10
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "texto": "no estaba en nuestra área.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 6,
-          "z": "area"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba pegado a Requena.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 7,
-          "ref": 10
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba más a la derecha que Vidal.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 10,
-          "ref": 7
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba una fila por detrás de Requena.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 4,
-          "ref": 10,
-          "d": 1
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 4944,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 20 casillas. Declaración de Ochoa; Fila y columna reservadas para Ibarra. Posibles: B1, D1, E1, F1, B2, D2, E2, F2, B3, D3, E3, F3, B4, D4, E4, F4, B5, D5, E5, F5.",
-    "Ronda 1: Cuesta, de 36 a 20 casillas. Declaración de Cuesta; Fila y columna reservadas para Ibarra. Posibles: A2, B2, D2, E2, F2, A3, B3, D3, E3, F3, A4, B4, D4, E4, F4, A5, B5, D5, E5, F5.",
-    "Ronda 1: Mayoral, de 36 a 17 casillas. Declaración de Ochoa; Declaración de Mayoral; Fila y columna reservadas para Ibarra. Posibles: A2, B2, D2, E2, F2, A3, B3, D3, E3, F3, A4, B4, D4, E4, F4, A5, F5.",
-    "Ronda 1: Vidal, de 36 a 20 casillas. Declaración de Requena; Fila y columna reservadas para Ibarra. Posibles: A1, B1, D1, E1, A2, B2, D2, E2, A3, B3, D3, E3, A4, B4, D4, E4, A5, B5, D5, E5.",
-    "Ronda 1: Requena, de 36 a 15 casillas. Declaración de Ochoa; Declaración de Requena; Declaración de Cuesta; Fila y columna reservadas para Ibarra. Posibles: B1, D1, E1, B2, D2, E2, B3, D3, E3, B4, D4, E4, B5, D5, E5.",
-    "Ronda 2: Ochoa, de 20 a 12 casillas. Declaración de Ochoa. Posibles: D1, E1, F1, D2, E2, F2, D3, E3, F3, D4, E4, F4.",
-    "Ronda 2: Vidal, de 20 a 10 casillas. Declaración de Vidal; Declaración de Requena. Posibles: A1, D1, A2, D2, A3, D3, A4, D4, A5, D5.",
-    "Ronda 2: Requena, de 15 a 12 casillas. Declaración de Cuesta. Posibles: B1, D1, E1, B2, D2, E2, B3, D3, E3, B4, D4, E4.",
-    "Ronda 3: Cuesta, de 20 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: B5.",
-    "Ronda 3: Requena, de 12 a 8 casillas. Declaración de Vidal. Posibles: B1, E1, B2, E2, B3, E3, B4, E4.",
-    "Ronda 4: Ochoa, de 12 a 8 casillas. Filas o columnas reservadas por otros compañeros. Posibles: D1, F1, D2, F2, D3, F3, D4, F4.",
-    "Ronda 4: Mayoral, de 17 a 9 casillas. Fila y columna reservadas para Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: A2, D2, F2, A3, D3, F3, A4, D4, F4.",
-    "Ronda 4: Vidal, de 10 a 8 casillas. Fila y columna reservadas para Cuesta. Posibles: A1, D1, A2, D2, A3, D3, A4, D4.",
-    "Ronda 4: Requena, de 8 a 1 casillas. Declaración de Cuesta. Posibles: E4.",
-    "Ronda 5: Ochoa, de 8 a 3 casillas. Declaración de Ochoa. Posibles: F1, F2, F3.",
-    "Ronda 5: Mayoral, de 9 a 6 casillas. Fila y columna reservadas para Requena. Posibles: A2, D2, F2, A3, D3, F3.",
-    "Ronda 5: Vidal, de 8 a 1 casillas. Declaración de Vidal. Posibles: D3.",
-    "Ronda 6: Ochoa, de 3 a 1 casillas. Declaración de Ochoa; Filas o columnas reservadas por otros compañeros. Posibles: F1.",
-    "Ronda 6: Mayoral, de 6 a 1 casillas. Declaración de Ochoa; Fila y columna reservadas para Vidal. Posibles: A2."
-  ]
-},
-{
-  "numero": 28,
-  "fecha": "2027-01-08",
-  "tipo": "salida",
-  "titulo": "El hueco a la espalda",
-  "contacto": [
-    "D4",
-    "E4"
-  ],
-  "entradilla": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 38,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 9,
-    "casilla": "A5"
-  },
-  "jugadores": [
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la derecha de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 5,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "Estaba en A5. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 10,
-      "texto": "estaba una fila por delante de Brito.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 10,
-          "ref": 2,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "texto": "estaba pegado a Cuesta; además, no estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 5,
-          "ref": 4
-        },
-        {
-          "t": "noZona",
-          "j": 5,
-          "z": "campoPropio"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "no estaba en el círculo central.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 4,
-          "z": "circulo"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba una columna a la izquierda de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 2,
-          "ref": 5,
-          "d": -1
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 5156,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 16 casillas. Declaración de Requena; Declaración de Brito; Fila y columna reservadas para Lozano. Posibles: B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4, B6, C6, D6, E6.",
-    "Ronda 1: Cuesta, de 36 a 21 casillas. Declaración de Cuesta; Fila y columna reservadas para Lozano. Posibles: B1, C1, D1, E1, F1, B2, C2, D2, E2, F2, B3, E3, F3, B4, E4, F4, B6, C6, D6, E6, F6.",
-    "Ronda 1: Toral, de 36 a 9 casillas. Declaración de Vidal; Declaración de Toral; Declaración de Brito. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3.",
-    "Ronda 1: Vidal, de 36 a 20 casillas. Declaración de Vidal; Fila y columna reservadas para Lozano. Posibles: C1, D1, E1, F1, C2, D2, E2, F2, C3, D3, E3, F3, C4, D4, E4, F4, C6, D6, E6, F6.",
-    "Ronda 1: Requena, de 36 a 20 casillas. Declaración de Requena; Fila y columna reservadas para Lozano. Posibles: B1, C1, D1, E1, F1, B2, C2, D2, E2, F2, B3, C3, D3, E3, F3, B4, C4, D4, E4, F4.",
-    "Ronda 2: Brito, de 16 a 6 casillas. Declaración de Requena; Declaración de Brito. Posibles: B2, C2, B3, C3, B4, C4.",
-    "Ronda 2: Cuesta, de 21 a 12 casillas. Declaración de Toral. Posibles: B1, C1, D1, E1, B2, C2, D2, E2, B3, E3, B4, E4.",
-    "Ronda 2: Toral, de 9 a 6 casillas. Declaración de Brito. Posibles: C1, D1, C2, D2, C3, D3.",
-    "Ronda 2: Vidal, de 20 a 15 casillas. Declaración de Vidal. Posibles: D1, E1, F1, D2, E2, F2, D3, E3, F3, D4, E4, F4, D6, E6, F6.",
-    "Ronda 2: Requena, de 20 a 15 casillas. Declaración de Requena. Posibles: B1, C1, D1, E1, F1, B2, C2, D2, E2, F2, B3, C3, D3, E3, F3.",
-    "Ronda 3: Vidal, de 15 a 2 casillas. Declaración de Vidal; Filas o columnas reservadas por otros compañeros. Posibles: E6, F6.",
-    "Ronda 4: Cuesta, de 12 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: E4.",
-    "Ronda 5: Brito, de 6 a 4 casillas. Fila y columna reservadas para Cuesta. Posibles: B2, C2, B3, C3.",
-    "Ronda 5: Toral, de 6 a 1 casillas. Declaración de Toral. Posibles: D3.",
-    "Ronda 5: Vidal, de 2 a 1 casillas. Fila y columna reservadas para Cuesta. Posibles: F6.",
-    "Ronda 5: Requena, de 15 a 9 casillas. Fila y columna reservadas para Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3.",
-    "Ronda 6: Brito, de 4 a 1 casillas. Declaración de Brito. Posibles: C2.",
-    "Ronda 6: Requena, de 9 a 2 casillas. Declaración de Requena; Fila y columna reservadas para Toral; Filas o columnas reservadas por otros compañeros. Posibles: B1, C1.",
-    "Ronda 7: Requena, de 2 a 1 casillas. Declaración de Requena. Posibles: B1."
-  ]
-},
-{
-  "numero": 29,
-  "fecha": "2027-01-09",
-  "tipo": "propia",
-  "titulo": "El rechace del córner",
-  "contacto": [
-    "C5",
-    "D5"
-  ],
-  "entradilla": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 53,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 10,
-    "casilla": "D6"
-  },
-  "jugadores": [
-    {
-      "id": 6,
-      "texto": "estaba pegado a Vidal.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 6,
-          "ref": 7
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba dos filas por detrás de Mayoral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 9,
-          "ref": 6,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "texto": "estaba más a la izquierda que Cuesta.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 5,
-          "ref": 4
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la derecha de Requena.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 10,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba una fila por detrás de Mayoral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 4,
-          "ref": 6,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "Estaba en D6. Se ve en la imagen.",
-      "declaracion": []
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 6217,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Cuesta, de 36 a 16 casillas. Declaración de Toral; Declaración de Cuesta; Fila y columna reservadas para Requena. Posibles: B2, C2, E2, F2, B3, C3, E3, F3, B4, C4, E4, F4, B5, C5, E5, F5.",
-    "Ronda 1: Toral, de 36 a 20 casillas. Declaración de Toral; Fila y columna reservadas para Requena. Posibles: A1, B1, C1, E1, A2, B2, C2, E2, A3, B3, C3, E3, A4, B4, C4, E4, A5, B5, C5, E5.",
-    "Ronda 1: Mayoral, de 36 a 20 casillas. Declaración de Lozano; Fila y columna reservadas para Requena. Posibles: A1, B1, C1, E1, F1, A2, B2, C2, E2, F2, A3, B3, C3, E3, F3, A4, B4, C4, E4, F4.",
-    "Ronda 1: Vidal, de 36 a 5 casillas. Declaración de Vidal. Posibles: F1, F2, F3, F4, F5.",
-    "Ronda 1: Lozano, de 36 a 15 casillas. Declaración de Lozano; Fila y columna reservadas para Requena. Posibles: A3, B3, C3, E3, F3, A4, B4, C4, E4, F4, A5, B5, C5, E5, F5.",
-    "Ronda 2: Cuesta, de 16 a 12 casillas. Fila y columna reservadas para Vidal. Posibles: B2, C2, E2, B3, C3, E3, B4, C4, E4, B5, C5, E5.",
-    "Ronda 2: Mayoral, de 20 a 3 casillas. Declaración de Mayoral; Declaración de Lozano. Posibles: E1, E2, E3.",
-    "Ronda 2: Lozano, de 15 a 12 casillas. Fila y columna reservadas para Vidal. Posibles: A3, B3, C3, E3, A4, B4, C4, E4, A5, B5, C5, E5.",
-    "Ronda 3: Cuesta, de 12 a 6 casillas. Declaración de Cuesta. Posibles: B2, C2, B3, C3, B4, C4.",
-    "Ronda 3: Toral, de 20 a 15 casillas. Declaración de Toral. Posibles: A1, B1, C1, A2, B2, C2, A3, B3, C3, A4, B4, C4, A5, B5, C5.",
-    "Ronda 3: Vidal, de 5 a 4 casillas. Declaración de Mayoral. Posibles: F1, F2, F3, F4.",
-    "Ronda 3: Lozano, de 12 a 9 casillas. Declaración de Lozano. Posibles: A3, B3, C3, A4, B4, C4, A5, B5, C5.",
-    "Ronda 4: Toral, de 15 a 10 casillas. Declaración de Toral. Posibles: A1, B1, A2, B2, A3, B3, A4, B4, A5, B5.",
-    "Ronda 5: Lozano, de 9 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 6: Cuesta, de 6 a 3 casillas. Fila y columna reservadas para Lozano. Posibles: B2, B3, B4.",
-    "Ronda 6: Toral, de 10 a 4 casillas. Fila y columna reservadas para Lozano; Filas o columnas reservadas por otros compañeros. Posibles: A1, A2, A3, A4.",
-    "Ronda 6: Mayoral, de 3 a 1 casillas. Declaración de Lozano. Posibles: E3.",
-    "Ronda 7: Cuesta, de 3 a 1 casillas. Declaración de Cuesta. Posibles: B4.",
-    "Ronda 7: Toral, de 4 a 3 casillas. Fila y columna reservadas para Mayoral. Posibles: A1, A2, A4.",
-    "Ronda 7: Vidal, de 4 a 2 casillas. Declaración de Mayoral. Posibles: F2, F4.",
-    "Ronda 8: Toral, de 3 a 1 casillas. Declaración de Toral; Filas o columnas reservadas por otros compañeros. Posibles: A1.",
-    "Ronda 8: Vidal, de 2 a 1 casillas. Fila y columna reservadas para Cuesta. Posibles: F2."
-  ]
-},
-{
-  "numero": 30,
-  "fecha": "2027-01-10",
-  "tipo": "marca",
-  "titulo": "Solo en el segundo palo",
-  "contacto": [
-    "D5",
-    "E5"
-  ],
-  "entradilla": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 64,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 4,
-    "casilla": "C1"
-  },
-  "jugadores": [
-    {
-      "id": 4,
-      "texto": "Estaba en C1. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 1,
-      "texto": "estaba una fila por delante de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 5,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba más a la derecha que Quintana.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 2,
-          "ref": 3
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba más a la derecha que Ochoa.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 7,
-          "ref": 1
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "no estaba en nuestra área; además, estaba dos columnas a la izquierda de Toral.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 3,
-          "z": "area"
-        },
-        {
-          "t": "columnas",
-          "j": 3,
-          "ref": 5,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "texto": "no estaba en el círculo central; además, estaba una fila por delante de Quintana.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 5,
-          "z": "circulo"
-        },
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 3,
-          "d": -1
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 7516,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 16 casillas. Declaración de Ochoa; Declaración de Vidal; Fila y columna reservadas para Cuesta. Posibles: A2, B2, D2, E2, A3, B3, D3, E3, A4, B4, D4, E4, A5, B5, D5, E5.",
-    "Ronda 1: Brito, de 36 a 20 casillas. Declaración de Brito; Fila y columna reservadas para Cuesta. Posibles: B2, D2, E2, F2, B3, D3, E3, F3, B4, D4, E4, F4, B5, D5, E5, F5, B6, D6, E6, F6.",
-    "Ronda 1: Quintana, de 36 a 11 casillas. Declaración de Brito; Declaración de Quintana; Declaración de Toral; Fila y columna reservadas para Cuesta. Posibles: A2, B2, D2, A3, B3, D3, A4, B4, D4, A5, A6.",
-    "Ronda 1: Toral, de 36 a 10 casillas. Declaración de Ochoa; Declaración de Quintana; Declaración de Toral; Fila y columna reservadas para Cuesta. Posibles: D2, E2, F2, E3, F3, E4, F4, D5, E5, F5.",
-    "Ronda 1: Vidal, de 36 a 20 casillas. Declaración de Vidal; Fila y columna reservadas para Cuesta. Posibles: B2, D2, E2, F2, B3, D3, E3, F3, B4, D4, E4, F4, B5, D5, E5, F5, B6, D6, E6, F6.",
-    "Ronda 2: Ochoa, de 16 a 12 casillas. Declaración de Ochoa. Posibles: A2, B2, D2, E2, A3, B3, D3, E3, A4, B4, D4, E4.",
-    "Ronda 2: Quintana, de 11 a 4 casillas. Declaración de Quintana; Declaración de Toral. Posibles: B3, D3, B4, D4.",
-    "Ronda 2: Toral, de 10 a 4 casillas. Declaración de Ochoa; Declaración de Quintana. Posibles: F3, F4, D5, F5.",
-    "Ronda 3: Ochoa, de 12 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A2, A3, A4.",
-    "Ronda 3: Brito, de 20 a 14 casillas. Declaración de Brito; Fila y columna reservadas para Toral. Posibles: D2, E2, F2, D3, E3, F3, D4, E4, F4, D5, E5, D6, E6, F6.",
-    "Ronda 3: Quintana, de 4 a 2 casillas. Declaración de Toral. Posibles: B4, D4.",
-    "Ronda 3: Toral, de 4 a 1 casillas. Declaración de Toral. Posibles: F3.",
-    "Ronda 3: Vidal, de 20 a 19 casillas. Fila y columna reservadas para Toral. Posibles: B2, D2, E2, F2, B3, D3, E3, F3, B4, D4, E4, F4, B5, D5, E5, B6, D6, E6, F6.",
-    "Ronda 4: Ochoa, de 3 a 1 casillas. Declaración de Ochoa. Posibles: A2.",
-    "Ronda 4: Brito, de 14 a 4 casillas. Declaración de Brito; Fila y columna reservadas para Toral; Filas o columnas reservadas por otros compañeros. Posibles: D5, E5, D6, E6.",
-    "Ronda 4: Quintana, de 2 a 1 casillas. Declaración de Quintana. Posibles: D4.",
-    "Ronda 4: Vidal, de 19 a 6 casillas. Fila y columna reservadas para Quintana; Fila y columna reservadas para Toral; Filas o columnas reservadas por otros compañeros. Posibles: B5, D5, E5, B6, D6, E6.",
-    "Ronda 5: Brito, de 4 a 2 casillas. Declaración de Brito. Posibles: E5, E6.",
-    "Ronda 5: Vidal, de 6 a 2 casillas. Fila y columna reservadas para Quintana; Filas o columnas reservadas por otros compañeros. Posibles: B5, B6.",
-    "Ronda 6: Brito, de 2 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: E5.",
-    "Ronda 7: Vidal, de 2 a 1 casillas. Fila y columna reservadas para Brito. Posibles: B6."
-  ]
-},
-{
-  "numero": 31,
-  "fecha": "2027-01-11",
-  "tipo": "perdida",
-  "titulo": "Una salida demasiado alegre",
-  "contacto": [
-    "C3",
-    "D4"
-  ],
-  "entradilla": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 77,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 11,
-    "casilla": "B6"
-  },
-  "jugadores": [
-    {
-      "id": 5,
-      "texto": "estaba más a la izquierda que Lozano; además, estaba dos filas por delante de Cuesta.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 5,
-          "ref": 9
-        },
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 4,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba más a la izquierda que Quintana.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 2,
-          "ref": 3
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "texto": "Estaba en B6. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 3,
-      "texto": "estaba en el área rival.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 3,
-          "z": "areaRival"
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba dos columnas a la izquierda de Quintana.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 9,
-          "ref": 3,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "texto": "estaba dos filas por delante de Arnáiz.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 4,
-          "ref": 11,
-          "d": -2
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 7643,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 20 casillas. Declaración de Brito; Fila y columna reservadas para Arnáiz. Posibles: A1, C1, D1, E1, A2, C2, D2, E2, A3, C3, D3, E3, A4, C4, D4, E4, A5, C5, D5, E5.",
-    "Ronda 1: Quintana, de 36 a 6 casillas. Declaración de Brito; Declaración de Quintana; Declaración de Lozano. Posibles: C1, D1, E1, C2, D2, E2.",
-    "Ronda 1: Cuesta, de 36 a 5 casillas. Declaración de Toral; Declaración de Cuesta. Posibles: A4, C4, D4, E4, F4.",
-    "Ronda 1: Toral, de 36 a 16 casillas. Declaración de Toral; Fila y columna reservadas para Arnáiz. Posibles: A1, C1, D1, E1, A2, C2, D2, E2, A3, C3, D3, E3, A4, C4, D4, E4.",
-    "Ronda 1: Lozano, de 36 a 10 casillas. Declaración de Toral; Declaración de Lozano; Fila y columna reservadas para Arnáiz. Posibles: C1, D1, C2, D2, C3, D3, C4, D4, C5, D5.",
-    "Ronda 2: Brito, de 20 a 12 casillas. Declaración de Brito; Fila y columna reservadas para Cuesta. Posibles: A1, C1, D1, A2, C2, D2, A3, C3, D3, A5, C5, D5.",
-    "Ronda 2: Quintana, de 6 a 2 casillas. Declaración de Lozano. Posibles: E1, E2.",
-    "Ronda 2: Cuesta, de 5 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F4.",
-    "Ronda 2: Toral, de 16 a 2 casillas. Declaración de Toral. Posibles: A2, C2.",
-    "Ronda 2: Lozano, de 10 a 4 casillas. Declaración de Lozano; Fila y columna reservadas para Cuesta. Posibles: C1, C2, C3, C5.",
-    "Ronda 3: Brito, de 12 a 2 casillas. Fila y columna reservadas para Toral; Fila y columna reservadas para Lozano; Filas o columnas reservadas por otros compañeros. Posibles: D3, D5.",
-    "Ronda 3: Quintana, de 2 a 1 casillas. Fila y columna reservadas para Toral. Posibles: E1.",
-    "Ronda 3: Toral, de 2 a 1 casillas. Declaración de Toral. Posibles: A2.",
-    "Ronda 3: Lozano, de 4 a 2 casillas. Declaración de Toral; Filas o columnas reservadas por otros compañeros. Posibles: C3, C5.",
-    "Ronda 4: Lozano, de 2 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C3.",
-    "Ronda 5: Brito, de 2 a 1 casillas. Fila y columna reservadas para Lozano. Posibles: D5."
-  ]
-},
-{
-  "numero": 32,
-  "fecha": "2027-01-12",
-  "tipo": "centro",
-  "titulo": "El centro que nadie tapó",
-  "contacto": [
-    "F3",
-    "F4"
-  ],
-  "entradilla": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 68,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 11,
-    "casilla": "C5"
-  },
-  "jugadores": [
-    {
-      "id": 6,
-      "texto": "estaba dos filas por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 6,
-          "ref": 5,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "texto": "Estaba en C5. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 5,
-      "texto": "estaba una columna a la derecha de Ibarra.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 5,
-          "ref": 15,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "estaba una fila por detrás de Toral; además, estaba más a la derecha que Arnáiz.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 15,
-          "ref": 5,
-          "d": 1
-        },
-        {
-          "t": "der",
-          "j": 15,
-          "ref": 11
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba más a la izquierda que Brito.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 1,
-          "ref": 2
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba en el campo rival.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 2,
-          "z": "campoRival"
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 8128,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 20 casillas. Declaración de Ochoa; Fila y columna reservadas para Arnáiz. Posibles: A1, B1, D1, E1, A2, B2, D2, E2, A3, B3, D3, E3, A4, B4, D4, E4, A6, B6, D6, E6.",
-    "Ronda 1: Brito, de 36 a 12 casillas. Declaración de Ochoa; Declaración de Brito; Fila y columna reservadas para Arnáiz. Posibles: B1, D1, E1, F1, B2, D2, E2, F2, B3, D3, E3, F3.",
-    "Ronda 1: Toral, de 36 a 16 casillas. Declaración de Mayoral; Declaración de Toral; Fila y columna reservadas para Arnáiz. Posibles: B1, D1, E1, F1, B2, D2, E2, F2, B3, D3, E3, F3, B4, D4, E4, F4.",
-    "Ronda 1: Mayoral, de 36 a 15 casillas. Declaración de Mayoral; Fila y columna reservadas para Arnáiz. Posibles: A3, B3, D3, E3, F3, A4, B4, D4, E4, F4, A6, B6, D6, E6, F6.",
-    "Ronda 1: Ibarra, de 36 a 8 casillas. Declaración de Toral; Declaración de Ibarra. Posibles: D2, E2, D3, E3, D4, E4, D6, E6.",
-    "Ronda 2: Toral, de 16 a 4 casillas. Declaración de Mayoral; Declaración de Toral; Declaración de Ibarra. Posibles: E1, F1, E2, F2.",
-    "Ronda 2: Ibarra, de 8 a 6 casillas. Declaración de Ibarra. Posibles: D2, E2, D3, E3, D4, E4.",
-    "Ronda 3: Mayoral, de 15 a 10 casillas. Declaración de Mayoral. Posibles: A3, B3, D3, E3, F3, A4, B4, D4, E4, F4.",
-    "Ronda 3: Ibarra, de 6 a 4 casillas. Declaración de Ibarra. Posibles: D2, E2, D3, E3.",
-    "Ronda 4: Ochoa, de 20 a 4 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A6, B6, D6, E6.",
-    "Ronda 4: Mayoral, de 10 a 5 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A4, B4, D4, E4, F4.",
-    "Ronda 5: Toral, de 4 a 2 casillas. Declaración de Mayoral. Posibles: E2, F2.",
-    "Ronda 6: Brito, de 12 a 4 casillas. Fila y columna reservadas para Toral; Filas o columnas reservadas por otros compañeros. Posibles: B1, D1, E1, F1.",
-    "Ronda 6: Ibarra, de 4 a 2 casillas. Declaración de Toral. Posibles: D3, E3.",
-    "Ronda 7: Mayoral, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: F4.",
-    "Ronda 8: Ochoa, de 4 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A6.",
-    "Ronda 8: Brito, de 4 a 1 casillas. Fila y columna reservadas para Mayoral; Filas o columnas reservadas por otros compañeros. Posibles: B1.",
-    "Ronda 8: Toral, de 2 a 1 casillas. Declaración de Mayoral. Posibles: E2.",
-    "Ronda 8: Ibarra, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: D3."
-  ]
-},
-{
-  "numero": 33,
-  "fecha": "2027-01-13",
-  "tipo": "fuera",
-  "titulo": "Un paso de más",
-  "contacto": [
-    "B5",
-    "C5"
-  ],
-  "entradilla": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 82,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 6,
-    "casilla": "E4"
-  },
-  "jugadores": [
-    {
-      "id": 4,
-      "texto": "no estaba en la banda izquierda.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 4,
-          "z": "bandaIzq"
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "texto": "Estaba en E4. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la izquierda de Quintana; además, estaba pegado a Cuesta.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 3,
-          "d": -2
-        },
-        {
-          "t": "pegado",
-          "j": 7,
-          "ref": 4
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba en la banda derecha.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 10,
-          "z": "bandaDer"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "estaba dos filas por delante de Ibarra.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 3,
-          "ref": 15,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "estaba más a la derecha que Vidal.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 15,
-          "ref": 7
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 8483,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Quintana, de 36 a 9 casillas. Declaración de Vidal; Declaración de Quintana; Fila y columna reservadas para Mayoral. Posibles: C1, D1, F1, C2, D2, F2, C3, D3, F3.",
-    "Ronda 1: Cuesta, de 36 a 20 casillas. Declaración de Cuesta; Fila y columna reservadas para Mayoral. Posibles: B1, C1, D1, F1, B2, C2, D2, F2, B3, C3, D3, F3, B5, C5, D5, F5, B6, C6, D6, F6.",
-    "Ronda 1: Vidal, de 36 a 20 casillas. Declaración de Vidal; Fila y columna reservadas para Mayoral. Posibles: A1, B1, C1, D1, A2, B2, C2, D2, A3, B3, C3, D3, A5, B5, C5, D5, A6, B6, C6, D6.",
-    "Ronda 1: Requena, de 36 a 5 casillas. Declaración de Requena; Fila y columna reservadas para Mayoral. Posibles: F1, F2, F3, F5, F6.",
-    "Ronda 1: Ibarra, de 36 a 12 casillas. Declaración de Quintana; Declaración de Ibarra; Fila y columna reservadas para Mayoral. Posibles: B3, C3, D3, F3, B5, C5, D5, F5, B6, C6, D6, F6.",
-    "Ronda 2: Quintana, de 9 a 4 casillas. Declaración de Quintana; Fila y columna reservadas para Requena. Posibles: C1, D1, C3, D3.",
-    "Ronda 2: Cuesta, de 20 a 15 casillas. Declaración de Vidal. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3, B5, C5, D5, B6, C6, D6.",
-    "Ronda 2: Vidal, de 20 a 5 casillas. Declaración de Vidal; Filas o columnas reservadas por otros compañeros. Posibles: A1, A2, A3, A5, A6.",
-    "Ronda 2: Ibarra, de 12 a 6 casillas. Declaración de Quintana; Fila y columna reservadas para Requena. Posibles: B3, C3, D3, B5, C5, D5.",
-    "Ronda 3: Quintana, de 4 a 2 casillas. Declaración de Vidal. Posibles: C1, C3.",
-    "Ronda 3: Cuesta, de 15 a 5 casillas. Declaración de Vidal. Posibles: B1, B2, B3, B5, B6.",
-    "Ronda 4: Ibarra, de 6 a 2 casillas. Declaración de Quintana; Fila y columna reservadas para Cuesta. Posibles: D3, D5.",
-    "Ronda 5: Cuesta, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: B5.",
-    "Ronda 6: Quintana, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: C1.",
-    "Ronda 6: Vidal, de 5 a 1 casillas. Declaración de Vidal. Posibles: A6.",
-    "Ronda 6: Requena, de 5 a 2 casillas. Fila y columna reservadas para Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: F2, F6.",
-    "Ronda 6: Ibarra, de 2 a 1 casillas. Fila y columna reservadas para Cuesta. Posibles: D3.",
-    "Ronda 7: Requena, de 2 a 1 casillas. Fila y columna reservadas para Vidal. Posibles: F2."
-  ]
-},
-{
-  "numero": 34,
-  "fecha": "2027-01-14",
-  "tipo": "salida",
-  "titulo": "El hueco a la espalda",
-  "contacto": [
-    "D4",
-    "E4"
-  ],
-  "entradilla": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 54,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 9,
-    "casilla": "C5"
-  },
-  "jugadores": [
-    {
-      "id": 4,
-      "texto": "estaba dos columnas a la izquierda de Lozano.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 4,
-          "ref": 9,
-          "d": -2
-        }
-      ]
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
       "id": 8,
-      "texto": "no estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 8,
-          "z": "campoPropio"
-        }
-      ]
+      "casilla": "A4"
     },
-    {
-      "id": 1,
-      "texto": "estaba una columna a la izquierda de Salcedo.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 1,
-          "ref": 8,
-          "d": -1
-        }
-      ]
+    "fijos": [
+      {
+        "id": 8,
+        "casilla": "A4"
+      },
+      {
+        "id": 10,
+        "casilla": "B3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "A6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C5"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "C5"
+    ],
+    "jugadores": [
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en A4.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en B3.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 1,
+        "texto": "estaba dos columnas a la izquierda de Mayoral.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 1,
+            "ref": 6,
+            "d": -2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 7,
+        "texto": "estaba una fila por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 7,
+            "ref": "R7",
+            "d": -1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "estaba tres filas por delante de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 6,
+            "ref": "R9",
+            "d": -3
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 11,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 11,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-28",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 28,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "0eaf043344a2959ea8f3781928d5ae308656b6e1d7464ba06211076231efa04d"
     },
-    {
-      "id": 9,
-      "texto": "Estaba en C5. Se ve en la imagen.",
-      "declaracion": []
+    "numero": 30,
+    "fecha": "2027-01-10",
+    "titulo": "El acta de los imanes",
+    "relato": "Después del remate, Cuesta propuso levantar acta sobre el uso de los imanes. El delegado preguntó quién iba a firmar. La investigación puede empezar sin formularios: basta con colocar a cada uno donde realmente estaba.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 64,
+      "marcador": "1-1"
     },
-    {
-      "id": 7,
-      "texto": "estaba más a la derecha que Ochoa.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 7,
-          "ref": 1
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "texto": "estaba dos filas por delante de Cuesta.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 6,
-          "ref": 4,
-          "d": -2
-        }
-      ]
+    "entradilla": "El vídeo sitúa zona del rematador en D6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "0eaf043344a2959ea8f3781928d5ae308656b6e1d7464ba06211076231efa04d",
+    "dificultad": "Fácil",
+    "revision": "c896d33ee05287ecc0ae1f46d5ff9f3bcd623675fa561f675b898861b3dd9052",
+    "compatibilidad040": {
+      "firma": "0eaf043344a2959ea8f3781928d5ae308656b6e1d7464ba06211076231efa04d",
+      "revision": "c896d33ee05287ecc0ae1f46d5ff9f3bcd623675fa561f675b898861b3dd9052"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 8703,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 20 casillas. Declaración de Ochoa; Fila y columna reservadas para Lozano. Posibles: A1, B1, D1, E1, A2, B2, D2, E2, A3, B3, D3, E3, A4, B4, D4, E4, A6, B6, D6, E6.",
-    "Ronda 1: Cuesta, de 36 a 3 casillas. Declaración de Cuesta; Declaración de Mayoral. Posibles: A3, A4, A6.",
-    "Ronda 1: Mayoral, de 36 a 20 casillas. Declaración de Mayoral; Fila y columna reservadas para Lozano. Posibles: A1, B1, D1, E1, F1, A2, B2, D2, E2, F2, A3, B3, D3, E3, F3, A4, B4, D4, E4, F4.",
-    "Ronda 1: Vidal, de 36 a 20 casillas. Declaración de Vidal; Fila y columna reservadas para Lozano. Posibles: B1, D1, E1, F1, B2, D2, E2, F2, B3, D3, E3, F3, B4, D4, E4, F4, B6, D6, E6, F6.",
-    "Ronda 1: Salcedo, de 36 a 12 casillas. Declaración de Salcedo; Declaración de Ochoa; Fila y columna reservadas para Lozano. Posibles: B1, D1, E1, F1, B2, D2, E2, F2, B3, D3, E3, F3.",
-    "Ronda 2: Ochoa, de 20 a 10 casillas. Declaración de Ochoa; Fila y columna reservadas para Cuesta. Posibles: D1, E1, D2, E2, D3, E3, D4, E4, D6, E6.",
-    "Ronda 2: Mayoral, de 20 a 12 casillas. Declaración de Mayoral. Posibles: B1, D1, E1, F1, B2, D2, E2, F2, B4, D4, E4, F4.",
-    "Ronda 2: Salcedo, de 12 a 9 casillas. Declaración de Ochoa. Posibles: B1, E1, F1, B2, E2, F2, B3, E3, F3.",
-    "Ronda 3: Vidal, de 20 a 10 casillas. Declaración de Vidal. Posibles: E1, F1, E2, F2, E3, F3, E4, F4, E6, F6.",
-    "Ronda 3: Salcedo, de 9 a 6 casillas. Declaración de Ochoa. Posibles: E1, F1, E2, F2, E3, F3.",
-    "Ronda 4: Ochoa, de 10 a 5 casillas. Filas o columnas reservadas por otros compañeros. Posibles: D1, D2, D3, D4, D6.",
-    "Ronda 4: Mayoral, de 12 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B1, B2, B4.",
-    "Ronda 5: Salcedo, de 6 a 3 casillas. Declaración de Ochoa. Posibles: E1, E2, E3.",
-    "Ronda 6: Vidal, de 10 a 5 casillas. Fila y columna reservadas para Salcedo. Posibles: F1, F2, F3, F4, F6.",
-    "Ronda 7: Ochoa, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: D4.",
-    "Ronda 8: Cuesta, de 3 a 2 casillas. Fila y columna reservadas para Ochoa. Posibles: A3, A6.",
-    "Ronda 8: Mayoral, de 3 a 2 casillas. Fila y columna reservadas para Ochoa. Posibles: B1, B2.",
-    "Ronda 8: Vidal, de 5 a 4 casillas. Declaración de Vidal. Posibles: F1, F2, F3, F6.",
-    "Ronda 9: Cuesta, de 2 a 1 casillas. Declaración de Mayoral. Posibles: A3.",
-    "Ronda 9: Mayoral, de 2 a 1 casillas. Declaración de Mayoral. Posibles: B1.",
-    "Ronda 10: Vidal, de 4 a 1 casillas. Fila y columna reservadas para Cuesta; Fila y columna reservadas para Mayoral; Filas o columnas reservadas por otros compañeros. Posibles: F6.",
-    "Ronda 10: Salcedo, de 3 a 1 casillas. Fila y columna reservadas para Cuesta; Fila y columna reservadas para Mayoral. Posibles: E2."
-  ]
-},
-{
-  "numero": 35,
-  "fecha": "2027-01-15",
-  "tipo": "propia",
-  "titulo": "El rechace del córner",
-  "contacto": [
-    "C5",
-    "D5"
-  ],
-  "entradilla": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 58,
-    "marcador": "1-1"
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 8,
+      "casilla": "F6"
+    },
+    "fijos": [
+      {
+        "id": 8,
+        "casilla": "F6"
+      },
+      {
+        "id": 11,
+        "casilla": "A2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E5"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D4"
+      }
+    ],
+    "contacto": [
+      "D4",
+      "D3"
+    ],
+    "jugadores": [
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en F6.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 9,
+        "texto": "estaba una columna a la izquierda de Brito.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 9,
+            "ref": 2,
+            "d": -1
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "estaba más a la derecha que Brito.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 6,
+            "ref": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 4,
+        "texto": "no estaba en el campo rival.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 4,
+            "z": "campoRival"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 2,
+        "texto": "estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 2,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-193",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 193,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "6e0ebe64eb10c1afec546bbc287c423465f55cd469468fcbf03aad478558759d"
+    },
+    "numero": 31,
+    "fecha": "2027-01-11",
+    "titulo": "La contraseña del wifi",
+    "relato": "El delegado bautizó el wifi del campo como «NoPerderElBalon». La contraseña no consiguió impedir la pérdida. El míster propone añadir mayúsculas; tú propones revisar las declaraciones antes de llamar a un técnico.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 77,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la pérdida en D4 o D3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "6e0ebe64eb10c1afec546bbc287c423465f55cd469468fcbf03aad478558759d",
+    "dificultad": "Media",
+    "revision": "7c2ec7291db30e52111afd75e2366e7d0551f7f30cda44f8ea02d89e4f84b51b",
+    "compatibilidad040": {
+      "firma": "6e0ebe64eb10c1afec546bbc287c423465f55cd469468fcbf03aad478558759d",
+      "revision": "7c2ec7291db30e52111afd75e2366e7d0551f7f30cda44f8ea02d89e4f84b51b"
+    }
   },
-  "fijo": {
-    "id": 8,
-    "casilla": "F6"
-  },
-  "jugadores": [
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
       "id": 4,
-      "texto": "estaba en la banda izquierda.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 4,
-          "z": "bandaIzq"
-        }
-      ]
+      "casilla": "E1"
     },
-    {
-      "id": 15,
-      "texto": "estaba más a la izquierda que Vidal.",
-      "declaracion": [
-        {
-          "t": "izq",
-          "j": 15,
-          "ref": 7
-        }
-      ]
+    "fijos": [
+      {
+        "id": 4,
+        "casilla": "E1"
+      },
+      {
+        "id": 8,
+        "casilla": "B3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "A1"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "A3"
+      }
+    ],
+    "contacto": [
+      "A3",
+      "A4"
+    ],
+    "jugadores": [
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en E1.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en B3.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 15,
+        "texto": "estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 15,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "estaba tres filas por detrás de Montal (rival); además, no estaba pegado a Brito.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": "R9",
+            "d": 3
+          },
+          {
+            "t": "noPegado",
+            "j": 3,
+            "ref": 2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 2,
+        "texto": "estaba dos filas por detrás de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 2,
+            "ref": "R9",
+            "d": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 5,
+        "texto": "estaba tres columnas a la izquierda de Brito.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 5,
+            "ref": 2,
+            "d": -3
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-20",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 20,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "c63bedd31c85255c1bb55b21dabc08d74ee9e4c6b30ca669f30d132f2ac87f7e"
     },
-    {
-      "id": 8,
-      "texto": "Estaba en F6. Se ve en la imagen.",
-      "declaracion": []
+    "numero": 32,
+    "fecha": "2027-01-12",
+    "titulo": "La pancarta enrollada",
+    "relato": "La pancarta de la grada estaba enrollada cuando llegó el centro. Al desplegarla apareció «cerramos todos juntos». El vestuario pidió que se considerara una recomendación. En tu pizarra, las recomendaciones no sustituyen a las posiciones.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 68,
+      "marcador": "1-1"
     },
-    {
-      "id": 3,
-      "texto": "estaba una columna a la derecha de Cuesta.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 3,
-          "ref": 4,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba una fila por detrás de Cuesta; además, estaba más a la izquierda que Ochoa.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 7,
-          "ref": 4,
-          "d": 1
-        },
-        {
-          "t": "izq",
-          "j": 7,
-          "ref": 1
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba dos filas por detrás de Vidal.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 7,
-          "d": 2
-        }
-      ]
+    "entradilla": "El vídeo sitúa zona del centro en A3 o A4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "c63bedd31c85255c1bb55b21dabc08d74ee9e4c6b30ca669f30d132f2ac87f7e",
+    "dificultad": "Media",
+    "revision": "a15453423fbc48217d2850eca71e1e6bff86fb65360e6425c8cf91481bde2d0d",
+    "compatibilidad040": {
+      "firma": "c63bedd31c85255c1bb55b21dabc08d74ee9e4c6b30ca669f30d132f2ac87f7e",
+      "revision": "a15453423fbc48217d2850eca71e1e6bff86fb65360e6425c8cf91481bde2d0d"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 8722,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 12 casillas. Declaración de Vidal; Declaración de Ochoa; Fila y columna reservadas para Salcedo. Posibles: B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5.",
-    "Ronda 1: Quintana, de 36 a 20 casillas. Declaración de Quintana; Fila y columna reservadas para Salcedo. Posibles: B1, C1, D1, E1, B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5.",
-    "Ronda 1: Cuesta, de 36 a 5 casillas. Declaración de Cuesta; Declaración de Vidal. Posibles: A1, A2, A3, A4, A5.",
-    "Ronda 1: Vidal, de 36 a 12 casillas. Declaración de Ibarra; Declaración de Vidal; Declaración de Ochoa. Posibles: B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4.",
-    "Ronda 1: Ibarra, de 36 a 25 casillas. Declaración de Ibarra; Fila y columna reservadas para Salcedo. Posibles: A1, B1, C1, D1, E1, A2, B2, C2, D2, E2, A3, B3, C3, D3, E3, A4, B4, C4, D4, E4, A5, B5, C5, D5, E5.",
-    "Ronda 2: Ochoa, de 12 a 6 casillas. Declaración de Vidal; Declaración de Ochoa. Posibles: C4, D4, E4, C5, D5, E5.",
-    "Ronda 2: Quintana, de 20 a 5 casillas. Declaración de Quintana. Posibles: B1, B2, B3, B4, B5.",
-    "Ronda 2: Cuesta, de 5 a 3 casillas. Declaración de Vidal. Posibles: A1, A2, A3.",
-    "Ronda 2: Vidal, de 12 a 6 casillas. Declaración de Vidal; Declaración de Ochoa. Posibles: B2, C2, D2, B3, C3, D3.",
-    "Ronda 2: Ibarra, de 25 a 15 casillas. Declaración de Ibarra; Fila y columna reservadas para Cuesta. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3, B4, C4, D4, B5, C5, D5.",
-    "Ronda 3: Ochoa, de 6 a 2 casillas. Filas o columnas reservadas por otros compañeros. Posibles: E4, E5.",
-    "Ronda 3: Cuesta, de 3 a 2 casillas. Declaración de Vidal. Posibles: A1, A2.",
-    "Ronda 3: Vidal, de 6 a 4 casillas. Declaración de Ibarra. Posibles: C2, D2, C3, D3.",
-    "Ronda 3: Ibarra, de 15 a 5 casillas. Declaración de Ibarra; Fila y columna reservadas para Quintana. Posibles: C1, C2, C3, C4, C5.",
-    "Ronda 4: Vidal, de 4 a 2 casillas. Declaración de Ibarra. Posibles: D2, D3.",
-    "Ronda 4: Ibarra, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 5: Ochoa, de 2 a 1 casillas. Fila y columna reservadas para Ibarra. Posibles: E4.",
-    "Ronda 5: Quintana, de 5 a 3 casillas. Fila y columna reservadas para Ibarra; Filas o columnas reservadas por otros compañeros. Posibles: B1, B2, B3.",
-    "Ronda 6: Vidal, de 2 a 1 casillas. Declaración de Ochoa. Posibles: D2.",
-    "Ronda 7: Quintana, de 3 a 1 casillas. Fila y columna reservadas para Vidal; Filas o columnas reservadas por otros compañeros. Posibles: B3.",
-    "Ronda 7: Cuesta, de 2 a 1 casillas. Declaración de Vidal. Posibles: A1."
-  ]
-},
-{
-  "numero": 36,
-  "fecha": "2027-01-16",
-  "tipo": "marca",
-  "titulo": "Solo en el segundo palo",
-  "contacto": [
-    "D5",
-    "E5"
-  ],
-  "entradilla": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 55,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 15,
-    "casilla": "C1"
-  },
-  "jugadores": [
-    {
-      "id": 8,
-      "texto": "estaba dos filas por detrás de Requena.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 8,
-          "ref": 10,
-          "d": 2
-        }
-      ]
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "fuera",
+    "fijo": {
+      "id": 11,
+      "casilla": "E2"
     },
-    {
-      "id": 15,
-      "texto": "Estaba en C1. Se ve en la imagen.",
-      "declaracion": []
+    "fijos": [
+      {
+        "id": 11,
+        "casilla": "E2"
+      },
+      {
+        "id": 5,
+        "casilla": "F1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "B3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D6"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "C6"
+    ],
+    "jugadores": [
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en E2.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en F1.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 1,
+        "texto": "no estaba en el círculo central.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 1,
+            "z": "circulo"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 6,
+        "texto": "estaba dos filas por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 6,
+            "ref": "R7",
+            "d": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la derecha que Mayoral.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 3,
+            "ref": 6
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos columnas a la izquierda de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 9,
+            "ref": "R9",
+            "d": -2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-419",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 419,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "30d59ebaf0a7def651a37033a0328e9363d57c390bf4a2704289b04d48a142db"
     },
-    {
-      "id": 1,
-      "texto": "estaba una columna a la izquierda de Vidal.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 1,
-          "ref": 7,
-          "d": -1
-        }
-      ]
+    "numero": 33,
+    "fecha": "2027-01-13",
+    "titulo": "El silbato de repuesto",
+    "relato": "El delegado encontró un silbato de repuesto y alguien quiso usarlo para señalar el fuera de juego desde el banquillo. La idea duró menos que la discusión posterior al gol. Tienes la grabación para aclarar lo que ocurrió con la línea.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 82,
+      "marcador": "1-1"
     },
-    {
-      "id": 7,
-      "texto": "no estaba en el campo rival; además, estaba más a la izquierda que Salcedo.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 7,
-          "z": "campoRival"
-        },
-        {
-          "t": "izq",
-          "j": 7,
-          "ref": 8
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba lejos de Ibarra, sin tocar su casilla.",
-      "declaracion": [
-        {
-          "t": "noPegado",
-          "j": 9,
-          "ref": 15
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba lejos de Lozano, sin tocar su casilla; además, estaba en la banda izquierda.",
-      "declaracion": [
-        {
-          "t": "noPegado",
-          "j": 10,
-          "ref": 9
-        },
-        {
-          "t": "zona",
-          "j": 10,
-          "z": "bandaIzq"
-        }
-      ]
+    "entradilla": "El vídeo sitúa zona de la línea en D6 o C6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "30d59ebaf0a7def651a37033a0328e9363d57c390bf4a2704289b04d48a142db",
+    "dificultad": "Media",
+    "revision": "7745c45c2e45b488d868c9d770145256e12b6b31e234dcc8e7c4b60ff8f11cdb",
+    "compatibilidad040": {
+      "firma": "30d59ebaf0a7def651a37033a0328e9363d57c390bf4a2704289b04d48a142db",
+      "revision": "7745c45c2e45b488d868c9d770145256e12b6b31e234dcc8e7c4b60ff8f11cdb"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 10081,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 20 casillas. Declaración de Ochoa; Fila y columna reservadas para Ibarra. Posibles: A2, B2, D2, E2, A3, B3, D3, E3, A4, B4, D4, E4, A5, B5, D5, E5, A6, B6, D6, E6.",
-    "Ronda 1: Vidal, de 36 a 9 casillas. Declaración de Ochoa; Declaración de Vidal; Fila y columna reservadas para Ibarra. Posibles: B4, D4, E4, B5, D5, E5, B6, D6, E6.",
-    "Ronda 1: Salcedo, de 36 a 16 casillas. Declaración de Salcedo; Declaración de Vidal; Fila y columna reservadas para Ibarra. Posibles: B3, D3, E3, F3, B4, D4, E4, F4, B5, D5, E5, F5, B6, D6, E6, F6.",
-    "Ronda 1: Lozano, de 36 a 23 casillas. Declaración de Lozano. Posibles: A2, E2, F2, A3, B3, D3, E3, F3, A4, B4, D4, E4, F4, A5, B5, D5, E5, F5, A6, B6, D6, E6, F6.",
-    "Ronda 1: Requena, de 36 a 3 casillas. Declaración de Salcedo; Declaración de Requena; Fila y columna reservadas para Ibarra. Posibles: A2, A3, A4.",
-    "Ronda 2: Ochoa, de 20 a 5 casillas. Declaración de Ochoa; Fila y columna reservadas para Requena. Posibles: D2, D3, D4, D5, D6.",
-    "Ronda 2: Vidal, de 9 a 6 casillas. Declaración de Ochoa. Posibles: B4, E4, B5, E5, B6, E6.",
-    "Ronda 2: Salcedo, de 16 a 9 casillas. Declaración de Salcedo; Declaración de Vidal. Posibles: D4, E4, F4, D5, E5, F5, D6, E6, F6.",
-    "Ronda 2: Lozano, de 23 a 17 casillas. Declaración de Requena. Posibles: E2, F2, D3, E3, F3, B4, D4, E4, F4, B5, D5, E5, F5, B6, D6, E6, F6.",
-    "Ronda 3: Vidal, de 6 a 3 casillas. Declaración de Ochoa. Posibles: E4, E5, E6.",
-    "Ronda 3: Salcedo, de 9 a 6 casillas. Fila y columna reservadas para Ochoa. Posibles: E4, F4, E5, F5, E6, F6.",
-    "Ronda 3: Lozano, de 17 a 13 casillas. Fila y columna reservadas para Ochoa. Posibles: E2, F2, E3, F3, B4, E4, F4, B5, E5, F5, B6, E6, F6.",
-    "Ronda 4: Salcedo, de 6 a 3 casillas. Declaración de Vidal. Posibles: F4, F5, F6.",
-    "Ronda 4: Lozano, de 13 a 3 casillas. Fila y columna reservadas para Vidal; Filas o columnas reservadas por otros compañeros. Posibles: B4, B5, B6.",
-    "Ronda 5: Ochoa, de 5 a 2 casillas. Filas o columnas reservadas por otros compañeros. Posibles: D2, D3.",
-    "Ronda 5: Requena, de 3 a 2 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A2, A3.",
-    "Ronda 6: Vidal, de 3 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: E5.",
-    "Ronda 6: Salcedo, de 3 a 2 casillas. Declaración de Salcedo. Posibles: F4, F5.",
-    "Ronda 7: Salcedo, de 2 a 1 casillas. Declaración de Vidal. Posibles: F4.",
-    "Ronda 7: Lozano, de 3 a 1 casillas. Fila y columna reservadas para Vidal; Filas o columnas reservadas por otros compañeros. Posibles: B6.",
-    "Ronda 8: Requena, de 2 a 1 casillas. Declaración de Salcedo. Posibles: A2.",
-    "Ronda 9: Ochoa, de 2 a 1 casillas. Fila y columna reservadas para Requena. Posibles: D3."
-  ]
-},
-{
-  "numero": 37,
-  "fecha": "2027-01-17",
-  "tipo": "perdida",
-  "titulo": "Una salida demasiado alegre",
-  "contacto": [
-    "C3",
-    "D4"
-  ],
-  "entradilla": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 49,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 3,
-    "casilla": "F1"
-  },
-  "jugadores": [
-    {
-      "id": 10,
-      "texto": "estaba más a la derecha que Ochoa.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 10,
-          "ref": 1
-        }
-      ]
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
       "id": 4,
-      "texto": "estaba una fila por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 4,
-          "ref": 5,
-          "d": 1
-        }
-      ]
+      "casilla": "C5"
     },
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la derecha de Requena.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 10,
-          "d": 2
-        }
-      ]
+    "fijos": [
+      {
+        "id": 4,
+        "casilla": "C5"
+      },
+      {
+        "id": 10,
+        "casilla": "B1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D5"
+      }
+    ],
+    "contacto": [
+      "D4",
+      "D5"
+    ],
+    "jugadores": [
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en C5.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en B1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la izquierda que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 3,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 2,
+        "texto": "no estaba pegado a Cuesta.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 2,
+            "ref": 4
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 1,
+        "texto": "estaba pegado a Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 1,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 11,
+        "texto": "estaba una fila por detrás de Quintana.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 11,
+            "ref": 3,
+            "d": 1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-17",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 17,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "2b4ba3f00ef0fe5cf482fe9e4c36de991d0b6b834852f18b66404a4b4c34bf25"
     },
-    {
-      "id": 5,
-      "texto": "estaba una columna a la izquierda de Requena.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 5,
-          "ref": 10,
-          "d": -1
-        }
-      ]
+    "numero": 34,
+    "fecha": "2027-01-14",
+    "titulo": "El plano de la lavandería",
+    "relato": "El segundo entrenador buscaba el esquema de la salida y encontró un plano de la lavandería. Nadie sabe cuánto tiempo estuvieron comentándolo. El archivo del partido ofrece una base más sólida para averiguar quién dejó el hueco.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 54,
+      "marcador": "1-1"
     },
-    {
-      "id": 1,
-      "texto": "estaba dos filas por delante de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 5,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "texto": "Estaba en F1. Se ve en la imagen.",
-      "declaracion": []
+    "entradilla": "El vídeo sitúa zona de la salida en D4 o D5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "2b4ba3f00ef0fe5cf482fe9e4c36de991d0b6b834852f18b66404a4b4c34bf25",
+    "dificultad": "Fácil",
+    "revision": "e1ef71dcb1c0c37b67d57f8c74c2e33217a5efa99665619937b19bb4f659ace2",
+    "compatibilidad040": {
+      "firma": "2b4ba3f00ef0fe5cf482fe9e4c36de991d0b6b834852f18b66404a4b4c34bf25",
+      "revision": "e1ef71dcb1c0c37b67d57f8c74c2e33217a5efa99665619937b19bb4f659ace2"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 13130,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 15 casillas. Declaración de Requena; Declaración de Ochoa; Fila y columna reservadas para Quintana. Posibles: A2, B2, C2, D2, E2, A3, B3, C3, D3, E3, A4, B4, C4, D4, E4.",
-    "Ronda 1: Cuesta, de 36 a 25 casillas. Declaración de Cuesta; Fila y columna reservadas para Quintana. Posibles: A2, B2, C2, D2, E2, A3, B3, C3, D3, E3, A4, B4, C4, D4, E4, A5, B5, C5, D5, E5, A6, B6, C6, D6, E6.",
-    "Ronda 1: Toral, de 36 a 15 casillas. Declaración de Cuesta; Declaración de Toral; Declaración de Ochoa. Posibles: A3, B3, C3, D3, E3, A4, B4, C4, D4, E4, A5, B5, C5, D5, E5.",
-    "Ronda 1: Vidal, de 36 a 15 casillas. Declaración de Vidal; Fila y columna reservadas para Quintana. Posibles: C2, D2, E2, C3, D3, E3, C4, D4, E4, C5, D5, E5, C6, D6, E6.",
-    "Ronda 1: Requena, de 36 a 15 casillas. Declaración de Requena; Declaración de Vidal; Fila y columna reservadas para Quintana. Posibles: B2, C2, D2, B3, C3, D3, B4, C4, D4, B5, C5, D5, B6, C6, D6.",
-    "Ronda 2: Ochoa, de 15 a 6 casillas. Declaración de Requena; Declaración de Ochoa. Posibles: A2, B2, C2, A3, B3, C3.",
-    "Ronda 2: Cuesta, de 25 a 15 casillas. Declaración de Cuesta. Posibles: A4, B4, C4, D4, E4, A5, B5, C5, D5, E5, A6, B6, C6, D6, E6.",
-    "Ronda 2: Toral, de 15 a 6 casillas. Declaración de Toral; Declaración de Ochoa. Posibles: A4, B4, C4, A5, B5, C5.",
-    "Ronda 2: Vidal, de 15 a 10 casillas. Declaración de Vidal. Posibles: D2, E2, D3, E3, D4, E4, D5, E5, D6, E6.",
-    "Ronda 2: Requena, de 15 a 10 casillas. Declaración de Vidal. Posibles: B2, C2, B3, C3, B4, C4, B5, C5, B6, C6.",
-    "Ronda 3: Ochoa, de 6 a 4 casillas. Declaración de Requena. Posibles: A2, B2, A3, B3.",
-    "Ronda 3: Cuesta, de 15 a 4 casillas. Declaración de Cuesta; Filas o columnas reservadas por otros compañeros. Posibles: D5, E5, D6, E6.",
-    "Ronda 3: Toral, de 6 a 4 casillas. Declaración de Toral. Posibles: A4, B4, A5, B5.",
-    "Ronda 4: Requena, de 10 a 5 casillas. Filas o columnas reservadas por otros compañeros. Posibles: C2, C3, C4, C5, C6.",
-    "Ronda 5: Toral, de 4 a 2 casillas. Declaración de Toral. Posibles: B4, B5.",
-    "Ronda 5: Vidal, de 10 a 5 casillas. Declaración de Vidal. Posibles: E2, E3, E4, E5, E6.",
-    "Ronda 6: Ochoa, de 4 a 2 casillas. Declaración de Ochoa. Posibles: A2, A3.",
-    "Ronda 6: Cuesta, de 4 a 2 casillas. Fila y columna reservadas para Vidal. Posibles: D5, D6.",
-    "Ronda 6: Requena, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C3.",
-    "Ronda 7: Ochoa, de 2 a 1 casillas. Declaración de Requena. Posibles: A2.",
-    "Ronda 7: Vidal, de 5 a 3 casillas. Declaración de Vidal; Filas o columnas reservadas por otros compañeros. Posibles: E4, E5, E6.",
-    "Ronda 8: Toral, de 2 a 1 casillas. Declaración de Ochoa. Posibles: B4.",
-    "Ronda 9: Cuesta, de 2 a 1 casillas. Declaración de Cuesta. Posibles: D5.",
-    "Ronda 9: Vidal, de 3 a 2 casillas. Fila y columna reservadas para Toral. Posibles: E5, E6.",
-    "Ronda 10: Vidal, de 2 a 1 casillas. Fila y columna reservadas para Cuesta. Posibles: E6."
-  ]
-},
-{
-  "numero": 38,
-  "fecha": "2027-01-18",
-  "tipo": "centro",
-  "titulo": "El centro que nadie tapó",
-  "contacto": [
-    "F3",
-    "F4"
-  ],
-  "entradilla": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 67,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 11,
-    "casilla": "C1"
-  },
-  "jugadores": [
-    {
-      "id": 11,
-      "texto": "Estaba en C1. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
       "id": 2,
-      "texto": "estaba una columna a la izquierda de Cuesta.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 2,
-          "ref": 4,
-          "d": -1
-        }
-      ]
+      "casilla": "D3"
     },
-    {
+    "fijos": [
+      {
+        "id": 2,
+        "casilla": "D3"
+      },
+      {
+        "id": 15,
+        "casilla": "F6"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "B6"
+      }
+    ],
+    "contacto": [
+      "B6",
+      "C5"
+    ],
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en D3.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 15,
+        "texto": "La imagen confirma mi posición en F6.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 10,
+        "texto": "estaba más a la derecha que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 10,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 7,
+        "texto": "estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 7,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 6,
+        "texto": "estaba tres filas por detrás de Salcedo.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 6,
+            "ref": 8,
+            "d": 3
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 8,
+        "texto": "estaba una fila por delante de Serrano (rival); además, estaba una columna a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 8,
+            "ref": "R7",
+            "d": -1
+          },
+          {
+            "t": "columnas",
+            "j": 8,
+            "ref": "R7",
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-631",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 631,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "910976753fffce3cb3c76177967f2e8c130f7d799b74b85463fa8392afa9ddfb"
+    },
+    "numero": 35,
+    "fecha": "2027-01-15",
+    "titulo": "La pelota del escaparate",
+    "relato": "El patrocinador quería exponer el balón después del partido. El delegado pregunta si debe poner una placa explicando el gol. El míster prefiere que la placa sea pequeña. Primero tendrás que aclarar de quién fue aquel desvío.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 58,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del último toque en B6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "910976753fffce3cb3c76177967f2e8c130f7d799b74b85463fa8392afa9ddfb",
+    "dificultad": "Fácil",
+    "revision": "80f80db4d8fac5489c3b08242b1e161c099203a73171dc3dc07abeab362b1593",
+    "compatibilidad040": {
+      "firma": "910976753fffce3cb3c76177967f2e8c130f7d799b74b85463fa8392afa9ddfb",
+      "revision": "80f80db4d8fac5489c3b08242b1e161c099203a73171dc3dc07abeab362b1593"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
+      "id": 11,
+      "casilla": "D4"
+    },
+    "fijos": [
+      {
+        "id": 11,
+        "casilla": "D4"
+      },
+      {
+        "id": 2,
+        "casilla": "A2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "B5"
+      }
+    ],
+    "contacto": [
+      "C5",
+      "B5"
+    ],
+    "jugadores": [
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en D4.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos filas por detrás de Arnáiz.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": 11,
+            "d": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 4,
+        "texto": "estaba pegado a Arnáiz.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 4,
+            "ref": 11
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la izquierda que Cuesta.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 3,
+            "ref": 4
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 6,
+        "texto": "estaba más a la izquierda que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 6,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-2595",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 2595,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "cb990454b7db0bc458c1c92393f8a1872e739bb4f4284571e72691b4609b79ae"
+    },
+    "numero": 36,
+    "fecha": "2027-01-16",
+    "titulo": "El reparto del autobús",
+    "relato": "En el autobús se discutían dos repartos: los asientos y las marcas. El conductor solo quería saber quién llevaba la nevera. El rival resolvió su remate sin participar en ninguna discusión; ahora te toca ordenar la parte que importa al caso.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 55,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del rematador en C5 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "cb990454b7db0bc458c1c92393f8a1872e739bb4f4284571e72691b4609b79ae",
+    "dificultad": "Media",
+    "revision": "afcdb7a984f376d9b015277a6fce2164acd4c0a3643755ce4cf184be49ce5908",
+    "compatibilidad040": {
+      "firma": "cb990454b7db0bc458c1c92393f8a1872e739bb4f4284571e72691b4609b79ae",
+      "revision": "afcdb7a984f376d9b015277a6fce2164acd4c0a3643755ce4cf184be49ce5908"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 11,
+      "casilla": "E6"
+    },
+    "fijos": [
+      {
+        "id": 11,
+        "casilla": "E6"
+      },
+      {
+        "id": 5,
+        "casilla": "B1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C1"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C4"
+      }
+    ],
+    "contacto": [
+      "C3",
+      "C4"
+    ],
+    "jugadores": [
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en E6.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en B1.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 6,
+        "texto": "estaba dos filas por delante de Brito.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 6,
+            "ref": 2,
+            "d": -2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 2,
+        "texto": "estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 2,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 10,
+        "texto": "no estaba en el campo rival.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 10,
+            "z": "campoRival"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 4,
+        "texto": "estaba tres columnas a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 4,
+            "ref": "R7",
+            "d": 3
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-258",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 258,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "7e26558b6663c71ece89b5ecf7eea2e8ec90431ff2564208f20ccbfef8ea8879"
+    },
+    "numero": 37,
+    "fecha": "2027-01-17",
+    "titulo": "La nota adhesiva",
+    "relato": "El míster escribió «asegurar» en una nota y la pegó en la pizarra. Después de la pérdida, el utilero la trasladó a la puerta del almacén. Allí funciona estupendamente. En el campo habrá que investigar qué falló.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 49,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la pérdida en C3 o C4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "7e26558b6663c71ece89b5ecf7eea2e8ec90431ff2564208f20ccbfef8ea8879",
+    "dificultad": "Media",
+    "revision": "603d1251038630a5b3e0b02ce879e08f49bd7054bf377b42bb11b654cb6258b2",
+    "compatibilidad040": {
+      "firma": "7e26558b6663c71ece89b5ecf7eea2e8ec90431ff2564208f20ccbfef8ea8879",
+      "revision": "603d1251038630a5b3e0b02ce879e08f49bd7054bf377b42bb11b654cb6258b2"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
+      "id": 7,
+      "casilla": "A6"
+    },
+    "fijos": [
+      {
+        "id": 7,
+        "casilla": "A6"
+      },
+      {
+        "id": 8,
+        "casilla": "B2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C4"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "F4"
+      }
+    ],
+    "contacto": [
+      "F4",
+      "F5"
+    ],
+    "jugadores": [
+      {
+        "id": 7,
+        "texto": "La imagen confirma mi posición en A6.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en B2.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 4,
+        "texto": "estaba una columna a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 4,
+            "ref": "R7",
+            "d": 1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 10,
+        "texto": "estaba más a la derecha que Ibarra.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 10,
+            "ref": 15
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "no estaba en el círculo central.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 5,
+            "z": "circulo"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 15,
+        "texto": "estaba pegado a Requena.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 15,
+            "ref": 10
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-82",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 82,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "cea9c8aa0fd36039110ab67642b00458a1dec7c87089ac460679b6783abfccbf"
+    },
+    "numero": 38,
+    "fecha": "2027-01-18",
+    "titulo": "La ventanilla de la taquilla",
+    "relato": "La persona de la taquilla oyó el gol, vio el gesto del entrenador y cerró la ventanilla por prudencia. No hace falta interrogarla: los protagonistas del centro ya han declarado y sus posiciones deberían permitir reconstruirlo.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 67,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del centro en F4 o F5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "cea9c8aa0fd36039110ab67642b00458a1dec7c87089ac460679b6783abfccbf",
+    "dificultad": "Media",
+    "revision": "a593ae0470ea85e5ae1cfba3104e48cad413d45de75f327fa605e6361403b25a",
+    "compatibilidad040": {
+      "firma": "cea9c8aa0fd36039110ab67642b00458a1dec7c87089ac460679b6783abfccbf",
+      "revision": "a593ae0470ea85e5ae1cfba3104e48cad413d45de75f327fa605e6361403b25a"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "fuera",
+    "fijo": {
       "id": 15,
-      "texto": "estaba una columna a la izquierda de Arnáiz.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 15,
-          "ref": 11,
-          "d": -1
-        }
-      ]
+      "casilla": "C3"
     },
-    {
+    "fijos": [
+      {
+        "id": 15,
+        "casilla": "C3"
+      },
+      {
+        "id": 10,
+        "casilla": "D4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C4"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E6"
+      }
+    ],
+    "contacto": [
+      "E6",
+      "F6"
+    ],
+    "jugadores": [
+      {
+        "id": 15,
+        "texto": "La imagen confirma mi posición en C3.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en D4.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 2,
+        "texto": "no estaba en la banda izquierda.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 2,
+            "z": "bandaIzq"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 4,
+        "texto": "estaba dos filas por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 4,
+            "ref": "R7",
+            "d": -2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "estaba pegado a Quintana.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 8,
+            "ref": 3
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la izquierda que Salcedo.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 3,
+            "ref": 8
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-100",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 100,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "0db7b628e0700f83014f50ad85f78719ccc1c98d6b88886a3518d2126ad7276f"
+    },
+    "numero": 39,
+    "fecha": "2027-01-19",
+    "titulo": "La línea del mantel",
+    "relato": "Durante la revisión, el míster intentó explicar el fuera de juego con las rayas del mantel. El presidente movió el plato y desapareció un defensa. Has pedido una pizarra donde las posiciones no dependan del postre.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 53,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la línea en E6 o F6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "0db7b628e0700f83014f50ad85f78719ccc1c98d6b88886a3518d2126ad7276f",
+    "dificultad": "Media",
+    "revision": "29201223eabc87c12eaa475c268cdd7974b0b575452166e271a57078463e3106",
+    "compatibilidad040": {
+      "firma": "0db7b628e0700f83014f50ad85f78719ccc1c98d6b88886a3518d2126ad7276f",
+      "revision": "29201223eabc87c12eaa475c268cdd7974b0b575452166e271a57078463e3106"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
       "id": 4,
-      "texto": "estaba en nuestra área.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 4,
-          "z": "area"
-        }
-      ]
+      "casilla": "C3"
     },
-    {
-      "id": 6,
-      "texto": "estaba dos filas por detrás de Brito.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 6,
-          "ref": 2,
-          "d": 2
-        }
-      ]
+    "fijos": [
+      {
+        "id": 4,
+        "casilla": "C3"
+      },
+      {
+        "id": 2,
+        "casilla": "B2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "B5"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E5"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "E5"
+    ],
+    "jugadores": [
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en C3.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en B2.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 10,
+        "texto": "estaba más a la izquierda que Lozano.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 10,
+            "ref": 9
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "estaba una fila por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 8,
+            "ref": "R7",
+            "d": -1
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 9,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 9,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 15,
+        "texto": "estaba tres columnas a la derecha de Cuesta.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 15,
+            "ref": 4,
+            "d": 3
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-557",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 557,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "ad7f217e3c6f6d58bcb68cf35d7b368eeb39c92601c408b37921bd5e606846fd"
     },
-    {
-      "id": 7,
-      "texto": "estaba una fila por detrás de Mayoral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 7,
-          "ref": 6,
-          "d": 1
-        }
-      ]
+    "numero": 40,
+    "fecha": "2027-01-20",
+    "titulo": "El banquillo de repuesto",
+    "relato": "El club estaba reparando una tabla del banquillo y el delegado había extendido por allí sus herramientas. Después de la salida, el entrenador pidió otra clase de reparación. Las herramientas no sirven para cambiar el gol; tus conclusiones sí pueden aclararlo.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 71,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la salida en D6 o E5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "ad7f217e3c6f6d58bcb68cf35d7b368eeb39c92601c408b37921bd5e606846fd",
+    "dificultad": "Fácil",
+    "revision": "ffb9d1bf3b3849810f89924fe0cfa0942419844c5b833039ac1a45c5023d213d",
+    "compatibilidad040": {
+      "firma": "ad7f217e3c6f6d58bcb68cf35d7b368eeb39c92601c408b37921bd5e606846fd",
+      "revision": "ffb9d1bf3b3849810f89924fe0cfa0942419844c5b833039ac1a45c5023d213d"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 13801,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 12 casillas. Declaración de Brito; Declaración de Mayoral; Fila y columna reservadas para Arnáiz. Posibles: A2, B2, D2, E2, A3, B3, D3, E3, A4, B4, D4, E4.",
-    "Ronda 1: Cuesta, de 36 a 6 casillas. Declaración de Brito; Declaración de Cuesta; Fila y columna reservadas para Arnáiz. Posibles: B5, D5, E5, B6, D6, E6.",
-    "Ronda 1: Mayoral, de 36 a 15 casillas. Declaración de Mayoral; Declaración de Vidal; Fila y columna reservadas para Arnáiz. Posibles: A3, B3, D3, E3, F3, A4, B4, D4, E4, F4, A5, B5, D5, E5, F5.",
-    "Ronda 1: Vidal, de 36 a 25 casillas. Declaración de Vidal; Fila y columna reservadas para Arnáiz. Posibles: A2, B2, D2, E2, F2, A3, B3, D3, E3, F3, A4, B4, D4, E4, F4, A5, B5, D5, E5, F5, A6, B6, D6, E6, F6.",
-    "Ronda 1: Ibarra, de 36 a 5 casillas. Declaración de Ibarra. Posibles: B2, B3, B4, B5, B6.",
-    "Ronda 2: Brito, de 12 a 4 casillas. Declaración de Brito; Declaración de Mayoral. Posibles: A2, D2, A3, D3.",
-    "Ronda 2: Cuesta, de 6 a 2 casillas. Declaración de Brito; Fila y columna reservadas para Ibarra. Posibles: E5, E6.",
-    "Ronda 2: Mayoral, de 15 a 8 casillas. Declaración de Mayoral; Fila y columna reservadas para Ibarra. Posibles: A4, D4, E4, F4, A5, D5, E5, F5.",
-    "Ronda 2: Vidal, de 25 a 12 casillas. Declaración de Vidal; Fila y columna reservadas para Ibarra. Posibles: A4, D4, E4, F4, A5, D5, E5, F5, A6, D6, E6, F6.",
-    "Ronda 3: Brito, de 4 a 2 casillas. Declaración de Brito. Posibles: D2, D3.",
-    "Ronda 3: Mayoral, de 8 a 6 casillas. Fila y columna reservadas para Cuesta. Posibles: A4, D4, F4, A5, D5, F5.",
-    "Ronda 3: Vidal, de 12 a 6 casillas. Declaración de Vidal; Fila y columna reservadas para Cuesta. Posibles: A5, D5, F5, A6, D6, F6.",
-    "Ronda 3: Ibarra, de 5 a 2 casillas. Filas o columnas reservadas por otros compañeros. Posibles: B2, B3.",
-    "Ronda 4: Mayoral, de 6 a 1 casillas. Declaración de Mayoral; Filas o columnas reservadas por otros compañeros; Solo este jugador puede ocupar la zona clave. Posibles: F4.",
-    "Ronda 4: Vidal, de 6 a 4 casillas. Fila y columna reservadas para Brito. Posibles: A5, F5, A6, F6.",
-    "Ronda 5: Brito, de 2 a 1 casillas. Declaración de Mayoral. Posibles: D2.",
-    "Ronda 5: Vidal, de 4 a 1 casillas. Declaración de Vidal. Posibles: A5.",
-    "Ronda 6: Cuesta, de 2 a 1 casillas. Fila y columna reservadas para Vidal. Posibles: E6.",
-    "Ronda 6: Ibarra, de 2 a 1 casillas. Fila y columna reservadas para Brito. Posibles: B3."
-  ]
-},
-{
-  "numero": 39,
-  "fecha": "2027-01-19",
-  "tipo": "fuera",
-  "titulo": "Un paso de más",
-  "contacto": [
-    "B5",
-    "C5"
-  ],
-  "entradilla": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 53,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 7,
-    "casilla": "E6"
-  },
-  "jugadores": [
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
       "id": 9,
-      "texto": "estaba pegado a Ochoa.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 9,
-          "ref": 1
-        }
-      ]
+      "casilla": "A2"
     },
-    {
+    "fijos": [
+      {
+        "id": 9,
+        "casilla": "A2"
+      },
+      {
+        "id": 3,
+        "casilla": "D4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "B3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E6"
+      }
+    ],
+    "contacto": [
+      "E6",
+      "E5"
+    ],
+    "jugadores": [
+      {
+        "id": 9,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en D4.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "no estaba pegado a Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 8,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 11,
+        "texto": "estaba una columna a la derecha de Lozano.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 11,
+            "ref": 9,
+            "d": 1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 10,
+        "texto": "estaba más a la derecha que Salcedo.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 10,
+            "ref": 8
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 7,
+        "texto": "estaba dos filas por detrás de Salcedo.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 7,
+            "ref": 8,
+            "d": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-196",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 196,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "c094f3add37c111e7a87826c10f23c27d713a692399fc6035d18442d1ae724b9"
+    },
+    "numero": 41,
+    "fecha": "2027-01-21",
+    "titulo": "El micrófono abierto",
+    "relato": "El micrófono de la megafonía se quedó abierto durante la revisión del gol. La grada escuchó varias teorías y una petición de azúcar. Antes de que alguna teoría se convierta en la versión oficial del club, conviene comprobar las declaraciones.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 47,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona del último toque en E6 o E5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "c094f3add37c111e7a87826c10f23c27d713a692399fc6035d18442d1ae724b9",
+    "dificultad": "Fácil",
+    "revision": "34236b3dbd0ac2c4bf303e338ad18ab44db7f181e5f2421146a1f5c4c2c2ca42",
+    "compatibilidad040": {
+      "firma": "c094f3add37c111e7a87826c10f23c27d713a692399fc6035d18442d1ae724b9",
+      "revision": "34236b3dbd0ac2c4bf303e338ad18ab44db7f181e5f2421146a1f5c4c2c2ca42"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
       "id": 7,
-      "texto": "Estaba en E6. Se ve en la imagen.",
-      "declaracion": []
+      "casilla": "D3"
     },
-    {
-      "id": 2,
-      "texto": "estaba dos filas por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 2,
-          "ref": 5,
-          "d": 2
-        }
-      ]
+    "fijos": [
+      {
+        "id": 7,
+        "casilla": "D3"
+      },
+      {
+        "id": 2,
+        "casilla": "B2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "A3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E6"
+      }
+    ],
+    "contacto": [
+      "E5",
+      "E6"
+    ],
+    "jugadores": [
+      {
+        "id": 7,
+        "texto": "La imagen confirma mi posición en D3.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en B2.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 15,
+        "texto": "estaba tres filas por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 15,
+            "ref": "R7",
+            "d": 3
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 5,
+        "texto": "estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 5,
+            "z": "campoPropio"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 6,
+        "texto": "estaba dos columnas a la derecha de Quintana.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": 3,
+            "d": 2
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "no estaba en el campo rival.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 3,
+            "z": "campoRival"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-1158",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 1158,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "06d79419aebd122f1d14b7a48cef46f67748ef4935e2bfd1e8cc733af9c8aacf"
     },
-    {
-      "id": 6,
-      "texto": "estaba pegado a Toral.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 6,
-          "ref": 5
-        }
-      ]
+    "numero": 42,
+    "fecha": "2027-01-22",
+    "titulo": "El inventario de las marcas",
+    "relato": "El delegado estaba contando petos cuando el míster pidió contar las marcas perdidas. Ha preparado dos columnas para no mezclarlas. Tú tienes que poner nombre a la del remate, sin convertir el inventario en una lista de culpables al azar.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 37,
+      "marcador": "1-1"
     },
-    {
-      "id": 1,
-      "texto": "estaba una fila por delante de Lozano.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 9,
-          "d": -1
-        }
-      ]
-    },
-    {
+    "entradilla": "El vídeo sitúa zona del rematador en E5 o E6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "06d79419aebd122f1d14b7a48cef46f67748ef4935e2bfd1e8cc733af9c8aacf",
+    "dificultad": "Fácil",
+    "revision": "59323d0ff8030caa460117e6c6d1aa5af2731486aeac929a95946bb5534339c9",
+    "compatibilidad040": {
+      "firma": "06d79419aebd122f1d14b7a48cef46f67748ef4935e2bfd1e8cc733af9c8aacf",
+      "revision": "59323d0ff8030caa460117e6c6d1aa5af2731486aeac929a95946bb5534339c9"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
       "id": 5,
-      "texto": "estaba dos columnas a la derecha de Lozano.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 5,
-          "ref": 9,
-          "d": 2
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 14649,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 25 casillas. Declaración de Ochoa; Fila y columna reservadas para Vidal. Posibles: A1, B1, C1, D1, F1, A2, B2, C2, D2, F2, A3, B3, C3, D3, F3, A4, B4, C4, D4, F4, A5, B5, C5, D5, F5.",
-    "Ronda 1: Brito, de 36 a 15 casillas. Declaración de Brito; Fila y columna reservadas para Vidal. Posibles: A3, B3, C3, D3, F3, A4, B4, C4, D4, F4, A5, B5, C5, D5, F5.",
-    "Ronda 1: Toral, de 36 a 12 casillas. Declaración de Brito; Declaración de Toral; Fila y columna reservadas para Vidal. Posibles: C1, D1, F1, C2, D2, F2, C3, D3, F3, C4, D4, F4.",
-    "Ronda 1: Mayoral, de 36 a 25 casillas. Fila y columna reservadas para Vidal. Posibles: A1, B1, C1, D1, F1, A2, B2, C2, D2, F2, A3, B3, C3, D3, F3, A4, B4, C4, D4, F4, A5, B5, C5, D5, F5.",
-    "Ronda 1: Lozano, de 36 a 16 casillas. Declaración de Ochoa; Declaración de Toral; Fila y columna reservadas para Vidal. Posibles: A2, B2, C2, D2, A3, B3, C3, D3, A4, B4, C4, D4, A5, B5, C5, D5.",
-    "Ronda 2: Ochoa, de 25 a 16 casillas. Declaración de Lozano; Declaración de Ochoa. Posibles: A1, B1, C1, D1, A2, B2, C2, D2, A3, B3, C3, D3, A4, B4, C4, D4.",
-    "Ronda 2: Toral, de 12 a 6 casillas. Declaración de Brito; Declaración de Mayoral. Posibles: C1, D1, C2, D2, C3, D3.",
-    "Ronda 2: Mayoral, de 25 a 15 casillas. Declaración de Mayoral. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3, B4, C4, D4, B5, C5, D5.",
-    "Ronda 2: Lozano, de 16 a 12 casillas. Declaración de Toral. Posibles: A2, B2, D2, A3, B3, D3, A4, B4, D4, A5, B5, D5.",
-    "Ronda 3: Ochoa, de 16 a 12 casillas. Declaración de Lozano. Posibles: A1, B1, C1, A2, B2, C2, A3, B3, C3, A4, B4, C4.",
-    "Ronda 3: Brito, de 15 a 3 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F3, F4, F5.",
-    "Ronda 3: Mayoral, de 15 a 12 casillas. Declaración de Mayoral. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3, B4, C4, D4.",
-    "Ronda 3: Lozano, de 12 a 8 casillas. Declaración de Toral. Posibles: A2, B2, A3, B3, A4, B4, A5, B5.",
-    "Ronda 4: Lozano, de 8 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: B5.",
-    "Ronda 5: Ochoa, de 12 a 1 casillas. Declaración de Lozano; Filas o columnas reservadas por otros compañeros. Posibles: A4.",
-    "Ronda 5: Brito, de 3 a 2 casillas. Fila y columna reservadas para Lozano. Posibles: F3, F4.",
-    "Ronda 5: Toral, de 6 a 3 casillas. Declaración de Toral. Posibles: D1, D2, D3.",
-    "Ronda 5: Mayoral, de 12 a 8 casillas. Fila y columna reservadas para Lozano. Posibles: C1, D1, C2, D2, C3, D3, C4, D4.",
-    "Ronda 6: Brito, de 2 a 1 casillas. Fila y columna reservadas para Ochoa. Posibles: F3.",
-    "Ronda 6: Toral, de 3 a 2 casillas. Declaración de Brito. Posibles: D1, D2.",
-    "Ronda 6: Mayoral, de 8 a 2 casillas. Declaración de Mayoral; Fila y columna reservadas para Ochoa; Filas o columnas reservadas por otros compañeros. Posibles: C1, C2.",
-    "Ronda 7: Toral, de 2 a 1 casillas. Declaración de Brito. Posibles: D1.",
-    "Ronda 8: Mayoral, de 2 a 1 casillas. Declaración de Mayoral. Posibles: C2."
-  ]
-},
-{
-  "numero": 40,
-  "fecha": "2027-01-20",
-  "tipo": "salida",
-  "titulo": "El hueco a la espalda",
-  "contacto": [
-    "D4",
-    "E4"
-  ],
-  "entradilla": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 71,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 2,
-    "casilla": "B2"
-  },
-  "jugadores": [
-    {
-      "id": 6,
-      "texto": "no estaba en el área rival.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 6,
-          "z": "areaRival"
-        }
-      ]
+      "casilla": "F4"
     },
-    {
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "F4"
+      },
+      {
+        "id": 8,
+        "casilla": "B5"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D4"
+      }
+    ],
+    "contacto": [
+      "D4",
+      "C3"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en F4.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en B5.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 15,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 15,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 4,
+        "texto": "estaba pegado a Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 4,
+            "ref": "R7"
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 9,
+        "texto": "estaba más a la derecha que Ibarra.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 9,
+            "ref": 15
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 10,
+        "texto": "estaba una fila por detrás de Lozano.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": 9,
+            "d": 1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-471",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 471,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "5fd64a0eb1e83bc93702985c89e50a94d2daf4ed2f7cdef3847542d92aaa1a84"
+    },
+    "numero": 43,
+    "fecha": "2027-01-23",
+    "titulo": "El termo de vuelta",
+    "relato": "El termo vuelve a aparecer en una foto del archivo. El delegado lo reconoce inmediatamente; a los futbolistas les está costando más reconocer sus responsabilidades en la pérdida. Esta vez has apartado el café antes de abrir la pizarra.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 67,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la pérdida en D4 o C3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "5fd64a0eb1e83bc93702985c89e50a94d2daf4ed2f7cdef3847542d92aaa1a84",
+    "dificultad": "Media",
+    "revision": "4753445f6b8c6d3d620744e8e9b3ee80c1026361581015d94701134dc5a7c66b",
+    "compatibilidad040": {
+      "firma": "5fd64a0eb1e83bc93702985c89e50a94d2daf4ed2f7cdef3847542d92aaa1a84",
+      "revision": "4753445f6b8c6d3d620744e8e9b3ee80c1026361581015d94701134dc5a7c66b"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
       "id": 10,
-      "texto": "estaba dos filas por delante de Toral; además, estaba dos columnas a la izquierda de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 10,
-          "ref": 5,
-          "d": -2
-        },
-        {
-          "t": "columnas",
-          "j": 10,
-          "ref": 5,
-          "d": -2
-        }
-      ]
+      "casilla": "D3"
     },
-    {
-      "id": 2,
-      "texto": "Estaba en B2. Se ve en la imagen.",
-      "declaracion": []
+    "fijos": [
+      {
+        "id": 10,
+        "casilla": "D3"
+      },
+      {
+        "id": 4,
+        "casilla": "C1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "F3"
+      }
+    ],
+    "contacto": [
+      "F2",
+      "F3"
+    ],
+    "jugadores": [
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en D3.",
+        "declaracion": [],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en C1.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 5,
+        "texto": "estaba tres filas por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": "R7",
+            "d": 3
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 8,
+        "texto": "estaba más a la izquierda que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 8,
+            "ref": "R9"
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 6,
+        "texto": "estaba una columna a la izquierda de Toral.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": 5,
+            "d": -1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 3,
+        "texto": "estaba dos filas por delante de Mayoral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": 6,
+            "d": -2
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-2115",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 2115,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "59f0e0fd423beb9e5c83d08fb3100fd613ea98fe55488dc731c24ff1f3697a0c"
     },
-    {
-      "id": 1,
-      "texto": "estaba una columna a la derecha de Vidal; además, estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 1,
-          "ref": 7,
-          "d": 1
-        },
-        {
-          "t": "zona",
-          "j": 1,
-          "z": "campoPropio"
-        }
-      ]
+    "numero": 44,
+    "fecha": "2027-01-24",
+    "titulo": "El ensayo del himno",
+    "relato": "La peña estaba ensayando una versión más corta del himno. El centro y el gol interrumpieron la prueba. El presidente quiere saber por dónde iban; el míster quiere saber por dónde entró la jugada. Solo una de esas preguntas pertenece a tu expediente.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 35,
+      "marcador": "1-1"
     },
-    {
-      "id": 5,
-      "texto": "no estaba en el campo rival.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 5,
-          "z": "campoRival"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la derecha de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 5,
-          "d": 2
-        }
-      ]
+    "entradilla": "El vídeo sitúa zona del centro en F2 o F3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "59f0e0fd423beb9e5c83d08fb3100fd613ea98fe55488dc731c24ff1f3697a0c",
+    "dificultad": "Media",
+    "revision": "6e7f733d0e7c602cda513dfcacf99858524e83eae07460e928e323026db67d26",
+    "compatibilidad040": {
+      "firma": "59f0e0fd423beb9e5c83d08fb3100fd613ea98fe55488dc731c24ff1f3697a0c",
+      "revision": "6e7f733d0e7c602cda513dfcacf99858524e83eae07460e928e323026db67d26"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 14753,
-    "revisionEditorial": "pendiente"
   },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 12 casillas. Declaración de Ochoa; Fila y columna reservadas para Brito. Posibles: C4, D4, E4, F4, C5, D5, E5, F5, C6, D6, E6, F6.",
-    "Ronda 1: Toral, de 36 a 6 casillas. Declaración de Requena; Declaración de Toral; Declaración de Vidal. Posibles: C4, D4, C5, D5, C6, D6.",
-    "Ronda 1: Mayoral, de 36 a 22 casillas. Declaración de Mayoral; Fila y columna reservadas para Brito. Posibles: A1, F1, A3, C3, D3, E3, F3, A4, C4, D4, E4, F4, A5, C5, D5, E5, F5, A6, C6, D6, E6, F6.",
-    "Ronda 1: Vidal, de 36 a 15 casillas. Declaración de Ochoa; Declaración de Vidal; Fila y columna reservadas para Brito. Posibles: C1, D1, E1, C3, D3, E3, C4, D4, E4, C5, D5, E5, C6, D6, E6.",
-    "Ronda 1: Requena, de 36 a 9 casillas. Declaración de Requena; Fila y columna reservadas para Brito. Posibles: A1, C1, D1, A3, C3, D3, A4, C4, D4.",
-    "Ronda 2: Ochoa, de 12 a 9 casillas. Declaración de Ochoa. Posibles: D4, E4, F4, D5, E5, F5, D6, E6, F6.",
-    "Ronda 2: Toral, de 6 a 2 casillas. Declaración de Requena. Posibles: C5, C6.",
-    "Ronda 2: Vidal, de 15 a 5 casillas. Declaración de Vidal. Posibles: E1, E3, E4, E5, E6.",
-    "Ronda 2: Requena, de 9 a 2 casillas. Declaración de Requena. Posibles: A3, A4.",
-    "Ronda 3: Ochoa, de 9 a 3 casillas. Declaración de Ochoa. Posibles: F4, F5, F6.",
-    "Ronda 3: Mayoral, de 22 a 9 casillas. Fila y columna reservadas para Toral; Fila y columna reservadas para Vidal; Fila y columna reservadas para Requena. Posibles: F1, D3, F3, D4, F4, D5, F5, D6, F6.",
-    "Ronda 4: Mayoral, de 9 a 4 casillas. Fila y columna reservadas para Ochoa. Posibles: D3, D4, D5, D6.",
-    "Ronda 5: Vidal, de 5 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: E1.",
-    "Ronda 6: Mayoral, de 4 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: D4.",
-    "Ronda 7: Ochoa, de 3 a 2 casillas. Fila y columna reservadas para Mayoral. Posibles: F5, F6.",
-    "Ronda 7: Requena, de 2 a 1 casillas. Fila y columna reservadas para Mayoral. Posibles: A3.",
-    "Ronda 8: Toral, de 2 a 1 casillas. Declaración de Requena. Posibles: C5.",
-    "Ronda 9: Ochoa, de 2 a 1 casillas. Fila y columna reservadas para Toral. Posibles: F6."
-  ]
-},
-{
-  "numero": 41,
-  "fecha": "2027-01-21",
-  "tipo": "propia",
-  "titulo": "El rechace del córner",
-  "contacto": [
-    "C5",
-    "D5"
-  ],
-  "entradilla": "Un córner, un rebote y el balón dentro. La repetición identifica el lugar del último toque: C5 o D5.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 47,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 15,
-    "casilla": "A6"
-  },
-  "jugadores": [
-    {
-      "id": 6,
-      "texto": "estaba una fila por delante de Lozano.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 6,
-          "ref": 9,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba dos columnas a la izquierda de Ochoa.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 1,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "Estaba en A6. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 5,
-      "texto": "estaba una fila por detrás de Lozano; además, estaba más a la izquierda que Vidal.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 9,
-          "d": 1
-        },
-        {
-          "t": "izq",
-          "j": 5,
-          "ref": 7
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba dos filas por delante de Lozano.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 1,
-          "ref": 9,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba en la banda derecha.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 9,
-          "z": "bandaDer"
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 15522,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 16 casillas. Declaración de Vidal; Declaración de Ochoa. Posibles: C1, D1, E1, F1, C2, D2, E2, F2, C3, D3, E3, F3, C4, D4, E4, F4.",
-    "Ronda 1: Toral, de 36 a 16 casillas. Declaración de Toral; Fila y columna reservadas para Ibarra. Posibles: B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4, B5, C5, D5, E5.",
-    "Ronda 1: Mayoral, de 36 a 25 casillas. Declaración de Mayoral; Fila y columna reservadas para Ibarra. Posibles: B1, C1, D1, E1, F1, B2, C2, D2, E2, F2, B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5.",
-    "Ronda 1: Vidal, de 36 a 15 casillas. Declaración de Vidal; Declaración de Toral; Fila y columna reservadas para Ibarra. Posibles: B1, C1, D1, B2, C2, D2, B3, C3, D3, B4, C4, D4, B5, C5, D5.",
-    "Ronda 1: Lozano, de 36 a 3 casillas. Declaración de Mayoral; Declaración de Toral; Declaración de Ochoa; Declaración de Lozano. Posibles: F3, F4, F5.",
-    "Ronda 2: Ochoa, de 16 a 6 casillas. Declaración de Vidal; Declaración de Ochoa. Posibles: D1, E1, D2, E2, D3, E3.",
-    "Ronda 2: Toral, de 16 a 4 casillas. Declaración de Toral. Posibles: B4, C4, B5, C5.",
-    "Ronda 2: Mayoral, de 25 a 12 casillas. Declaración de Mayoral. Posibles: B2, C2, D2, E2, B3, C3, D3, E3, B4, C4, D4, E4.",
-    "Ronda 2: Vidal, de 15 a 10 casillas. Declaración de Toral. Posibles: C1, D1, C2, D2, C3, D3, C4, D4, C5, D5.",
-    "Ronda 2: Lozano, de 3 a 2 casillas. Declaración de Toral. Posibles: F3, F4.",
-    "Ronda 3: Ochoa, de 6 a 2 casillas. Declaración de Vidal; Declaración de Ochoa. Posibles: E1, E2.",
-    "Ronda 3: Mayoral, de 12 a 8 casillas. Declaración de Mayoral. Posibles: B2, C2, D2, E2, B3, C3, D3, E3.",
-    "Ronda 3: Vidal, de 10 a 5 casillas. Declaración de Vidal. Posibles: C1, C2, C3, C4, C5.",
-    "Ronda 4: Toral, de 4 a 2 casillas. Declaración de Toral. Posibles: B4, B5.",
-    "Ronda 4: Mayoral, de 8 a 2 casillas. Fila y columna reservadas para Ochoa; Fila y columna reservadas para Vidal; Filas o columnas reservadas por otros compañeros. Posibles: D2, D3.",
-    "Ronda 5: Vidal, de 5 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 6: Ochoa, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: E1.",
-    "Ronda 6: Toral, de 2 a 1 casillas. Declaración de Toral. Posibles: B4.",
-    "Ronda 6: Mayoral, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: D2.",
-    "Ronda 6: Lozano, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F3."
-  ]
-},
-{
-  "numero": 42,
-  "fecha": "2027-01-22",
-  "tipo": "marca",
-  "titulo": "Solo en el segundo palo",
-  "contacto": [
-    "D5",
-    "E5"
-  ],
-  "entradilla": "El delantero remata solo. Su marca correspondía al compañero situado en D5 o E5.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 37,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 7,
-    "casilla": "F4"
-  },
-  "jugadores": [
-    {
-      "id": 15,
-      "texto": "estaba pegado a Requena; además, estaba dos columnas a la izquierda de Salcedo.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 15,
-          "ref": 10
-        },
-        {
-          "t": "columnas",
-          "j": 15,
-          "ref": 8,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "texto": "estaba dos columnas a la izquierda de Requena.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 1,
-          "ref": 10,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba una fila por delante de Vidal.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 2,
-          "ref": 7,
-          "d": -1
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba dos filas por delante de Vidal.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 10,
-          "ref": 7,
-          "d": -2
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "Estaba en F4. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 8,
-      "texto": "estaba una columna a la izquierda de Vidal.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 8,
-          "ref": 7,
-          "d": -1
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 16423,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Ochoa, de 36 a 20 casillas. Declaración de Ochoa; Fila y columna reservadas para Vidal. Posibles: A1, B1, C1, D1, A2, B2, C2, D2, A3, B3, C3, D3, A5, B5, C5, D5, A6, B6, C6, D6.",
-    "Ronda 1: Brito, de 36 a 5 casillas. Declaración de Brito. Posibles: A3, B3, C3, D3, E3.",
-    "Ronda 1: Salcedo, de 36 a 5 casillas. Declaración de Ibarra; Declaración de Salcedo. Posibles: E1, E2, E3, E5, E6.",
-    "Ronda 1: Requena, de 36 a 3 casillas. Declaración de Ochoa; Declaración de Requena. Posibles: C2, D2, E2.",
-    "Ronda 1: Ibarra, de 36 a 20 casillas. Declaración de Ibarra; Fila y columna reservadas para Vidal. Posibles: A1, B1, C1, D1, A2, B2, C2, D2, A3, B3, C3, D3, A5, B5, C5, D5, A6, B6, C6, D6.",
-    "Ronda 2: Ochoa, de 20 a 9 casillas. Declaración de Ochoa; Fila y columna reservadas para Brito. Posibles: A1, B1, C1, A5, B5, C5, A6, B6, C6.",
-    "Ronda 2: Brito, de 5 a 4 casillas. Fila y columna reservadas para Salcedo. Posibles: A3, B3, C3, D3.",
-    "Ronda 2: Salcedo, de 5 a 3 casillas. Fila y columna reservadas para Brito; Fila y columna reservadas para Requena. Posibles: E1, E5, E6.",
-    "Ronda 2: Requena, de 3 a 2 casillas. Fila y columna reservadas para Salcedo. Posibles: C2, D2.",
-    "Ronda 2: Ibarra, de 20 a 1 casillas. Declaración de Ibarra; Fila y columna reservadas para Brito. Posibles: C1.",
-    "Ronda 3: Ochoa, de 9 a 4 casillas. Declaración de Ochoa; Fila y columna reservadas para Ibarra. Posibles: A5, B5, A6, B6.",
-    "Ronda 3: Brito, de 4 a 2 casillas. Fila y columna reservadas para Ibarra; Filas o columnas reservadas por otros compañeros. Posibles: A3, B3.",
-    "Ronda 3: Salcedo, de 3 a 1 casillas. Declaración de Ibarra; Solo este jugador puede ocupar la zona clave. Posibles: E5.",
-    "Ronda 3: Requena, de 2 a 1 casillas. Declaración de Ibarra. Posibles: D2.",
-    "Ronda 4: Ochoa, de 4 a 1 casillas. Declaración de Ochoa; Fila y columna reservadas para Salcedo. Posibles: B6.",
-    "Ronda 5: Brito, de 2 a 1 casillas. Fila y columna reservadas para Ochoa. Posibles: A3."
-  ]
-},
-{
-  "numero": 43,
-  "fecha": "2027-01-23",
-  "tipo": "perdida",
-  "titulo": "Una salida demasiado alegre",
-  "contacto": [
-    "C3",
-    "D4"
-  ],
-  "entradilla": "Nos roban el balón en C3 o D4 y nos sorprenden a la contra. Quien estaba allí lo perdió.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 67,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 15,
-    "casilla": "E2"
-  },
-  "jugadores": [
-    {
-      "id": 10,
-      "texto": "estaba una fila por delante de Ibarra; además, estaba más a la derecha que Lozano.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 10,
-          "ref": 15,
-          "d": -1
-        },
-        {
-          "t": "der",
-          "j": 10,
-          "ref": 9
-        }
-      ]
-    },
-    {
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "fuera",
+    "fijo": {
       "id": 11,
-      "texto": "estaba una fila por detrás de Vidal.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 11,
-          "ref": 7,
-          "d": 1
-        }
-      ]
+      "casilla": "D4"
     },
-    {
-      "id": 9,
-      "texto": "estaba en nuestra área.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 9,
-          "z": "area"
-        }
-      ]
+    "fijos": [
+      {
+        "id": 11,
+        "casilla": "D4"
+      },
+      {
+        "id": 2,
+        "casilla": "A3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E4"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E6"
+      }
+    ],
+    "contacto": [
+      "E5",
+      "E6"
+    ],
+    "jugadores": [
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en D4.",
+        "declaracion": [],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en A3.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 6,
+        "texto": "estaba dos columnas a la izquierda de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": "R9",
+            "d": -2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos filas por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": "R7",
+            "d": 2
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la derecha que Lozano.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 3,
+            "ref": 9
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 7,
+        "texto": "estaba tres filas por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 7,
+            "ref": "R7",
+            "d": -3
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      }
+    ],
+    "familiaLogica": "busqueda-731913-39",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 39,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "0b4c839a7d7fce4ae000d2fac5729fa660b9993d2315e42e9440f6fdc33fe51a"
     },
-    {
-      "id": 15,
-      "texto": "Estaba en E2. Se ve en la imagen.",
-      "declaracion": []
+    "numero": 45,
+    "fecha": "2027-01-25",
+    "titulo": "La foto de plantilla",
+    "relato": "El fotógrafo pidió al equipo que mantuviera la línea en la foto oficial. Al revisar este gol, el míster decidió pedirle consejo. La foto puede esperar: las posiciones de la jugada tienen que reconstruirse con sus propias pruebas.",
+    "partido": {
+      "rival": "Deportivo Valdecauce",
+      "minuto": 60,
+      "marcador": "1-1"
     },
-    {
-      "id": 3,
-      "texto": "estaba en el campo rival.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 3,
-          "z": "campoRival"
-        }
-      ]
-    },
-    {
+    "entradilla": "El vídeo sitúa zona de la línea en E5 o E6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "0b4c839a7d7fce4ae000d2fac5729fa660b9993d2315e42e9440f6fdc33fe51a",
+    "dificultad": "Fácil",
+    "revision": "0f91cc8a7682762e30144c6a0793de2d45d3d75bafe37a142aef6199e2a86be1",
+    "compatibilidad040": {
+      "firma": "0b4c839a7d7fce4ae000d2fac5729fa660b9993d2315e42e9440f6fdc33fe51a",
+      "revision": "0f91cc8a7682762e30144c6a0793de2d45d3d75bafe37a142aef6199e2a86be1"
+    }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
       "id": 7,
-      "texto": "estaba en la banda derecha.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 7,
-          "z": "bandaDer"
-        }
-      ]
+      "casilla": "F5"
+    },
+    "fijos": [
+      {
+        "id": 7,
+        "casilla": "F5"
+      },
+      {
+        "id": 3,
+        "casilla": "A1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D6"
+      }
+    ],
+    "contacto": [
+      "C6",
+      "D6"
+    ],
+    "jugadores": [
+      {
+        "id": 7,
+        "texto": "La imagen confirma mi posición en F5.",
+        "declaracion": [],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en A1.",
+        "declaracion": [],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      },
+      {
+        "id": 5,
+        "texto": "estaba una fila por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": "R7",
+            "d": 1
+          }
+        ],
+        "comentario": "Yo colaboro, pero que conste que venía de correr."
+      },
+      {
+        "id": 4,
+        "texto": "no estaba en el área rival.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 4,
+            "z": "areaRival"
+          }
+        ],
+        "comentario": "El míster dijo que guardara mi sitio. No especificó durante cuánto tiempo."
+      },
+      {
+        "id": 11,
+        "texto": "estaba una columna a la izquierda de Lozano.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 11,
+            "ref": 9,
+            "d": -1
+          }
+        ],
+        "comentario": "Lo importante es que ninguno bajamos los brazos. Las piernas ya es otra historia."
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos filas por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": "R7",
+            "d": 2
+          }
+        ],
+        "comentario": "¿La repetición sale también en el grupo de padres?"
+      }
+    ],
+    "familiaLogica": "busqueda-731913-484",
+    "generacion": {
+      "semilla": 731913,
+      "intento": 484,
+      "revisionEditorial": "revisado-prototipo",
+      "rivalesUtiles": true,
+      "firma": "cbc646f85c96ac5182dda31797e7083da39a6d3df0312a7419d7a6a085ba4683"
+    },
+    "numero": 46,
+    "fecha": "2027-01-26",
+    "titulo": "La carpeta que por fin cierra",
+    "relato": "Es el último expediente de esta caja. El delegado asegura que las siguientes carpetas están ordenadas; una de ellas acaba de caerse sola. Antes de abrir otra temporada de explicaciones, toca aclarar el hueco que dejó esta salida.",
+    "partido": {
+      "rival": "Sporting del Olmedal",
+      "minuto": 82,
+      "marcador": "1-1"
+    },
+    "entradilla": "El vídeo sitúa zona de la salida en C6 o D6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones son las pruebas.",
+    "firma": "cbc646f85c96ac5182dda31797e7083da39a6d3df0312a7419d7a6a085ba4683",
+    "dificultad": "Media",
+    "revision": "c8bc8c4fba9d74be074477b3126d6b5fff37050fa9a0ac3346a0d6f91d5c4e26",
+    "compatibilidad040": {
+      "firma": "cbc646f85c96ac5182dda31797e7083da39a6d3df0312a7419d7a6a085ba4683",
+      "revision": "c8bc8c4fba9d74be074477b3126d6b5fff37050fa9a0ac3346a0d6f91d5c4e26"
     }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 18803,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Quintana, de 36 a 10 casillas. Declaración de Quintana; Fila y columna reservadas para Ibarra. Posibles: A1, B1, C1, D1, F1, A3, B3, C3, D3, F3.",
-    "Ronda 1: Vidal, de 36 a 4 casillas. Declaración de Arnáiz; Declaración de Vidal; Fila y columna reservadas para Ibarra. Posibles: F1, F3, F4, F5.",
-    "Ronda 1: Lozano, de 36 a 6 casillas. Declaración de Requena; Declaración de Lozano; Fila y columna reservadas para Ibarra. Posibles: B5, C5, D5, B6, C6, D6.",
-    "Ronda 1: Requena, de 36 a 4 casillas. Declaración de Requena. Posibles: B1, C1, D1, F1.",
-    "Ronda 1: Arnáiz, de 36 a 20 casillas. Declaración de Arnáiz; Fila y columna reservadas para Ibarra. Posibles: A3, B3, C3, D3, F3, A4, B4, C4, D4, F4, A5, B5, C5, D5, F5, A6, B6, C6, D6, F6.",
-    "Ronda 2: Quintana, de 10 a 4 casillas. Fila y columna reservadas para Vidal; Fila y columna reservadas para Requena. Posibles: A3, B3, C3, D3.",
-    "Ronda 2: Vidal, de 4 a 2 casillas. Declaración de Arnáiz; Filas o columnas reservadas por otros compañeros. Posibles: F4, F5.",
-    "Ronda 2: Requena, de 4 a 2 casillas. Declaración de Requena; Fila y columna reservadas para Vidal. Posibles: C1, D1.",
-    "Ronda 2: Arnáiz, de 20 a 12 casillas. Declaración de Arnáiz. Posibles: A4, B4, C4, D4, A5, B5, C5, D5, A6, B6, C6, D6.",
-    "Ronda 3: Lozano, de 6 a 4 casillas. Declaración de Requena. Posibles: B5, C5, B6, C6.",
-    "Ronda 3: Arnáiz, de 12 a 8 casillas. Declaración de Arnáiz. Posibles: A5, B5, C5, D5, A6, B6, C6, D6.",
-    "Ronda 4: Quintana, de 4 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C3.",
-    "Ronda 4: Vidal, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: F4.",
-    "Ronda 5: Lozano, de 4 a 2 casillas. Fila y columna reservadas para Quintana. Posibles: B5, B6.",
-    "Ronda 5: Requena, de 2 a 1 casillas. Fila y columna reservadas para Quintana. Posibles: D1.",
-    "Ronda 5: Arnáiz, de 8 a 1 casillas. Declaración de Arnáiz; Fila y columna reservadas para Quintana; Filas o columnas reservadas por otros compañeros. Posibles: A5.",
-    "Ronda 6: Lozano, de 2 a 1 casillas. Fila y columna reservadas para Arnáiz. Posibles: B6."
-  ]
-},
-{
-  "numero": 44,
-  "fecha": "2027-01-24",
-  "tipo": "centro",
-  "titulo": "El centro que nadie tapó",
-  "contacto": [
-    "F3",
-    "F4"
-  ],
-  "entradilla": "El extremo centra desde F3 o F4. Quien estaba allí tenía que salir a presionarlo.",
-  "partido": {
-    "rival": "Unión Brumera",
-    "minuto": 35,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 8,
-    "casilla": "A1"
-  },
-  "jugadores": [
-    {
-      "id": 8,
-      "texto": "Estaba en A1. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 2,
-      "texto": "estaba una columna a la derecha de Salcedo.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 2,
-          "ref": 8,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba una columna a la derecha de Toral.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 7,
-          "ref": 5,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba dos columnas a la derecha de Salcedo.",
-      "declaracion": [
-        {
-          "t": "columnas",
-          "j": 10,
-          "ref": 8,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "texto": "estaba dos filas por detrás de Requena.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 5,
-          "ref": 10,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "texto": "estaba dos filas por detrás de Toral.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 11,
-          "ref": 5,
-          "d": 2
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 19002,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 5 casillas. Declaración de Brito. Posibles: B2, B3, B4, B5, B6.",
-    "Ronda 1: Toral, de 36 a 8 casillas. Declaración de Vidal; Declaración de Toral; Declaración de Arnáiz; Fila y columna reservadas para Salcedo. Posibles: B3, C3, D3, E3, B4, C4, D4, E4.",
-    "Ronda 1: Vidal, de 36 a 25 casillas. Declaración de Vidal; Fila y columna reservadas para Salcedo. Posibles: B2, C2, D2, E2, F2, B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5, B6, C6, D6, E6, F6.",
-    "Ronda 1: Requena, de 36 a 3 casillas. Declaración de Requena; Declaración de Toral. Posibles: C2, C3, C4.",
-    "Ronda 1: Arnáiz, de 36 a 20 casillas. Declaración de Arnáiz; Fila y columna reservadas para Salcedo. Posibles: B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5, B6, C6, D6, E6, F6.",
-    "Ronda 2: Toral, de 8 a 2 casillas. Declaración de Toral; Fila y columna reservadas para Brito. Posibles: D4, E4.",
-    "Ronda 2: Vidal, de 25 a 15 casillas. Declaración de Vidal; Fila y columna reservadas para Requena. Posibles: D2, E2, F2, D3, E3, F3, D4, E4, F4, D5, E5, F5, D6, E6, F6.",
-    "Ronda 2: Requena, de 3 a 1 casillas. Declaración de Toral. Posibles: C2.",
-    "Ronda 2: Arnáiz, de 20 a 6 casillas. Declaración de Arnáiz; Fila y columna reservadas para Brito; Fila y columna reservadas para Requena. Posibles: D5, E5, F5, D6, E6, F6.",
-    "Ronda 3: Brito, de 5 a 3 casillas. Fila y columna reservadas para Toral; Fila y columna reservadas para Requena. Posibles: B3, B5, B6.",
-    "Ronda 3: Vidal, de 15 a 1 casillas. Declaración de Vidal; Fila y columna reservadas para Requena; Solo este jugador puede ocupar la zona clave. Posibles: F3.",
-    "Ronda 3: Arnáiz, de 6 a 3 casillas. Declaración de Arnáiz. Posibles: D6, E6, F6.",
-    "Ronda 4: Brito, de 3 a 1 casillas. Fila y columna reservadas para Vidal; Fila y columna reservadas para Arnáiz. Posibles: B5.",
-    "Ronda 4: Toral, de 2 a 1 casillas. Declaración de Vidal. Posibles: E4.",
-    "Ronda 4: Arnáiz, de 3 a 2 casillas. Fila y columna reservadas para Vidal. Posibles: D6, E6.",
-    "Ronda 5: Arnáiz, de 2 a 1 casillas. Declaración de Arnáiz. Posibles: D6."
-  ]
-},
-{
-  "numero": 45,
-  "fecha": "2027-01-25",
-  "tipo": "fuera",
-  "titulo": "Un paso de más",
-  "contacto": [
-    "B5",
-    "C5"
-  ],
-  "entradilla": "La cámara de la línea señala B5 o C5: allí quedó quien habilitó al delantero.",
-  "partido": {
-    "rival": "Deportivo Valdecauce",
-    "minuto": 60,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 15,
-    "casilla": "B2"
-  },
-  "jugadores": [
-    {
-      "id": 3,
-      "texto": "estaba lejos de Ibarra, sin tocar su casilla.",
-      "declaracion": [
-        {
-          "t": "noPegado",
-          "j": 3,
-          "ref": 15
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba en la banda derecha; además, estaba pegado a Lozano.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 2,
-          "z": "bandaDer"
-        },
-        {
-          "t": "pegado",
-          "j": 2,
-          "ref": 9
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "texto": "Estaba en B2. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 11,
-      "texto": "estaba en nuestra área.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 11,
-          "z": "area"
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "estaba en el campo rival.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 9,
-          "z": "campoRival"
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "texto": "estaba en nuestro campo.",
-      "declaracion": [
-        {
-          "t": "zona",
-          "j": 10,
-          "z": "campoPropio"
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 19946,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 5 casillas. Declaración de Brito; Fila y columna reservadas para Ibarra. Posibles: F1, F3, F4, F5, F6.",
-    "Ronda 1: Quintana, de 36 a 21 casillas. Declaración de Quintana. Posibles: D1, E1, F1, D3, E3, F3, A4, C4, D4, E4, F4, A5, C5, D5, E5, F5, A6, C6, D6, E6, F6.",
-    "Ronda 1: Lozano, de 36 a 10 casillas. Declaración de Lozano; Fila y columna reservadas para Ibarra. Posibles: A1, C1, D1, E1, F1, A3, C3, D3, E3, F3.",
-    "Ronda 1: Requena, de 36 a 15 casillas. Declaración de Requena; Fila y columna reservadas para Ibarra. Posibles: A4, C4, D4, E4, F4, A5, C5, D5, E5, F5, A6, C6, D6, E6, F6.",
-    "Ronda 1: Arnáiz, de 36 a 6 casillas. Declaración de Arnáiz; Fila y columna reservadas para Ibarra. Posibles: C5, D5, E5, C6, D6, E6.",
-    "Ronda 2: Brito, de 5 a 1 casillas. Declaración de Brito. Posibles: F4.",
-    "Ronda 2: Quintana, de 21 a 16 casillas. Fila y columna reservadas para Brito. Posibles: D1, E1, D3, E3, A4, C4, D4, E4, A5, C5, D5, E5, A6, C6, D6, E6.",
-    "Ronda 2: Lozano, de 10 a 1 casillas. Declaración de Brito. Posibles: E3.",
-    "Ronda 2: Requena, de 15 a 12 casillas. Fila y columna reservadas para Brito. Posibles: A4, C4, D4, E4, A5, C5, D5, E5, A6, C6, D6, E6.",
-    "Ronda 3: Quintana, de 16 a 1 casillas. Fila y columna reservadas para Brito; Fila y columna reservadas para Lozano; Filas o columnas reservadas por otros compañeros. Posibles: D1.",
-    "Ronda 3: Requena, de 12 a 6 casillas. Fila y columna reservadas para Brito; Fila y columna reservadas para Lozano. Posibles: A5, C5, D5, A6, C6, D6.",
-    "Ronda 3: Arnáiz, de 6 a 4 casillas. Fila y columna reservadas para Lozano. Posibles: C5, D5, C6, D6.",
-    "Ronda 4: Requena, de 6 a 2 casillas. Fila y columna reservadas para Quintana; Filas o columnas reservadas por otros compañeros. Posibles: A5, A6.",
-    "Ronda 4: Arnáiz, de 4 a 2 casillas. Fila y columna reservadas para Quintana. Posibles: C5, C6.",
-    "Ronda 5: Arnáiz, de 2 a 1 casillas. Solo este jugador puede ocupar la zona clave. Posibles: C5.",
-    "Ronda 6: Requena, de 2 a 1 casillas. Fila y columna reservadas para Arnáiz. Posibles: A6."
-  ]
-},
-{
-  "numero": 46,
-  "fecha": "2027-01-26",
-  "tipo": "salida",
-  "titulo": "El hueco a la espalda",
-  "contacto": [
-    "D4",
-    "E4"
-  ],
-  "entradilla": "Una salida a destiempo desde D4 o E4 deja libre el camino del gol. Busca a quien estaba allí.",
-  "partido": {
-    "rival": "Sporting del Olmedal",
-    "minuto": 82,
-    "marcador": "1-1"
-  },
-  "fijo": {
-    "id": 9,
-    "casilla": "B6"
-  },
-  "jugadores": [
-    {
-      "id": 8,
-      "texto": "estaba una fila por delante de Vidal; además, estaba dos columnas a la derecha de Arnáiz.",
-      "declaracion": [
-        {
-          "t": "filas",
-          "j": 8,
-          "ref": 7,
-          "d": -1
-        },
-        {
-          "t": "columnas",
-          "j": 8,
-          "ref": 11,
-          "d": 2
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "texto": "estaba más a la derecha que Toral; además, estaba más a la izquierda que Salcedo.",
-      "declaracion": [
-        {
-          "t": "der",
-          "j": 7,
-          "ref": 5
-        },
-        {
-          "t": "izq",
-          "j": 7,
-          "ref": 8
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "texto": "estaba pegado a Lozano.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 2,
-          "ref": 9
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "texto": "estaba pegado a Toral.",
-      "declaracion": [
-        {
-          "t": "pegado",
-          "j": 11,
-          "ref": 5
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "texto": "Estaba en B6. Se ve en la imagen.",
-      "declaracion": []
-    },
-    {
-      "id": 5,
-      "texto": "no estaba en el área rival.",
-      "declaracion": [
-        {
-          "t": "noZona",
-          "j": 5,
-          "z": "areaRival"
-        }
-      ]
-    }
-  ],
-  "generacion": {
-    "semilla": 27666517,
-    "intento": 21549,
-    "revisionEditorial": "pendiente"
-  },
-  "pistaInicial": "Cruza las relaciones y reserva la fila y la columna del dato inicial.",
-  "razonamiento": [
-    "Ronda 1: Brito, de 36 a 2 casillas. Declaración de Brito. Posibles: A5, C5.",
-    "Ronda 1: Toral, de 36 a 14 casillas. Declaración de Vidal; Declaración de Toral; Fila y columna reservadas para Lozano. Posibles: A1, A2, A3, C3, D3, E3, A4, C4, D4, E4, A5, C5, D5, E5.",
-    "Ronda 1: Vidal, de 36 a 12 casillas. Declaración de Salcedo; Declaración de Vidal; Fila y columna reservadas para Lozano. Posibles: C2, D2, E2, C3, D3, E3, C4, D4, E4, C5, D5, E5.",
-    "Ronda 1: Salcedo, de 36 a 20 casillas. Declaración de Salcedo. Posibles: C1, D1, E1, F1, C2, D2, E2, F2, C3, D3, E3, F3, C4, D4, E4, F4, C5, D5, E5, F5.",
-    "Ronda 1: Arnáiz, de 36 a 15 casillas. Declaración de Salcedo; Fila y columna reservadas para Lozano. Posibles: A1, C1, D1, A2, C2, D2, A3, C3, D3, A4, C4, D4, A5, C5, D5.",
-    "Ronda 2: Toral, de 14 a 4 casillas. Declaración de Vidal; Declaración de Arnáiz; Fila y columna reservadas para Brito. Posibles: C3, D3, C4, D4.",
-    "Ronda 2: Vidal, de 12 a 9 casillas. Fila y columna reservadas para Brito. Posibles: C2, D2, E2, C3, D3, E3, C4, D4, E4.",
-    "Ronda 2: Salcedo, de 20 a 4 casillas. Declaración de Salcedo; Declaración de Vidal; Filas o columnas reservadas por otros compañeros. Posibles: F1, F2, F3, F4.",
-    "Ronda 2: Arnáiz, de 15 a 6 casillas. Declaración de Arnáiz; Fila y columna reservadas para Brito. Posibles: C2, D2, C3, D3, C4, D4.",
-    "Ronda 3: Brito, de 2 a 1 casillas. Filas o columnas reservadas por otros compañeros. Posibles: A5.",
-    "Ronda 3: Vidal, de 9 a 3 casillas. Declaración de Vidal; Filas o columnas reservadas por otros compañeros. Posibles: E2, E3, E4.",
-    "Ronda 3: Salcedo, de 4 a 1 casillas. Declaración de Salcedo; Filas o columnas reservadas por otros compañeros. Posibles: F1.",
-    "Ronda 3: Arnáiz, de 6 a 3 casillas. Declaración de Salcedo. Posibles: D2, D3, D4.",
-    "Ronda 4: Toral, de 4 a 2 casillas. Declaración de Arnáiz. Posibles: C3, C4.",
-    "Ronda 4: Vidal, de 3 a 1 casillas. Declaración de Salcedo. Posibles: E2.",
-    "Ronda 5: Arnáiz, de 3 a 1 casillas. Fila y columna reservadas para Vidal; Solo este jugador puede ocupar la zona clave. Posibles: D4.",
-    "Ronda 6: Toral, de 2 a 1 casillas. Declaración de Arnáiz. Posibles: C3."
-  ]
-}
+  }
 ];

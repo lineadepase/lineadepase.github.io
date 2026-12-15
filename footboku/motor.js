@@ -4,23 +4,33 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.Footboku = factory();
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function crearMotor(N) {
   'use strict';
-  const N = 6, COLS = 'ABCDEF';
+  N = N || 6;
+  if (![6,7,8].includes(N)) throw new Error('Tamaño no admitido');
+  const COLS = 'ABCDEFGH'.slice(0,N);
   const row = i => Math.floor(i / N), col = i => i % N;
   const coord = i => COLS[col(i)] + (row(i) + 1);
   const cell = c => (Number(c.slice(1)) - 1) * N + COLS.indexOf(c[0].toUpperCase());
 
   // Zonas fijas del dibujo del campo (filas 1-6 de arriba abajo, columnas A-F)
   const ZONAS = {
-    area:        { nombre: 'nuestra área',        celdas: 'B5–E6',   test: i => row(i) >= 4 && col(i) >= 1 && col(i) <= 4 },
-    areaRival:   { nombre: 'el área rival',       celdas: 'B1–E2',   test: i => row(i) <= 1 && col(i) >= 1 && col(i) <= 4 },
-    circulo:     { nombre: 'el círculo central',  celdas: 'C3–D4',   test: i => (row(i) === 2 || row(i) === 3) && (col(i) === 2 || col(i) === 3) },
-    bandaDer:    { nombre: 'la banda derecha',    celdas: 'columna F', test: i => col(i) === 5 },
+    area:        { nombre: 'nuestra área',        celdas: 'B5–E6',   test: i => row(i) >= N-2 && col(i) >= 1 && col(i) <= N-2 },
+    areaRival:   { nombre: 'el área rival',       celdas: 'B1–E2',   test: i => row(i) <= 1 && col(i) >= 1 && col(i) <= N-2 },
+    circulo:     { nombre: 'el círculo central',  celdas: 'C3–D4',   test: i => Math.abs(row(i)-(N-1)/2)<=1 && Math.abs(col(i)-(N-1)/2)<=1 },
+    bandaDer:    { nombre: 'la banda derecha',    celdas: 'columna F', test: i => col(i) === N-1 },
     bandaIzq:    { nombre: 'la banda izquierda',  celdas: 'columna A', test: i => col(i) === 0 },
-    campoPropio: { nombre: 'nuestro campo',       celdas: 'filas 4–6', test: i => row(i) >= 3 },
-    campoRival:  { nombre: 'el campo rival',      celdas: 'filas 1–3', test: i => row(i) <= 2 }
+    campoPropio: { nombre: 'nuestro campo',       celdas: 'filas 4–6', test: i => row(i) >= Math.ceil(N/2) },
+    campoRival:  { nombre: 'el campo rival',      celdas: 'filas 1–3', test: i => row(i) < Math.floor(N/2) }
   };
+  // Mantiene también las etiquetas de exportación coherentes con cada tamaño.
+  ZONAS.area.celdas='B'+(N-1)+'–'+COLS[N-2]+N;
+  ZONAS.areaRival.celdas='B1–'+COLS[N-2]+'2';
+  const centroMin=Math.ceil((N-1)/2-1),centroMax=Math.floor((N-1)/2+1);
+  ZONAS.circulo.celdas=COLS[centroMin]+(centroMin+1)+'–'+COLS[centroMax]+(centroMax+1);
+  ZONAS.bandaDer.celdas='columna '+COLS.at(-1);
+  ZONAS.campoPropio.celdas='filas '+(Math.ceil(N/2)+1)+'–'+N;
+  ZONAS.campoRival.celdas='filas 1–'+Math.floor(N/2);
 
   // Tipos de error. Cada caso marca una zona clave: el responsable es el único de los nuestros que está en ella.
   const TIPOS = {
@@ -49,9 +59,18 @@
     }
   }
 
-  function nombre(c, id) { return c.jugadores.find(p => p.id === id).nombre; }
+  const activos = c => c.activos || c.ids;
+  const clave = id => /^R\d+$/.test(String(id)) ? String(id) : Number(id);
+  const esNuestro = (c,id) => c.ids.includes(clave(id));
+  function nombre(c,id) { return (c.entidades || c.jugadores).find(p=>p.id===clave(id))?.nombre || String(id); }
+  function compatibles(c,id,a,otro,b) {
+    return esNuestro(c,id) && esNuestro(c,otro) ? row(a)!==row(b) && col(a)!==col(b) : a!==b;
+  }
+  function iniciales(c) { return c.posicionesFijas || {[c.fijo.id]:c.fijoIdx}; }
+  function dominio(c,id) { return Object.hasOwn(iniciales(c),id) ? [iniciales(c)[id]] : c.dominiosIniciales?.[id] || [...Array(N*N).keys()]; }
+
   function n(k, uno, varios) { return k === 1 ? uno : varios; }
-  const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco'];
+  const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete'];
 
   // Texto automático (el generador lo usa como borrador)
   function textoRestriccion(c, r) {
@@ -64,7 +83,7 @@
       case 'der': return 'más a la derecha que ' + ref;
       case 'columnas': return NUM[Math.abs(r.d)] + ' ' + n(Math.abs(r.d), 'columna', 'columnas') + (r.d < 0 ? ' a la izquierda de ' : ' a la derecha de ') + ref;
       case 'pegado': return 'pegado a ' + ref;
-      case 'noPegado': return 'lejos de ' + ref + ', sin tocar su casilla';
+      case 'noPegado': return 'no estaba pegado a ' + ref;
     }
   }
 
@@ -85,20 +104,32 @@
     c.zona = { ...t, ...(c.zona || {}), casillas: (c.zona && c.zona.casillas) || c.contacto };
     c.contacto = c.zona.casillas;
     c.contactoIdx = c.contacto.map(cell);
-    c.rivales = (c.rivales || []).map(r => ({ ...r, idx: cell(r.casilla) }));
+    c.rivales = (c.rivales || []).map((r,k) => ({ ...r, id: r.id || 'R'+(r.dorsal || k+1), idx: r.casilla ? cell(r.casilla) : undefined, rival:true, rol:'Rival · '+(r.rol || 'testigo'), nombre:r.nombre || 'Rival '+r.dorsal }));
     c.fijoIdx = cell(c.fijo.casilla);
     c.ids = c.jugadores.map(p => p.id);
+    c.fijos = c.fijos || [c.fijo];
+    c.posicionesFijas = Object.fromEntries(c.fijos.map(p=>[p.id,cell(p.casilla)]));
+    c.entidades = c.reglasVersion === 2 ? [...c.jugadores,...c.rivales] : c.jugadores;
+    c.activos = c.entidades.map(p=>p.id);
+    c.dominiosIniciales = {};
+    if (c.reglasVersion===2) for(const r of c.rivales) {
+      if(r.casilla) c.posicionesFijas[r.id]=r.idx;
+      if(r.posibles) c.dominiosIniciales[r.id]=r.posibles.map(cell);
+    }
     c.restricciones = [];
-    c.jugadores.forEach(p => (p.declaracion || []).forEach(r => c.restricciones.push({ ...r, de: p.id })));
+    c.entidades.forEach(p => (p.declaracion || []).forEach(r => c.restricciones.push({ ...r, de: p.id })));
     return c;
   }
 
   // ¿Es válida una colocación completa? En modo mentiroso, el responsable miente y el resto dice la verdad.
   function valida(c, pos, usar) {
+    const actores=activos(c);
+    if(actores.some(id=>!Number.isInteger(pos[id]) || !dominio(c,id).includes(pos[id]))) return false;
+    if(actores.some((id,k)=>actores.some((otro,l)=>l>k && !compatibles(c,id,pos[id],otro,pos[otro])))) return false;
     const enZona = c.ids.filter(id => c.contactoIdx.includes(pos[id]));
     if (enZona.length !== 1) return false;
     const resp = enZona[0];
-    for (const id of c.ids) {
+    for (const id of activos(c)) {
       if (usar && !usar.has(id)) continue;
       const rs = c.restricciones.filter(r => r.de === id);
       if (!rs.length) { if (c.mentiroso && id === resp) return false; continue; }
@@ -110,33 +141,43 @@
   }
 
   // Búsqueda exhaustiva. usar: conjunto de ids cuyas declaraciones cuentan (por defecto todas)
-  function soluciones(c, usar, limite = Infinity) {
-    const ids = c.ids, rs = c.restricciones.filter(r => !usar || usar.has(r.de));
-    const pos = { [c.fijo.id]: c.fijoIdx }, out = [];
-    const orden = ids.filter(id => id !== c.fijo.id);
-    const filas = new Set([row(c.fijoIdx)]), cols = new Set([col(c.fijoIdx)]);
+  function soluciones(c, usar, limite = Infinity, colocadas = {}, distintoDe) {
+    const ids=activos(c), rs=c.restricciones.filter(r=>!usar || usar.has(r.de)), out=[];
+    if(!colocadas || typeof colocadas!=='object' || Array.isArray(colocadas)) return out;
+    const fijos=iniciales(c);
+    if(Object.entries(fijos).some(([id,i])=>colocadas[id]!==undefined && colocadas[id]!==i)) return out;
+    const pos={...colocadas,...fijos};
+    if(Object.entries(pos).some(([id,i])=>!ids.includes(clave(id)) || !Number.isInteger(i) || !dominio(c,clave(id)).includes(i))) return out;
     function ok() {
-      if (!c.mentiroso) for (const r of rs) if (evaluar(r, pos) === false) return false;
-      const k = ids.filter(id => pos[id] !== undefined && c.contactoIdx.includes(pos[id])).length;
-      return k <= 1;
+      if(distintoDe!==undefined && c.contactoIdx.includes(pos[distintoDe])) return false;
+      const entries=Object.entries(pos);
+      for(let a=0;a<entries.length;a++) for(let b=a+1;b<entries.length;b++)
+        if(!compatibles(c,entries[a][0],entries[a][1],entries[b][0],entries[b][1])) return false;
+      if(!c.mentiroso && rs.some(r=>evaluar(r,pos)===false)) return false;
+      return c.ids.filter(id=>pos[id]!==undefined && c.contactoIdx.includes(pos[id])).length<=1;
     }
-    (function rec(k) {
-      if (out.length >= limite) return;
-      if (k === orden.length) {
-        if (valida(c, pos, usar)) out.push({ ...pos });
-        return;
+    if(!ok()) return out;
+    function rec() {
+      if(out.length>=limite) return;
+      const pendientes=ids.filter(id=>!Object.hasOwn(pos,id));
+      if(!pendientes.length) { if(valida(c,pos,usar)) out.push({...pos}); return; }
+      let id, candidatos;
+      for(const candidato of pendientes) {
+        const ds=dominio(c,candidato).filter(i=>{pos[candidato]=i; const valido=ok(); delete pos[candidato]; return valido;});
+        if(!ds.length) return;
+        if(!candidatos || ds.length<candidatos.length) {id=candidato;candidatos=ds;}
       }
-      const id = orden[k];
-      for (let i = 0; i < 36; i++) {
-        if (filas.has(row(i)) || cols.has(col(i))) continue;
-        pos[id] = i; filas.add(row(i)); cols.add(col(i));
-        if (ok()) rec(k + 1);
-        delete pos[id]; filas.delete(row(i)); cols.delete(col(i));
-      }
-    })(0);
-    return out;
+      for(const i of candidatos) {pos[id]=i;rec();delete pos[id];if(out.length>=limite) break;}
+    }
+    rec();return out;
   }
 
+  // Se llama al confirmar, nunca como oráculo durante una colocación.
+  function validarAcusacion(c, posiciones, id, casilla) {
+    if (!c.ids.includes(id) || !Number.isInteger(casilla) || casilla < 0 || casilla >= N*N || !c.contactoIdx.includes(casilla)) return false;
+    const posibles = soluciones(c, null, 2, posiciones);
+    return posibles.length === 1 && culpableDe(c, posibles[0]) === id && posibles[0][id] === casilla;
+  }
   const culpableDe = (c, pos) => c.ids.find(id => c.contactoIdx.includes(pos[id]));
 
   // Fecha compartida para web y herramientas; no depende del huso del visitante.
@@ -149,20 +190,43 @@
   function siguienteFecha(f, dias = 1) { return new Date(Date.parse(f) + dias * 86400000).toISOString().slice(0, 10); }
   function validarEstructura(c) {
     if (!c || typeof c !== 'object' || !Array.isArray(c.jugadores) || c.jugadores.some(p => !p || typeof p !== 'object')) return ['Lista de jugadores inválida'];
-    const errores = [], ids = (c.jugadores || []).map(p => p.id), casilla = s => typeof s === 'string' && /^[A-F][1-6]$/.test(s);
-    if (ids.length !== 6 || new Set(ids).size !== 6 || ids.some(id => !Number.isInteger(id) || id < 1)) errores.push('Se necesitan seis dorsales diferentes y válidos');
+    const errores = [], ids = (c.jugadores || []).map(p => p.id), casilla = s => typeof s === 'string' && new RegExp('^[A-'+COLS.at(-1)+'][1-'+N+']$').test(s);
+    if(c.mentiroso!==undefined&&typeof c.mentiroso!=='boolean')errores.push('Modo mentiroso inválido');
+    if(c.reglasVersion!==undefined&&![1,2].includes(c.reglasVersion))errores.push('Versión de reglas desconocida');
+    if(c.tamano!==undefined&&c.tamano!==N)errores.push('Tamaño del tablero incompatible con el motor');
+    if(c.fijos!==undefined&&(!Array.isArray(c.fijos)||!c.fijos.length||c.fijos.some(f=>!f||typeof f!=='object')))errores.push('Fotos propias inválidas');
+    if(c.rivales!==undefined&&(!Array.isArray(c.rivales)||c.rivales.some(r=>!r||typeof r!=='object')))errores.push('Lista de rivales inválida');
+    if(c.zona!==undefined&&(!c.zona||typeof c.zona!=='object'||Array.isArray(c.zona)))errores.push('Zona inválida');
+    if(c.contacto!==undefined&&!Array.isArray(c.contacto))errores.push('Contacto inválido');
+    if(errores.length)return errores;
+    if (ids.length !== N || new Set(ids).size !== N || ids.some(id => !Number.isInteger(id) || id < 1)) errores.push('Se necesitan '+N+' dorsales diferentes y válidos');
     if (!c.fijo || !ids.includes(c.fijo.id) || !casilla(c.fijo.casilla)) errores.push('Posición inicial inválida');
-    const zona = c.contacto || c.zona?.casillas;
+    if(errores.length)return errores;
+    const zona = c.zona?.casillas || c.contacto;
     if (!Array.isArray(zona) || !zona.length || zona.some(s => !casilla(s)) || new Set(zona).size !== zona.length) errores.push('Zona clave inválida');
+    if(c.contacto&&c.zona?.casillas&&JSON.stringify([...c.contacto].sort())!==JSON.stringify([...c.zona.casillas].sort()))errores.push('Contacto y zona no coinciden');
+    if(errores.length)return errores;
+    const fijos=c.fijos || [c.fijo], rivales=c.reglasVersion===2 ? c.rivales || [] : [];
+    const todos=[...ids,...rivales.map(r=>r.id)];
+    if(new Set(todos).size!==todos.length) errores.push('Identidades repetidas');
+    for(const f of fijos) if(!ids.includes(f.id) || !casilla(f.casilla)) errores.push('Posición fija inválida');
+    if(new Set(fijos.map(f=>f.id)).size!==fijos.length)errores.push('Fotos repetidas para un mismo jugador');
+    if(!fijos.some(f=>f.id===c.fijo.id&&f.casilla===c.fijo.casilla))errores.push('El dato inicial contradice las fotos');
+    const propiasValidas=fijos.filter(f=>casilla(f.casilla));
+    if(new Set(propiasValidas.map(f=>row(cell(f.casilla)))).size!==propiasValidas.length||new Set(propiasValidas.map(f=>col(cell(f.casilla)))).size!==propiasValidas.length)errores.push('Fotos propias incompatibles en fila o columna');
+    for(const r of rivales) if(!/^R\d+$/.test(r.id) || (!casilla(r.casilla) && (!Array.isArray(r.posibles) || !r.posibles.length || r.posibles.some(s=>!casilla(s))))) errores.push('Rival sin identidad o foto válida');
+    for(const r of rivales)if(r.posibles!==undefined&&(!Array.isArray(r.posibles)||new Set(r.posibles).size!==r.posibles.length||r.casilla!==undefined))errores.push('Foto de rival ambigua o repetida');
+    const ocupadas=[...fijos.map(f=>f.casilla),...rivales.filter(r=>r.casilla).map(r=>r.casilla)];
+    if(new Set(ocupadas).size!==ocupadas.length)errores.push('Dos fotos ocupan la misma casilla');
     const tipos = new Set(['zona', 'noZona', 'filas', 'columnas', 'izq', 'der', 'pegado', 'noPegado']);
-    for (const p of c.jugadores || []) {
+    for (const p of [...c.jugadores,...rivales]) {
       if (p.declaracion !== undefined && (!Array.isArray(p.declaracion) || p.declaracion.some(r => !r || typeof r !== 'object'))) return ['Declaración inválida del dorsal ' + p.id];
     }
-    for (const p of c.jugadores || []) for (const r of p.declaracion || []) {
+    for (const p of [...c.jugadores,...rivales]) for (const r of p.declaracion || []) {
       if (!tipos.has(r.t) || r.j !== p.id) errores.push('Restricción inválida del dorsal ' + p.id);
       if (['zona', 'noZona'].includes(r.t)) { if (!ZONAS[r.z]) errores.push('Zona desconocida: ' + r.z); }
-      else if (!ids.includes(r.ref) || r.ref === r.j) errores.push('Referencia inválida del dorsal ' + p.id);
-      if (['filas', 'columnas'].includes(r.t) && (!Number.isInteger(r.d) || !r.d || Math.abs(r.d) > 5)) errores.push('Distancia inválida');
+      else if (!todos.includes(r.ref) || r.ref === r.j) errores.push('Referencia inválida del dorsal ' + p.id);
+      if (['filas', 'columnas'].includes(r.t) && (!Number.isInteger(r.d) || !r.d || Math.abs(r.d) >= N)) errores.push('Distancia inválida');
     }
     if (c.tipo && !TIPOS[c.tipo]) errores.push('Tipo de caso desconocido');
     return [...new Set(errores)];
@@ -171,26 +235,26 @@
   // Propagación por rondas simultáneas. Las eliminaciones siempre leen la ronda
   // anterior; reordenar jugadores o declaraciones no cambia el resultado.
   function propagar(c, responsable) {
-    const ids = [...c.ids].sort((a, b) => a - b), dom = {};
-    for (const id of ids) dom[id] = new Set(id === c.fijo.id ? [c.fijoIdx] : [...Array(36).keys()]);
-    const orden = [c.fijo.id], rondas = [0], traza = [];
+    const ids = [...activos(c)].sort((a,b)=>String(a).localeCompare(String(b))), propios=c.ids, dom = {};
+    for (const id of ids) dom[id] = new Set(dominio(c,id));
+    const orden = ids.filter(id=>dom[id].size===1), rondas = orden.map(()=>0), traza = [];
     let ronda = 0, momentoResponsable = null;
-    const libre = (a, b) => row(a) !== row(b) && col(a) !== col(b);
+    const libre = (id,a,otro,b) => compatibles(c,id,a,otro,b);
     for (; ronda < 100;) {
       ronda++;
       const next = Object.fromEntries(ids.map(id => [id, new Set(dom[id])])), motivos = Object.fromEntries(ids.map(id => [id, new Set()]));
       let cambio = false;
       const quitar = (id, i, razon) => { if (next[id].delete(i)) { cambio = true; motivos[id].add(razon); } };
-      if (responsable !== undefined) for (const id of ids) for (const i of dom[id])
+      if (responsable !== undefined) for (const id of propios) for (const i of dom[id])
         if (c.contactoIdx.includes(i) !== (id === responsable)) quitar(id, i, 'Hipótesis de responsable y zona clave');
       for (const r of c.restricciones) {
         if (c.mentiroso && r.de === responsable) continue;
         for (const a of dom[r.j]) {
-          const ok = r.ref === undefined ? evaluar(r, { [r.j]: a }) : [...dom[r.ref]].some(b => libre(a, b) && evaluar(r, { [r.j]: a, [r.ref]: b }));
+          const ok = r.ref === undefined ? evaluar(r, { [r.j]: a }) : [...dom[r.ref]].some(b => libre(r.j,a,r.ref,b) && evaluar(r, { [r.j]: a, [r.ref]: b }));
           if (!ok) quitar(r.j, a, 'Declaración de ' + nombre(c, r.de));
         }
         if (r.ref !== undefined) for (const b of dom[r.ref])
-          if (![...dom[r.j]].some(a => libre(a, b) && evaluar(r, { [r.j]: a, [r.ref]: b }))) quitar(r.ref, b, 'Declaración de ' + nombre(c, r.de));
+          if (![...dom[r.j]].some(a => libre(r.j,a,r.ref,b) && evaluar(r, { [r.j]: a, [r.ref]: b }))) quitar(r.ref, b, 'Declaración de ' + nombre(c, r.de));
       }
       // Si una declaración compuesta es falsa, al menos una de sus partes es falsa.
       // Se buscan soportes locales de esa declaración, no soluciones completas.
@@ -204,31 +268,31 @@
             return;
           }
           const id = variables[k];
-          for (const i of dom[id]) if (Object.values(pos).every(j => libre(i, j))) { pos[id] = i; visitar(k + 1); delete pos[id]; }
+          for (const i of dom[id]) if (Object.entries(pos).every(([otro,j]) => libre(id,i,otro,j))) { pos[id] = i; visitar(k + 1); delete pos[id]; }
         })(0);
         if (!reglas.length) return { resuelto: false, contradiccion: true, motivo: 'El responsable no tiene una declaración falsa', orden, rondas, traza };
         for (const id of variables) for (const i of dom[id]) if (!soporte[id].has(i)) quitar(id, i, 'La declaración del responsable debe ser falsa');
       }
       // Parejas: toda posición necesita alguna posición compatible de cada compañero.
       for (const id of ids) for (const otro of ids) if (otro !== id)
-        for (const i of dom[id]) if (![...dom[otro]].some(j => libre(i, j))) quitar(id, i, 'Fila y columna reservadas para ' + nombre(c, otro));
+        for (const i of dom[id]) if (![...dom[otro]].some(j => libre(id,i,otro,j))) quitar(id, i, 'Fila y columna reservadas para ' + nombre(c, otro));
       // Subconjuntos de Hall para cada eje: k jugadores en k filas/columnas
       // reservan esas filas/columnas. Evita depender del orden del bucle.
-      for (const eje of [row, col]) for (let mask = 1; mask < (1 << ids.length); mask++) {
-        const grupo = ids.filter((_, k) => mask >> k & 1), valores = new Set(grupo.flatMap(id => [...dom[id]].map(eje)));
+      for (const eje of [row, col]) for (let mask = 1; mask < (1 << propios.length); mask++) {
+        const grupo = propios.filter((_, k) => mask >> k & 1), valores = new Set(grupo.flatMap(id => [...dom[id]].map(eje)));
         if (valores.size < grupo.length) return { resuelto: false, contradiccion: true, motivo: 'No caben los jugadores en filas o columnas distintas', orden, rondas, traza };
-        if (valores.size === grupo.length && grupo.length < ids.length) for (const id of ids) if (!grupo.includes(id))
+        if (valores.size === grupo.length && grupo.length < propios.length) for (const id of propios) if (!grupo.includes(id))
           for (const i of dom[id]) if (valores.has(eje(i))) quitar(id, i, 'Filas o columnas reservadas por otros compañeros');
       }
-      const puede = ids.filter(id => [...dom[id]].some(i => c.contactoIdx.includes(i)));
-      const seguro = ids.filter(id => dom[id].size && [...dom[id]].every(i => c.contactoIdx.includes(i)));
+      const puede = propios.filter(id => [...dom[id]].some(i => c.contactoIdx.includes(i)));
+      const seguro = propios.filter(id => dom[id].size && [...dom[id]].every(i => c.contactoIdx.includes(i)));
       if (!puede.length || seguro.length > 1) return { resuelto: false, contradiccion: true, motivo: 'La zona clave no puede contener exactamente un jugador', orden, rondas, traza };
       if (puede.length === 1) for (const i of dom[puede[0]]) if (!c.contactoIdx.includes(i)) quitar(puede[0], i, 'Solo este jugador puede ocupar la zona clave');
-      if (seguro.length === 1) for (const id of ids) if (id !== seguro[0]) for (const i of c.contactoIdx) quitar(id, i, 'La zona clave ya tiene un único responsable');
+      if (seguro.length === 1) for (const id of propios) if (id !== seguro[0]) for (const i of c.contactoIdx) quitar(id, i, 'La zona clave ya tiene un único responsable');
       for (const id of ids) if (next[id].size < dom[id].size) traza.push({ ronda, id, antes: [...dom[id]], despues: [...next[id]], motivos: [...motivos[id]] });
       for (const id of ids) dom[id] = next[id];
       if (ids.some(id => !dom[id].size)) return { resuelto: false, contradiccion: true, motivo: 'Las declaraciones dejan a un jugador sin casillas', orden, rondas, traza };
-      const candidatos = ids.filter(id => [...dom[id]].some(i => c.contactoIdx.includes(i)));
+      const candidatos = propios.filter(id => [...dom[id]].some(i => c.contactoIdx.includes(i)));
       if (momentoResponsable === null && candidatos.length === 1) momentoResponsable = ronda;
       for (const id of ids) if (dom[id].size === 1 && !orden.includes(id)) { orden.push(id); rondas.push(ronda); }
       if (!cambio) break;
@@ -255,7 +319,7 @@
     const todas = soluciones(c, null, 2);
     informe.unica = todas.length === 1; informe.solucion = todas[0] || null;
     if (!informe.unica) { problemas.push(todas.length ? 'Hay más de una solución' : 'No tiene solución'); return informe; }
-    const decl = [...c.ids].sort((a, b) => a - b).filter(id => c.restricciones.some(r => r.de === id));
+    const decl = [...activos(c)].sort((a,b)=>String(a).localeCompare(String(b))).filter(id => c.restricciones.some(r => r.de === id));
     informe.culpable = culpableDe(c, todas[0]);
     informe.sobran = decl.filter(id => soluciones(c, new Set(decl.filter(x => x !== id)), 2).length === 1);
     let minimo = decl.length;
@@ -263,8 +327,8 @@
     for (let m = 0; m < 1 << decl.length; m++) {
       const sub = decl.filter((_, k) => m >> k & 1);
       if (sub.length >= minimo) continue;
-      const sols = soluciones(c, new Set(sub));
-      if (sols.length && sols.every(s => culpableDe(c, s) === informe.culpable)) minimo = sub.length;
+      const contraejemplo = soluciones(c, new Set(sub), 1, {}, informe.culpable);
+      if (!contraejemplo.length) minimo = sub.length;
     }
     const d = deducir(c);
     informe.declaracionesParaCulpable = minimo; informe.totalDeclaraciones = decl.length;
@@ -285,7 +349,7 @@
   function ayuda(c, pos, nivel = 0) {
     const d = deducir(c), solucion = soluciones(c, null, 1)[0];
     if (!solucion) return { texto: 'Este caso necesita revisión.', referencias: [] };
-    const mal = c.ids.find(id => pos[id] !== undefined && pos[id] !== solucion[id]);
+    const mal = activos(c).find(id => pos[id] !== undefined && pos[id] !== solucion[id]);
     if (mal !== undefined) return { texto: 'Revisa la posición de ' + nombre(c, mal) + ' con su declaración antes de continuar.', referencias: [mal] };
     const responsable = culpableDe(c, solucion), pendientes = d.orden.filter(id => id !== c.fijo.id && pos[id] !== solucion[id]);
     const id = pendientes.find(id => id !== responsable) ?? pendientes[0];
@@ -310,5 +374,5 @@
     return { texto: `${nombre(c, id)} estaba en ${coord(solucion[id])}. Comprueba cómo encaja con su declaración.`, referencias: [id], revela: true };
   }
 
-  return { N, TIPOS, rellenar, valida, row, col, coord, cell, ZONAS, evaluar, textoRestriccion, preparar, soluciones, deducir, analizar, culpableDe, hoyISO, fechaValida, siguienteFecha, validarEstructura, ayuda };
+  return { para: crearMotor, activos, clave, compatibles, iniciales, dominio, nombre, validarAcusacion, N, TIPOS, rellenar, valida, row, col, coord, cell, ZONAS, evaluar, textoRestriccion, preparar, soluciones, deducir, analizar, culpableDe, hoyISO, fechaValida, siguienteFecha, validarEstructura, ayuda };
 });

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Footboku · El caso del día</title>
+<meta name="footboku-version" content="0.4.1-prueba">
+<meta name="robots" content="index,follow">
 <meta name="description" content="Un misterio de fútbol cada día: reconstruye la jugada del gol en contra con las declaraciones de los protagonistas y descubre al responsable.">
 <meta name="theme-color" content="#123d30">
 <!-- Open Graph: al publicar, cambia las rutas por la URL completa (https://tuweb.com/footboku/og.png) -->
@@ -19,6 +21,7 @@
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+<a class="skip-link" href="#board">Ir al campo</a>
 <header class="masthead">
   <a class="brand" href="./" aria-label="Footboku, caso del día">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 9-7 15-16 18C11 35 4 29 4 20V8z" fill="#f8df91"/><path d="M20 6 32 10.5V20c0 7-5.4 11.8-12 14.3C13.4 31.8 8 27 8 20v-9.5z" fill="#17553c"/><text x="20" y="25" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#f8df91">AR</text></svg>
@@ -27,12 +30,16 @@
   <span class="meta"><span id="case-number"></span><span>Racha <b id="streak-top">0</b></span><button type="button" class="help" id="help">¿Cómo se juega?</button></span>
 </header>
 <main id="app">
+
 <p id="day-notice" class="status" role="status" hidden></p>
+<p id="sync-note" class="status" role="alert" hidden>Este caso se ha actualizado en otra pestaña. Tu tablero sigue visible; carga el progreso antes de continuar. <button id="sync-reload" type="button">Cargar progreso</button></p>
+
+<p id="reto-banner" class="banner" hidden></p><p id="tarjetas" class="banner" hidden></p>
 <section class="intro" aria-labelledby="title">
   <p class="kicker"><span id="kicker"></span><span class="badge" id="difficulty"></span></p>
   <h1 id="title"></h1>
   <p class="match" id="match"></p>
-  <p class="lead" id="lead"></p>
+  <p id="story-hook" class="story-hook"></p><details class="case-story"><summary>Antes del gol · Leer la historia</summary><p class="lead" id="lead"></p><p id="story-callback" class="callback" hidden></p><details class="club-story"><summary>¿Cómo hemos acabado aquí? · Historia del club</summary><p id="club-story"></p></details></details><details class="case-facts"><summary>Pruebas del vídeo · <span id="board-size"></span></summary><p id="case-facts"></p></details>
   <p class="mission" id="mission"><strong>Reconstruye la escena y descubre quién tuvo la culpa del gol en contra.</strong> Todas las declaraciones son verdaderas, también la del responsable.</p>
   <p class="liar" id="liar" hidden><strong>Hoy alguien miente:</strong> la declaración del responsable es falsa. Si contiene varias afirmaciones, al menos una es falsa. Todas las declaraciones de los demás son verdaderas.</p>
 </section>
@@ -41,54 +48,74 @@
 <p id="evidence" class="evidence"></p>
 <div class="players" id="players" role="group" aria-label="Elegir jugador"></div>
 <div id="active-clue" class="active-clue" aria-live="polite" aria-atomic="true"></div>
+<p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
 <p class="orientation">↑ POR DELANTE / PORTERÍA RIVAL</p>
 <div class="coordinate-top" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
-<div class="pitch-row"><div class="coordinate-side" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="pitch">
+<div id="field-scroll" class="field-scroll" tabindex="0" aria-label="Campo; permite desplazamiento horizontal al ampliar las casillas"><div class="pitch-row"><div class="coordinate-side" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="pitch">
 <svg class="pitch-art" viewBox="0 0 600 780" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="grass" width="600" height="260" patternUnits="userSpaceOnUse"><rect width="600" height="130" fill="#1d6b49"/><rect y="130" width="600" height="130" fill="#185a3e"/></pattern></defs><rect width="600" height="780" fill="url(#grass)"/><rect x="100" y="520" width="400" height="260" fill="#e8f4d214"/><rect x="100" y="0" width="400" height="260" fill="#e8f4d20d"/><rect x="200" y="260" width="200" height="260" fill="#cdf7f00a"/><g fill="none" stroke="#d7e8ba" stroke-width="3" opacity=".8"><rect x="7" y="7" width="586" height="766"/><path d="M7 390H593 M100 773V520H500V773 M200 773V680H400V773 M100 7V260H500V7 M200 7V100H400V7"/><circle cx="300" cy="390" r="95"/><circle cx="300" cy="390" r="4" fill="#e5edcf"/><circle cx="300" cy="585" r="5" fill="#e5edcf"/><circle cx="300" cy="195" r="5" fill="#e5edcf"/><path d="M233 520Q300 465 367 520 M233 260Q300 315 367 260"/></g></svg>
 <svg id="evidence-art" class="evidence-art" viewBox="0 0 600 780" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="board" class="board" role="grid" aria-label="Campo de seis filas y seis columnas. Usa las flechas para moverte."></div>
-</div></div><p class="orientation">↓ POR DETRÁS / NUESTRA PORTERÍA</p>
-<div class="legend" id="legend"></div>
-<div class="toolbar" role="group" aria-label="Herramientas"><button class="secondary" id="pencil" aria-pressed="false" type="button">Marcar X</button><button class="secondary" id="remove" type="button">Retirar camiseta</button><button class="secondary" id="undo" type="button" disabled>Deshacer</button><button class="secondary" id="hint" type="button">Pedir una pista</button></div>
-<p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
-<p class="counter" id="counter"></p><button id="check" class="check" type="button">Comprobar la reconstrucción</button>
-<section id="accusation" class="accusation" hidden tabindex="-1"><p class="kicker">La escena encaja</p><h2>¿Quién es el responsable?</h2><div id="accuse-choices" class="accuse-choices" role="group" aria-label="Señalar al responsable"></div></section>
-<section id="win" class="win" hidden tabindex="-1"><p class="kicker">Caso resuelto</p><h2 id="win-title"></h2><p id="win-text"></p>
-<span class="goal-ball" aria-hidden="true">⚽</span>
+</div></div></div><p class="orientation">↓ POR DETRÁS / NUESTRA PORTERÍA</p>
+<button id="early" class="early" type="button">Acusa y demuestra</button><details class="legend-fold"><summary>Fotos confirmadas y zona clave</summary><div class="legend" id="legend"></div></details>
+<div class="toolbar" role="group" aria-label="Herramientas"><button class="secondary" id="pencil" aria-pressed="false" type="button">Marcar X</button><button class="secondary" id="remove" type="button">Retirar camiseta</button><button class="secondary" id="undo" type="button" disabled>Deshacer</button><button class="secondary" id="discard" type="button">Descartar sospechoso</button><button class="secondary" id="timer-toggle" type="button">Ver tiempo</button><button class="secondary" id="hint" type="button">Pedir una pista</button></div>
+<details class="preferences"><summary>Vista y accesibilidad</summary><label><input id="pref-contraste" type="checkbox"> Alto contraste</label><label><input id="pref-ampliar" type="checkbox"> Ampliar casillas</label><p class="detail">Flechas: moverse. Inicio/Fin: extremos de fila. Ctrl + Inicio/Fin: extremos del campo. Ctrl + Z: deshacer. Escape: cerrar acusación.</p></details>
+<details class="mini"><summary>Declaraciones</summary><ul id="mini-clues" class="mini-clues"></ul></details>
+<p class="clock" id="clock" hidden></p><p class="counter" id="counter"></p><button id="check" class="check" type="button">Comprobar la reconstrucción</button>
+
+<p id="card" class="yellow-card" hidden>🟨 Tarjeta amarilla: ya no puedes acusar antes de tiempo. Completa la reconstrucción.</p>
+<section id="accusation" class="accusation" hidden tabindex="-1"><p class="kicker" id="accusation-kicker">La escena encaja</p><h2 id="accusation-title">¿Quién es el responsable?</h2><div id="accuse-choices" class="accuse-choices" role="group" aria-label="Señalar al responsable"></div><div id="proof-cell" class="proof-cell" role="group" aria-label="Casilla del responsable"></div><p id="proof-summary" role="status"></p><p id="proof-warning" class="detail"></p><button id="proof-confirm" type="button" disabled>Confirmar acusación</button><button id="accusation-cancel" class="secondary" type="button">Todavía no</button></section>
+<section id="win" class="win" hidden tabindex="-1"><p class="kicker" id="win-kicker">Caso resuelto</p><h2 id="win-title"></h2><p id="win-text"></p>
+
 <p class="excuse" id="excuse"></p>
-<pre class="share-preview" id="share-preview"></pre>
-<div class="share"><button type="button" id="share">Compartir resultado</button><button type="button" class="secondary" id="copy">Copiar texto</button><button type="button" class="secondary" id="image">Descargar imagen</button></div>
-<div class="stats"><div><b id="s-played">0</b><span>Resueltos</span></div><div><b id="s-streak">0</b><span>Racha</span></div><div><b id="s-clean">0</b><span>Sin pistas</span></div></div>
-<p class="detail" id="next"></p></section>
-<p id="storage-note" class="storage-note" hidden>Esta partida no se puede guardar en tu navegador. Puedes jugar sin cerrar la página.</p>
+<p class="banner" id="reto-final" hidden></p>
+<div class="minigame" id="var-box" hidden><p class="kicker">📺 La jugada, explicada</p><p id="var-q"></p><div class="mini-opts" id="var-opts"></div><p class="detail" id="var-result"></p></div>
+<details class="share-text"><summary>Ver texto del resultado</summary><pre class="share-preview" id="share-preview"></pre></details>
+<div class="share"><button type="button" id="share">Compartir resultado</button><button type="button" class="secondary" id="copy">Copiar texto</button><button type="button" class="secondary" id="image">Descargar imagen</button><button type="button" class="secondary" id="challenge">Retar a un amigo</button></div>
+<div id="challenge-output" hidden><label for="challenge-link">Enlace sin spoilers</label><input id="challenge-link" readonly type="url"></div><details id="feedback-panel"><summary>¿Qué te ha parecido este caso?</summary><form id="feedback-form"><label for="feedback-difficulty">La dificultad me ha parecido</label><select id="feedback-difficulty" required><option value="">Elige una opción</option><option value="facil">Fácil</option><option value="justa">Justa</option><option value="dificil">Difícil</option></select><label for="feedback-return">¿Jugarías otro mañana?</label><select id="feedback-return" required><option value="">Elige una opción</option><option value="si">Sí</option><option value="quizas">Quizá</option><option value="no">No</option></select><label for="feedback-text">¿Qué cambiarías? (opcional)</label><textarea id="feedback-text" maxlength="500" rows="3"></textarea><button type="submit">Guardar valoración en este dispositivo</button><p id="feedback-status" role="status"></p></form></details><div class="teaser" id="teaser" hidden><p class="kicker">Próximo partido</p><h3 id="teaser-title"></h3><p id="teaser-text"></p><p class="teaser-clock" id="teaser-clock"></p></div>
+<details class="more"><summary>Más del partido: campo completo, rueda de prensa y deducción</summary><button type="button" class="secondary" id="reveal-rest" hidden>Revelar el resto del campo</button>
+<div class="minigame" id="press-box" hidden><p class="kicker">🎙️ Rueda de prensa</p><div class="mini-opts" id="press-opts"></div><p id="press-quote" class="detail"></p></div>
+<div class="stats"><div><b id="s-played">0</b><span>Resueltos</span></div><div><b id="s-streak">0</b><span>Racha</span></div><div><b id="s-clean">0</b><span>Sin pistas</span></div><div><b id="s-olfato">0</b><span>Cierres anticipados</span></div></div>
+<details class="replay"><summary>Ver la deducción paso a paso</summary><p class="detail" id="replay-note"></p><ol id="replay-steps" class="replay-steps"></ol></details>
+</details>
+<section id="case-reward"></section><p class="detail" id="next"></p></section>
+<p id="storage-note" class="storage-note" hidden>El navegador no permite guardar esta partida. El intento se conserva mientras esta página siga abierta. Puedes descargar una copia del progreso antes de cerrarla.</p>
 <div class="reset-controls"><button class="secondary" id="reset" type="button">Empezar de nuevo</button><span id="reset-confirm" hidden><button type="button" id="reset-yes">Borrar esta partida</button><button type="button" class="secondary" id="reset-no">Cancelar</button></span></div>
 </section>
-<aside class="right" aria-label="Declaraciones, reglas y temporada">
-<section class="card wide"><p class="kicker">Las declaraciones</p><h2>¿Dónde estaba cada uno?</h2><ul class="witnesses" id="witnesses"></ul></section>
-<section class="card"><p class="kicker">Reglas</p><h2>Lo que sabemos</h2><ol><li>Hay <strong>un jugador por fila y uno por columna</strong>.</li><li><strong>Por delante es hacia arriba.</strong> «Una fila por delante» es una fila más arriba, en cualquier columna.</li><li id="contact-rule"></li><li><strong>Pegado a</strong> alguien significa en una casilla contigua, también en diagonal.</li></ol></section>
-<section class="card"><p class="kicker">Leer el dibujo</p><h2>Zonas del campo</h2><p><strong>Nuestra área:</strong> B5–E6.<br><strong>Área rival:</strong> B1–E2.<br><strong>Círculo central:</strong> C3–D4.<br><strong>Bandas:</strong> columna A (izquierda) y F (derecha).<br><strong>Nuestro campo:</strong> filas 4–6. <strong>Campo rival:</strong> filas 1–3.</p></section>
+<aside class="right" aria-label="Declaraciones, reglas y temporada"><details class="season-fold"><summary>La temporada y tu expediente semanal</summary><section id="temporada" class="temporada" hidden></section><section id="weekly-case"></section></details>
+<section class="card wide declaraciones"><p class="kicker">Las declaraciones</p><h2>¿Dónde estaba cada uno?</h2><ul class="witnesses" id="witnesses"></ul></section>
+<section class="card"><p class="kicker">Reglas</p><h2>Lo que sabemos</h2><ol><li>Entre los nuestros hay <strong>un jugador por fila y uno por columna</strong>. Los rivales solo bloquean su casilla y pueden compartir fila y columna con cualquiera.</li><li><strong>Por delante es hacia arriba.</strong> «Una fila por delante» es una fila más arriba, en cualquier columna.</li><li id="contact-rule"></li><li><strong>Pegado a</strong> alguien significa en una casilla contigua, también en diagonal.</li></ol></section>
+<section class="card"><p class="kicker">Leer el dibujo</p><h2>Zonas del campo</h2><p id="zone-reference"><strong>Nuestra área:</strong> B5–E6.<br><strong>Área rival:</strong> B1–E2.<br><strong>Círculo central:</strong> C3–D4.<br><strong>Bandas:</strong> columna A (izquierda) y F (derecha).<br><strong>Nuestro campo:</strong> filas 4–6. <strong>Campo rival:</strong> filas 1–3.</p></section>
 <section class="card wide no-print"><p class="kicker">Temporada <span id="season"></span></p><h2>Tu banquillo de los acusados</h2><p class="detail" style="margin-bottom:10px">Solo aparecen los casos que tú has resuelto en este navegador.</p><ol class="ranking" id="ranking"></ol>
+<h3 class="album-title">Álbum de culpables <span class="detail" id="album-count"></span></h3><ul class="album" id="album"></ul>
 <details class="squad"><summary>Conoce a la plantilla</summary><ul id="squad"></ul></details></section>
-<section class="card wide no-print"><p class="kicker">Archivo</p><h2>Casos anteriores</h2><ul class="archive" id="archive"></ul></section>
+<section class="card wide no-print"><h3>Tu archivo de investigador</h3><div id="dossiers"></div><p class="kicker">Archivo</p><h2>Casos anteriores</h2><ul class="archive" id="archive"></ul></section>
 </aside></div>
+<details class="data-panel"><summary>Tu progreso y copias</summary><p>Los datos se guardan en este navegador. Puedes descargar una copia y restaurarla en otro dispositivo con esta misma edición. Los resultados e intentos ya registrados se conservan.</p><button id="backup-export" type="button">Descargar copia</button><label for="backup-file">Seleccionar copia de Footboku</label><input id="backup-file" type="file" accept="application/json,.json"><div id="backup-preview" hidden><p id="backup-summary"></p><button id="backup-confirm" type="button">Restaurar esta copia</button><button id="backup-cancel" class="secondary" type="button">Cancelar</button></div><p id="backup-status" role="status"></p><label><input id="pref-prueba" type="checkbox"> Registrar días de visita, solo en este navegador</label><button id="feedback-export" class="secondary" type="button">Descargar estadísticas y valoraciones</button><p class="detail">Activarlo registra fechas de visita, sin nombres ni datos de contacto. Las valoraciones y este registro no se envían a ningún servicio.</p></details>
 <details class="spoiler" id="solution"><summary>Ver la solución — contiene el nombre del responsable</summary><div class="spoiler-content" id="solution-content"></div></details>
-<footer class="foot"><p>Equipo, jugadores y partidos ficticios. El campo es un tablero de deducción, no una simulación táctica. La flecha ilustra la jugada y no añade una pista.</p><p>Tu progreso se guarda solo en este navegador. El juego no incorpora analítica.</p><p style="margin:0">Para jugar en papel, usa «Imprimir» en tu navegador: la solución no se imprime. <a href="https://lineadepase.com/">Línea de Pase</a></p></footer>
+<footer class="foot"><p>Equipo, jugadores y partidos ficticios. El campo es un tablero de deducción, no una simulación táctica. La flecha ilustra la jugada y no añade una pista.</p><p>Tu progreso se guarda solo en este navegador. No se envían datos de juego ni valoraciones a ningún servidor.</p><p style="margin:0">Para jugar en papel, usa «Imprimir» en tu navegador: la solución no se imprime. <a href="https://lineadepase.com/">Línea de Pase</a></p></footer>
 </main>
 <dialog id="tutorial" aria-labelledby="tutorial-title"><div class="dialog-body">
   <p class="kicker">Cómo se juega</p><h2 id="tutorial-title">Encuentra al responsable del gol</h2>
   <ol>
-    <li>Cada día nos marcan un gol. Seis jugadores del <strong id="tutorial-team"></strong> cuentan dónde estaban.</li>
-    <li>Elige una camiseta y tócala en el campo. Hay <strong>un jugador por fila y uno por columna</strong>.</li>
+    <li>Cada día abres una jugada del archivo del <strong id="tutorial-team"></strong> y sus rivales dan pistas. El tablero es un recorte de un partido de once contra once.</li>
+    <li>Elige una camiseta y tócala en el campo. Entre los nuestros hay <strong>un jugador por fila y uno por columna</strong>. Los rivales solo bloquean su casilla y pueden compartir fila y columna con cualquiera.</li>
     <li>Usa las declaraciones para deducir la casilla de cada uno. Con «Marcar X» descartas casillas.</li>
     <li>Las <strong>casillas ámbar</strong> son la zona clave. Quien acabe allí es el responsable.</li>
-    <li>Comprueba la reconstrucción, señala al culpable y comparte tu resultado sin desvelar la solución.</li>
+    <li>Puedes completar todo o usar «Acusa y demuestra»: elige responsable y casilla. Lo colocado debe encajar. Un intento anticipado; si falla, puedes terminar la reconstrucción sin sanción para mañana.</li>
   </ol>
   <section id="training" aria-live="polite"></section><p class="detail">El caso indicará expresamente si hay un mentiroso. El cambio de día se hace a las 00:00 de Madrid.</p>
   <div class="actions"><button type="button" id="tutorial-close">¡A jugar!</button></div>
 </div></dialog>
+<script src="herramientas/reloj-prueba.js"></script>
 <script src="motor.js"></script>
 <script src="plantilla.js"></script>
 <script src="casos.js"></script>
+<script src="temporada.js"></script>
+<script src="historia.js"></script>
+<script src="semana.js"></script>
+<script src="perfil.js"></script>
+<script src="experiencia.js"></script>
+<script src="preferencias.js"></script>
 <script src="juego.js"></script>
 </body>
 </html>
