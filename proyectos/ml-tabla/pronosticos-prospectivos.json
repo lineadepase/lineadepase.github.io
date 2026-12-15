@@ -21,12 +21,12 @@
       "probabilidad_local": 0.36492755307256153,
       "probabilidad_empate": 0.25,
       "probabilidad_visitante": 0.3850724469274385,
-      "goles_local": null,
-      "goles_visitante": null,
-      "estado_evaluacion": "Pendiente de resultado verificado",
-      "resultado": null,
-      "brier_multiclase": null,
-      "logloss": null
+      "goles_local": 0,
+      "goles_visitante": 2,
+      "estado_evaluacion": "Evaluado tras incorporar el resultado",
+      "resultado": "Victoria visitante",
+      "brier_multiclase": 0.5738080145193352,
+      "logloss": 0.954323788559326
     }
   ]
 }

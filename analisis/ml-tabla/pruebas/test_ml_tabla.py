@@ -56,11 +56,11 @@ class EloTests(unittest.TestCase):
 
     def test_source_manifest_keeps_match_level_and_round_level_references(self):
         manifest = elo.resumen_procedencia(elo.cargar_partidos())
-        self.assertEqual(manifest["partidos"], 150)
-        self.assertEqual(manifest["partidos_con_url_https"], 150)
+        self.assertEqual(manifest["partidos"], 160)
+        self.assertEqual(manifest["partidos_con_url_https"], 160)
         self.assertEqual(manifest["partidos_sin_fuente"], 0)
-        self.assertEqual(manifest["urls_unicas"], 150)
-        self.assertEqual(manifest["referencias_por_dominio"], {"flashscore.com": 150})
+        self.assertEqual(manifest["urls_unicas"], 160)
+        self.assertEqual(manifest["referencias_por_dominio"], {"flashscore.com": 160})
         rounds = {row["jornada"]: row for row in manifest["por_jornada"]}
         self.assertEqual((rounds[1]["partidos"], rounds[1]["urls_unicas"]), (10, 10))
         first_reference = rounds[1]["referencias_por_partido"][0]
@@ -153,7 +153,8 @@ class EloTests(unittest.TestCase):
 
     def test_prospective_forecast_is_frozen_at_declared_cut_and_has_no_outcome(self):
         matches = elo.cargar_partidos()
-        actual = elo.pronosticos_prospectivos(matches)["pronosticos"][0]
+        history = [m for m in matches if m["jornada"] <= 15]
+        actual = elo.pronosticos_prospectivos(history)["pronosticos"][0]
         self.assertEqual(actual["fecha_captura"], "2026-12-10")
         self.assertEqual(actual["corte_jornada"], 15)
         self.assertEqual(actual["jornada"], 16)
@@ -170,7 +171,7 @@ class EloTests(unittest.TestCase):
         future_result = {**matches[0], "jornada": 16, "fecha": "2026-12-12", "local": "real madrid castilla",
                          "visitante": "real zaragoza", "local_nombre": "Real Madrid Castilla",
                          "visitante_nombre": "Real Zaragoza", "goles_local": 9, "goles_visitante": 0}
-        after = elo.pronosticos_prospectivos(matches + [future_result])["pronosticos"][0]
+        after = elo.pronosticos_prospectivos(history + [future_result])["pronosticos"][0]
         self.assertEqual(actual["probabilidad_visitante"], after["probabilidad_visitante"])
         self.assertEqual(after["estado_evaluacion"], "Evaluado tras incorporar el resultado")
         self.assertEqual((after["goles_local"], after["goles_visitante"]), (9, 0))
@@ -181,8 +182,8 @@ class EloTests(unittest.TestCase):
     def test_reproducible_outputs_and_public_page_use_stable_main_links(self):
         result = elo.ejecutar()
         self.assertEqual(result["sensibilidad"]["configuraciones"], 27)
-        self.assertEqual(result["procedencia"]["partidos_con_url_https"], 150)
-        self.assertEqual(result["procedencia"]["urls_unicas"], 150)
+        self.assertEqual(result["procedencia"]["partidos_con_url_https"], 160)
+        self.assertEqual(result["procedencia"]["urls_unicas"], 160)
         self.assertEqual(result["procedencia"]["por_jornada"][-1]["urls_unicas"], 10)
         self.assertEqual(result["procedencia"]["contrastes_documentados"][0]["dominio"], "as.com")
         self.assertEqual(result["influencia_jornada"]["resumen"]["exclusiones_elo_mejor_brier"], 7)
@@ -193,15 +194,17 @@ class EloTests(unittest.TestCase):
         self.assertTrue((elo.PUBLIC / "sensibilidad-elo.svg").is_file())
         self.assertTrue((elo.PUBLIC / "calibracion-elo.svg").is_file())
         self.assertEqual(result["calibracion"]["partidos"], 70)
-        self.assertEqual(result["pronosticos_prospectivos"]["pronosticos"][0]["estado_evaluacion"],
-                         "Pendiente de resultado verificado")
+        forecast = result["pronosticos_prospectivos"]["pronosticos"][0]
+        self.assertEqual(forecast["estado_evaluacion"], "Evaluado tras incorporar el resultado")
+        self.assertEqual((forecast["goles_local"], forecast["goles_visitante"]), (0, 2))
+        self.assertAlmostEqual(forecast["probabilidad_visitante"], 0.3850724469)
         self.assertTrue((elo.PUBLIC / "pronosticos-prospectivos.json").is_file())
         page = (elo.PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertIn("/proyectos/ml-tabla/sensibilidad-elo.svg", page)
         self.assertIn("/proyectos/ml-tabla/calibracion-elo.svg", page)
         self.assertIn("/proyectos/ml-tabla/pronosticos-prospectivos.json", page)
         self.assertIn("id=\"elo-procedencia\"", page)
-        self.assertIn("150 de 150", page)
+        self.assertIn("160 de 160", page)
         self.assertIn("10 fichas individuales de Flashscore", page)
         self.assertIn("AS publicó un resumen", page)
         self.assertIn("En móvil, desliza la tabla en horizontal", page)
