@@ -47,3 +47,7 @@ Instagram feed: imagen de cómic y llamada al enlace del perfil, sin prometer qu
 Revisión creativa solicitada por el usuario: viñeta de prensa deportiva, tinta irregular, textura mate de papel y humor de vestuario. Uniformes inspirados en el símbolo original de Línea de Pase: camiseta turquesa, pantalón naranja, medias turquesas y ribetes azul marino; portero con variante naranja. El logo original no se redibuja ni modifica. La creatividad v3 sustituye a las versiones anteriores en nuevas publicaciones.
 
 Los personajes deben representar futbolistas adultos jóvenes de 20–30 años, sin arrugas ni rasgos envejecidos. Mantener líneas de campo coherentes, portería sobre la línea de gol y áreas rectangulares; no usar curvas decorativas que se confundan con marcas reglamentarias.
+
+## Estado de revisión de la creatividad
+
+El usuario no está convencido de la creatividad v3 y pide replantearla. Las variantes de cómic son propuestas en revisión; no utilizarlas en nuevas publicaciones ni como imagen Open Graph hasta que el usuario elija una dirección satisfactoria. Conservar los materiales diarios de campo y los enlaces HTTPS actuales. Esta instrucción prevalece sobre la sustitución de medios descrita más arriba. Mantener vigente la preferencia por enlaces pulsables en los formatos compatibles y la limitación del sticker automático.
