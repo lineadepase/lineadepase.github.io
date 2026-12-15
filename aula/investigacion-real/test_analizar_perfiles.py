@@ -36,6 +36,20 @@ class PerfilesTest(unittest.TestCase):
         self.assertEqual(len(pred), len(y))
         self.assertTrue(((pred >= 0) & (pred <= 1)).all())
 
+    def test_contexto_con_categoria_desconocida(self):
+        X = np.arange(60).reshape(30, 2)
+        y = np.tile([0, 1], 15)
+        contexto = np.asarray([["equipo", str(i % 3)] for i in range(30)])
+        pred = perfiles.predecir_contexto(X, y, contexto, X[:2], np.asarray([["nuevo", "9"], ["equipo", "0"]]))
+        self.assertTrue(((pred >= 0) & (pred <= 1)).all())
+
+    def test_sensibilidad_usa_esperado_contextual(self):
+        filas = {i: [[100, 80 + i, 70, 0, 79, 10, 70, 20]] for i in range(1, 5)}
+        jugadores = {i: {"role": {"code2": "MD"}} for i in filas}
+        resultado = perfiles.sensibilidad_prior(filas, set(filas), jugadores, {"MD": 0})
+        self.assertEqual(resultado["MD"]["0"]["coincidencias_10"], 4)
+        self.assertEqual(resultado["MD"]["500"]["total"], 4)
+
 
 if __name__ == "__main__":
     unittest.main()
