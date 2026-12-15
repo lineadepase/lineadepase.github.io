@@ -104,7 +104,7 @@ test('títulos comunes, accesos de Real Zaragoza e imagen de resultado sincroniz
  await expect(page.locator('#zaragoza-forma')).toContainText('EVOLUCIÓN JORNADA A JORNADA');
  const resultImage=page.locator('.match-template-feature img');
  await expect(resultImage).toBeVisible();
- await expect(resultImage).toHaveAttribute('src',/resultado-zaragoza-aguilas\.webp$/);
+ await expect(resultImage).toHaveAttribute('src',/resultado-castilla-zaragoza\.webp$/);
  await resultImage.scrollIntoViewIfNeeded();
  await expect.poll(()=>resultImage.evaluate(el=>el.complete&&el.naturalWidth>0),{timeout:10000}).toBeTruthy();
  expect(await resultImage.getAttribute('src')).toBe(homeImage);
