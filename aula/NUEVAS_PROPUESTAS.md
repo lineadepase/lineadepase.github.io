@@ -1,5 +1,17 @@
 # Ruta de mejora del Aula — Línea de Pase
 
+## Paquete 10.77.0 · Explorador histórico de perfiles
+
+LaLiga 2017/18 dispone de 344 perfiles con al menos 900 minutos nominales y 100 pases válidos. El explorador permite buscar, comparar por demarcación general y consultar un intervalo orientativo. El cálculo usa predicciones de pases obtenidas sin entrenar con el partido evaluado. El método reproducible y sus límites figuran en `investigacion-real/metodo-perfiles.md`.
+
+### Próximos paquetes de investigación
+
+1. Incorporar una temporada posterior con licencia comprobada y reservarla antes de seleccionar modelos. Evaluar estabilidad y capacidad de anticipar resultados.
+2. Separar puestos específicos y ajustar por contexto de equipo, rival, tipo de pase y estado del partido cuando existan datos adecuados.
+3. Medir progresión y valor de las acciones con definiciones revisadas. Verificar sensibilidad al umbral y cobertura de destinos.
+4. Diseñar una lista de observación con vídeo y evaluación independiente. Registrar aciertos, errores y desacuerdos antes de presentar utilidad para captación.
+5. Examinar cobertura, sesgos de selección e incertidumbre de los perfiles con pocas acciones. Revisar derechos de las fuentes antes de cada ampliación.
+
 **Paquete 10.76.0 preparado** · 15 de diciembre de 2026
 
 El estudio xG y 360 y las cinco evaluaciones de pases cuentan con resultados agregados. La beta se mantiene.

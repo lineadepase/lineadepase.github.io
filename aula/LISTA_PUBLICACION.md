@@ -1,6 +1,12 @@
-# Lista de publicación — paquete 10.76.0
+# Lista de publicación — paquete 10.77.0
 
-La versión 10.76.0 está publicada en lineadepase.com. La comprobación remota verificó 30 páginas, 170 recursos y la ausencia pública de 65 archivos de pruebas.
+- [x] Calcular los perfiles históricos y documentar sus límites.
+- [x] Comprobar la búsqueda y los filtros en escritorio y móvil.
+- [x] Verificar las licencias y excluir los archivos originales.
+- [ ] Confirmar el despliegue y las huellas públicas de esta entrega.
+- [ ] Validar en una temporada posterior y revisar perfiles con vídeo.
+
+La versión anterior 10.76.0 se verificó en lineadepase.com. La entrega 10.77.0 requiere su propia comprobación remota.
 
 - [x] Ejecutar el estudio xG con 293 partidos y presentar las limitaciones de Euro 2024.
 - [x] Ejecutar las cinco evaluaciones de pases con 1.826 partidos.

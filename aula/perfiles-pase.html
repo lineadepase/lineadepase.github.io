@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explora perfiles históricos de pase y aprende a interpretar sus límites con datos abiertos de Wyscout.">
+<meta name="author" content="Ángel G. Marqueta Alonso"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Explorador de perfiles de pase · Línea de Pase</title>
+<link rel="canonical" href="https://lineadepase.com/aula/perfiles-pase.html">
+<meta property="og:title" content="Explorador de perfiles de pase · Línea de Pase"><meta property="og:type" content="article">
+<meta property="og:url" content="https://lineadepase.com/aula/perfiles-pase.html"><meta property="og:description" content="Una comparación histórica y sus límites para orientar el análisis de futbolistas.">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.77.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
+<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.77.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="aula.css"><link rel="stylesheet" href="/assets/linea2.css">
+<link rel="stylesheet" href="/assets/linea2-scrolltop.css"><link rel="stylesheet" href="linea2-aula.css"><link rel="stylesheet" href="estudio-pases.css"><link rel="stylesheet" href="perfiles-pase.css"></head>
+<body id="top" class="aula-page"><a class="skip" href="#contenido">Saltar al contenido</a>
+<header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header>
+<nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a><a href="/aula/">Aula de datos</a></nav>
+<aside class="beta-banner" role="note"><span class="beta-badge">EXPLORACIÓN HISTÓRICA</span><p>LaLiga 2017/18. Estos perfiles no representan el rendimiento actual ni una recomendación de fichaje.</p></aside>
+<main id="contenido" class="study-page">
+<section class="hero study-hero"><p class="eyebrow">LÍNEA DE PASE · ANÁLISIS DE PERFILES</p>
+<h1>¿Qué futbolistas destacan en el pase?</h1>
+<p class="lead">El explorador compara el acierto observado con el esperado según el lugar desde el que se inicia cada pase. Sirve para elegir qué actuaciones merece la pena revisar en vídeo.</p>
+<p class="study-byline">Ángel G. Marqueta Alonso · Datos recopilados por Wyscout</p>
+<div class="study-actions"><a class="button" href="#explorador">Explorar perfiles</a><a class="button secondary" href="#metodo">Entender el cálculo</a><a class="button secondary" href="cinco-ligas.html">Ver estudio de pases</a></div></section>
+<section class="study-section" id="explorador"><h2>Comparar por demarcación</h2>
+<p>Selecciona una demarcación y ordena los perfiles. Solo se incluyen futbolistas con al menos 900 minutos nominales y 100 pases válidos.</p>
+<div class="profile-filters">
+<label>Demarcación<select id="rol"><option value="MD">Centrocampistas</option><option value="DF">Defensas</option><option value="FW">Delanteros</option><option value="GK">Porteros</option></select></label>
+<label>Ordenar por<select id="orden"><option value="ajustada">Acierto sobre lo esperado</option><option value="avances_90">Pases progresivos por 90 min</option><option value="minutos">Minutos</option></select></label>
+<label>Buscar nombre<input id="buscar" type="search" placeholder="Nombre o apellido" autocomplete="off"></label>
+</div>
+<p id="estado-perfiles" role="status" aria-live="polite"></p>
+<div class="study-table-scroll" role="region" aria-label="Perfiles históricos de pase" tabindex="0"><table>
+<caption>Comparación por demarcación, temporada 2017/18</caption>
+<thead><tr><th scope="col">Futbolista y equipo</th><th scope="col">Minutos</th><th scope="col">Pases</th><th scope="col">Acierto</th><th scope="col">Diferencia ajustada</th><th scope="col">Intervalo 95 %</th><th scope="col">Progresivos / 90</th></tr></thead>
+<tbody id="filas-perfiles"></tbody></table></div>
+<button type="button" class="secondary" id="mas-perfiles" hidden>Mostrar más perfiles</button>
+<noscript><p>Activa JavaScript para consultar los perfiles. El método y sus límites se pueden leer a continuación.</p></noscript>
+<div class="study-callout"><strong>Cómo leer la diferencia</strong><p>Una diferencia ajustada de +3 significa unos tres aciertos adicionales por cada 100 pases respecto a lo esperado, tras acercar las muestras pequeñas a la media de la demarcación. No mide la calidad total del jugador.</p></div></section>
+<section class="study-section" id="metodo"><h2>Cómo se calcula</h2>
+<p>Una regresión logística estima el acierto a partir de las coordenadas iniciales. Cada pase recibe una estimación de un modelo entrenado con otros partidos. Los cinco grupos mantienen juntos todos los pases de cada encuentro.</p>
+<p>Se resta la suma de aciertos esperados a la de aciertos observados y se expresa el resultado por 100 pases. Para reducir diferencias inestables se combina la cifra con la media de su demarcación, con un peso equivalente a 200 pases. Es una decisión exploratoria.</p>
+<p>El intervalo remuestrea partidos del futbolista 1.000 veces. Es orientativo y mantiene fija la referencia de la demarcación. Los minutos se estiman con alineaciones, sustituciones y expulsiones, con un máximo nominal de 90 por partido y sin descuento añadido.</p>
+<p>Un pase progresivo es un pase acertado cuyo destino avanza al menos 10 unidades en el eje longitudinal de un campo normalizado de 0 a 100. La definición simplificada favorece ciertos puntos de partida.</p>
+</section>
+<section class="study-section"><h2>Qué revisar antes de sacar conclusiones</h2>
+<p>La posición general procede de la ficha del proveedor y puede diferir del papel real en cada partido. El modelo no observa presión, intención, dificultad del destino ni decisiones sin balón. Los compañeros y el estilo del equipo influyen en las cifras.</p>
+<p>La comparación utiliza una sola temporada. Los grupos se mezclan dentro de ella y no prueban capacidad predictiva en una temporada futura. El vídeo, la revisión por posición específica y una validación temporal son necesarios para una evaluación de captación.</p>
+<p>Se excluyeron dos registros de equipo y partido con exposición incoherente. Se muestran únicamente resúmenes por futbolista. Los eventos originales se conservan fuera de la web.</p></section>
+<section class="study-section"><h2>¿Se mantiene la señal durante la temporada?</h2>
+<p>Una comprobación exploratoria compara el orden de los jugadores antes y después del 28 de febrero de 2018. Incluye 250 futbolistas con al menos 450 minutos y 50 pases válidos en cada periodo.</p>
+<p>La correlación de rangos de Spearman fue 0,787 para la diferencia ajustada y 0,696 para el porcentaje de acierto bruto. Una correlación positiva indica que el orden tiende a mantenerse. La comparación reúne demarcaciones y selecciona jugadores con participación en ambos periodos, lo que puede influir en el resultado.</p>
+<div class="study-table-scroll" role="region" aria-label="Estabilidad por demarcación" tabindex="0"><table>
+<caption>Estabilidad por demarcación general</caption><thead><tr><th scope="col">Demarcación</th><th scope="col">Jugadores</th><th scope="col">Diferencia ajustada</th><th scope="col">Acierto bruto</th></tr></thead>
+<tbody><tr><th scope="row">Defensas</th><td>94</td><td>0,777</td><td>0,716</td></tr>
+<tr><th scope="row">Centrocampistas</th><td>89</td><td>0,773</td><td>0,710</td></tr>
+<tr><th scope="row">Delanteros</th><td>47</td><td>0,692</td><td>0,627</td></tr>
+<tr><th scope="row">Porteros</th><td>20</td><td>0,764</td><td>0,764</td></tr></tbody></table></div>
+<p>El corte y los criterios se examinaron durante el desarrollo. Esta comprobación requiere repetirse con una temporada nueva y criterios fijados de antemano.</p></section>
+<section class="study-section"><h2>Fuente y reproducción</h2>
+<p>Datos recopilados por Wyscout y publicados por Pappalardo y colaboradores bajo <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo original</a> · <a href="https://doi.org/10.6084/m9.figshare.c.4415000.v5" rel="noreferrer">Colección de datos</a>.</p>
+<p><a href="investigacion-real/analizar_perfiles.py">Código de reproducción</a> · <a href="investigacion-real/metodo-perfiles.md">Método y límites</a></p></section>
+</main><footer><p><a href="/aula/">Aula de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
+<a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+<script src="perfiles-pase-datos.js" defer></script><script src="perfiles-pase.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>

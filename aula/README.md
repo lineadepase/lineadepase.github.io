@@ -1,6 +1,12 @@
 # Línea de pase — aula de machine learning
 
-Entrega técnica 10.76.0, del 15 de diciembre de 2026. Beta educativa publicada y verificada en lineadepase.com. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+## Paquete 10.77.0 · Perfiles históricos de pase
+
+El explorador compara 344 perfiles elegibles de LaLiga 2017/18 por demarcación general. Permite buscar futbolistas y consultar minutos, precisión, progresión e incertidumbre. Una comprobación temporal exploratoria compara la estabilidad del orden antes y después del corte. Los resultados sirven para orientar la revisión de vídeo y requieren validación en temporadas posteriores.
+
+El [método reproducible](investigacion-real/metodo-perfiles.md) explica los cálculos, las limitaciones y la atribución. Los archivos originales permanecen fuera del sitio.
+
+Entrega técnica 10.77.0, del 15 de diciembre de 2026. Beta educativa. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
 ## Novedades de 10.76.0
 - La guía de fuentes explica que el acuerdo de StatsBomb distingue entre compartir análisis públicamente, redistribuir los datos y explotar comercialmente datos o resultados derivados.
