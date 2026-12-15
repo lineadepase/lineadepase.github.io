@@ -1,11 +1,17 @@
 # Línea de pase — aula de machine learning
 
-Entrega técnica 10.75.0, del 13 de diciembre de 2026. Estado: beta educativa publicada y verificada en lineadepase.com. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
+Entrega técnica 10.76.0, del 15 de diciembre de 2026. Cambios preparados para revisión; todavía no desplegados. Titular declarado: Ángel Marqueta Alonso. Contacto: contacto@lineadepase.com.
 
-## Novedades de 10.75.0
+## Novedades de 10.76.0
 - La guía de fuentes explica que el acuerdo de StatsBomb distingue entre compartir análisis públicamente, redistribuir los datos y explotar comercialmente datos o resultados derivados.
-- Se enlazan el acuerdo oficial y el README, se deja claro que la falta de una descarga no resuelve todos los permisos y se confirma que el Aula no usa datos de StatsBomb.
-- Se advierte que las condiciones no definen todos los supuestos de monetización de una web; cualquier uso dudoso requiere confirmación escrita.
+- Se especifica que no se ofrecerán eventos StatsBomb brutos en CSV, JSON ni paquetes de descarga; una conversión de formato no cambia que sigan siendo datos originales.
+- El uso público no comercial se plantea dentro del acuerdo: atribución y logotipo visibles, publicación solo de resultados agregados y sin registros descargables. El estudio xG presenta solo resultados agregados de StatsBomb.
+- Si la web o el análisis incorporan publicidad, patrocinios u otra monetización, se requiere confirmar por escrito que ese contexto está permitido.
+- Un control del flujo de trabajo rechaza la validación del Aula si detecta ficheros CSV/JSON y paquetes de origen identificables de StatsBomb.
+- El inventario oficial de StatsBomb cuenta 80 pares competición-temporada y 426 partidos con archivos 360, y propone una evaluación justa del modelo con y sin 360 sobre los mismos remates.
+- El estudio xG y 360 procesó 293 partidos y publicó una página local de resultados agregados. Euro 2024 no mostró una mejora clara al añadir 360.
+- La carga de variables xG usa `statsbombpy` sin credenciales: distancia, ángulo, características del remate y resúmenes geométricos 360. El ensayo técnico de un partido empareja correctamente tiros y frames sin exportar filas.
+- La evaluación Wyscout de cinco ligas se completó. El modelo obtuvo menor Brier que la referencia por zona en las cinco pruebas de 2017/18. La página local explica sus límites.
 
 
 ## Novedades de 10.74.0

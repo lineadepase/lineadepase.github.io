@@ -70,7 +70,7 @@ def comprobar(ruta: Path) -> PdfReader:
         "Revisión humana pendiente",
         "StatsBomb Open Data",
         "Afriskaut",
-        "No se han utilizado sus datos en estos análisis",
+        "El estudio exploratorio de xG utiliza datos abiertos con atribución",
         "Revisión futbolística",
         "Revisión estadística",
         "Derechos y atribución",
@@ -125,6 +125,11 @@ def actualizar(archivo: Path) -> None:
             if partes.path == "/":
                 ruta_publica = "/"
             elif partes.path.startswith("/aula/"):
+                ruta_publica = partes.path
+            elif partes.path.startswith("/") and ".." not in partes.path.split("/"):
+                recurso = (RAIZ.parent / partes.path.lstrip("/")).resolve()
+                if not recurso.is_relative_to(RAIZ.parent.resolve()) or not recurso.is_file():
+                    raise RuntimeError("El PDF contiene una ruta local no reconocida: " + destino)
                 ruta_publica = partes.path
             else:
                 raise RuntimeError("El PDF contiene una ruta local no reconocida: " + destino)

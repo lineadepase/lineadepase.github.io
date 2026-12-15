@@ -22,6 +22,8 @@ const paginasPrincipales = [
   ["formulario de revisión externa", "/aula/revision-externa.html"],
   ["consolidación de revisiones", "/aula/consolidar-revisiones.html"],
   ["estudio de pases abiertos", "/aula/estudio-pases.html"],
+  ["estudio de goles esperados y 360", "/aula/estudio-xg-360.html"],
+  ["transferencia en cinco ligas", "/aula/cinco-ligas.html"],
   ["validación exploratoria DFL", "/aula/validacion-dfl.html"],
   ["evaluación exploratoria Afriskaut", "/aula/validacion-afriskaut.html"],
   ["validación entre competiciones", "/aula/validacion-competicion.html"],

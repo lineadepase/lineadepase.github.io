@@ -1,0 +1,744 @@
+{
+  "protocolo_sha256": "ddb73bc5e3d9e3804d68ccaaabfb7cb62bce52fbe693d63972304222f2210432",
+  "fuentes_sha256": {
+    "events": "877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45",
+    "matches": "c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9",
+    "tags": "e0bc1bd8ff6ea5339586fdfc3e8e9b285a4a18f1ae2f5868ccc9ec9cecc8a922"
+  },
+  "entorno": {
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.10.0",
+    "ijson": "3.6.0"
+  },
+  "semilla": 20261213,
+  "muestra": [
+    {
+      "liga": "LaLiga",
+      "partidos": 380,
+      "pases": 318722,
+      "tasa_acierto": 0.8285465076147865,
+      "excluidos": {
+        "sin_etiqueta": 0,
+        "conflictivas": 0,
+        "posicion_invalida": 0
+      },
+      "fecha_inicio": "2017-08-18 18:15:00",
+      "fecha_fin": "2018-05-20 18:45:00"
+    },
+    {
+      "liga": "Premier League",
+      "partidos": 380,
+      "pases": 328657,
+      "tasa_acierto": 0.8254198145787249,
+      "excluidos": {
+        "sin_etiqueta": 0,
+        "conflictivas": 0,
+        "posicion_invalida": 0
+      },
+      "fecha_inicio": "2017-08-11 18:45:00",
+      "fecha_fin": "2018-05-13 14:00:00"
+    },
+    {
+      "liga": "Serie A",
+      "partidos": 380,
+      "pases": 337317,
+      "tasa_acierto": 0.8327003975488931,
+      "excluidos": {
+        "sin_etiqueta": 0,
+        "conflictivas": 0,
+        "posicion_invalida": 0
+      },
+      "fecha_inicio": "2017-08-19 16:00:00",
+      "fecha_fin": "2018-05-20 18:45:00"
+    },
+    {
+      "liga": "Bundesliga",
+      "partidos": 306,
+      "pases": 261461,
+      "tasa_acierto": 0.8222182275750495,
+      "excluidos": {
+        "sin_etiqueta": 0,
+        "conflictivas": 0,
+        "posicion_invalida": 1
+      },
+      "fecha_inicio": "2017-08-18 18:30:00",
+      "fecha_fin": "2018-05-12 13:30:00"
+    },
+    {
+      "liga": "Ligue 1",
+      "partidos": 380,
+      "pases": 319198,
+      "tasa_acierto": 0.8310108459326186,
+      "excluidos": {
+        "sin_etiqueta": 0,
+        "conflictivas": 0,
+        "posicion_invalida": 0
+      },
+      "fecha_inicio": "2017-08-04 18:45:00",
+      "fecha_fin": "2018-05-19 19:00:00"
+    }
+  ],
+  "evaluaciones": [
+    {
+      "liga": "LaLiga",
+      "metricas": {
+        "modelo": {
+          "brier": 0.13569444981073459,
+          "logLoss": 0.439432477835544,
+          "auc": 0.6263234807974241
+        },
+        "general": {
+          "brier": 0.14205734962809186,
+          "logLoss": 0.45818399370191465,
+          "auc": 0.5
+        },
+        "zona": {
+          "brier": 0.13965819249337635,
+          "logLoss": 0.4501412041952498,
+          "auc": 0.58794845020701
+        }
+      },
+      "calibracion_modelo": [
+        {
+          "desde": 0.30000000000000004,
+          "hasta": 0.4,
+          "casos": 197,
+          "probabilidadMedia": 0.38437501923233747,
+          "aciertoObservado": 0.43147208121827413
+        },
+        {
+          "desde": 0.4,
+          "hasta": 0.5,
+          "casos": 3363,
+          "probabilidadMedia": 0.46349359188123884,
+          "aciertoObservado": 0.4439488551888195
+        },
+        {
+          "desde": 0.5,
+          "hasta": 0.6000000000000001,
+          "casos": 7303,
+          "probabilidadMedia": 0.5533775637060597,
+          "aciertoObservado": 0.5297822812542791
+        },
+        {
+          "desde": 0.6000000000000001,
+          "hasta": 0.7000000000000001,
+          "casos": 11910,
+          "probabilidadMedia": 0.6562238801703016,
+          "aciertoObservado": 0.6631402183039463
+        },
+        {
+          "desde": 0.7000000000000001,
+          "hasta": 0.8,
+          "casos": 48348,
+          "probabilidadMedia": 0.7646270248427744,
+          "aciertoObservado": 0.7860097625548109
+        },
+        {
+          "desde": 0.8,
+          "hasta": 0.9,
+          "casos": 244930,
+          "probabilidadMedia": 0.8596186405505893,
+          "aciertoObservado": 0.85886171559221
+        },
+        {
+          "desde": 0.9,
+          "hasta": 1.0,
+          "casos": 2671,
+          "probabilidadMedia": 0.900251503470222,
+          "aciertoObservado": 0.8865593410707601
+        }
+      ],
+      "diferencia_modelo_zona": {
+        "diferencia_media_por_partido": -0.003982258739250783,
+        "intervalo_95": [
+          -0.004217310732106147,
+          -0.0037480626663095266
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "diferencia_modelo_general": {
+        "diferencia_media_por_partido": -0.006411161862793479,
+        "intervalo_95": [
+          -0.00672281539982868,
+          -0.006094377314638349
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "zonas": {
+        "defensiva": {
+          "pases": 93503,
+          "modelo": {
+            "brier": 0.13847567046118592,
+            "logLoss": 0.44710697707839575,
+            "auc": 0.5978834736836192
+          },
+          "referencia": {
+            "brier": 0.14101584376624043,
+            "logLoss": 0.4557058025156792,
+            "auc": 0.5
+          }
+        },
+        "media": {
+          "pases": 150567,
+          "modelo": {
+            "brier": 0.11348265978236993,
+            "logLoss": 0.38668100086530555,
+            "auc": 0.5512139118909006
+          },
+          "referencia": {
+            "brier": 0.11382626614047954,
+            "logLoss": 0.3882737413251316,
+            "auc": 0.5
+          }
+        },
+        "ataque": {
+          "pases": 74652,
+          "modelo": {
+            "brier": 0.17701029017297037,
+            "logLoss": 0.5362154565939635,
+            "auc": 0.6524644725812736
+          },
+          "referencia": {
+            "brier": 0.190058599558291,
+            "logLoss": 0.5679530732035812,
+            "auc": 0.5
+          }
+        }
+      }
+    },
+    {
+      "liga": "Premier League",
+      "metricas": {
+        "modelo": {
+          "brier": 0.13824493135354135,
+          "logLoss": 0.4459182077693233,
+          "auc": 0.6211846563633997
+        },
+        "general": {
+          "brier": 0.14411460246207808,
+          "logLoss": 0.46311926482960636,
+          "auc": 0.5
+        },
+        "zona": {
+          "brier": 0.14238254555362362,
+          "logLoss": 0.4571780154670736,
+          "auc": 0.5813654807352264
+        }
+      },
+      "calibracion_modelo": [
+        {
+          "desde": 0.30000000000000004,
+          "hasta": 0.4,
+          "casos": 224,
+          "probabilidadMedia": 0.38232352747471854,
+          "aciertoObservado": 0.375
+        },
+        {
+          "desde": 0.4,
+          "hasta": 0.5,
+          "casos": 3333,
+          "probabilidadMedia": 0.46285442162397644,
+          "aciertoObservado": 0.44194419441944194
+        },
+        {
+          "desde": 0.5,
+          "hasta": 0.6000000000000001,
+          "casos": 7734,
+          "probabilidadMedia": 0.5534158583319307,
+          "aciertoObservado": 0.5399534522885958
+        },
+        {
+          "desde": 0.6000000000000001,
+          "hasta": 0.7000000000000001,
+          "casos": 12416,
+          "probabilidadMedia": 0.6551951446440157,
+          "aciertoObservado": 0.6826675257731959
+        },
+        {
+          "desde": 0.7000000000000001,
+          "hasta": 0.8,
+          "casos": 49118,
+          "probabilidadMedia": 0.765012444393081,
+          "aciertoObservado": 0.7836027525550715
+        },
+        {
+          "desde": 0.8,
+          "hasta": 0.9,
+          "casos": 252555,
+          "probabilidadMedia": 0.860130236501594,
+          "aciertoObservado": 0.8538813327789986
+        },
+        {
+          "desde": 0.9,
+          "hasta": 1.0,
+          "casos": 3277,
+          "probabilidadMedia": 0.9003657455610229,
+          "aciertoObservado": 0.8941104668904486
+        }
+      ],
+      "diferencia_modelo_zona": {
+        "diferencia_media_por_partido": -0.004200439978078249,
+        "intervalo_95": [
+          -0.004419542332127306,
+          -0.003989467252135152
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "diferencia_modelo_general": {
+        "diferencia_media_por_partido": -0.005933527998834439,
+        "intervalo_95": [
+          -0.00622034134068483,
+          -0.005650677477552369
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "zonas": {
+        "defensiva": {
+          "pases": 92813,
+          "modelo": {
+            "brier": 0.14739634302840895,
+            "logLoss": 0.4685558710169304,
+            "auc": 0.6069271376228296
+          },
+          "referencia": {
+            "brier": 0.15070481214797038,
+            "logLoss": 0.47931478065154387,
+            "auc": 0.5
+          }
+        },
+        "media": {
+          "pases": 155387,
+          "modelo": {
+            "brier": 0.11535575157312329,
+            "logLoss": 0.39146523959979335,
+            "auc": 0.5518285322291618
+          },
+          "referencia": {
+            "brier": 0.11572428328700297,
+            "logLoss": 0.39310529175263287,
+            "auc": 0.5
+          }
+        },
+        "ataque": {
+          "pases": 80457,
+          "modelo": {
+            "brier": 0.1718940980731597,
+            "logLoss": 0.5249693024653547,
+            "auc": 0.6482096127868784
+          },
+          "referencia": {
+            "brier": 0.18426743896752512,
+            "logLoss": 0.5553856137214153,
+            "auc": 0.5
+          }
+        }
+      }
+    },
+    {
+      "liga": "Serie A",
+      "metricas": {
+        "modelo": {
+          "brier": 0.13275023056085894,
+          "logLoss": 0.43196730337710143,
+          "auc": 0.6320753667302762
+        },
+        "general": {
+          "brier": 0.13934290683137923,
+          "logLoss": 0.4516928877779951,
+          "auc": 0.5
+        },
+        "zona": {
+          "brier": 0.13664830834726907,
+          "logLoss": 0.44266533050602586,
+          "auc": 0.5914063259565483
+        }
+      },
+      "calibracion_modelo": [
+        {
+          "desde": 0.30000000000000004,
+          "hasta": 0.4,
+          "casos": 176,
+          "probabilidadMedia": 0.38379097239182136,
+          "aciertoObservado": 0.3409090909090909
+        },
+        {
+          "desde": 0.4,
+          "hasta": 0.5,
+          "casos": 2999,
+          "probabilidadMedia": 0.4636028703176594,
+          "aciertoObservado": 0.42180726908969657
+        },
+        {
+          "desde": 0.5,
+          "hasta": 0.6000000000000001,
+          "casos": 7068,
+          "probabilidadMedia": 0.5535744572164077,
+          "aciertoObservado": 0.511601584606678
+        },
+        {
+          "desde": 0.6000000000000001,
+          "hasta": 0.7000000000000001,
+          "casos": 12582,
+          "probabilidadMedia": 0.6564928403053687,
+          "aciertoObservado": 0.6673819742489271
+        },
+        {
+          "desde": 0.7000000000000001,
+          "hasta": 0.8,
+          "casos": 51775,
+          "probabilidadMedia": 0.7643096086190208,
+          "aciertoObservado": 0.7858812168034766
+        },
+        {
+          "desde": 0.8,
+          "hasta": 0.9,
+          "casos": 262717,
+          "probabilidadMedia": 0.8597043785295936,
+          "aciertoObservado": 0.8635033134513564
+        }
+      ],
+      "diferencia_modelo_zona": {
+        "diferencia_media_por_partido": -0.003942623618529198,
+        "intervalo_95": [
+          -0.004133418965189848,
+          -0.003742692754717761
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "diferencia_modelo_general": {
+        "diferencia_media_por_partido": -0.006648863849116234,
+        "intervalo_95": [
+          -0.006931356514747952,
+          -0.006357399467271442
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "zonas": {
+        "defensiva": {
+          "pases": 99236,
+          "modelo": {
+            "brier": 0.13227605053886332,
+            "logLoss": 0.43198711823389185,
+            "auc": 0.5995672619043735
+          },
+          "referencia": {
+            "brier": 0.13450873661183918,
+            "logLoss": 0.44001306194182843,
+            "auc": 0.5
+          }
+        },
+        "media": {
+          "pases": 162386,
+          "modelo": {
+            "brier": 0.11127687856326994,
+            "logLoss": 0.3807155304958725,
+            "auc": 0.560751731639885
+          },
+          "referencia": {
+            "brier": 0.11181303322475676,
+            "logLoss": 0.38316705254357053,
+            "auc": 0.5
+          }
+        },
+        "ataque": {
+          "pases": 75695,
+          "modelo": {
+            "brier": 0.17943795717613406,
+            "logLoss": 0.5418900729650902,
+            "auc": 0.649698432142615
+          },
+          "referencia": {
+            "brier": 0.19273158368621354,
+            "logLoss": 0.5737821531290256,
+            "auc": 0.5
+          }
+        }
+      }
+    },
+    {
+      "liga": "Bundesliga",
+      "metricas": {
+        "modelo": {
+          "brier": 0.14025081045362564,
+          "logLoss": 0.4511697773840226,
+          "auc": 0.617997791201407
+        },
+        "general": {
+          "brier": 0.14622751422238137,
+          "logLoss": 0.46819527939369177,
+          "auc": 0.5
+        },
+        "zona": {
+          "brier": 0.14406327167154948,
+          "logLoss": 0.4613452388906355,
+          "auc": 0.5757424596547722
+        }
+      },
+      "calibracion_modelo": [
+        {
+          "desde": 0.30000000000000004,
+          "hasta": 0.4,
+          "casos": 132,
+          "probabilidadMedia": 0.3841532465131029,
+          "aciertoObservado": 0.3181818181818182
+        },
+        {
+          "desde": 0.4,
+          "hasta": 0.5,
+          "casos": 2323,
+          "probabilidadMedia": 0.46424295043488695,
+          "aciertoObservado": 0.4080929832113646
+        },
+        {
+          "desde": 0.5,
+          "hasta": 0.6000000000000001,
+          "casos": 5325,
+          "probabilidadMedia": 0.5527352357910102,
+          "aciertoObservado": 0.5154929577464789
+        },
+        {
+          "desde": 0.6000000000000001,
+          "hasta": 0.7000000000000001,
+          "casos": 8711,
+          "probabilidadMedia": 0.6561351520799191,
+          "aciertoObservado": 0.6581333945586041
+        },
+        {
+          "desde": 0.7000000000000001,
+          "hasta": 0.8,
+          "casos": 36983,
+          "probabilidadMedia": 0.765318086872823,
+          "aciertoObservado": 0.7792769650920693
+        },
+        {
+          "desde": 0.8,
+          "hasta": 0.9,
+          "casos": 201898,
+          "probabilidadMedia": 0.8610556415065894,
+          "aciertoObservado": 0.8482352475012135
+        },
+        {
+          "desde": 0.9,
+          "hasta": 1.0,
+          "casos": 6089,
+          "probabilidadMedia": 0.90104086928899,
+          "aciertoObservado": 0.8922647396945311
+        }
+      ],
+      "diferencia_modelo_zona": {
+        "diferencia_media_por_partido": -0.003807072529485511,
+        "intervalo_95": [
+          -0.004059504427094406,
+          -0.0035684333127186632
+        ],
+        "partidos": 306,
+        "remuestras": 5000
+      },
+      "diferencia_modelo_general": {
+        "diferencia_media_por_partido": -0.005964568020691742,
+        "intervalo_95": [
+          -0.006307484510429466,
+          -0.005639231466902067
+        ],
+        "partidos": 306,
+        "remuestras": 5000
+      },
+      "zonas": {
+        "defensiva": {
+          "pases": 80504,
+          "modelo": {
+            "brier": 0.13715834286019987,
+            "logLoss": 0.4441434576066849,
+            "auc": 0.5927342445631125
+          },
+          "referencia": {
+            "brier": 0.13930915708379482,
+            "logLoss": 0.45157662230406015,
+            "auc": 0.5
+          }
+        },
+        "media": {
+          "pases": 125337,
+          "modelo": {
+            "brier": 0.1236871132042305,
+            "logLoss": 0.41268179930386173,
+            "auc": 0.5596609221436211
+          },
+          "referencia": {
+            "brier": 0.1242613277256666,
+            "logLoss": 0.4149749409373227,
+            "auc": 0.5
+          }
+        },
+        "ataque": {
+          "pases": 55620,
+          "modelo": {
+            "brier": 0.18205232309815278,
+            "logLoss": 0.5480704346294003,
+            "auc": 0.6465937083328634
+          },
+          "referencia": {
+            "brier": 0.19556707406489232,
+            "logLoss": 0.5799775068564756,
+            "auc": 0.5
+          }
+        }
+      }
+    },
+    {
+      "liga": "Ligue 1",
+      "metricas": {
+        "modelo": {
+          "brier": 0.13372203617993117,
+          "logLoss": 0.4344452103361037,
+          "auc": 0.630162737741985
+        },
+        "general": {
+          "brier": 0.14044401619480845,
+          "logLoss": 0.4543227169440108,
+          "auc": 0.5
+        },
+        "zona": {
+          "brier": 0.13759884821770582,
+          "logLoss": 0.44501370285722314,
+          "auc": 0.5886117610750763
+        }
+      },
+      "calibracion_modelo": [
+        {
+          "desde": 0.30000000000000004,
+          "hasta": 0.4,
+          "casos": 112,
+          "probabilidadMedia": 0.38217614024876195,
+          "aciertoObservado": 0.33035714285714285
+        },
+        {
+          "desde": 0.4,
+          "hasta": 0.5,
+          "casos": 2557,
+          "probabilidadMedia": 0.46538107652646316,
+          "aciertoObservado": 0.4168947985921001
+        },
+        {
+          "desde": 0.5,
+          "hasta": 0.6000000000000001,
+          "casos": 6849,
+          "probabilidadMedia": 0.553528238727639,
+          "aciertoObservado": 0.5059132720105125
+        },
+        {
+          "desde": 0.6000000000000001,
+          "hasta": 0.7000000000000001,
+          "casos": 11759,
+          "probabilidadMedia": 0.6564699604352618,
+          "aciertoObservado": 0.643932307168977
+        },
+        {
+          "desde": 0.7000000000000001,
+          "hasta": 0.8,
+          "casos": 46627,
+          "probabilidadMedia": 0.7639969050844249,
+          "aciertoObservado": 0.785274626289489
+        },
+        {
+          "desde": 0.8,
+          "hasta": 0.9,
+          "casos": 250706,
+          "probabilidadMedia": 0.8603851496135548,
+          "aciertoObservado": 0.8614592391087569
+        },
+        {
+          "desde": 0.9,
+          "hasta": 1.0,
+          "casos": 588,
+          "probabilidadMedia": 0.9000494456687761,
+          "aciertoObservado": 0.8996598639455783
+        }
+      ],
+      "diferencia_modelo_zona": {
+        "diferencia_media_por_partido": -0.003913327297545689,
+        "intervalo_95": [
+          -0.004125503672943348,
+          -0.0037043420628224345
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "diferencia_modelo_general": {
+        "diferencia_media_por_partido": -0.006736019609883591,
+        "intervalo_95": [
+          -0.007031612269137344,
+          -0.006443206104443361
+        ],
+        "partidos": 380,
+        "remuestras": 5000
+      },
+      "zonas": {
+        "defensiva": {
+          "pases": 94679,
+          "modelo": {
+            "brier": 0.12663298306089596,
+            "logLoss": 0.4181498745150753,
+            "auc": 0.6028592051440811
+          },
+          "referencia": {
+            "brier": 0.12902560658680984,
+            "logLoss": 0.42688839318215877,
+            "auc": 0.5
+          }
+        },
+        "media": {
+          "pases": 155647,
+          "modelo": {
+            "brier": 0.11540593888577001,
+            "logLoss": 0.3913919506270224,
+            "auc": 0.5578122213520298
+          },
+          "referencia": {
+            "brier": 0.11588548261382638,
+            "logLoss": 0.39351624996372,
+            "auc": 0.5
+          }
+        },
+        "ataque": {
+          "pases": 68872,
+          "modelo": {
+            "brier": 0.18486081617472497,
+            "logLoss": 0.554144606522341,
+            "auc": 0.6491261998544269
+          },
+          "referencia": {
+            "brier": 0.1984555992996931,
+            "logLoss": 0.5863122021782899,
+            "auc": 0.5
+          }
+        }
+      }
+    }
+  ],
+  "media_igual_por_liga": {
+    "modelo": {
+      "brier": 0.13613249167173835,
+      "logLoss": 0.44058659534041905,
+      "auc": 0.6255488065668985
+    },
+    "general": {
+      "brier": 0.1424372778677478,
+      "logLoss": 0.45910282852944373,
+      "auc": 0.5
+    },
+    "zona": {
+      "brier": 0.14007023325670487,
+      "logLoss": 0.4512686983832415,
+      "auc": 0.5850148955257266
+    }
+  }
+}

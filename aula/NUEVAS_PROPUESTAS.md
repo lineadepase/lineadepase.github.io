@@ -1,8 +1,17 @@
 # Ruta de mejora del Aula — Línea de Pase
 
-**Versión publicada:** 10.75.0 · **Fecha:** 13 de diciembre de 2026
-**Estado:** beta educativa publicada y verificada en lineadepase.com. Las siguientes tareas requieren lectores o especialistas independientes.
+**Paquete 10.76.0 preparado** · 15 de diciembre de 2026
 
+El estudio xG y 360 y las cinco evaluaciones de pases cuentan con resultados agregados. La beta se mantiene.
+
+## Próximas prioridades
+
+1. Reservar una temporada posterior con licencia verificada para evaluar la transferencia temporal de pases.
+2. Fijar una nueva competición de examen para estudiar el xG y las variables 360. Euro 2024 ya se ha consultado.
+3. Revisar la definición futbolística de las etiquetas y la cobertura de las posiciones con un especialista independiente.
+4. Revisar calibración por competición y estabilidad de las variables antes de ampliar el modelo.
+5. Completar la evaluación con lectores y documentar sus observaciones anónimas.
+6. Confirmar con StatsBomb cualquier uso comercial de sus datos o análisis derivados.
 
 ## Paquete 10.75.0: aclarar la publicación de análisis y los derechos de datos
 

@@ -175,7 +175,7 @@ test("la guía de investigación explica los pasos y comparte su URL canónica",
   await page.goto("/aula/investigacion.html");
   await expect(page.getByRole("heading", { level: 1, name: "¿Cómo se comprueba si un modelo ayuda en fútbol?" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Antes de presentar una conclusión" })).toBeVisible();
-  await expect(page.getByText(/StatsBomb todavía no ha autorizado el uso de sus datos/i)).toBeVisible();
+  await expect(page.getByText(/El estudio exploratorio de xG utiliza StatsBomb Open Data/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Descargar la hoja de planificación" })).toHaveAttribute("download", "");
 
   const redes = page.getByRole("group", { name: "Compartir esta página" });

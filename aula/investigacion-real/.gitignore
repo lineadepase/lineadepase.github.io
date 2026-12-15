@@ -1,5 +1,15 @@
 datos/
 datos-dfl/
 datos-afriskaut/
+datos-statsbomb/
+statsbomb/
+*statsbomb*.csv
+*statsbomb*.json
+*statsbomb*.zip
+*statsbomb*.parquet
+*StatsBomb*.csv
+*StatsBomb*.json
+*StatsBomb*.zip
+*StatsBomb*.parquet
 .venv/
 __pycache__/

@@ -1,5 +1,23 @@
 # Estudio exploratorio de pases con datos abiertos
 
+La revisión del alcance científico y las prioridades de mejora están en [`estado-cientifico-y-mejoras.md`](estado-cientifico-y-mejoras.md). La evaluación Wyscout de cinco ligas se ejecutó siguiendo [`protocolo-transferencia-cinco-ligas.md`](protocolo-transferencia-cinco-ligas.md). Los resultados agregados están en [resultados-transferencia-cinco-ligas.json](resultados-transferencia-cinco-ligas.json) y en la [página de lectura](../cinco-ligas.html). Para reproducirlos se verifican los ZIP y los DOI y se ejecuta `python validar_cinco_ligas.py --datos datos`.
+
+El inventario oficial de StatsBomb Open Data, incluido el recuento real de partidos con 360 y la muestra del estudio xG, está en [`inventario-statsbomb-open-data.md`](inventario-statsbomb-open-data.md).
+
+Los datos originales permanecen en carpetas locales excluidas de Git. No se deben convertir los eventos de StatsBomb a CSV/JSON descargable ni alojar archivos brutos en el sitio; la publicación prevista, si se incorpora esa fuente, se limita a análisis agregados con atribución y logotipo según el acuerdo público. El flujo de publicación incluye una comprobación preventiva de ficheros StatsBomb.
+
+La línea StatsBomb separada está en [`statsbomb_xg/`](statsbomb_xg/). Su protocolo fija Euro 2024 como examen por competición y compara modelos de eventos con y sin variables 360 sobre remates emparejados. La carga se hace con `statsbombpy` sin credenciales; los archivos se consultan en memoria y el script de cobertura imprime solo recuentos agregados. La ejecución completa procesó 293 partidos y produjo una evaluación agregada. La página de resultados está en [Estudio xG y 360](../estudio-xg-360.html).
+
+Desde la raíz, el entorno y la auditoría de cobertura se ejecutan así:
+
+```powershell
+python -m venv aula/investigacion-real/.venv
+aula/investigacion-real/.venv\Scripts\python -m pip install -r aula/investigacion-real/statsbomb_xg/requirements.txt
+aula/investigacion-real/.venv\Scripts\python aula/investigacion-real/statsbomb_xg/ejecutar.py
+```
+
+La carga necesita conexión. No genera un CSV, JSON de eventos ni tabla de remates descargable. La salida contiene solamente recuentos y cobertura para evaluar si la muestra permite continuar.
+
 Este estudio comprueba si la ubicación **inicial** de un pase mejora una predicción probabilística de su éxito, frente a una regla que asigna a todos los pases la tasa de acierto del grupo de entrenamiento.
 
 ## Fuente y permiso

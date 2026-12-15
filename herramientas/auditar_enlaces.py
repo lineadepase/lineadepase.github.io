@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORAR = {'.git', 'analisis', 'node_modules', '.codex', 'work', 'test-results', 'playwright-report'}
+IGNORAR = {'.git', 'analisis', 'node_modules', '.codex', 'work', 'test-results', 'playwright-report', '.venv', 'venv', '__pycache__', 'output'}
 
 class Pagina(HTMLParser):
     def __init__(self):

@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - ".assetsignore"
       - "aula/data.js"
       - "aula/core.js"
       - "aula/app.js"
@@ -20,6 +21,7 @@ on:
       - "aula/actividad-pregunta.pdf"
       - "aula/conclusiones.pdf"
       - "aula/investigacion-real/**"
+      - "aula/pruebas/auditar-datos-statsbomb-publicos.py"
       - "aula/estudio-pases.html"
       - "aula/estudio-pases.css"
       - "aula/estudio-pases.pdf"
@@ -34,6 +36,7 @@ on:
       - ".github/workflows/aula-sintetica.yml"
   pull_request:
     paths:
+      - ".assetsignore"
       - "aula/data.js"
       - "aula/core.js"
       - "aula/app.js"
@@ -49,6 +52,7 @@ on:
       - "aula/actividad-pregunta.pdf"
       - "aula/conclusiones.pdf"
       - "aula/investigacion-real/**"
+      - "aula/pruebas/auditar-datos-statsbomb-publicos.py"
       - "aula/estudio-pases.html"
       - "aula/estudio-pases.css"
       - "aula/estudio-pases.pdf"
@@ -70,6 +74,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Bloquear datos brutos StatsBomb en los archivos públicos
+        run: python aula/pruebas/auditar-datos-statsbomb-publicos.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22

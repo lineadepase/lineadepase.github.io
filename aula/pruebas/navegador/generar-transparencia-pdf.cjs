@@ -17,12 +17,15 @@ const servidor = spawn(process.execPath, [path.join(__dirname, "server.cjs")], {
 async function esperarPagina() {
   const limite = Date.now() + 15_000;
   while (Date.now() < limite) {
-    try {
-      const respuesta = await fetch(url);
-      if (respuesta.ok) return;
-    } catch {
-      // El servidor puede tardar un instante en estar disponible.
-    }
+    const disponible = await new Promise((resolver) => {
+      const peticion = require("node:http").get(url, (respuesta) => {
+        respuesta.resume();
+        respuesta.on("end", () => resolver(respuesta.statusCode === 200));
+      });
+      peticion.on("error", () => resolver(false));
+      peticion.setTimeout(1000, () => peticion.destroy());
+    });
+    if (disponible) return;
     await new Promise((resolver) => setTimeout(resolver, 250));
   }
   throw new Error("El servidor local no respondió dentro del tiempo previsto.");

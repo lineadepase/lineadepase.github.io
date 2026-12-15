@@ -9,3 +9,15 @@ __pycache__/
 venv/
 *.pyc
 aula/pruebas/
+aula/investigacion-real/**/resultados-locales/
+aula/investigacion-real/**/datos/
+aula/investigacion-real/datos-dfl/
+aula/investigacion-real/datos-afriskaut/
+aula/investigacion-real/datos-statsbomb/
+aula/investigacion-real/statsbomb/
+**/three-sixty/
+**/three_sixty/
+**/*statsbomb*.csv
+**/*StatsBomb*.csv
+**/*statsbomb*.json
+**/*StatsBomb*.json

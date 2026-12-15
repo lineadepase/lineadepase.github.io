@@ -12,13 +12,13 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="aula.css">
   <link rel="stylesheet" href="/assets/linea2.css?v=20261209aula1">
-  <link rel="stylesheet" href="linea2-aula.css?v=10.75.0">
+  <link rel="stylesheet" href="linea2-aula.css?v=10.76.0">
   <meta property="og:title" content="Datos gratuitos de fútbol: fuentes y licencias">
   <meta property="og:description" content="Qué ofrecen StatsBomb, Metrica Sports, SkillCorner y 11footy, y qué conviene comprobar antes de publicar.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://lineadepase.com/aula/fuentes-datos.html">
   <meta property="og:locale" content="es_ES">
-<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.75.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.75.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.75.0"></head>
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.76.0"><meta property="og:image:secure_url" content="https://lineadepase.com/aula/share-card.png?v=10.76.0"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="Línea de Pase: guía de machine learning en el fútbol"><meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.76.0"></head>
 <body id="top" class="aula-page">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header>
@@ -49,7 +49,7 @@
           <h3>StatsBomb Open Data</h3>
           <p>Incluye eventos, alineaciones y partidos de algunas competiciones en archivos JSON; ciertos encuentros tienen también datos 360. El repositorio declara que los comparte para proyectos de investigación y para el interés por el análisis del fútbol.</p>
           <p><strong>Si publicas análisis:</strong> el README pide indicar StatsBomb como fuente y usar su logotipo del Media Pack. No lo interpretes como permiso general para republicar los archivos o para cualquier uso comercial.</p>
-          <p><strong>En Línea de Pase:</strong> StatsBomb todavía no ha respondido a la solicitud de autorización. No hemos incorporado esos datos ni los usaremos en una publicación del Aula hasta tener permiso que cubra el uso previsto.</p>
+          <p><strong>En Línea de Pase:</strong> el estudio exploratorio de xG utiliza datos abiertos. Consulta el <a href="estudio-xg-360.html">estudio de goles esperados y 360</a>. Para un estudio no comercial con los datos abiertos se sigue el acuerdo público: atribución visible a StatsBomb y su logotipo, sin alojar ni ofrecer los eventos brutos para descarga. Los datos abiertos originales están en JSON; una conversión a CSV seguiría siendo un archivo bruto y tampoco se ofrecería.</p>
           <p><a href="https://github.com/hudl/open-data/blob/master/README.md" rel="noreferrer">Repositorio oficial y condiciones descritas</a></p>
         </article>
         <article>
@@ -98,14 +98,14 @@
       <div class="cards">
         <article>
           <h3>Qué cambia al no ofrecer una descarga</h3>
-          <p>Retirar archivos descargables evita una forma directa de redistribución, pero no resuelve por sí solo todos los permisos. Una tabla detallada, un servicio interactivo o una salida que permita reconstruir los registros también puede acercarse a compartir los datos originales. Y la condición sobre explotación comercial se aplica expresamente también al análisis derivado.</p>
+          <p>En Línea de Pase no se publicarán los eventos de StatsBomb en CSV, JSON, hojas de cálculo ni paquetes descargables. Los resultados se limitarán a métricas y visualizaciones agregadas que no permitan reconstruir registros individuales. Es importante que los ficheros brutos no estén alojados en el sitio: ocultar un enlace no evita que un archivo público pueda descargarse por su dirección.</p>
         </article>
         <article>
           <h3>Qué conviene hacer</h3>
-          <p>Para un estudio público sin ánimo comercial, el acuerdo prevé compartir análisis con la atribución y el logotipo requeridos, sin exponer los registros. No da una definición detallada de todos los posibles usos de una web. Si hay publicidad, patrocinios, contenido de pago, promoción comercial u otra monetización, pide una respuesta escrita que cubra ese contexto antes de publicar resultados derivados.</p>
+          <p>Para un estudio público no comercial, el acuerdo contempla compartir análisis con la atribución y el logotipo requeridos, sin exponer los registros. Si hay publicidad, patrocinios, contenido de pago, promoción comercial u otra monetización, se pedirá una respuesta escrita que cubra ese contexto antes de publicar resultados derivados.</p>
         </article>
       </div>
-      <p class="notice"><strong>Estado de Línea de Pase:</strong> StatsBomb no ha respondido a la solicitud y no se ha utilizado en los análisis publicados del Aula. Las cifras de los estudios actuales proceden de otras fuentes identificadas en cada informe; la demostración principal usa perfiles inventados.</p>
+      <p class="notice"><strong>Estado de Línea de Pase:</strong> el <a href="estudio-xg-360.html">estudio exploratorio de xG</a> presenta resultados agregados con atribución a StatsBomb. La demostración principal usa perfiles inventados. Los eventos originales permanecen fuera del sitio. La solicitud de autorización adicional sigue pendiente.</p>
       <p><a href="https://github.com/hudl/open-data/blob/master/LICENSE.pdf" rel="noreferrer">Leer el acuerdo oficial de uso de datos públicos (PDF)</a> · <a href="https://github.com/hudl/open-data/blob/master/README.md" rel="noreferrer">Leer el README oficial de StatsBomb</a></p>
       <p class="muted">Esta explicación resume las condiciones consultadas; no es asesoramiento jurídico. Antes de usar StatsBomb, comprueba la versión vigente del acuerdo y confirma por escrito los usos concretos si hay dudas.</p>
     </section>

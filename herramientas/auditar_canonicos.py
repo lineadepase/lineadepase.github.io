@@ -85,7 +85,7 @@ def revisar_sitemap(indexables):
 
 def revisar():
     paginas = [p for p in ROOT.rglob('*.html')
-               if not set(p.relative_to(ROOT).parts)&{'.git','analisis','node_modules','playwright-report','test-results'}]
+               if not set(p.relative_to(ROOT).parts)&{'.git','analisis','node_modules','playwright-report','test-results','.venv','venv','__pycache__','output'}]
     errores = []
     comprobadas = 0
     indexables = []

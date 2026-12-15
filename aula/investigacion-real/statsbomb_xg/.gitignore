@@ -1,0 +1,4 @@
+datos/
+resultados-locales/
+__pycache__/
+*.pyc
