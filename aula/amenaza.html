@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudio exploratorio del valor espacial de los pases con datos abiertos de fútbol.">
+<meta name="author" content="Ángel G. Marqueta Alonso"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Amenaza espacial de los pases · Línea de Pase</title>
+<link rel="canonical" href="https://lineadepase.com/aula/amenaza.html">
+<meta property="og:title" content="Amenaza espacial de los pases · Línea de Pase"><meta property="og:type" content="article">
+<meta property="og:url" content="https://lineadepase.com/aula/amenaza.html"><meta property="og:description" content="Una exploración histórica del valor espacial de los pases y sus límites.">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.79.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
+<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.79.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="aula.css"><link rel="stylesheet" href="/assets/linea2.css"><link rel="stylesheet" href="/assets/linea2-scrolltop.css"><link rel="stylesheet" href="linea2-aula.css"><link rel="stylesheet" href="estudio-pases.css"><link rel="stylesheet" href="amenaza.css"></head>
+<body id="top" class="aula-page"><a class="skip" href="#contenido">Saltar al contenido</a>
+<header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header>
+<nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/datalab/">DataLab</a><a href="/zaragoza/">Real Zaragoza</a><a href="/sobre-mi/">Sobre mí</a><a href="/aula/">Aula de datos</a></nav>
+<aside class="beta-banner" role="note"><span class="beta-badge">ESTUDIO EXPLORATORIO</span><p>LaLiga 2017/18. La amenaza es una estimación espacial de corto plazo.</p></aside>
+<main id="contenido" class="study-page"><section class="hero study-hero"><p class="eyebrow">LÍNEA DE PASE · INVESTIGACIÓN</p>
+<h1>¿Cuánto acerca un pase al gol?</h1><p class="lead">El valor de una zona resume con qué frecuencia una secuencia corta de pases y tiros termina en gol. El cambio entre el inicio y el destino ayuda a describir la progresión espacial.</p>
+<p class="study-byline">Ángel G. Marqueta Alonso · Datos recopilados por Wyscout</p>
+<div class="study-actions"><a class="button" href="#campo">Explorar el campo</a><a class="button secondary" href="#perfiles">Ver perfiles</a><a class="button secondary" href="perfiles-pase.html">Comparar pases</a></div></section>
+<section class="study-section" id="campo"><h2>Valor estimado por zona</h2><p>El equipo ataca hacia la derecha. Selecciona una celda para consultar su valor. Los colores más oscuros indican mayor valor estimado.</p>
+<div class="study-table-scroll" role="region" aria-label="Campo desplazable" tabindex="0"><div id="rejilla" class="amenaza-rejilla" role="group" aria-label="Zonas del campo, de izquierda a derecha hacia la portería rival"></div></div>
+<p id="valor-zona" role="status" aria-live="polite"></p>
+<noscript><p>Activa JavaScript para consultar las celdas del campo.</p></noscript></section>
+<section class="study-section" id="perfiles"><h2>Explorar perfiles del periodo de examen</h2>
+<p>Los valores suman cambios estimados en pases por 90 minutos nominales. Se incluyen futbolistas con al menos 450 minutos y 50 pases evaluables en el periodo posterior al corte.</p>
+<div class="profile-filters"><label>Demarcación<select id="rol-amenaza"><option value="MD">Centrocampistas</option><option value="DF">Defensas</option><option value="FW">Delanteros</option><option value="GK">Porteros</option></select></label>
+<label>Buscar nombre<input id="buscar-amenaza" type="search" autocomplete="off"></label></div>
+<p id="estado-amenaza" role="status" aria-live="polite"></p>
+<div class="study-table-scroll" role="region" aria-label="Perfiles de amenaza" tabindex="0"><table><caption>Valor espacial de pases en el periodo de examen</caption>
+<thead><tr><th scope="col">Futbolista y equipo</th><th scope="col">Minutos</th><th scope="col">Pases evaluables</th><th scope="col">Cambio / 90</th><th scope="col">Intervalo 95 %</th></tr></thead><tbody id="filas-amenaza"></tbody></table></div>
+<p>El valor depende del estilo, la posición y las oportunidades de pase. Las pérdidas restan el valor de la zona de origen. Los pases acertados sin destino válido se excluyen del cálculo.</p></section>
+<section class="study-section"><h2>Qué muestran las pruebas</h2>
+<p>El ajuste utiliza fechas anteriores al 28 de febrero de 2018 en LaLiga. Se evalúa en las fechas posteriores y en Serie A 2017/18, sin reajustar con esos partidos.</p>
+<div class="study-table-scroll" role="region" aria-label="Resultados de validación" tabindex="0"><table><caption>Predicción de gol en una secuencia corta</caption>
+<thead><tr><th scope="col">Examen</th><th scope="col">Partidos</th><th scope="col">Brier amenaza</th><th scope="col">Brier referencia</th><th scope="col">AUC amenaza</th></tr></thead><tbody id="metricas-amenaza"></tbody></table></div>
+<p>Un Brier menor indica menor error. La diferencia frente a una referencia por zona es pequeña y los intervalos incluyen cero. Los resultados son exploratorios y no acreditan capacidad para recomendar fichajes.</p></section>
+<section class="study-section"><h2>Método y límites</h2>
+<p>Se divide el campo en 48 zonas. Se estiman frecuencias de gol y transiciones entre acciones seleccionadas. La secuencia sigue pases acertados hacia el siguiente pase o tiro del mismo equipo, con un máximo de 15 segundos entre acciones y cinco acciones en total. Las interrupciones y acciones rivales cortan la secuencia. La posesión se aproxima y puede contener errores.</p>
+<p>Los tiros considerados son los etiquetados como Shot. Se omiten otras formas de remate registradas en categorías diferentes. El valor de un pase completado es el valor del destino menos el del origen. En un pase fallado se resta el valor de origen. Esta aproximación carece de presión, posición defensiva y contexto táctico.</p>
+<p><a href="investigacion-real/analizar_amenaza.py">Código reproducible</a> · <a href="investigacion-real/metodo-amenaza.md">Método y atribución</a></p>
+<p>Datos recopilados por Wyscout. <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>.</p></section></main>
+<footer><p><a href="/aula/">Aula de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
+<a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
+<script src="amenaza-datos.js" defer></script><script src="amenaza.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>

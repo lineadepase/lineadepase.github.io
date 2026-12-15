@@ -1,5 +1,17 @@
 # Ruta de mejora del Aula — Línea de Pase
 
+## Paquete 10.79.0 · Valor espacial de pases
+
+Se añade una cuadrícula de amenaza con perfiles históricos, intervalos y evaluación temporal y entre ligas. La diferencia de Brier frente a la referencia por zona es pequeña y los intervalos incluyen cero. La investigación continúa en fase exploratoria.
+
+### Próximas prioridades
+
+1. Validar secuencias de posesión y categorías de tiro con una muestra revisada en vídeo.
+2. Evaluar otras temporadas con licencia verificada y criterios fijados antes de mirar resultados.
+3. Medir estabilidad por puesto específico, equipo y volumen de acciones.
+4. Incorporar presión y opciones disponibles cuando exista una fuente autorizada.
+5. Contrastar las listas de observación con evaluadores independientes.
+
 ## Paquete 10.78.0 · Comparación contextual
 
 Se incorporan el comparador de perfiles similares, tres enfoques de distancia y una lista de observación con notas imprimibles. La evaluación contrasta origen, equipo, tipo de pase y rival. El modelo con equipo y tipo reduce el error por pase, aunque la estabilidad individual varía por demarcación. Se documenta la sensibilidad a la regularización.

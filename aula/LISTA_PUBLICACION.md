@@ -1,4 +1,9 @@
-# Lista de publicación — paquete 10.78.0
+# Lista de publicación — paquete 10.79.0
+
+- [x] Calcular la amenaza espacial y evaluar en partidos separados.
+- [x] Documentar límites, atribución e intervalos.
+- [ ] Verificar el despliegue de 10.79.0.
+- [ ] Validar posesiones y resultados en otra temporada.
 
 - [x] Comparar perfiles por demarcación y enfoque.
 - [x] Evaluar equipo, tipo de pase y rival con partidos separados.
