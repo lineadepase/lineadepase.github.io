@@ -249,7 +249,7 @@
     "investigacion-real/metodo-perfiles.md": "70d6952795c8e5ee2b67a4689394d7daab6a23a677b52911f035dc10b8affd9b",
     "investigacion-real/test_analizar_perfiles.py": "f49bee92ad0ccbe6ac36552e7a7df4606aea9e881cfc2dc734dd1e510b1a653f",
     "pruebas/perfiles-pase.test.cjs": "ed9891129fad64992edb3d0a709b7becf79089798240a39b40336c58403dd805",
-    "pruebas/navegador/perfiles-pase.spec.cjs": "41b6e8afc86a7f53351d3242f0aa3df894785146973300d029ac541a07dd3cfc"
+    "pruebas/navegador/perfiles-pase.spec.cjs": "bdee7de4aafcf79a429f20bea390ac02f15cd4097afdacca26a5f6e7bc03f5ec"
   },
   "notDeployed": false
 }

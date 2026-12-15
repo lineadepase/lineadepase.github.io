@@ -15,7 +15,7 @@ test("el explorador filtra, ordena y amplía perfiles sin enviar datos", async (
   await page.getByLabel("Buscar nombre").fill("modric");
   await expect(filas).toHaveCount(1);
   await expect(filas.first()).toContainText("Modrić");
-  await page.getByLabel("Demarcación").selectOption("GK");
+  await page.locator("select#rol").selectOption("GK");
   await expect(page.getByRole("status")).toContainText("No hay perfiles");
   await page.getByLabel("Buscar nombre").fill("");
   await page.getByLabel("Ordenar por").selectOption("minutos");
