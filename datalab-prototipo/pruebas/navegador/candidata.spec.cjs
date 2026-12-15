@@ -19,7 +19,7 @@ test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({
  await expect.poll(()=>chart.evaluate(el=>el.complete&&el.naturalWidth===900),{timeout:10000}).toBeTruthy();
  await expect(page.locator('section#elo-prospectiva')).toContainText('36,5 %');
  await expect(page.locator('section#elo-prospectiva')).toContainText('38,5 %');
- await expect(page.locator('section#elo-prospectiva')).toContainText('resultado verificado queda pendiente');
+ await expect(page.locator('section#elo-prospectiva')).toContainText('pronóstico evaluado');
  await expect(page.locator('a[href="/proyectos/ml-tabla/pronosticos-prospectivos.json"]')).toBeVisible();
  const influence=page.locator('#elo-influencia');
  await expect(influence).toContainText('en las siete exclusiones');
@@ -51,7 +51,7 @@ test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({
  await expect(page.locator('a[href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/ml-tabla"]')).toBeVisible();
  const provenance=page.locator('#elo-procedencia');
  await expect(provenance).toContainText('140 de 140');
- await expect(provenance).toContainText('150 de 150');
+ await expect(provenance).toContainText('160 de 160');
  await expect(provenance).toContainText('10 fichas individuales de Flashscore');
  await expect(provenance).toHaveAttribute('aria-label',/desplazamiento horizontal disponible/);
  const provenanceWidths=await provenance.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
