@@ -193,6 +193,10 @@ def id_youtube(url):
 # Secciones de la ficha de un partido
 # ---------------------------------------------------------------------------
 
+# Escudos de los rivales: nombre del equipo en los datos → archivo de assets/escudos
+ESCUDOS_RIVALES = json.loads((Path(__file__).resolve().parents[3] / "assets" / "escudos" / "escudos.json").read_text(encoding="utf-8"))
+
+
 def bloque_marcador(p):
     """Marcador grande con el local a la izquierda, como se ve en la tele.
     Reutilizo las clases mp-* del marcador en directo de la página principal."""
@@ -202,10 +206,14 @@ def bloque_marcador(p):
     dl, dv = (p.gf_descanso, p.gc_descanso) if p.sede == "Casa" else (p.gc_descanso, p.gf_descanso)
 
     def equipo(nombre):
-        # El escudo solo lo tengo del Zaragoza; para el rival pongo sus iniciales
+        # Escudo propio para el Zaragoza; el del rival sale de assets/escudos. Si falta, pongo sus iniciales
         if nombre == ZARAGOZA:
             escudo = '<img src="../../assets/real-zaragoza-escudo.png" alt="" width="42" height="42">'
             return f'<span class="mp-equipo zgz"><span class="mp-escudo" aria-hidden="true">{escudo}</span>{e(nombre)}</span>'
+        if nombre in ESCUDOS_RIVALES:
+            escudo = f'<img src="../../assets/escudos/{ESCUDOS_RIVALES[nombre]}" alt="" width="36" height="36" style="width:36px;height:36px">'
+            return (f'<span class="mp-equipo"><span class="mp-escudo" style="background:#fff;box-shadow:none" aria-hidden="true">{escudo}</span>'
+                    f'{e(nombre)}</span>')
         palabras = [w for w in nombre.split() if w not in {"CD", "CDA", "AD", "CF", "UD", "FC", "SD", "CE", "de"}]
         if len(palabras) == 1:
             import unicodedata
