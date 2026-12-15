@@ -33,3 +33,17 @@
 #mas-perfiles {
   margin-top: 16px;
 }
+.solo-impresion { display: none; }
+#lista-observacion label { display: grid; gap: 5px; margin: 8px 0; color: #233b30; }
+#lista-observacion textarea { min-height: 65px; width: min(100%, 480px); font: inherit; }
+@media print {
+  body.imprimir-observacion > * { display: none !important; }
+  body.imprimir-observacion main#contenido,
+  body.imprimir-observacion #comparador,
+  body.imprimir-observacion .solo-impresion { display: block !important; }
+  body.imprimir-observacion main#contenido > * { display: none !important; }
+  body.imprimir-observacion main#contenido > #comparador { display: block !important; }
+  body.imprimir-observacion #comparador > * { display: none !important; }
+  body.imprimir-observacion #comparador > .solo-impresion { display: block !important; }
+  body.imprimir-observacion main#contenido { border: 0; padding: 0; }
+}

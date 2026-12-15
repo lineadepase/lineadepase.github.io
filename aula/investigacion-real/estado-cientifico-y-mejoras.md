@@ -1,5 +1,11 @@
 # Revisión del estado científico del proyecto
 
+## Comparación contextual de perfiles
+
+El comparador de LaLiga 2017/18 ordena perfiles por distancia estandarizada dentro de una demarcación general. Incluye precisión contextual, volumen, progresión y zonas de origen. Sus pesos son exploratorios. La lista de observación permite preparar notas para revisar vídeo.
+
+El Brier por pase mejoró al añadir equipo y tipo de pase. Incorporar el rival produjo una mejora pequeña. La estabilidad temporal dentro de varias demarcaciones fue inferior con el ajuste contextual. Se necesita otra temporada para evaluar la utilidad prospectiva.
+
 ## Explorador de perfiles históricos
 
 La página de perfiles resume pases de LaLiga 2017/18 para 344 futbolistas elegibles. La referencia de cada pase se obtiene con otros partidos. La diferencia ajustada describe una asociación con el acierto registrado y utiliza una regularización exploratoria por demarcación. No estima talento, valor de mercado o rendimiento futuro. El método y las limitaciones se documentan en `metodo-perfiles.md`.

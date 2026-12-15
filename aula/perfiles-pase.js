@@ -5,6 +5,7 @@
   const rol = document.getElementById("rol");
   const orden = document.getElementById("orden");
   const buscar = document.getElementById("buscar");
+  const minutos = document.getElementById("minutos-minimos");
   const filas = document.getElementById("filas-perfiles");
   const estado = document.getElementById("estado-perfiles");
   const mas = document.getElementById("mas-perfiles");
@@ -20,7 +21,8 @@
       return;
     }
     const consulta = normalizar(buscar.value.trim());
-    const perfiles = datos.perfiles.filter((p) => p.rol === rol.value && normalizar(p.nombre).includes(consulta))
+    const minimo = Math.max(datos.min_minutos, Number(minutos.value) || datos.min_minutos);
+    const perfiles = datos.perfiles.filter((p) => p.rol === rol.value && p.minutos >= minimo && normalizar(p.nombre).includes(consulta))
       .sort((a, b) => b[orden.value] - a[orden.value] || a.nombre.localeCompare(b.nombre, "es"));
     filas.replaceChildren();
     for (const p of perfiles.slice(0, limite)) {
@@ -31,6 +33,7 @@
       tr.append(nombre);
       for (const valor of [numero.format(p.minutos), numero.format(p.pases), numero.format(p.acierto) + " %",
         signo(p.ajustada) + " pp", signo(p.intervalo[0]) + " a " + signo(p.intervalo[1]) + " pp",
+        signo(p.ajustada_contexto) + " pp",
         numero.format(p.avances_90)]) {
         const celda = document.createElement("td");
         celda.textContent = valor;
@@ -43,8 +46,8 @@
       : "No hay perfiles que coincidan con la búsqueda.";
     mas.hidden = limite >= perfiles.length;
   }
-  for (const control of [rol, orden, buscar]) {
-    control.addEventListener(control === buscar ? "input" : "change", () => {
+  for (const control of [rol, orden, buscar, minutos]) {
+    control.addEventListener(control === buscar || control === minutos ? "input" : "change", () => {
       limite = 15;
       mostrar();
     });

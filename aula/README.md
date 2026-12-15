@@ -1,5 +1,11 @@
 # Línea de pase — aula de machine learning
 
+## Paquete 10.78.0 · Comparación de perfiles
+
+El explorador permite comparar perfiles históricos por demarcación con tres enfoques y preparar una lista de observación con notas imprimibles. La evaluación contrasta modelos por origen, equipo, tipo de pase y rival. El comparador usa equipo y tipo para describir perfiles. La mejora por pase y la estabilidad individual se analizan por separado.
+
+El [método](investigacion-real/metodo-perfiles.md) documenta los cálculos y sus límites. Los resultados corresponden a LaLiga 2017/18 y no acreditan capacidad para recomendar fichajes actuales.
+
 ## Paquete 10.77.0 · Perfiles históricos de pase
 
 El explorador compara 344 perfiles elegibles de LaLiga 2017/18 por demarcación general. Permite buscar futbolistas y consultar minutos, precisión, progresión e incertidumbre. Una comprobación temporal exploratoria compara la estabilidad del orden antes y después del corte. Los resultados sirven para orientar la revisión de vídeo y requieren validación en temporadas posteriores.

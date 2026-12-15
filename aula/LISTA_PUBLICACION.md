@@ -1,4 +1,10 @@
-# Lista de publicación — paquete 10.77.0
+# Lista de publicación — paquete 10.78.0
+
+- [x] Comparar perfiles por demarcación y enfoque.
+- [x] Evaluar equipo, tipo de pase y rival con partidos separados.
+- [x] Documentar estabilidad temporal y sensibilidad.
+- [ ] Verificar el despliegue de 10.78.0.
+- [ ] Validar en otra temporada y contrastar la lista con vídeo independiente.
 
 - [x] Calcular los perfiles históricos y documentar sus límites.
 - [x] Comprobar la búsqueda y los filtros en escritorio y móvil.

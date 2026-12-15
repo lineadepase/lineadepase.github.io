@@ -7,8 +7,8 @@
 <link rel="canonical" href="https://lineadepase.com/aula/perfiles-pase.html">
 <meta property="og:title" content="Explorador de perfiles de pase · Línea de Pase"><meta property="og:type" content="article">
 <meta property="og:url" content="https://lineadepase.com/aula/perfiles-pase.html"><meta property="og:description" content="Una comparación histórica y sus límites para orientar el análisis de futbolistas.">
-<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.77.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
-<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.77.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.78.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
+<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.78.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="aula.css"><link rel="stylesheet" href="/assets/linea2.css">
 <link rel="stylesheet" href="/assets/linea2-scrolltop.css"><link rel="stylesheet" href="linea2-aula.css"><link rel="stylesheet" href="estudio-pases.css"><link rel="stylesheet" href="perfiles-pase.css"></head>
 <body id="top" class="aula-page"><a class="skip" href="#contenido">Saltar al contenido</a>
@@ -20,18 +20,19 @@
 <h1>¿Qué futbolistas destacan en el pase?</h1>
 <p class="lead">El explorador compara el acierto observado con el esperado según el lugar desde el que se inicia cada pase. Sirve para elegir qué actuaciones merece la pena revisar en vídeo.</p>
 <p class="study-byline">Ángel G. Marqueta Alonso · Datos recopilados por Wyscout</p>
-<div class="study-actions"><a class="button" href="#explorador">Explorar perfiles</a><a class="button secondary" href="#metodo">Entender el cálculo</a><a class="button secondary" href="cinco-ligas.html">Ver estudio de pases</a></div></section>
+<div class="study-actions"><a class="button" href="#explorador">Explorar perfiles</a><a class="button secondary" href="#comparador">Comparar futbolistas</a><a class="button secondary" href="#metodo">Entender el cálculo</a></div></section>
 <section class="study-section" id="explorador"><h2>Comparar por demarcación</h2>
 <p>Selecciona una demarcación y ordena los perfiles. Solo se incluyen futbolistas con al menos 900 minutos nominales y 100 pases válidos.</p>
 <div class="profile-filters">
 <label>Demarcación<select id="rol"><option value="MD">Centrocampistas</option><option value="DF">Defensas</option><option value="FW">Delanteros</option><option value="GK">Porteros</option></select></label>
-<label>Ordenar por<select id="orden"><option value="ajustada">Acierto sobre lo esperado</option><option value="avances_90">Pases progresivos por 90 min</option><option value="minutos">Minutos</option></select></label>
+<label>Ordenar por<select id="orden"><option value="ajustada">Acierto según origen</option><option value="ajustada_contexto">Acierto con contexto</option><option value="avances_90">Pases progresivos por 90 min</option><option value="minutos">Minutos</option></select></label>
+<label>Minutos mínimos<input id="minutos-minimos" type="number" min="900" max="3420" step="90" value="900"></label>
 <label>Buscar nombre<input id="buscar" type="search" placeholder="Nombre o apellido" autocomplete="off"></label>
 </div>
 <p id="estado-perfiles" role="status" aria-live="polite"></p>
 <div class="study-table-scroll" role="region" aria-label="Perfiles históricos de pase" tabindex="0"><table>
 <caption>Comparación por demarcación, temporada 2017/18</caption>
-<thead><tr><th scope="col">Futbolista y equipo</th><th scope="col">Minutos</th><th scope="col">Pases</th><th scope="col">Acierto</th><th scope="col">Diferencia ajustada</th><th scope="col">Intervalo 95 %</th><th scope="col">Progresivos / 90</th></tr></thead>
+<thead><tr><th scope="col">Futbolista y equipo</th><th scope="col">Minutos</th><th scope="col">Pases</th><th scope="col">Acierto</th><th scope="col">Diferencia por origen</th><th scope="col">Intervalo 95 %</th><th scope="col">Diferencia con contexto</th><th scope="col">Progresivos / 90</th></tr></thead>
 <tbody id="filas-perfiles"></tbody></table></div>
 <button type="button" class="secondary" id="mas-perfiles" hidden>Mostrar más perfiles</button>
 <noscript><p>Activa JavaScript para consultar los perfiles. El método y sus límites se pueden leer a continuación.</p></noscript>
@@ -42,6 +43,21 @@
 <p>El intervalo remuestrea partidos del futbolista 1.000 veces. Es orientativo y mantiene fija la referencia de la demarcación. Los minutos se estiman con alineaciones, sustituciones y expulsiones, con un máximo nominal de 90 por partido y sin descuento añadido.</p>
 <p>Un pase progresivo es un pase acertado cuyo destino avanza al menos 10 unidades en el eje longitudinal de un campo normalizado de 0 a 100. La definición simplificada favorece ciertos puntos de partida.</p>
 </section>
+<section class="study-section" id="comparador"><h2>Comparar perfiles similares</h2>
+<p>Elige una demarcación y un futbolista de referencia. Se muestran cinco perfiles próximos por acierto ajustado al contexto, volumen, progresión y distribución de los orígenes del pase. La similitud describe el estilo observado en 2017/18.</p>
+<div class="profile-filters"><label>Demarcación del comparador<select id="rol-comparador"><option value="MD">Centrocampistas</option><option value="DF">Defensas</option><option value="FW">Delanteros</option><option value="GK">Porteros</option></select></label>
+<label>Futbolista de referencia<select id="referencia"></select></label>
+<label>Enfoque<select id="enfoque"><option value="equilibrado">Equilibrado</option><option value="progresion">Más peso a la progresión</option><option value="volumen">Más peso al volumen</option></select></label></div>
+<p id="estado-comparador" role="status" aria-live="polite"></p>
+<div class="study-table-scroll" role="region" aria-label="Comparación de perfiles" tabindex="0"><table><caption>Referencia y cinco perfiles próximos</caption>
+<thead><tr><th scope="col">Futbolista y equipo</th><th scope="col">Distancia</th><th scope="col">Acierto ajustado al contexto</th><th scope="col">Intervalo 95 %</th><th scope="col">Pases / 90</th><th scope="col">Progresivos / 90</th><th scope="col">Origen defensivo / medio / ofensivo</th><th scope="col">Minutos</th></tr></thead>
+<tbody id="comparaciones"></tbody></table></div>
+<div class="study-actions"><button type="button" class="secondary" id="guardar-perfil">Añadir referencia a la lista</button><button type="button" class="secondary" id="vaciar-lista" hidden>Vaciar lista</button></div>
+<p id="estado-lista" role="status" aria-live="polite"></p><ul id="lista-observacion"></ul>
+<button type="button" class="secondary" id="imprimir-lista" hidden>Imprimir lista de observación</button>
+<p>La lista de observación admite hasta cinco perfiles y se mantiene solo mientras la página está abierta. Añade notas para preparar la revisión de vídeo.</p>
+<div id="resumen-impresion" class="solo-impresion"><h2>Línea de Pase · Lista de observación</h2><p>LaLiga 2017/18. Datos recopilados por Wyscout. Comparación exploratoria.</p><ol id="lista-impresion"></ol></div>
+<p>Una distancia menor indica mayor parecido en las medidas elegidas. Cambiar el enfoque modifica los pesos y puede cambiar los perfiles mostrados. La comparación no estima el coste, la disponibilidad ni la adaptación a otro equipo.</p></section>
 <section class="study-section"><h2>Qué revisar antes de sacar conclusiones</h2>
 <p>La posición general procede de la ficha del proveedor y puede diferir del papel real en cada partido. El modelo no observa presión, intención, dificultad del destino ni decisiones sin balón. Los compañeros y el estilo del equipo influyen en las cifras.</p>
 <p>La comparación utiliza una sola temporada. Los grupos se mezclan dentro de ella y no prueban capacidad predictiva en una temporada futura. El vídeo, la revisión por posición específica y una validación temporal son necesarios para una evaluación de captación.</p>
@@ -56,9 +72,25 @@
 <tr><th scope="row">Delanteros</th><td>47</td><td>0,692</td><td>0,627</td></tr>
 <tr><th scope="row">Porteros</th><td>20</td><td>0,764</td><td>0,764</td></tr></tbody></table></div>
 <p>El corte y los criterios se examinaron durante el desarrollo. Esta comprobación requiere repetirse con una temporada nueva y criterios fijados de antemano.</p></section>
+<section class="study-section" id="contexto"><h2>Qué cambia al incluir el equipo y el tipo de pase</h2>
+<p>Se compara el modelo de origen con otro que incorpora el equipo y el tipo de pase registrado. Los dos se evalúan en partidos excluidos del ajuste. El modelo contextual describe asociaciones dentro de esta temporada.</p>
+<div class="study-table-scroll" role="region" aria-label="Evaluación del contexto" tabindex="0"><table><caption>Error de predicción en 380 partidos</caption>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Brier</th><th scope="col">Log loss</th><th scope="col">AUC</th></tr></thead>
+<tbody id="metricas-contexto"></tbody></table></div>
+<p>Un Brier o log loss menor indica menor error. El AUC mide la capacidad de ordenar pases por probabilidad de acierto. La diferencia de Brier por partido y su intervalo se muestran a continuación.</p>
+<p id="diferencia-contexto"></p>
+<p>El ajuste por equipo puede absorber parte de la señal del futbolista. El tipo de pase registrado puede conocerse después de la acción. El modelo sirve para describir pases registrados y no para predecir una decisión antes de que ocurra.</p></section>
+<section class="study-section"><h2>¿El contexto mejora también la estabilidad?</h2>
+<p>Al repetir la comprobación temporal con equipo y tipo de pase, la correlación ajustada fue 0,708 en los 250 jugadores. Dentro de cada demarcación fue 0,432 en defensas, 0,586 en centrocampistas, 0,386 en delanteros y 0,759 en porteros.</p>
+<p>El modelo contextual reduce el error al estimar el acierto de cada pase. La estabilidad de los perfiles dentro de varias demarcaciones fue menor que con el modelo de origen. Los grupos pequeños y la selección de jugadores con minutos en ambos periodos limitan la comparación.</p>
+<p>Al añadir el rival, el Brier pasó de 0,11223 a 0,11214. La correlación temporal ajustada fue 0,719 en el conjunto. La mejora por pase es pequeña y todavía requiere una prueba en otra temporada.</p>
+<p>Al cambiar el peso de regularización de 200 a 0 pases, coincidieron 8 de los 10 primeros defensas, 9 centrocampistas, 9 delanteros y 10 porteros. Los primeros puestos dependen de la decisión de ajuste.</p>
+<p>El comparador utiliza el ajuste contextual para describir perfiles. Su distancia combina cuatro bloques. En el enfoque equilibrado tienen el mismo peso. Los otros enfoques triplican el peso de la progresión o del volumen. Las tres zonas del campo comparten el peso de un bloque. Las escalas se calculan dentro de cada demarcación.</p></section>
 <section class="study-section"><h2>Fuente y reproducción</h2>
 <p>Datos recopilados por Wyscout y publicados por Pappalardo y colaboradores bajo <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo original</a> · <a href="https://doi.org/10.6084/m9.figshare.c.4415000.v5" rel="noreferrer">Colección de datos</a>.</p>
 <p><a href="investigacion-real/analizar_perfiles.py">Código de reproducción</a> · <a href="investigacion-real/metodo-perfiles.md">Método y límites</a></p></section>
 </main><footer><p><a href="/aula/">Aula de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
 <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
-<script src="perfiles-pase-datos.js" defer></script><script src="perfiles-pase.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>
+<script src="perfiles-pase-datos.js" defer></script><script src="perfiles-pase.js" defer></script>
+<script src="comparador-perfiles-core.js" defer></script><script src="comparador-perfiles.js" defer></script>
+<script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>

@@ -14,10 +14,12 @@ from pathlib import Path
 
 import ijson
 import numpy as np
+from scipy.sparse import hstack
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from scipy.stats import spearmanr
 from threadpoolctl import threadpool_limits
 
@@ -99,6 +101,23 @@ def cargar_partidos(carpeta: Path) -> tuple[dict, dict]:
     return exposicion, resumen
 
 
+def cargar_rivales(carpeta: Path) -> dict:
+    """Relaciona cada equipo con su rival en los partidos de la muestra."""
+    with zipfile.ZipFile(carpeta / "matches.zip") as archivo:
+        partidos = json.load(archivo.open("matches_Spain.json"))
+    rivales = {}
+    for partido in partidos:
+        if (partido.get("status"), partido.get("competitionId"), partido.get("seasonId"),
+                partido.get("duration")) != ("Played", 795, 181144, "Regular"):
+            continue
+        equipos = [int(e["teamId"]) for e in partido["teamsData"].values()]
+        if len(equipos) != 2 or equipos[0] == equipos[1]:
+            raise RuntimeError("Partido sin dos equipos distintos.")
+        for equipo, rival in (equipos, equipos[::-1]):
+            rivales[(int(partido["wyId"]), equipo)] = rival
+    return rivales
+
+
 def ajustar_fuera_de_partido(X: np.ndarray, y: np.ndarray, partidos: np.ndarray) -> np.ndarray:
     """Calcula probabilidades fuera de muestra con cinco grupos de partidos."""
     pred = np.empty(len(y))
@@ -108,6 +127,44 @@ def ajustar_fuera_de_partido(X: np.ndarray, y: np.ndarray, partidos: np.ndarray)
             modelo.fit(X[ajuste], y[ajuste])
             pred[examen] = modelo.predict_proba(X[examen])[:, 1]
     return pred
+
+
+def predecir_contexto(X: np.ndarray, y: np.ndarray, contexto: np.ndarray,
+                       prueba: np.ndarray, contexto_prueba: np.ndarray) -> np.ndarray:
+    """Ajusta escalas y categorías exclusivamente con los datos de entrenamiento."""
+    escala = StandardScaler().fit(X)
+    categorias = OneHotEncoder(handle_unknown="ignore").fit(contexto)
+    entrenamiento = hstack([escala.transform(X), categorias.transform(contexto)], format="csr")
+    examen = hstack([escala.transform(prueba), categorias.transform(contexto_prueba)], format="csr")
+    modelo = LogisticRegression(max_iter=500, random_state=SEMILLA)
+    modelo.fit(entrenamiento, y)
+    return modelo.predict_proba(examen)[:, 1]
+
+
+def ajustar_contexto(X: np.ndarray, y: np.ndarray, contexto: np.ndarray, partidos: np.ndarray) -> np.ndarray:
+    """Estima el acierto con origen, equipo y tipo de pase en partidos separados."""
+    pred = np.empty(len(y))
+    with threadpool_limits(limits=2):
+        for ajuste, examen in GroupKFold(n_splits=5).split(X, y, partidos):
+            pred[examen] = predecir_contexto(X[ajuste], y[ajuste], contexto[ajuste], X[examen], contexto[examen])
+    return pred
+
+
+def metricas_contexto(y: np.ndarray, origen: np.ndarray, contexto: np.ndarray, partidos: np.ndarray,
+                      nombre_base: str = "origen", nombre_modelo: str = "contexto") -> dict:
+    """Resume el error fuera de partido y su diferencia con remuestreo por encuentro."""
+    def medir(p: np.ndarray) -> dict:
+        return {"brier": round(float(brier_score_loss(y, p)), 5),
+                "log_loss": round(float(log_loss(y, p)), 5),
+                "auc": round(float(roc_auc_score(y, p)), 5)}
+    _, grupos = np.unique(partidos, return_inverse=True)
+    diferencias = np.bincount(grupos, weights=(contexto-y)**2 - (origen-y)**2) / np.bincount(grupos)
+    generador = np.random.default_rng(SEMILLA)
+    medias = [generador.choice(diferencias, size=len(diferencias), replace=True).mean() for _ in range(3000)]
+    return {nombre_base: medir(origen), nombre_modelo: medir(contexto),
+            "diferencia_brier_por_partido": round(float(diferencias.mean()), 5),
+            "intervalo_95": [round(float(v), 5) for v in np.quantile(medias, [0.025, 0.975])],
+            "partidos": len(diferencias), "remuestras": 3000}
 
 
 def intervalo(partidos: list[tuple], media_rol: float, semilla: int) -> list[float]:
@@ -121,8 +178,33 @@ def intervalo(partidos: list[tuple], media_rol: float, semilla: int) -> list[flo
     return [round(float(v), 2) for v in np.quantile(ajustadas, [0.025, 0.975])]
 
 
+def sensibilidad_prior(filas: dict, elegibles: set, jugadores: dict, medias: dict) -> dict:
+    """Compara el orden al variar el peso de la media de demarcación."""
+    salida = {}
+    for rol in ("GK", "DF", "MD", "FW"):
+        grupo = sorted(j for j in elegibles if jugadores[j]["role"]["code2"] == rol)
+        if len(grupo) < 3:
+            continue
+        puntuaciones = {}
+        for prior in (0, 200, 500):
+            valores = []
+            for j in grupo:
+                n, aciertos, _, _, esperados, *_ = np.asarray(filas[j]).sum(axis=0)
+                valores.append((100 * (aciertos - esperados) + prior * medias[rol]) / (n + prior))
+            puntuaciones[prior] = np.asarray(valores)
+        base_orden = set(np.argsort(-puntuaciones[200], kind="stable")[:10])
+        salida[rol] = {}
+        for prior in (0, 500):
+            orden = set(np.argsort(-puntuaciones[prior], kind="stable")[:10])
+            correlacion = spearmanr(puntuaciones[200], puntuaciones[prior]).statistic
+            salida[rol][str(prior)] = {"correlacion": round(float(correlacion), 3) if np.isfinite(correlacion) else None,
+                                      "coincidencias_10": len(base_orden & orden), "total": len(base_orden)}
+    return salida
+
+
 def evaluar_estabilidad(carpeta: Path, X: np.ndarray, y: np.ndarray, grupos: np.ndarray,
-                        autores: np.ndarray, exposicion: dict, jugadores: dict) -> dict:
+                        autores: np.ndarray, exposicion: dict, jugadores: dict,
+                        contexto: np.ndarray | None = None) -> dict:
     """Compara perfiles tempranos con resultados posteriores sin usar el futuro al ajustar."""
     with zipfile.ZipFile(carpeta / "matches.zip") as archivo:
         partidos = json.load(archivo.open("matches_Spain.json"))
@@ -134,11 +216,17 @@ def evaluar_estabilidad(carpeta: Path, X: np.ndarray, y: np.ndarray, grupos: np.
     if len(set(y[temprano])) != 2 or not (~temprano).any():
         raise RuntimeError("La división temporal no contiene las clases necesarias.")
     pred = np.empty(len(y))
-    pred[temprano] = ajustar_fuera_de_partido(X[temprano], y[temprano], grupos[temprano])
-    with threadpool_limits(limits=2):
-        modelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, random_state=SEMILLA))
-        modelo.fit(X[temprano], y[temprano])
-        pred[~temprano] = modelo.predict_proba(X[~temprano])[:, 1]
+    if contexto is None:
+        pred[temprano] = ajustar_fuera_de_partido(X[temprano], y[temprano], grupos[temprano])
+        with threadpool_limits(limits=2):
+            modelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, random_state=SEMILLA))
+            modelo.fit(X[temprano], y[temprano])
+            pred[~temprano] = modelo.predict_proba(X[~temprano])[:, 1]
+    else:
+        pred[temprano] = ajustar_contexto(X[temprano], y[temprano], contexto[temprano], grupos[temprano])
+        with threadpool_limits(limits=2):
+            pred[~temprano] = predecir_contexto(X[temprano], y[temprano], contexto[temprano],
+                                               X[~temprano], contexto[~temprano])
     tiempos = defaultdict(lambda: [0, 0])
     for (partido, equipo, jugador), minutos in exposicion.items():
         tiempos[jugador][int(fechas[partido] >= corte)] += minutos
@@ -187,6 +275,7 @@ def analizar(carpeta: Path) -> dict:
     equipos = {int(e["wyId"]): nombre_publico(e["name"]) for e in
                json.loads((carpeta / "teams.json").read_text(encoding="utf-8"))}
     exposicion, resumen = cargar_partidos(carpeta)
+    rivales = cargar_rivales(carpeta)
     minutos = defaultdict(int)
     partidos_jugador = defaultdict(set)
     equipos_jugador = defaultdict(lambda: defaultdict(int))
@@ -194,7 +283,8 @@ def analizar(carpeta: Path) -> dict:
         minutos[jugador] += tiempo
         partidos_jugador[jugador].add(partido)
         equipos_jugador[jugador][equipo] += tiempo
-    X, y, grupos, autores, avances = [], [], [], [], []
+    X, y, grupos, autores, avances, contexto, zonas = [], [], [], [], [], [], []
+    contexto_rival = []
     with zipfile.ZipFile(carpeta / "events.zip") as archivo, archivo.open("events_Spain.json") as fuente:
         for evento in ijson.items(fuente, "item", use_float=True):
             if evento.get("eventName") != "Pass":
@@ -223,17 +313,32 @@ def analizar(carpeta: Path) -> dict:
             grupos.append(clave[0])
             autores.append(clave[2])
             avances.append(avance)
+            contexto.append((str(clave[1]), str(evento.get("subEventId", "desconocido"))))
+            contexto_rival.append((str(clave[1]), str(evento.get("subEventId", "desconocido")),
+                                   str(rivales[(clave[0], clave[1])])))
+            zonas.append(0 if x < 100 / 3 else 1 if x < 200 / 3 else 2)
     X, y, grupos = np.asarray(X), np.asarray(y), np.asarray(grupos)
     autores, avances = np.asarray(autores), np.asarray(avances)
     pred = ajustar_fuera_de_partido(X, y, grupos)
+    contexto = np.asarray(contexto)
+    pred_contexto = ajustar_contexto(X, y, contexto, grupos)
+    evaluacion_contexto = metricas_contexto(y, pred, pred_contexto, grupos)
+    contexto_rival = np.asarray(contexto_rival)
+    pred_rival = ajustar_contexto(X, y, contexto_rival, grupos)
+    evaluacion_rival = metricas_contexto(y, pred_contexto, pred_rival, grupos, "contexto", "rival")
     estabilidad = evaluar_estabilidad(carpeta, X, y, grupos, autores, exposicion, jugadores)
-    por_partido = defaultdict(lambda: [0, 0, 0.0, 0])
-    for jugador, partido, acierto, esperado, avance in zip(autores, grupos, y, pred, avances):
+    estabilidad_contexto = evaluar_estabilidad(carpeta, X, y, grupos, autores, exposicion, jugadores, contexto)
+    estabilidad_rival = evaluar_estabilidad(carpeta, X, y, grupos, autores, exposicion, jugadores, contexto_rival)
+    por_partido = defaultdict(lambda: [0, 0, 0.0, 0, 0.0, 0, 0, 0])
+    for jugador, partido, acierto, esperado, esperado_contexto, avance, zona in zip(
+            autores, grupos, y, pred, pred_contexto, avances, zonas):
         fila = por_partido[(int(jugador), int(partido))]
         fila[0] += 1
         fila[1] += int(acierto)
         fila[2] += float(esperado)
         fila[3] += int(avance)
+        fila[4] += float(esperado_contexto)
+        fila[5 + zona] += 1
     # Los partidos sin pases válidos también forman parte de la exposición.
     for partido, equipo, jugador in exposicion:
         por_partido[(jugador, partido)]
@@ -243,17 +348,20 @@ def analizar(carpeta: Path) -> dict:
     for (jugador, partido), fila in por_partido.items():
         filas[jugador].append(fila)
     elegibles = {j for j in elegibles if sum(f[0] for f in filas[j]) >= MIN_PASES}
-    medias = {}
+    medias, medias_contexto = {}, {}
     for rol in ("GK", "DF", "MD", "FW"):
         grupo = [f for j in elegibles if jugadores[j]["role"]["code2"] == rol for f in filas[j]]
         medias[rol] = 100 * sum(f[1] - f[2] for f in grupo) / sum(f[0] for f in grupo) if grupo else 0
+        medias_contexto[rol] = 100 * sum(f[1] - f[4] for f in grupo) / sum(f[0] for f in grupo) if grupo else 0
+    sensibilidad = sensibilidad_prior(filas, elegibles, jugadores, medias_contexto)
     perfiles = []
     for j in sorted(elegibles):
         jugador, filas_j = jugadores[j], filas[j]
         rol = jugador["role"]["code2"]
-        intentos, aciertos, esperados, avances_j = np.asarray(filas_j).sum(axis=0)
+        intentos, aciertos, esperados, avances_j, esperados_c, *zonas_j = np.asarray(filas_j).sum(axis=0)
         bruto = 100 * (aciertos - esperados) / intentos
         ajustado = (intentos * bruto + PRIOR_PASES * medias[rol]) / (intentos + PRIOR_PASES)
+        ajustado_contexto = (100 * (aciertos - esperados_c) + PRIOR_PASES * medias_contexto[rol]) / (intentos + PRIOR_PASES)
         perfiles.append({
             "nombre": nombre_publico(jugador["shortName"]), "rol": rol, "minutos": minutos[j],
             "equipos": [equipos.get(e, "Equipo sin nombre") for e in
@@ -263,10 +371,18 @@ def analizar(carpeta: Path) -> dict:
             "diferencia": round(float(bruto), 2), "ajustada": round(float(ajustado), 2),
             "intervalo": intervalo(filas_j, medias[rol], SEMILLA + j),
             "avances_90": round(float(90 * avances_j / minutos[j]), 2),
+            "pases_90": round(float(90 * intentos / minutos[j]), 2),
+            "zonas": [round(float(100 * z / intentos), 2) for z in zonas_j],
+            "ajustada_contexto": round(float(ajustado_contexto), 2),
+            "intervalo_contexto": intervalo([(f[0], f[1], f[4]) for f in filas_j], medias_contexto[rol], SEMILLA + j),
         })
     return {"temporada": "LaLiga 2017/18", "resumen": resumen, "pases_modelados": len(y),
             "min_minutos": MIN_MINUTOS, "min_pases": MIN_PASES, "prior": PRIOR_PASES,
             "estabilidad_temporal": estabilidad,
+            "evaluacion_contexto": evaluacion_contexto,
+            "estabilidad_contexto": estabilidad_contexto,
+            "evaluacion_rival": evaluacion_rival, "estabilidad_rival": estabilidad_rival,
+            "sensibilidad_prior": sensibilidad,
             "perfiles": perfiles}
 
 

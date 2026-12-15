@@ -32,6 +32,18 @@ Por demarcación, las correlaciones de diferencia ajustada y acierto bruto fuero
 
 ## Interpretación y siguientes pruebas
 
+## Comparador y contexto
+
+Se añade un modelo logístico con el equipo y el tipo de pase registrados. Las categorías desconocidas se ignoran durante la predicción. Se ajustan escalas y categorías dentro de cada partición de partidos. El Brier fuera de partido pasó de 0,13561 a 0,11223, el log loss de 0,43923 a 0,36905 y el AUC de 0,62652 a 0,78832. La diferencia media por partido fue -0,02383, con intervalo orientativo de -0,02458 a -0,02313 mediante 3.000 remuestras de partidos.
+
+La comprobación temporal contextual dio 0,708 de correlación de rangos ajustada en 250 jugadores. Dentro de demarcaciones fue 0,432 en defensas, 0,586 en centrocampistas, 0,386 en delanteros y 0,759 en porteros. El modelo de origen obtuvo respectivamente 0,777, 0,773, 0,692 y 0,764. La selección exige participación posterior. El contexto puede incorporar información posterior a la acción y absorber diferencias propias del jugador. La mejora predictiva por pase no garantiza perfiles individuales más estables.
+
+El comparador utiliza distancia euclídea estandarizada dentro de la demarcación. Da el mismo peso al acierto contextual ajustado, los progresivos por 90, los pases por 90 y la distribución de origen en tres zonas. Las tres zonas comparten el peso de su bloque. Las escalas usan la dispersión de todos los perfiles elegibles. La distancia es descriptiva y depende de estas decisiones.
+
+Se probó además incluir el rival como categoría. El Brier fue 0,11214 frente a 0,11223 con equipo y tipo. La diferencia media por partido fue -0,00009, con intervalo de -0,00017 a -0,00002. La correlación temporal ajustada fue 0,719. Se mantiene el modelo de equipo y tipo en el comparador por sencillez y por la escasa mejora adicional observada.
+
+La sensibilidad compara los diez primeros perfiles de cada demarcación al usar pesos de regularización equivalentes a 0, 200 y 500 pases. Los resultados se guardan en `sensibilidad_prior`. Estos pesos y los del comparador son decisiones exploratorias.
+
 El modelo solo considera el origen. El destino elegido, la presión, la táctica, los compañeros y el nivel del rival pueden explicar diferencias. Comparar por demarcación general es un primer filtro. Para evaluar captación se necesitan posiciones específicas, temporadas posteriores, revisión de vídeo y un protocolo prospectivo con criterios fijados antes de mirar los resultados.
 
 ## Atribución

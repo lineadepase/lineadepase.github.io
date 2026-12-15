@@ -1,5 +1,17 @@
 # Ruta de mejora del Aula — Línea de Pase
 
+## Paquete 10.78.0 · Comparación contextual
+
+Se incorporan el comparador de perfiles similares, tres enfoques de distancia y una lista de observación con notas imprimibles. La evaluación contrasta origen, equipo, tipo de pase y rival. El modelo con equipo y tipo reduce el error por pase, aunque la estabilidad individual varía por demarcación. Se documenta la sensibilidad a la regularización.
+
+### Próximas prioridades
+
+1. Validar en una temporada posterior con licencia y protocolo fijado de antemano.
+2. Incorporar roles específicos por partido cuando la fuente los documente.
+3. Medir valor de las acciones con una definición validada y evaluar su estabilidad.
+4. Contrastar las listas con observaciones de vídeo independientes.
+5. Examinar cobertura de destinos, presión y contexto táctico antes de recomendar jugadores.
+
 ## Paquete 10.77.0 · Explorador histórico de perfiles
 
 LaLiga 2017/18 dispone de 344 perfiles con al menos 900 minutos nominales y 100 pases válidos. El explorador permite buscar, comparar por demarcación general y consultar un intervalo orientativo. El cálculo usa predicciones de pases obtenidas sin entrenar con el partido evaluado. El método reproducible y sus límites figuran en `investigacion-real/metodo-perfiles.md`.

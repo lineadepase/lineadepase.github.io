@@ -16,7 +16,7 @@ const dataSandbox = {};
 vm.runInNewContext(staged("data.js").toString("utf8"), dataSandbox);
 const data = dataSandbox.SCOUT_PUBLIC_DATA;
 
-for (const file of ["perfiles-pase.html", "perfiles-pase.css", "perfiles-pase.js",
+for (const file of ["comparador-perfiles-core.js", "comparador-perfiles.js", "perfiles-pase.html", "perfiles-pase.css", "perfiles-pase.js",
   "perfiles-pase-datos.js", "investigacion-real/analizar_perfiles.py",
   "investigacion-real/metodo-perfiles.md", "investigacion-real/test_analizar_perfiles.py",
   "pruebas/perfiles-pase.test.cjs", "pruebas/navegador/perfiles-pase.spec.cjs"]) {
