@@ -1,0 +1,44 @@
+{
+  "version": 4,
+  "fecha": "2026-12-22",
+  "caso": 11,
+  "url": "https://lineadepase.com/footboku/?caso=11",
+  "publicaciones": [
+    {
+      "network": "instagram",
+      "format": "story",
+      "publish_at": "2026-12-22T07:15:00",
+      "timezone": "Europe/Madrid",
+      "text": "",
+      "media": "historia-1080x1920.png",
+      "alt": "Footboku, caso 11: La pizarra de quita y pon. Campo de 6 por 6, zona clave y posiciones confirmadas. Juega en https://lineadepase.com/footboku/?caso=11"
+    },
+    {
+      "network": "facebook",
+      "format": "story",
+      "publish_at": "2026-12-22T07:20:00",
+      "timezone": "Europe/Madrid",
+      "text": "",
+      "media": "historia-1080x1920.png",
+      "alt": "Footboku, caso 11: La pizarra de quita y pon. Campo de 6 por 6, zona clave y posiciones confirmadas. Juega en https://lineadepase.com/footboku/?caso=11"
+    },
+    {
+      "network": "facebook",
+      "format": "feed",
+      "publish_at": "2026-12-22T10:05:00",
+      "timezone": "Europe/Madrid",
+      "text": "⚽ Footboku #11: La pizarra de quita y pon\n\nAbrimos una jugada del archivo del Ribera. Los protagonistas cuentan dónde estaban. Reconstruye la jugada con sus declaraciones y descubre al responsable.\n\n¿Sabrías resolverlo? Comparte tu resultado sin decir quién fue.\nhttps://lineadepase.com/footboku/?caso=11",
+      "media": "publicacion-1080x1350.png",
+      "alt": "Footboku, caso 11: La pizarra de quita y pon. Campo de 6 por 6, zona clave y posiciones confirmadas. Juega en https://lineadepase.com/footboku/?caso=11"
+    },
+    {
+      "network": "linkedin",
+      "format": "feed",
+      "publish_at": "2026-12-22T11:05:00",
+      "timezone": "Europe/Madrid",
+      "text": "Una pausa para pensar con fútbol.\n\nFootboku #11: La pizarra de quita y pon. Cruza las declaraciones de los protagonistas ficticios, reconstruye la jugada y descubre quién tuvo la culpa del gol.\n\nNo necesitas conocer estadísticas ni futbolistas: las pistas están en el caso.\nhttps://lineadepase.com/footboku/?caso=11",
+      "media": "linkedin-1200x1200.png",
+      "alt": "Footboku, caso 11: La pizarra de quita y pon. Campo de 6 por 6, zona clave y posiciones confirmadas. Juega en https://lineadepase.com/footboku/?caso=11"
+    }
+  ]
+}
