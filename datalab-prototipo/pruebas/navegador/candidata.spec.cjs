@@ -209,7 +209,7 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
     await expect(page.locator('.home-perspective a')).toHaveText(['Explorar datos en DataLab →','Recorrer la historia en Museo →','Ponerte a prueba en Juegos →']);
     await page.locator('.home-updates').scrollIntoViewIfNeeded();
     await expect(page.locator('.home-update--featured')).toHaveCount(1);
-    await expect(page.locator('.home-update--featured h3')).toHaveText('J15: Real Zaragoza 1–0 CDA Águilas FC');
+    await expect(page.locator('.home-update--featured h3')).toHaveText('J16: Real Madrid Castilla 0–2 Real Zaragoza');
     await expect(page.locator('.home-update--featured .home-update-copy>p').nth(1)).not.toBeEmpty();
     await expect(page.locator('.home-update--secondary')).toHaveCount(2);
     await expect.poll(()=>page.locator('.home-update-image img').evaluateAll(images=>images.length===3&&images.every(image=>image.complete&&image.naturalWidth>0))).toBe(true);
