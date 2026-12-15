@@ -149,7 +149,7 @@
     "investigacion-real/requirements.txt": "3442b995745b5641cf98b495045bd999f8c43744e3efeea33d8d4ba645d7f588",
     "investigacion-real/resultados-laliga-2017-2018.json": "0aec8da96d8ef418303c2a1c6a6630a9c2ff1130e028247323ed740c8040fc5e",
     "investigacion-real/test_analizar_pases.py": "55462fc5f5daad60926534b73d40baa3161c0b55a756f96a32c2155103c9f9e5",
-    "pruebas/navegador/guia-publica.spec.cjs": "c552cad0580ce52c312b5275ec97ee3572409b2d0d42843f5275971277fb5491",
+    "pruebas/navegador/guia-publica.spec.cjs": "291a6f5d0d3981864e42663875c17df0725b26847afc0e6203295a5fbe17957d",
     "pruebas/navegador/generar-estudio-pases-pdf.cjs": "ccf44c2d711cccd72ca6f9fd357dd583b4ace60b7c17d4b4f385913a8b44c60f",
     "pruebas/navegador/actualizar-metadatos-estudio-pases.py": "57c3e95d67c010eb9d88a1a2932588c4e6ebb975235e8b157dfc9f0fa7abdc60",
     "validacion-competicion.html": "1520d2ea223ae4878c59f2243897e9722ed999656b5eaff22a4c216c3d9c9c47",
