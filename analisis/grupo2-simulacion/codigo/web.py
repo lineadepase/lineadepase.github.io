@@ -188,8 +188,8 @@ def main():
     <h2>Datos, código y comprobaciones</h2>
     <p>Siete pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="{CODIGO_GITHUB}">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
-    <p>Resultados: estadísticas de partido de FlashScore hasta la J14 y marcadores de liga hasta la J15, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J15. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
-    <p>La simulación utiliza solo marcadores. Las métricas avanzadas comparables del grupo tienen un corte independiente en la J14; no se imputan a las jornadas posteriores.</p>
+    <p>Resultados: xG de FlashScore y marcadores de liga hasta la J{jornada}, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J{jornada}. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
+    <p>Las fuerzas de los equipos se estiman con el xG de los partidos jugados y la tabla de partida usa los marcadores reales. El análisis comparativo de la página del grupo 2 tiene su propio corte.</p>
   </section>"""
     destino = escribir_pagina_zaragoza(
         "simulacion.html",

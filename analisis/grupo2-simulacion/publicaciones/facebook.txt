@@ -1,12 +1,12 @@
-Simulación del grupo 2 · Tras la jornada 15
+Simulación del grupo 2 · Tras la jornada 16
 
-El Real Zaragoza asciende directamente en el 53 % de las 10.000 temporadas simuladas por Línea de pase (+2 puntos respecto a la jornada anterior) y acaba entre los cinco primeros en el 95 % (+2).
+El Real Zaragoza asciende directamente en el 68 % de las 10.000 temporadas simuladas por Línea de pase (+14 puntos respecto a la jornada anterior) y acaba entre los cinco primeros en el 98 % (+3).
 
-· Primero (ascenso directo): 53 %
-· Del segundo al quinto (playoff): 41 %
+· Primero (ascenso directo): 68 %
+· Del segundo al quinto (playoff): 30 %
 · Descenso: 0 %
 
-Es el equipo con más opciones del grupo, pero en el 5 % de las temporadas simuladas se queda fuera de los cinco primeros. Quedan 23 jornadas. Una probabilidad no es un pronóstico.
+Es el equipo con más opciones del grupo, pero en el 2 % de las temporadas simuladas se queda fuera de los cinco primeros. Quedan 22 jornadas. Una probabilidad no es un pronóstico.
 
 Todos los equipos, el método y el código:
 https://lineadepase.com/proyectos/real-zaragoza/simulacion.html?utm_source=facebook&utm_medium=social&utm_campaign=simulacion-semanal
