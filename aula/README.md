@@ -1,5 +1,11 @@
 # Línea de pase — aula de machine learning
 
+## Paquete 10.79.0 · Amenaza espacial
+
+El estudio estima el valor de zonas del campo mediante secuencias cortas de pases y tiros. Se evalúa en fechas posteriores de LaLiga y en Serie A de 2017/18. La comparación con una referencia por zona no muestra una mejora clara de Brier.
+
+El [método](investigacion-real/metodo-amenaza.md) documenta la aproximación de posesiones, los límites y la reproducción. El [explorador](amenaza.html) muestra la cuadrícula y perfiles históricos con intervalos orientativos.
+
 ## Paquete 10.78.0 · Comparación de perfiles
 
 El explorador permite comparar perfiles históricos por demarcación con tres enfoques y preparar una lista de observación con notas imprimibles. La evaluación contrasta modelos por origen, equipo, tipo de pase y rival. El comparador usa equipo y tipo para describir perfiles. La mejora por pase y la estabilidad individual se analizan por separado.

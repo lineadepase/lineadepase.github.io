@@ -1,5 +1,9 @@
 # Revisión del estado científico del proyecto
 
+## Amenaza espacial exploratoria
+
+La cuadrícula de 48 zonas se ajusta con fechas tempranas de LaLiga 2017/18. Se evalúa en 128 partidos posteriores y 380 de Serie A. El Brier es muy próximo al de una referencia por zona y los intervalos de diferencia incluyen cero. La aproximación de posesiones y la escasez de goles limitan la interpretación. Los perfiles de pases son descriptivos.
+
 ## Comparación contextual de perfiles
 
 El comparador de LaLiga 2017/18 ordena perfiles por distancia estandarizada dentro de una demarcación general. Incluye precisión contextual, volumen, progresión y zonas de origen. Sus pesos son exploratorios. La lista de observación permite preparar notas para revisar vídeo.
