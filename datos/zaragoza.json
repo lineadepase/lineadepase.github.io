@@ -2255,6 +2255,62 @@
    "a_puerta_zaragoza": 6.0,
    "a_puerta_rival": 5.0,
    "posesion_pct": 46.0
+  },
+  {
+   "partido_id": 103,
+   "competicion": "Copa del Rey",
+   "jornada": null,
+   "fecha": "2026-12-15",
+   "sede": "Casa",
+   "rival": "FC Barcelona",
+   "goles_favor": 0,
+   "goles_contra": 3,
+   "gf_descanso": 0,
+   "gc_descanso": 3,
+   "goles": [
+    {
+     "sentido": "Contra",
+     "minuto": "7",
+     "jugador": "Gabriel Jesus",
+     "asistencia": "João Cancelo",
+     "penalti": false,
+     "propia_puerta": false
+    },
+    {
+     "sentido": "Contra",
+     "minuto": "12",
+     "jugador": "Karim Adeyemi",
+     "asistencia": "João Cancelo",
+     "penalti": false,
+     "propia_puerta": false
+    },
+    {
+     "sentido": "Contra",
+     "minuto": "42",
+     "jugador": "Gabriel Jesus",
+     "asistencia": "João Cancelo",
+     "penalti": false,
+     "propia_puerta": false
+    }
+   ],
+   "tarjetas": [
+    {
+     "jugador": "Yussif Saidu",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "Diego González",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "J. Tobajas",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "Iker Vadillo",
+     "tarjeta": "Amarilla"
+    }
+   ]
   }
  ],
  "copa": [
@@ -2277,6 +2333,16 @@
    "goles_favor": 5,
    "goles_contra": 0,
    "resultado": "Victoria"
+  },
+  {
+   "partido_id": 103,
+   "competicion": "Copa del Rey",
+   "fecha": "2026-12-15",
+   "sede": "Casa",
+   "rival": "FC Barcelona",
+   "goles_favor": 0,
+   "goles_contra": 3,
+   "resultado": "Derrota"
   }
  ]
 }
