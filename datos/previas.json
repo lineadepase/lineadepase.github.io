@@ -1,5 +1,39 @@
 [
   {
+    "jornada": 17,
+    "pagina": "proyectos/real-zaragoza/previa-jornada-17.html",
+    "alias": [
+      "proyectos/real-zaragoza/previa.html"
+    ],
+    "fecha_partido": "2026-12-19",
+    "fecha_publicacion": "2026-12-17",
+    "fecha_actualizacion": "2026-12-17",
+    "titulo": "Real Zaragoza – Hércules CF",
+    "etiqueta": "Primera Federación · J17 · 19 de diciembre",
+    "resumen": "El líder, con 37 puntos y 19 de 21 en casa, recibe a un Hércules séptimo con 24 que suma 10 de 21 fuera.",
+    "pregunta_abierta": "¿Marcará el Hércules en un campo donde el líder solo ha recibido tres goles?",
+    "fuera_de_plano": "El balance por sede reúne siete partidos del Real Zaragoza en casa y siete salidas del Hércules. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
+    "imagen": "proyectos/real-zaragoza/graficos/previa/previa-real-zaragoza-hercules-j17.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "alt": "Imagen de la previa: Real Zaragoza contra Hércules CF, Jornada 17 de Primera Federación, Ibercaja Estadio, 19/12 a las 16:30. Según el modelo de Línea de pase: gana Real Zaragoza 58 %, empate 24 %, gana Hércules CF 18 %. El dato: El Zaragoza suma 19 de 21 puntos en casa y solo ha encajado 3 goles; el Hércules lleva 10 de 21 fuera.",
+    "pie": "Imagen de la previa de Línea de pase. Clasificación y resultados de liga tras la jornada 16.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j17\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j17\">El líder recibe a un Hércules que suma 10 de 21 puntos fuera</h2><p>El Real Zaragoza llega a la jornada 17 como líder, con 37 puntos tras el 0-2 en el campo del Real Madrid Castilla y seis de ventaja sobre el Cartagena. El Hércules es séptimo con 24 puntos: siete victorias, tres empates y seis derrotas, con 17 goles a favor y 19 en contra.</p><p>En el Ibercaja Estadio, el Real Zaragoza ha sumado 19 de 21 puntos, con 13 goles a favor y 3 en contra. El Hércules lleva 10 de 21 fuera de casa, con 8 goles marcados y 12 recibidos.</p><p>En las cinco últimas jornadas, el Real Zaragoza suma 13 de 15 puntos y el Hércules, 7: ganó 2-0 al UD Ibiza después de perder ante el Antequera y el Cartagena. Son dieciséis jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 16. La eliminación en la Copa del Rey ante el FC Barcelona (0-3) se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "rival": "Hércules CF",
+    "hora": "16:30",
+    "estadio": "Ibercaja Estadio",
+    "competicion": "Primera Federación · Jornada 17",
+    "fuente_partido": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/jornada/17",
+    "estados_previa": {
+      "confirmado": "El partido se juega el sábado 19 de diciembre a las 16:30 en el Ibercaja Estadio.",
+      "pendiente": "Las convocatorias y los onces.",
+      "despues": "Se revisará si el Hércules marcó en el Ibercaja Estadio."
+    },
+    "imagen_social": "assets/compartir/previa-real-zaragoza-hercules-j17-social.jpg",
+    "ancho_social": 1200,
+    "alto_social": 675
+  },
+  {
     "pagina": "proyectos/real-zaragoza/previa-copa-barcelona-20261215.html",
     "alias": [],
     "fecha_partido": "2026-12-15",
@@ -57,9 +91,7 @@
   {
     "jornada": 16,
     "pagina": "proyectos/real-zaragoza/previa-jornada-16.html",
-    "alias": [
-      "proyectos/real-zaragoza/previa.html"
-    ],
+    "alias": [],
     "fecha_partido": "2026-12-12",
     "fecha_publicacion": "2026-12-10",
     "fecha_actualizacion": "2026-12-13",

@@ -85,10 +85,21 @@ def rivales_comunes(zaragoza, rival):
     return pd.DataFrame(filas)
 
 
+def nombre_en_clasificacion(nombre, clasificacion):
+    """La clasificación usa a veces el nombre corto («Hércules» frente a «Hércules CF»)."""
+    equipos = list(clasificacion["equipo"])
+    if nombre in equipos:
+        return nombre
+    parecidos = [e for e in equipos if e in nombre or nombre in e]
+    if len(parecidos) != 1:
+        raise SystemExit(f"{nombre} no está en la clasificación")
+    return parecidos[0]
+
+
 def claves(nombre_rival, sede_zgz, zaragoza, rival, clasificacion):
     """Frases con los datos más llamativos. Solo cifras, sin pronósticos."""
     fila_z = clasificacion[clasificacion["equipo"] == ZARAGOZA].iloc[0]
-    fila_r = clasificacion[clasificacion["equipo"] == nombre_rival].iloc[0]
+    fila_r = clasificacion[clasificacion["equipo"] == nombre_en_clasificacion(nombre_rival, clasificacion)].iloc[0]
     sede_rival = "Casa" if sede_zgz == "Fuera" else "Fuera"
     donde = "en casa" if sede_rival == "Casa" else "fuera"
 
@@ -127,7 +138,7 @@ def generar(jornada):
     tabla_comunes = (tabla_html(comunes, {"rival": "Rival", "zaragoza": "Real Zaragoza", "otro": nombre_rival})
                      if not comunes.empty else "<p>Todavía no tienen rivales en común.</p>")
 
-    entorno = clasificacion[clasificacion["equipo"].isin([ZARAGOZA, nombre_rival])]
+    entorno = clasificacion[clasificacion["equipo"].isin([ZARAGOZA, nombre_en_clasificacion(nombre_rival, clasificacion)])]
     tabla_clasificacion = tabla_html(
         entorno, {"posicion": "#", "equipo": "Equipo", "pj": "PJ", "g": "G", "e": "E", "p": "P",
                   "gf": "GF", "gc": "GC", "puntos": "Pts"},

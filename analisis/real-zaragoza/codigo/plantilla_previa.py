@@ -386,7 +386,7 @@ body::after{{content:"";position:absolute;left:0;right:0;top:0;height:14px;backg
 {_css_vertical() if formato == "vertical" else _css_web() if formato == "web" else _css_vertical() + _css_historia()}
 {_css_estilo(estilo, L, V)}
 </style></head><body>{marca_prueba}{cuerpo}
-<script>window.componer=()=>{{document.querySelectorAll('.nom').forEach(n=>{{const max=n.parentElement.clientWidth;let px=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&px>24){{px--;n.style.fontSize=px+'px'}}}});const fuera=[...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie,.extra,.cuenta')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className);
+<script>window.componer=()=>{{document.querySelectorAll('.nom').forEach(n=>{{const max=n.parentElement.clientWidth;let px=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max&&px>24){{px--;n.style.fontSize=px+'px'}}}});const pa=document.querySelector('.panel'),pr=document.querySelector('.pregunta'),da=document.querySelector('.dato'),pi=document.querySelector('.pie');let solape=[];if(pa&&pr&&da&&getComputedStyle(pr).getPropertyValue('--apilar').trim()==='1'){{pr.style.top=(pa.offsetTop+pa.offsetHeight+14)+'px';da.style.top=(pr.offsetTop+pr.offsetHeight+12)+'px';if(pi&&da.getBoundingClientRect().bottom>pi.getBoundingClientRect().top-6)solape=['dato-solapa-firma'];}}const fuera=solape.concat([...document.querySelectorAll('.nom,.dato,.cuando,.panel,.pregunta,.pie,.extra,.cuenta')].filter(n=>{{const r=n.getBoundingClientRect();return r.right>innerWidth+1||r.bottom>innerHeight+1||r.left<-1}}).map(n=>n.className));
 return {{fuentes:[700,800,900].every(p=>document.fonts.check(`${{p}} 40px 'Big Shoulders Display'`)),fuera}}}}</script></body></html>"""
 
 
@@ -433,12 +433,12 @@ def _css_vertical():
 .nom{font-size:46px;margin-top:10px;background:rgba(244,247,241,.85);display:inline-block;padding:2px 10px;border-radius:8px}
 .vs{left:50%;top:14px;transform:translateX(-50%);font-size:110px}
 .panel{position:absolute;left:64px;right:64px;top:782px;padding:4px 26px}
-.cab{font-size:28px;padding:10px 0 8px} .fila{padding:8px 0} .fila b{font-size:34px} .mid{font-size:20px;padding:0 14px}
-.mtit{font-size:20px} .barra span{font-size:24px;height:38px} .mley{font-size:18px}
-.pregunta{position:absolute;left:64px;right:64px;top:1150px;font-size:36px}
+.cab{font-size:28px;padding:8px 0 6px} .fila{padding:5px 0} .fila b{font-size:33px} .mid{font-size:20px;padding:0 14px}
+.mtit{font-size:19px} .barra span{font-size:23px;height:34px} .mley{font-size:17px}
+.pregunta{position:absolute;left:64px;right:64px;top:1150px;font-size:32px;--apilar:1}
 .r{width:34px;height:34px;font-size:22px}
 .dato{position:absolute;left:64px;right:64px;top:1206px;padding:10px 24px}
-.dato .etq{font-size:20px} .dato p{font-size:26px;margin-top:2px}
+.dato .etq{font-size:18px} .dato p{font-size:23px;margin-top:2px;line-height:1.15}
 .pie{position:absolute;left:64px;right:64px;bottom:14px} .firma{font-size:36px} .web{font-size:24px}
 """
 
