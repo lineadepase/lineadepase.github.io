@@ -29,6 +29,7 @@
   const secuencias = window.SECUENCIAS_PASES;
   const estilos = window.ESTILOS_PASES;
   const contexto = window.CONTEXTO_COLECTIVO.ligas;
+  const ajusteRival = window.AJUSTE_RIVAL.ligas;
   const ligaContexto = document.getElementById("liga-contexto");
   const ventanasModelo = window.VENTANAS_PASES.ventanas;
   document.getElementById("ventanas-validacion").textContent = "Brier por ventana de ajuste · "
@@ -63,6 +64,21 @@
       + r.estabilidad.equipos + " equipos. Correlación de rangos "
       + (r.estabilidad.rho === null ? "sin datos" : formato.format(r.estabilidad.rho))
       + ". Cambio absoluto medio " + formato.format(r.estabilidad.cambio_absoluto || 0) + " unidades.";
+    const amenaza = ajusteRival[ligaContexto.value].amenaza_retorno;
+    const rival = ajusteRival[ligaContexto.value];
+    document.getElementById("intervalo-rival").textContent = "Diferencia de error cuadrático por partido, con rival menos sin rival · "
+      + decimal.format(rival.diferencia_error_cuadratico) + ". Intervalo orientativo del 95 % "
+      + rival.intervalo_95.map(n => decimal.format(n)).join(" a ")
+      + ". Si incluye cero, la mejora resulta incierta en esta muestra.";
+    document.getElementById("amenaza-retorno").textContent = formato.format(amenaza.con_zona)
+      + " de " + formato.format(amenaza.retornos) + " retornos tienen zona disponible. Valor espacial medio "
+      + (amenaza.valor_medio === null ? "sin datos" : decimal.format(amenaza.valor_medio)) + ".";
+  }
+  for (const [clave, nombre] of [["Spain", "LaLiga"], ["Italy", "Serie A"], ["England", "Premier League"],
+    ["France", "Ligue 1"], ["Germany", "Bundesliga"]]) {
+    const r = ajusteRival[clave];
+    filaTabla(document.getElementById("ajuste-rival-tabla"), nombre, [formato.format(r.partidos_prueba),
+      decimal.format(r.rmse_sin_rival), decimal.format(r.rmse_con_rival)]);
   }
   ligaContexto.addEventListener("change", mostrarContexto);
   mostrarContexto();

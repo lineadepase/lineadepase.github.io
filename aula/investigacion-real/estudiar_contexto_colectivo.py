@@ -46,7 +46,13 @@ def cargar(carpeta: Path, pais: str) -> list:
                 if not all(0 <= v <= 100 for v in coord):
                     coord = None
             except (KeyError, TypeError, ValueError):
-                pass
+                if tipo == "Shot":
+                    try:
+                        x, y = (float(e["positions"][0][k]) for k in ("x", "y"))
+                        if 0 <= x <= 100 and 0 <= y <= 100:
+                            coord = (x, y, x, y)
+                    except (KeyError, IndexError, TypeError, ValueError):
+                        pass
             eventos[partido].append((0 if periodo == "1H" else 1, float(e["eventSec"]), int(e["id"]),
                                       int(e.get("teamId") or -1), tipo,
                                       base.etiqueta_pase(e.get("tags", [])) if tipo == "Pass" else None,

@@ -81,4 +81,7 @@ test("el contexto colectivo cambia con la liga", async ({ page }) => {
   await page.locator("#liga-contexto").selectOption("Germany");
   await expect(page.locator("#contexto-resumen")).not.toHaveText(antes);
   await expect(page.locator("#estabilidad-contexto")).toContainText("18 equipos");
+  await expect(page.locator("#ajuste-rival-tabla tr")).toHaveCount(5);
+  await expect(page.locator("#amenaza-retorno")).toContainText("zona disponible");
+  await expect(page.locator("#intervalo-rival")).toContainText("95 %");
 });
