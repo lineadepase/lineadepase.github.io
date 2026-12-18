@@ -73,3 +73,12 @@ test("los patrones y retornos cambian al seleccionar liga", async ({ page }) => 
   await expect(page.locator("#recuperaciones-resumen")).not.toHaveText(antes);
   await expect(page.locator("#ventanas-validacion")).toContainText("Brier");
 });
+
+test("el contexto colectivo cambia con la liga", async ({ page }) => {
+  await page.goto("/aula/decisiones.html");
+  await expect(page.locator("#contexto-tabla tr")).toHaveCount(6);
+  const antes = await page.locator("#contexto-resumen").textContent();
+  await page.locator("#liga-contexto").selectOption("Germany");
+  await expect(page.locator("#contexto-resumen")).not.toHaveText(antes);
+  await expect(page.locator("#estabilidad-contexto")).toContainText("18 equipos");
+});

@@ -28,6 +28,8 @@
   const comparacion = window.COMPARACION_MODELOS;
   const secuencias = window.SECUENCIAS_PASES;
   const estilos = window.ESTILOS_PASES;
+  const contexto = window.CONTEXTO_COLECTIVO.ligas;
+  const ligaContexto = document.getElementById("liga-contexto");
   const ventanasModelo = window.VENTANAS_PASES.ventanas;
   document.getElementById("ventanas-validacion").textContent = "Brier por ventana de ajuste · "
     + Object.entries(ventanasModelo).map(([s, r]) => s + " s: " + decimal.format(r.brier)).join(" · ") + ".";
@@ -47,6 +49,23 @@
     valores.forEach((v) => celda(fila, "td", v));
     tabla.append(fila);
   }
+  function mostrarContexto() {
+    const r = contexto[ligaContexto.value], tabla = document.getElementById("contexto-tabla");
+    tabla.replaceChildren();
+    for (const e of r.estados) {
+      filaTabla(tabla, e.estado, [e.sede, formato.format(e.pases), porcentaje(e.acierto), formato.format(e.avance)]);
+    }
+    document.getElementById("contexto-resumen").textContent = formato.format(r.partidos)
+      + " partidos con marcador reconciliado. De " + formato.format(r.recuperaciones)
+      + " retornos observados, " + formato.format(r.con_tiro) + " ("
+      + porcentaje(r.proporcion_tiro || 0) + ") incluyeron un tiro en la secuencia definida.";
+    document.getElementById("estabilidad-contexto").textContent = "Estabilidad del avance · "
+      + r.estabilidad.equipos + " equipos. Correlación de rangos "
+      + (r.estabilidad.rho === null ? "sin datos" : formato.format(r.estabilidad.rho))
+      + ". Cambio absoluto medio " + formato.format(r.estabilidad.cambio_absoluto || 0) + " unidades.";
+  }
+  ligaContexto.addEventListener("change", mostrarContexto);
+  mostrarContexto();
   function mostrarEstilos() {
     const r = estilos.ligas[ligaEstilos.value];
     const ventanas = document.getElementById("ventanas-tabla");

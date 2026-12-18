@@ -7,8 +7,8 @@
 <link rel="canonical" href="https://lineadepase.com/aula/decisiones.html">
 <meta property="og:title" content="Laboratorio de decisiones de pase · Línea de Pase"><meta property="og:type" content="article">
 <meta property="og:url" content="https://lineadepase.com/aula/decisiones.html"><meta property="og:description" content="Explora el riesgo y la amenaza espacial de pases hipotéticos.">
-<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.85.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
-<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.85.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.86.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
+<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.86.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="aula.css"><link rel="stylesheet" href="/assets/linea2.css"><link rel="stylesheet" href="/assets/linea2-scrolltop.css"><link rel="stylesheet" href="linea2-aula.css"><link rel="stylesheet" href="estudio-pases.css"><link rel="stylesheet" href="decisiones.css"></head>
 <body id="top" class="aula-page"><a class="skip" href="#contenido">Saltar al contenido</a>
 <header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header>
@@ -75,6 +75,15 @@
 <h3>Explorar diferencias entre equipos</h3><p>La diferencia compara el acierto observado con el previsto para los pases del equipo. Puede reflejar contexto y estilo. Evita interpretar el dato como una clasificación de calidad.</p>
 <div class="study-table-scroll" role="region" aria-label="Resultados por equipo" tabindex="0"><table><caption>Equipos con al menos 1.000 pases y diez partidos</caption><thead><tr><th scope="col">Equipo</th><th scope="col">Partidos</th><th scope="col">Previsto</th><th scope="col">Observado</th><th scope="col">Diferencia e intervalo 95 %</th></tr></thead><tbody id="equipos-decision"></tbody></table></div></section>
 <section class="study-section" id="metodo"><h2>Qué se ha comprobado</h2>
+<h3>Marcador y localía</h3>
+<p>Consulta cómo varían los pases cuando el equipo gana, empata o pierde. Se reconstruye el marcador antes de cada evento y se excluyen partidos cuyos goles no cuadran con el acta.</p>
+<label>Liga <select id="liga-contexto"><option value="Spain">LaLiga</option><option value="Italy">Serie A</option><option value="England">Premier League</option><option value="France">Ligue 1</option><option value="Germany">Bundesliga</option></select></label>
+<div class="study-table-scroll" role="region" aria-label="Pases según marcador y sede" tabindex="0"><table><caption>Estado del equipo que pasa</caption><thead><tr><th scope="col">Marcador</th><th scope="col">Sede</th><th scope="col">Pases</th><th scope="col">Acierto</th><th scope="col">Avance medio</th></tr></thead><tbody id="contexto-tabla"></tbody></table></div>
+<p id="contexto-resumen"></p>
+<p id="estabilidad-contexto"></p>
+<p>La estabilidad compara el avance medio de cada equipo entre las dos mitades cronológicas de sus partidos. Una correlación cercana a 1 indica que el orden se conserva; cerca de 0 indica poca relación. Solo se estudia el avance, sin demostrar un estilo permanente.</p>
+<p>El retorno se identifica a partir de eventos de pase y tiro. La frecuencia de tiros es una señal ofensiva aproximada y no mide la calidad de las ocasiones.</p>
+<p><a href="investigacion-real/metodo-contexto-colectivo.md">Método y límites del contexto</a></p>
 <h3>Patrones colectivos y recuperación</h3>
 <p>La agrupación se ajusta con toda LaLiga 2017/18 y se aplica a las demás ligas. Es una descripción de partidos, sin validación de estilos permanentes.</p>
 <p id="ventanas-validacion"></p>
@@ -120,4 +129,4 @@
 <p>Datos recopilados por Wyscout. <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>.</p></section>
 </main><footer><p><a href="/aula/">Aula de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
 <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
-<script src="decisiones-datos.js" defer></script><script src="validacion-decisiones-datos.js" defer></script><script src="comparacion-modelos-datos.js" defer></script><script src="diagnostico-pases-datos.js" defer></script><script src="secuencias-datos.js" defer></script><script src="estilos-datos.js" defer></script><script src="ventanas-datos.js" defer></script><script src="decisiones-core.js" defer></script><script src="decisiones.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>
+<script src="decisiones-datos.js" defer></script><script src="validacion-decisiones-datos.js" defer></script><script src="comparacion-modelos-datos.js" defer></script><script src="diagnostico-pases-datos.js" defer></script><script src="secuencias-datos.js" defer></script><script src="estilos-datos.js" defer></script><script src="ventanas-datos.js" defer></script><script src="contexto-colectivo-datos.js" defer></script><script src="decisiones-core.js" defer></script><script src="decisiones.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>
