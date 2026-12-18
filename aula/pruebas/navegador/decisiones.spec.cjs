@@ -29,6 +29,13 @@ test("la práctica y el contraste histórico funcionan", async ({ page }) => {
   await expect(page.locator("#historial-decision tr")).toHaveCount(3);
   await expect(page.locator("#calibracion-tabla tr")).toHaveCount(5);
   await expect(page.locator("#equipos-decision tr")).toHaveCount(20);
+  await expect(page.locator("#comparacion-modelos tr")).toHaveCount(5);
+  await page.locator("#tipo-liga").selectOption("Germany");
+  await expect(page.locator("#tipos-decision tr").first()).toBeVisible();
+  const inicial = await page.locator("#resultados-decision tr").first().textContent();
+  await page.locator("#modelo-decision").selectOption("logistica");
+  await expect(page.locator("#resultados-decision tr").first()).not.toHaveText(inicial);
+  await page.locator("#modelo-decision").selectOption("impulso");
   await page.locator("#liga-decision").selectOption("serie_a");
   await expect(page.locator("#equipos-decision tr")).toHaveCount(20);
 });
