@@ -26,6 +26,9 @@
   }
   const validacion = window.VALIDACION_DECISIONES;
   const comparacion = window.COMPARACION_MODELOS;
+  const diagnostico = window.DIAGNOSTICO_PASES;
+  const ligaDiagnostico = document.getElementById("liga-diagnostico");
+  const grupoDiagnostico = document.getElementById("grupo-diagnostico");
   const modeloElegido = document.getElementById("modelo-decision");
   const tipoLiga = document.getElementById("tipo-liga");
   const liga = document.getElementById("liga-decision");
@@ -37,6 +40,37 @@
     valores.forEach((v) => celda(fila, "td", v));
     tabla.append(fila);
   }
+  function mostrarDiagnostico() {
+    const tabla = document.getElementById("tabla-diagnostico");
+    const origen = diagnostico.ligas[ligaDiagnostico.value].solo_origen;
+    document.getElementById("comparacion-origen").textContent = "En esta liga, Brier solo con origen "
+      + decimal.format(origen.brier) + " y con destino " + decimal.format(origen.con_destino)
+      + ". Un valor menor indica menos error.";
+    tabla.replaceChildren();
+    for (const d of diagnostico.ligas[ligaDiagnostico.value][grupoDiagnostico.value]) {
+      filaTabla(tabla, d.tramo, d.publicable
+        ? [formato.format(d.pases), porcentaje(d.previsto), porcentaje(d.observado),
+          formato.format(100 * (d.observado - d.previsto)) + " pp (" + intervalo(d.diferencia_95) + ")", decimal.format(d.brier)]
+        : ["Grupo pequeño", "—", "—", "—", "—"]);
+    }
+  }
+  ligaDiagnostico.addEventListener("change", mostrarDiagnostico);
+  grupoDiagnostico.addEventListener("change", mostrarDiagnostico);
+  mostrarDiagnostico();
+  document.getElementById("ver-caso").addEventListener("click", () => {
+    const entrada = document.getElementById("caso-estimacion");
+    const salida = document.getElementById("resultado-caso");
+    if (!entrada.checkValidity() || entrada.value === "") {
+      salida.textContent = "Escribe un porcentaje entre 0 y 100.";
+      return;
+    }
+    const d = diagnostico.ligas.Spain.distancias[Number(document.getElementById("caso-distancia").value)];
+    salida.textContent = d.publicable
+      ? "Tu estimación fue " + entrada.value + " %. Se completó el " + porcentaje(d.observado)
+        + " de " + formato.format(d.pases) + " pases en " + d.partidos + " partidos. El modelo estimó "
+        + porcentaje(d.previsto) + " de media. Las diferencias pueden depender del contexto."
+      : "Este grupo tiene pocos ejemplos para mostrar un resumen.";
+  });
   function mostrarTipos() {
     const tabla = document.getElementById("tipos-decision");
     tabla.replaceChildren();
@@ -124,6 +158,20 @@
     document.getElementById("aviso-decision").textContent = avisos.length
       ? "Poco apoyo histórico en las zonas del destino " + avisos.join(", ") + ". Las estimaciones pueden ser poco fiables."
       : "";
+    const referencias = diagnostico.ligas.Spain.distancias;
+    const bandas = [15, 30, 50, 75, Infinity];
+    const lectura = document.getElementById("referencia-incertidumbre");
+    lectura.replaceChildren();
+    puntos.slice(1).forEach((p, i) => {
+      const distancia = Math.hypot(p[0] - puntos[0][0], p[1] - puntos[0][1]);
+      const d = referencias[bandas.findIndex((limite) => distancia < limite)];
+      const item = document.createElement("li");
+      item.textContent = nombres[i + 1] + " · " + (d.publicable
+        ? "En LaLiga, distancia " + d.tramo + " hubo " + formato.format(d.pases) + " pases, con "
+          + porcentaje(d.observado) + " de acierto y " + porcentaje(d.previsto) + " previsto."
+        : "Sin suficientes pases para resumir esta distancia.");
+      lectura.append(item);
+    });
   }
   function crearControles() {
     controles.replaceChildren();
