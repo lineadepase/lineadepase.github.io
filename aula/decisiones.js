@@ -27,6 +27,11 @@
   const validacion = window.VALIDACION_DECISIONES;
   const comparacion = window.COMPARACION_MODELOS;
   const secuencias = window.SECUENCIAS_PASES;
+  const estilos = window.ESTILOS_PASES;
+  const ventanasModelo = window.VENTANAS_PASES.ventanas;
+  document.getElementById("ventanas-validacion").textContent = "Brier por ventana de ajuste · "
+    + Object.entries(ventanasModelo).map(([s, r]) => s + " s: " + decimal.format(r.brier)).join(" · ") + ".";
+  const ligaEstilos = document.getElementById("liga-estilos");
   const coste = document.getElementById("coste-perdida");
   const diagnostico = window.DIAGNOSTICO_PASES;
   const ligaDiagnostico = document.getElementById("liga-diagnostico");
@@ -42,6 +47,25 @@
     valores.forEach((v) => celda(fila, "td", v));
     tabla.append(fila);
   }
+  function mostrarEstilos() {
+    const r = estilos.ligas[ligaEstilos.value];
+    const ventanas = document.getElementById("ventanas-tabla");
+    const patrones = document.getElementById("patrones-tabla");
+    ventanas.replaceChildren(); patrones.replaceChildren();
+    for (const [t, v] of Object.entries(r.ventanas)) {
+      filaTabla(ventanas, t + " s", [formato.format(v.pares), v.acierto === null ? "—" : porcentaje(v.acierto),
+        v.segundos_medios === null ? "—" : formato.format(v.segundos_medios) + " s"]);
+    }
+    r.patrones.forEach((v, i) => filaTabla(patrones, ["Menor avance", "Avance intermedio", "Mayor avance"][i],
+      [v.equipos_partido, ...[v.avance, v.distancia, v.anchura].map((n) => n === null ? "—" : formato.format(n))]));
+    const p = r.recuperaciones;
+    document.getElementById("recuperaciones-resumen").textContent = formato.format(p.retornos)
+      + " retornos observados tras " + formato.format(p.perdidas) + " pases fallidos. Proporción "
+      + (p.proporcion === null ? "sin datos" : porcentaje(p.proporcion)) + ". Tiempo mediano "
+      + (p.segundos_medianos === null ? "sin datos" : formato.format(p.segundos_medianos) + " s") + ".";
+  }
+  ligaEstilos.addEventListener("change", mostrarEstilos);
+  mostrarEstilos();
   for (const [clave, nombre] of [["Spain", "LaLiga"], ["Italy", "Serie A"], ["England", "Premier League"],
     ["France", "Ligue 1"], ["Germany", "Bundesliga"]]) {
     const r = secuencias.ligas[clave], e = r.estabilidad;
