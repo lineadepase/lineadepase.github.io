@@ -26,6 +26,8 @@
   }
   const validacion = window.VALIDACION_DECISIONES;
   const comparacion = window.COMPARACION_MODELOS;
+  const secuencias = window.SECUENCIAS_PASES;
+  const coste = document.getElementById("coste-perdida");
   const diagnostico = window.DIAGNOSTICO_PASES;
   const ligaDiagnostico = document.getElementById("liga-diagnostico");
   const grupoDiagnostico = document.getElementById("grupo-diagnostico");
@@ -40,6 +42,18 @@
     valores.forEach((v) => celda(fila, "td", v));
     tabla.append(fila);
   }
+  for (const [clave, nombre] of [["Spain", "LaLiga"], ["Italy", "Serie A"], ["England", "Premier League"],
+    ["France", "Ligue 1"], ["Germany", "Bundesliga"]]) {
+    const r = secuencias.ligas[clave], e = r.estabilidad;
+    filaTabla(document.getElementById("secuencias-tabla"), nombre, [decimal.format(r.sin_contexto),
+      decimal.format(r.con_contexto), e.mejora + " de " + e.partidos,
+      decimal.format(e.diferencia_media) + " (" + e.intervalo.map((n) => decimal.format(n)).join(" a ") + ")"]);
+  }
+  document.getElementById("estabilidad-equipos").textContent = "Equipos con menor error al añadir contexto · "
+    + [["Spain", "LaLiga"], ["Italy", "Serie A"], ["England", "Premier League"], ["France", "Ligue 1"], ["Germany", "Bundesliga"]]
+      .map(([clave, nombre]) => nombre + " " + secuencias.ligas[clave].equipos.mejora + "/" + secuencias.ligas[clave].equipos.equipos)
+      .join(" · ") + ". Los equipos tienen muestras distintas.";
+  coste.addEventListener("change", () => mostrar());
   function mostrarDiagnostico() {
     const tabla = document.getElementById("tabla-diagnostico");
     const origen = diagnostico.ligas[ligaDiagnostico.value].solo_origen;
@@ -143,6 +157,8 @@
     }
     mostrarValidacion();
     filas.replaceChildren();
+    const sensibilidad = document.getElementById("sensibilidad-tabla");
+    sensibilidad.replaceChildren();
     const avisos = [];
     for (let i = 1; i < puntos.length; i++) {
       const r = modelo.estimar(datos, ...puntos[0], ...puntos[i],
@@ -153,6 +169,7 @@
       celda(fila, "td", formato.format(100 * r.valor) + " puntos de valor");
       celda(fila, "td", formato.format(r.ejemplos));
       filas.append(fila);
+      filaTabla(sensibilidad, nombres[i], [formato.format(100 * r.valor - (1 - r.probabilidad) * Number(coste.value)) + " puntos"]);
       if (r.ejemplos < 30) avisos.push(String(i));
     }
     document.getElementById("aviso-decision").textContent = avisos.length

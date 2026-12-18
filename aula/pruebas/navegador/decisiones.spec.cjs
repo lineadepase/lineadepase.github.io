@@ -52,3 +52,14 @@ test("el diagnóstico y el caso histórico cambian con los controles", async ({ 
   await expect(page.locator("#resultado-caso")).toContainText("Tu estimación fue 65");
   await expect(page.locator("#referencia-incertidumbre li")).toHaveCount(3);
 });
+
+test("el coste de pérdida modifica el valor y se ofrece el informe", async ({ page }) => {
+  await page.goto("/aula/decisiones.html");
+  const fila = page.locator("#sensibilidad-tabla tr").first();
+  const antes = await fila.textContent();
+  await page.locator("#coste-perdida").selectOption("2");
+  await expect(fila).not.toHaveText(antes);
+  await expect(page.locator("#secuencias-tabla tr")).toHaveCount(5);
+  await expect(page.locator("#estabilidad-equipos")).toContainText("LaLiga");
+  await expect(page.getByRole("link", { name: "Descargar informe de investigación (PDF)" })).toHaveAttribute("href", "informe-secuencias.pdf");
+});
