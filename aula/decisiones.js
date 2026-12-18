@@ -24,6 +24,55 @@
     c.textContent = texto;
     fila.append(c);
   }
+  const validacion = window.VALIDACION_DECISIONES;
+  const liga = document.getElementById("liga-decision");
+  const porcentaje = (n) => formato.format(100 * n) + " %";
+  const intervalo = (r) => r.map((n) => formato.format(100 * n)).join(" a ") + " pp";
+  function filaTabla(tabla, nombre, valores) {
+    const fila = document.createElement("tr");
+    celda(fila, "th", nombre);
+    valores.forEach((v) => celda(fila, "td", v));
+    tabla.append(fila);
+  }
+  function mostrarValidacion() {
+    const grupo = validacion[liga.value];
+    const historial = document.getElementById("historial-decision");
+    const calibracion = document.getElementById("calibracion-tabla");
+    const equipos = document.getElementById("equipos-decision");
+    historial.replaceChildren(); calibracion.replaceChildren(); equipos.replaceChildren();
+    const curva = document.getElementById("puntos-curva");
+    curva.replaceChildren();
+    for (const banda of grupo.probabilidades) {
+      if (!banda.pases) continue;
+      const punto = svg("circle", { cx: 42 + 258 * banda.previsto, cy: 235 - 223 * banda.observado, r: 4 });
+      const titulo = svg("title", {}, "Previsto " + porcentaje(banda.previsto) + ", observado " + porcentaje(banda.observado));
+      punto.append(titulo);
+      curva.append(punto);
+    }
+    puntos.slice(1).forEach((p, i) => {
+      const dato = grupo.parejas[modelo.apoyo(...puntos[0])][modelo.apoyo(...p)];
+      filaTabla(historial, nombres[i + 1], dato
+        ? [formato.format(dato.pases), porcentaje(dato.observado), porcentaje(dato.previsto)]
+        : ["Menos de 50", "Sin resumen", "Sin resumen"]);
+    });
+    for (const d of grupo.distancias) {
+      if (!d.pases) { filaTabla(calibracion, d.tramo, ["0", "—", "—", "—"]); continue; }
+      filaTabla(calibracion, d.tramo, [formato.format(d.pases), porcentaje(d.previsto),
+        porcentaje(d.observado), d.diferencia_95.length ? intervalo(d.diferencia_95) : "Sin intervalo"]);
+    }
+    for (const e of grupo.equipos) {
+      filaTabla(equipos, e.equipo, [e.partidos, porcentaje(e.previsto), porcentaje(e.observado),
+        formato.format(100 * e.diferencia) + " pp (" + intervalo(e.intervalo_95) + ")"]);
+    }
+  }
+  liga.addEventListener("change", mostrarValidacion);
+  document.getElementById("revelar-decision").addEventListener("click", () => {
+    const opcion = document.querySelector('input[name="opcion"]:checked');
+    const respuesta = document.getElementById("respuesta-decision");
+    respuesta.textContent = !opcion ? "Elige una opción para continuar."
+      : opcion.value === "contexto" ? "La posición de compañeros y rivales ayudaría a valorar las opciones. El modelo solo conoce la geometría del pase."
+      : "Ese pase puede tener sentido según la jugada. Para valorar la elección también hacen falta las posiciones de compañeros y rivales. Prueba los tres destinos en el campo.";
+  });
   function mostrar() {
     marcas.replaceChildren();
     const [x, y] = posicion(puntos[0]);
@@ -36,6 +85,7 @@
       marcas.append(svg("circle", { cx, cy, r:2.2, class:"marca" + (i === 0 ? " marca-balon" : "") }),
         svg("text", { x:cx, y:cy }, i === 0 ? "B" : String(i)));
     }
+    mostrarValidacion();
     filas.replaceChildren();
     const avisos = [];
     for (let i = 1; i < puntos.length; i++) {

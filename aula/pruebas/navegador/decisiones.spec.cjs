@@ -18,3 +18,17 @@ test("el laboratorio actualiza y restablece los destinos", async ({ page }) => {
   expect(dimensiones[0]).toBeLessThanOrEqual(dimensiones[1]);
   expect(errores).toEqual([]);
 });
+
+test("la práctica y el contraste histórico funcionan", async ({ page }) => {
+  await page.goto("/aula/decisiones.html");
+  await page.getByRole("button", { name: "Ver explicación" }).click();
+  await expect(page.locator("#respuesta-decision")).toContainText("Elige una opción");
+  await page.getByLabel("Necesito conocer la posición").check();
+  await page.getByRole("button", { name: "Ver explicación" }).click();
+  await expect(page.locator("#respuesta-decision")).toContainText("compañeros");
+  await expect(page.locator("#historial-decision tr")).toHaveCount(3);
+  await expect(page.locator("#calibracion-tabla tr")).toHaveCount(5);
+  await expect(page.locator("#equipos-decision tr")).toHaveCount(20);
+  await page.locator("#liga-decision").selectOption("serie_a");
+  await expect(page.locator("#equipos-decision tr")).toHaveCount(20);
+});

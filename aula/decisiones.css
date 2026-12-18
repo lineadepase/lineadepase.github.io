@@ -13,3 +13,12 @@
 .pitch-legend { font-size:.95rem; }
 #aviso-decision { border-left:4px solid #a74813; padding:10px 14px; background:#fff1d7; color:#48300d; border-radius:5px; }
 #aviso-decision:empty { display:none; }
+#pregunta-decision { border:1px solid #718477; border-radius:10px; padding:12px; }
+#pregunta-decision label { display:flex; align-items:center; gap:10px; min-height:44px; }
+#respuesta-decision:not(:empty) { border-left:4px solid #246141; padding:10px 14px; background:#e4f1e7; color:#183527; }
+#liga-decision { display:block; font:inherit; min-height:44px; max-width:100%; padding:6px; margin:8px 0; }
+.curva-decision { display:block; width:min(100%,480px); height:auto; background:#fff; border:1px solid #718477; border-radius:10px; }
+.curva-decision .ejes-curva { fill:none; stroke:#31483b; stroke-width:1.5; }
+.curva-decision .diagonal-curva { stroke:#64746a; stroke-dasharray:5 4; }
+.curva-decision .texto-curva { fill:#20372a; font-size:11px; text-anchor:middle; }
+.curva-decision #puntos-curva { fill:#176342; stroke:#fff; stroke-width:1; }
