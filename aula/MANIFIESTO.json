@@ -293,11 +293,11 @@
     "investigacion-real/estudiar_secuencias.py": "e7846e17e2ee3d19f9e017c0761473609817f6d92f524bdd181320ebae32dd6f",
     "investigacion-real/sensibilidad_pases.py": "6443a16f4626b057eee3c767297134a1bfcb126647b4098fc034cc23fba26b2a",
     "investigacion-real/publicar_sensibilidad.py": "c4035d16fec11aad24278019719dccd2aafe3ed5ed033a0b660c19582dca403c",
-    "investigacion-real/generar_informe_secuencias.py": "ef8005fe9852a262871d5f60f0c9eb9699bf2b525061242ae882396efbe56e88",
+    "investigacion-real/generar_informe_secuencias.py": "6698665a32cc670a6b01903a000142da47ab5edbb3b93d16c116492dc900c24d",
     "investigacion-real/metodo-secuencias.md": "35c67cffb8407b43fff07d014dd7935bea0bfa1d2bb93043c098a1879c6bfd42",
     "investigacion-real/test_estudiar_secuencias.py": "278949f10f005692e9bd4c4d8955763523440fc771c05029542ae911f8ba961a",
     "pruebas/secuencias.test.cjs": "12c7d0ee9b403c276a4c65b9109e30db463542430e99b7dd4dba813583c1b078",
-    "informe-secuencias.html": "7d22a04f8c3f855b33a02529021d6f0eb5171d4f02545f62dd98c5c2c1fb43ce",
+    "informe-secuencias.html": "ed6ccceaed4e5dc8c326aaab2a4a49c877c9759a178695cf87c830591b2a194e",
     "informe-secuencias.css": "b1c965308aa71b4cf60d8f2a022de15c3bb561fcde9dcc1843f91eebce84cb5a",
     "pruebas/navegador/generar-informe-secuencias.cjs": "afcc8eba46e34aab4bdf8bc524b3297593f0e3ea4f8f395f07c783da02d8a6ac"
   },
