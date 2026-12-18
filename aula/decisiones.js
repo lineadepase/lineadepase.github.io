@@ -25,6 +25,9 @@
     fila.append(c);
   }
   const validacion = window.VALIDACION_DECISIONES;
+  const comparacion = window.COMPARACION_MODELOS;
+  const modeloElegido = document.getElementById("modelo-decision");
+  const tipoLiga = document.getElementById("tipo-liga");
   const liga = document.getElementById("liga-decision");
   const porcentaje = (n) => formato.format(100 * n) + " %";
   const intervalo = (r) => r.map((n) => formato.format(100 * n)).join(" a ") + " pp";
@@ -34,6 +37,25 @@
     valores.forEach((v) => celda(fila, "td", v));
     tabla.append(fila);
   }
+  function mostrarTipos() {
+    const tabla = document.getElementById("tipos-decision");
+    tabla.replaceChildren();
+    for (const t of comparacion.resultados[tipoLiga.value].tipos) {
+      filaTabla(tabla, t.tipo, [formato.format(t.pases), porcentaje(t.observado),
+        porcentaje(t.previsto), decimal.format(t.brier)]);
+    }
+  }
+  for (const [clave, nombre] of [["Spain", "LaLiga"], ["Italy", "Serie A"], ["England", "Premier League"],
+    ["France", "Ligue 1"], ["Germany", "Bundesliga"]]) {
+    const r = comparacion.resultados[clave], m = r.modelos;
+    const [d, inferior, superior] = r.comparacion;
+    filaTabla(document.getElementById("comparacion-modelos"), nombre, [decimal.format(m.logistica.brier),
+      decimal.format(m.impulso_calibrado.brier), decimal.format(m.impulso_calibrado.auc),
+      decimal.format(d) + " (" + decimal.format(inferior) + " a " + decimal.format(superior) + ")"]);
+  }
+  tipoLiga.addEventListener("change", mostrarTipos);
+  mostrarTipos();
+  modeloElegido.addEventListener("change", () => mostrar());
   function mostrarValidacion() {
     const grupo = validacion[liga.value];
     const historial = document.getElementById("historial-decision");
@@ -89,7 +111,8 @@
     filas.replaceChildren();
     const avisos = [];
     for (let i = 1; i < puntos.length; i++) {
-      const r = modelo.estimar(datos, ...puntos[0], ...puntos[i]);
+      const r = modelo.estimar(datos, ...puntos[0], ...puntos[i],
+        modeloElegido.value === "impulso" ? comparacion.motor : undefined);
       const fila = document.createElement("tr");
       celda(fila, "th", nombres[i]);
       celda(fila, "td", formato.format(100 * r.probabilidad) + " %");
