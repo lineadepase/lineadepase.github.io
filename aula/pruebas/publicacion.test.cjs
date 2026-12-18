@@ -384,10 +384,11 @@ test("el ejercicio de tamaño de muestra declara el remuestreo y sus límites", 
   assert.ok(fs.statSync(path.join(root, "pruebas/navegador/practicas-muestra.spec.cjs")).isFile());
 });
 
-test("la verificación remota separa recursos públicos de herramientas internas", () => {
+test("la verificación remota comprueba recursos y protege los datos originales", () => {
   const remoteCheck = read("pruebas/publicacion-remota.cjs");
   assert.match(remoteCheck, /name !== "_headers" && !name\.startsWith\("pruebas\/"\)/);
-  assert.match(remoteCheck, /async function verifyNotPublic\(name\)/);
+  assert.match(remoteCheck, /async function verifyTestAsset\(name, expectedHash\)/);
+  assert.match(remoteCheck, /async function verifyRawDataPrivate\(\)/);
   assert.match(remoteCheck, /\[403, 404\]\.includes\(response\.status\)/);
 });
 

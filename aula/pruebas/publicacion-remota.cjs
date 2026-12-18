@@ -7,9 +7,11 @@ const root = path.resolve(__dirname, "..");
 const manifestPath = process.env.AULA_MANIFEST_PATH || path.join(root, "MANIFIESTO.json");
 const expected = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 // Cloudflare restringe algunas solicitudes de GitHub Actions al dominio principal.
-// Se verifica el Worker de producción y se consulta el dominio público como señal adicional.
-const origin = "https://lineadepase-github-io.dealonso1.workers.dev/aula/";
+// El dominio público sirve la versión publicada. El Worker alternativo puede
+// conservar una compilación anterior y se consulta solo si el dominio bloquea la petición.
+const alternateOrigin = "https://lineadepase-github-io.dealonso1.workers.dev/aula/";
 const publicOrigin = "https://lineadepase.com/aula/";
+let origin = publicOrigin;
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function metaContent(html, key, value) {
@@ -20,11 +22,18 @@ function metaContent(html, key, value) {
 }
 
 async function get(url) {
-  return fetch(url, {
-    cache: "no-store",
-    redirect: "follow",
-    signal: AbortSignal.timeout(15_000),
-  });
+  let response;
+  for (let intento = 0; intento < 3; intento++) {
+    const consulta = new URL(url);
+    consulta.searchParams.set("consulta", Date.now() + "-" + intento);
+    response = await fetch(consulta, {
+      cache: "no-store", headers: { "Cache-Control": "no-cache" },
+      redirect: "follow", signal: AbortSignal.timeout(15_000),
+    });
+    if (response.status < 500) return response;
+    await pause(500 * (intento + 1));
+  }
+  return response;
 }
 
 async function publishedManifest() {
@@ -32,6 +41,11 @@ async function publishedManifest() {
   for (let attempt = 1; attempt <= 20; attempt += 1) {
     try {
       const response = await get(`${origin}MANIFIESTO.json?revision=${expected.version}`);
+      if (origin === publicOrigin && response.status === 403) {
+        console.warn("El dominio público bloquea la consulta. Se comprueba el Worker alternativo.");
+        origin = alternateOrigin;
+        continue;
+      }
       if (response.ok) {
         const remote = await response.json();
         lastVersion = remote.version || "versión ausente";
@@ -56,10 +70,21 @@ async function verifyAsset(name, expectedHash) {
   if (actualHash !== expectedHash) throw new Error(`${name}: SHA-256 distinto al manifiesto`);
 }
 
-async function verifyNotPublic(name) {
+async function verifyTestAsset(name, expectedHash) {
   const response = await get(`${origin}${encodeURIComponent(name).replaceAll("%2F", "/")}?revision=${expected.version}`);
-  if (![403, 404].includes(response.status)) {
-    throw new Error(`${name}: el código interno de pruebas no debe estar publicado (HTTP ${response.status}).`);
+  // GitHub Pages puede servir el código de pruebas del repositorio público.
+  if ([403, 404].includes(response.status)) return;
+  if (!response.ok) throw new Error(`${name}: HTTP ${response.status} al comprobar las pruebas.`);
+  const hash = crypto.createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex");
+  if (hash !== expectedHash) throw new Error(`${name}: el código público de pruebas no coincide con Git.`);
+}
+
+async function verifyRawDataPrivate() {
+  for (const name of ["events.zip", "matches.zip", "players.json", "teams.json"]) {
+    const response = await get(`${origin}investigacion-real/datos/${name}?revision=${expected.version}`);
+    if (![403, 404].includes(response.status)) {
+      throw new Error(`${name}: una ruta de datos originales responde HTTP ${response.status}.`);
+    }
   }
 }
 
@@ -77,7 +102,7 @@ async function main() {
     throw new Error("La huella del modelo público no coincide con la versión del repositorio.");
   }
 
-  try {
+  if (origin !== publicOrigin) try {
     const publicResponse = await get(`${publicOrigin}MANIFIESTO.json?revision=${expected.version}`);
     if (publicResponse.status === 403) {
       console.warn("Aviso: Cloudflare bloquea las solicitudes desde GitHub Actions al dominio principal; el Worker de producción sí se verifica directamente.");
@@ -114,13 +139,13 @@ async function main() {
     }
   }
 
-  // El manifiesto registra también herramientas de generación y pruebas, que no se publican.
-  // Se comprueban por separado para asegurar que sigan fuera del sitio.
+  // Los despliegues pueden excluir las pruebas o servirlas desde el repositorio público.
   const assets = Object.entries(expected.files).filter(([name]) => name !== "_headers" && !name.startsWith("pruebas/"));
-  const internalFiles = Object.keys(expected.files).filter((name) => name.startsWith("pruebas/"));
+  const internalFiles = Object.entries(expected.files).filter(([name]) => name.startsWith("pruebas/"));
   await processInBatches(assets, ([name, hash]) => verifyAsset(name, hash));
-  await processInBatches(internalFiles, verifyNotPublic);
-  console.log(`Producción correcta: versión ${expected.version}; ${htmlFiles.length} páginas, ${assets.length} recursos verificados y ${internalFiles.length} archivos de pruebas no publicados.`);
+  await processInBatches(internalFiles, ([name, hash]) => verifyTestAsset(name, hash));
+  await verifyRawDataPrivate();
+  console.log(`Producción correcta: versión ${expected.version}; ${htmlFiles.length} páginas, ${assets.length} recursos y ${internalFiles.length} rutas de pruebas comprobadas. Datos originales excluidos.`);
 }
 
 main().catch((error) => {
