@@ -7,8 +7,8 @@
 <link rel="canonical" href="https://lineadepase.com/aula/decisiones.html">
 <meta property="og:title" content="Laboratorio de decisiones de pase · Línea de Pase"><meta property="og:type" content="article">
 <meta property="og:url" content="https://lineadepase.com/aula/decisiones.html"><meta property="og:description" content="Explora el riesgo y la amenaza espacial de pases hipotéticos.">
-<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.82.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
-<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.82.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.83.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
+<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.83.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="aula.css"><link rel="stylesheet" href="/assets/linea2.css"><link rel="stylesheet" href="/assets/linea2-scrolltop.css"><link rel="stylesheet" href="linea2-aula.css"><link rel="stylesheet" href="estudio-pases.css"><link rel="stylesheet" href="decisiones.css"></head>
 <body id="top" class="aula-page"><a class="skip" href="#contenido">Saltar al contenido</a>
 <header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header>
@@ -35,8 +35,15 @@
 <div class="study-table-scroll" role="region" aria-label="Resultados de alternativas" tabindex="0"><table><caption>Estimaciones de cada destino</caption>
 <thead><tr><th scope="col">Destino</th><th scope="col">Acierto estimado</th><th scope="col">Cambio esperado</th><th scope="col">Pases cercanos en ajuste</th></tr></thead><tbody id="resultados-decision"></tbody></table></div>
 <p id="aviso-decision" role="status" aria-live="polite"></p>
+<details><summary>Consultar referencias históricas por distancia</summary><ul id="referencia-incertidumbre"></ul><p>Son promedios de pases observados de LaLiga con el modelo de árboles. No constituyen intervalos de confianza para estos destinos hipotéticos.</p></details>
 <div class="study-callout"><strong>Cómo leer el valor</strong><p>El cambio se expresa en puntos de valor espacial, multiplicando la escala del modelo por cien. Un valor positivo indica ganancia espacial esperada bajo el supuesto de que perder el balón aporta cero valor futuro. No mide la calidad de la decisión ni el resultado real de una jugada.</p></div></section>
 <section class="study-section" id="practica-decision"><h2>Practica antes de mirar</h2>
+<h3>Un caso con pases históricos</h3>
+<p>Selecciona un grupo de distancia de LaLiga y estima qué proporción de pases se completó. El resultado reúne pases reales de varios partidos.</p>
+<label>Distancia <select id="caso-distancia"><option value="0">0–15 unidades</option><option value="1">15–30 unidades</option><option value="2">30–50 unidades</option><option value="3">50–75 unidades</option><option value="4">75–142 unidades</option></select></label>
+<label>Tu estimación en porcentaje <input id="caso-estimacion" type="number" min="0" max="100" step="1" value="70"></label>
+<button type="button" class="secondary" id="ver-caso">Consultar resultado histórico</button>
+<p id="resultado-caso" role="status" aria-live="polite"></p>
 <p>Imagina que el balón está en el centro del campo. Elige un destino y piensa qué información te faltaría para decidir durante un partido.</p>
 <fieldset id="pregunta-decision"><legend>¿Qué opción explorarías primero?</legend>
 <label><input type="radio" name="opcion" value="seguro"> Un pase corto hacia atrás</label>
@@ -63,6 +70,15 @@
 <h3>Explorar diferencias entre equipos</h3><p>La diferencia compara el acierto observado con el previsto para los pases del equipo. Puede reflejar contexto y estilo. Evita interpretar el dato como una clasificación de calidad.</p>
 <div class="study-table-scroll" role="region" aria-label="Resultados por equipo" tabindex="0"><table><caption>Equipos con al menos 1.000 pases y diez partidos</caption><thead><tr><th scope="col">Equipo</th><th scope="col">Partidos</th><th scope="col">Previsto</th><th scope="col">Observado</th><th scope="col">Diferencia e intervalo 95 %</th></tr></thead><tbody id="equipos-decision"></tbody></table></div></section>
 <section class="study-section" id="metodo"><h2>Qué se ha comprobado</h2>
+<h3>Cuándo falla más el modelo de árboles</h3>
+<p>Una comprobación adicional compara el modelo con otro que solo conoce el origen. Así se observa cuánto ayuda conocer el punto final registrado. Esta comparación mantiene separados los partidos de ajuste, calibración y examen.</p>
+<p id="comparacion-origen"></p>
+<p>Consulta los resultados del modelo calibrado por distancia, tipo de pase y cantidad de ejemplos de ajuste en las zonas. Los intervalos describen diferencias medias entre pases observados y previstos, usando partidos completos.</p>
+<label>Liga del diagnóstico <select id="liga-diagnostico"><option value="Spain">LaLiga, tramo final</option><option value="Italy">Serie A</option><option value="England">Premier League</option><option value="France">Ligue 1</option><option value="Germany">Bundesliga</option></select></label>
+<label>Agrupar por <select id="grupo-diagnostico"><option value="distancias">Distancia</option><option value="tipos">Tipo registrado</option><option value="apoyo">Ejemplos en ajuste</option></select></label>
+<div class="study-table-scroll" role="region" aria-label="Diagnóstico del modelo" tabindex="0"><table><caption>Errores por grupo de pases observados</caption><thead><tr><th scope="col">Grupo</th><th scope="col">Pases</th><th scope="col">Previsto</th><th scope="col">Observado</th><th scope="col">Diferencia e intervalo 95 %</th><th scope="col">Brier</th></tr></thead><tbody id="tabla-diagnostico"></tbody></table></div>
+<p>Se muestran grupos con al menos 50 pases y cinco partidos. Los intervalos no garantizan la precisión de un pase individual. Las situaciones con poco apoyo requieren especial cautela.</p>
+<p><a href="investigacion-real/diagnostico-pases.md">Método y lectura del diagnóstico</a></p>
 <h3>Comparación de modelos en cinco ligas</h3>
 <p>Se ajustan los modelos en el primer tramo de LaLiga, se calibran en el siguiente y se evalúan en el último. Las otras cuatro ligas se reservan completas. Se trata de una evaluación retrospectiva de 2017/18. La posible diferencia entre destino deseado y punto final registrado afecta a las métricas.</p>
 <div class="study-table-scroll" role="region" aria-label="Comparación de modelos" tabindex="0"><table><caption>Error de acierto por competición</caption><thead><tr><th scope="col">Liga</th><th scope="col">Brier logística</th><th scope="col">Brier árboles calibrados</th><th scope="col">AUC árboles</th><th scope="col">Diferencia Brier e intervalo 95 %</th></tr></thead><tbody id="comparacion-modelos"></tbody></table></div>
@@ -82,4 +98,4 @@
 <p>Datos recopilados por Wyscout. <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>.</p></section>
 </main><footer><p><a href="/aula/">Aula de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
 <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
-<script src="decisiones-datos.js" defer></script><script src="validacion-decisiones-datos.js" defer></script><script src="comparacion-modelos-datos.js" defer></script><script src="decisiones-core.js" defer></script><script src="decisiones.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>
+<script src="decisiones-datos.js" defer></script><script src="validacion-decisiones-datos.js" defer></script><script src="comparacion-modelos-datos.js" defer></script><script src="diagnostico-pases-datos.js" defer></script><script src="decisiones-core.js" defer></script><script src="decisiones.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>

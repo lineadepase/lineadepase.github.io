@@ -39,3 +39,16 @@ test("la práctica y el contraste histórico funcionan", async ({ page }) => {
   await page.locator("#liga-decision").selectOption("serie_a");
   await expect(page.locator("#equipos-decision tr")).toHaveCount(20);
 });
+
+test("el diagnóstico y el caso histórico cambian con los controles", async ({ page }) => {
+  await page.goto("/aula/decisiones.html");
+  await expect(page.locator("#tabla-diagnostico tr")).toHaveCount(5);
+  await page.locator("#liga-diagnostico").selectOption("Germany");
+  await page.locator("#grupo-diagnostico").selectOption("apoyo");
+  await expect(page.locator("#tabla-diagnostico tr")).toHaveCount(3);
+  await page.locator("#caso-distancia").selectOption("3");
+  await page.locator("#caso-estimacion").fill("65");
+  await page.getByRole("button", { name: "Consultar resultado histórico" }).click();
+  await expect(page.locator("#resultado-caso")).toContainText("Tu estimación fue 65");
+  await expect(page.locator("#referencia-incertidumbre li")).toHaveCount(3);
+});
