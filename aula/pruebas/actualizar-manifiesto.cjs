@@ -87,6 +87,10 @@ for (const file of ["contexto-colectivo-datos.js", "investigacion-real/estudiar_
   "investigacion-real/metodo-contexto-colectivo.md", "investigacion-real/test_contexto_colectivo.py",
   "pruebas/contexto-colectivo.test.cjs"]) manifest.files[file] ||= "";
 
+for (const file of ["ajuste-rival-datos.js", "investigacion-real/evaluar_ajuste_rival.py",
+  "investigacion-real/test_ajuste_rival.py", "investigacion-real/metodo-ajuste-rival.md",
+  "investigacion-real/protocolo-temporada-reservada.md", "pruebas/ajuste-rival.test.cjs"]) manifest.files[file] ||= "";
+
 for (const file of Object.keys(manifest.files)) {
   manifest.files[file] = crypto.createHash("sha256").update(staged(file)).digest("hex");
 }

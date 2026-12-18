@@ -7,8 +7,8 @@
 <link rel="canonical" href="https://lineadepase.com/aula/decisiones.html">
 <meta property="og:title" content="Laboratorio de decisiones de pase · Línea de Pase"><meta property="og:type" content="article">
 <meta property="og:url" content="https://lineadepase.com/aula/decisiones.html"><meta property="og:description" content="Explora el riesgo y la amenaza espacial de pases hipotéticos.">
-<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.86.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
-<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.86.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://lineadepase.com/aula/share-card.png?v=10.87.0"><meta property="og:image:alt" content="Aula de datos de Línea de Pase">
+<meta name="twitter:image" content="https://lineadepase.com/aula/share-card.png?v=10.87.0"><meta name="twitter:image:alt" content="Aula de datos de Línea de Pase"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="aula.css"><link rel="stylesheet" href="/assets/linea2.css"><link rel="stylesheet" href="/assets/linea2-scrolltop.css"><link rel="stylesheet" href="linea2-aula.css"><link rel="stylesheet" href="estudio-pases.css"><link rel="stylesheet" href="decisiones.css"></head>
 <body id="top" class="aula-page"><a class="skip" href="#contenido">Saltar al contenido</a>
 <header><a class="brand" href="/"><img class="brand-original" src="/assets/marca/logo-intro.webp" width="804" height="258" alt="Línea de Pase · Inicio"></a><span class="edition">Del campo al dato.</span><a href="/pasaporte/">Mi recorrido ↗</a></header>
@@ -82,6 +82,16 @@
 <p id="contexto-resumen"></p>
 <p id="estabilidad-contexto"></p>
 <p>La estabilidad compara el avance medio de cada equipo entre las dos mitades cronológicas de sus partidos. Una correlación cercana a 1 indica que el orden se conserva; cerca de 0 indica poca relación. Solo se estudia el avance, sin demostrar un estilo permanente.</p>
+<h3>¿Ayuda conocer al rival?</h3>
+<p>La tabla compara la previsión del avance medio por equipo y partido con y sin la identidad del rival. Se reservan las fechas finales de cada liga. El error se expresa en unidades del campo normalizado.</p>
+<div class="study-table-scroll" role="region" aria-label="Ajuste por rival" tabindex="0"><table><caption>Error de previsión del avance</caption><thead><tr><th scope="col">Liga</th><th scope="col">Partidos de prueba</th><th scope="col">Sin rival</th><th scope="col">Con rival</th></tr></thead><tbody id="ajuste-rival-tabla"></tbody></table></div>
+<p>Se compara un modelo con equipo y localía con otro que añade el rival. Un error menor indica mejor previsión. El rival se conoce antes del partido, pero los resultados también dependen de la plantilla y la táctica. La comparación es exploratoria.</p>
+<p id="intervalo-rival"></p>
+<h3>Amenaza al recuperar el balón</h3>
+<p id="amenaza-retorno"></p>
+<p>Se consulta el valor espacial del lugar del primer pase o tiro tras el retorno. La escala procede del modelo de amenaza y depende de la zona. No mide la calidad de la recuperación ni el resultado futuro de esa jugada.</p>
+<p><a href="investigacion-real/metodo-ajuste-rival.md">Método del ajuste y del valor al retorno</a> · <a href="perfiles-pase.html">Explorar perfiles históricos de futbolistas</a></p>
+<p>La validación con una temporada nueva y la revisión independiente siguen pendientes. <a href="investigacion-real/protocolo-temporada-reservada.md">Consultar el protocolo previsto</a>.</p>
 <p>El retorno se identifica a partir de eventos de pase y tiro. La frecuencia de tiros es una señal ofensiva aproximada y no mide la calidad de las ocasiones.</p>
 <p><a href="investigacion-real/metodo-contexto-colectivo.md">Método y límites del contexto</a></p>
 <h3>Patrones colectivos y recuperación</h3>
@@ -129,4 +139,4 @@
 <p>Datos recopilados por Wyscout. <a href="https://doi.org/10.1038/s41597-019-0247-7" rel="noreferrer">Artículo original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>.</p></section>
 </main><footer><p><a href="/aula/">Aula de datos</a> · <a href="correcciones.html">Cambios y correcciones</a></p><p>Línea de Pase · Recurso educativo en beta.</p><a href="#top">Volver arriba</a></footer>
 <a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a>
-<script src="decisiones-datos.js" defer></script><script src="validacion-decisiones-datos.js" defer></script><script src="comparacion-modelos-datos.js" defer></script><script src="diagnostico-pases-datos.js" defer></script><script src="secuencias-datos.js" defer></script><script src="estilos-datos.js" defer></script><script src="ventanas-datos.js" defer></script><script src="contexto-colectivo-datos.js" defer></script><script src="decisiones-core.js" defer></script><script src="decisiones.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>
+<script src="decisiones-datos.js" defer></script><script src="validacion-decisiones-datos.js" defer></script><script src="comparacion-modelos-datos.js" defer></script><script src="diagnostico-pases-datos.js" defer></script><script src="secuencias-datos.js" defer></script><script src="estilos-datos.js" defer></script><script src="ventanas-datos.js" defer></script><script src="contexto-colectivo-datos.js" defer></script><script src="ajuste-rival-datos.js" defer></script><script src="decisiones-core.js" defer></script><script src="decisiones.js" defer></script><script src="/assets/linea2-scrolltop.js" defer></script><script src="/assets/linea2-navigation.js" defer></script></body></html>
