@@ -1,0 +1,20 @@
+const { test, expect } = require("@playwright/test");
+
+test("el laboratorio actualiza y restablece los destinos", async ({ page }) => {
+  const errores = [];
+  page.on("pageerror", (e) => errores.push(e.message));
+  await page.goto("/aula/decisiones.html");
+  await expect(page.getByRole("heading", { name: "¿A quién pasarías el balón?" })).toBeVisible();
+  await expect(page.locator("#resultados-decision tr")).toHaveCount(3);
+  await expect(page.locator("#metricas-decision tr")).toHaveCount(2);
+  const antes = await page.locator("#resultados-decision tr").first().textContent();
+  await page.locator("#coord-1-Avance").focus();
+  await page.keyboard.press("Home");
+  await expect(page.locator("#resultados-decision tr").first()).not.toHaveText(antes);
+  await page.getByRole("button", { name: "Restablecer ejemplo" }).click();
+  await expect(page.locator("#coord-1-Avance")).toHaveValue("40");
+  await expect(page.locator("#resultados-decision tr").first()).toHaveText(antes);
+  const dimensiones = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  expect(dimensiones[0]).toBeLessThanOrEqual(dimensiones[1]);
+  expect(errores).toEqual([]);
+});

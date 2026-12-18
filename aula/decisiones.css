@@ -1,0 +1,15 @@
+.decision-pitch { display:block; width:100%; max-height:430px; background:#174c35; border:2px solid #718477; border-radius:12px; }
+.decision-pitch .linea-campo { fill:none; stroke:#d4eadb; stroke-width:.45; }
+.decision-pitch .trayectoria { stroke:#fff; stroke-width:.65; stroke-dasharray:1.6 1; opacity:.85; }
+.decision-pitch .marca { stroke:#173627; stroke-width:.55; fill:#ffe4a3; }
+.decision-pitch .marca-balon { fill:#fff; }
+.decision-pitch text { fill:#173627; font-size:2.6px; font-weight:700; text-anchor:middle; dominant-baseline:central; }
+.decision-inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0; }
+.decision-inputs fieldset { border:1px solid #718477; border-radius:10px; padding:12px; min-width:0; }
+.decision-inputs legend { font-weight:700; padding:0 5px; }
+.decision-inputs label { display:block; margin:6px 0; }
+.decision-inputs input { width:100%; accent-color:#246141; }
+.decision-inputs output { font-variant-numeric:tabular-nums; font-weight:700; }
+.pitch-legend { font-size:.95rem; }
+#aviso-decision { border-left:4px solid #a74813; padding:10px 14px; background:#fff1d7; color:#48300d; border-radius:5px; }
+#aviso-decision:empty { display:none; }

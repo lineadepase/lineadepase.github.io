@@ -60,6 +60,12 @@ for (const file of ["cinco-ligas.html", "estudio-xg-360.html", "logo-statsbomb.p
   "pruebas/auditar-datos-statsbomb-publicos.py", "pruebas/navegador/cinco-ligas.spec.cjs",
   "pruebas/navegador/estudio-xg-360.spec.cjs"]) manifest.files[file] ||= "";
 
+// Incluye el laboratorio y sus pruebas reproducibles.
+for (const file of ["decisiones.html", "decisiones.css", "decisiones.js", "decisiones-core.js",
+  "decisiones-datos.js", "investigacion-real/analizar_decisiones.py",
+  "investigacion-real/test_analizar_decisiones.py", "investigacion-real/metodo-decisiones.md",
+  "pruebas/decisiones.test.cjs", "pruebas/navegador/decisiones.spec.cjs"]) manifest.files[file] ||= "";
+
 for (const file of Object.keys(manifest.files)) {
   manifest.files[file] = crypto.createHash("sha256").update(staged(file)).digest("hex");
 }
