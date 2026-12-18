@@ -1,0 +1,7 @@
+@page { size:A4; margin:17mm; }
+body { font:11pt/1.45 Arial,sans-serif; color:#183527; }
+h1 { font-size:23pt; } h2 { font-size:15pt; margin-top:17pt; }
+h1,h2 { break-after:avoid; } p,li { orphans:3; widows:3; }
+table { border-collapse:collapse; width:100%; font-size:10pt; }
+th,td { padding:7pt; border-bottom:1px solid #718477; text-align:left; }
+thead { background:#dcece0; } caption { text-align:left; font-weight:bold; }
