@@ -12,6 +12,6 @@ El valor esperado se calcula como p por valor de destino menos valor de origen m
 
 ## Reproducción
 
-Preparar los archivos con `python analizar_perfiles.py --descargar`. Generar los modelos con `python comparar_modelos_pase.py` y ejecutar `python estudiar_secuencias.py`. Ejecutar `python publicar_sensibilidad.py`. El informe se genera con `python generar_informe_secuencias.py` y reportlab instalado.
+Preparar los archivos con `python analizar_perfiles.py --descargar`. Generar los modelos con `python comparar_modelos_pase.py` y ejecutar `python estudiar_secuencias.py`. Ejecutar `python publicar_sensibilidad.py`. El HTML del informe se genera con `python generar_informe_secuencias.py`. El PDF etiquetado se genera desde la raíz con `node aula/pruebas/navegador/generar-informe-secuencias.cjs` y pypdf instalado.
 
 Datos recopilados por Wyscout. Pappalardo y colaboradores, [artículo](https://www.nature.com/articles/s41597-019-0247-7). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se han filtrado y transformado los datos.

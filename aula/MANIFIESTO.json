@@ -116,7 +116,7 @@
     "pruebas/navegador/modelo-paso-a-paso-pdf.spec.cjs": "83cc4605566d30fabc3ec96751ed785f743d1af0da458571455550e8c7a0aa7f",
     "pruebas/navegador/generar-modelo-pdf.cjs": "b22d854e32773126764aaaeb8aeca1bfad6b6ee0691624b7a60730369ddd433f",
     "pruebas/navegador/actualizar-metadatos-modelo-pdf.py": "c43347314137315571d7eeabdeb5b40af0c90c55d83dd20f4ded5795a11a9faa",
-    "pruebas/actualizar-manifiesto.cjs": "0fabade56334a968671659424629db0fa0826aabc258d61d8fbf35fd4aa152e9",
+    "pruebas/actualizar-manifiesto.cjs": "b7de90097a33485ffb70d9a4ce9560692e6b8e2daabb5d67ff1d2251d3047952",
     "pruebas/data.test.cjs": "83701bebbc85593ead55969745ba12c5551ce21b3d743f45fc555d556a01f943",
     "ficha-ejemplo-modelo.html": "8f7cc0ae540cb1d8d957648e8675efa17f0f69f38654871bd36bdbcf87080a5f",
     "ficha-ejemplo-modelo.css": "8a41178fa591814685a31b23d3810a125e4812faefbadfdfca28708a0970734b",
@@ -289,14 +289,17 @@
     "pruebas/diagnostico-pases.test.cjs": "42246c18ae68bc7c169a69aad34ec211ee77057faef15bc0039b3a6312aabde8",
     "secuencias-datos.js": "6fbf3cfaff207eb9007e32ce84102fdd2c462ac4b830cb740096dd72bb369116",
     "sensibilidad-datos.js": "0e5af63b0bfab653dfc576ff38b03de3e4024f01b5aec4fa9f007d1fbf342bfe",
-    "informe-secuencias.pdf": "7ebe32a1251d09fda0285a5014f9e2657ba6c48f165c98ff8df455b7b007195c",
+    "informe-secuencias.pdf": "ef9b2bff4b8e59a3c79a3b8e2766eb6a432a5515d14f8a0ba6bf896e89cf2416",
     "investigacion-real/estudiar_secuencias.py": "e7846e17e2ee3d19f9e017c0761473609817f6d92f524bdd181320ebae32dd6f",
     "investigacion-real/sensibilidad_pases.py": "6443a16f4626b057eee3c767297134a1bfcb126647b4098fc034cc23fba26b2a",
     "investigacion-real/publicar_sensibilidad.py": "c4035d16fec11aad24278019719dccd2aafe3ed5ed033a0b660c19582dca403c",
-    "investigacion-real/generar_informe_secuencias.py": "0a2675abd74b983129159b1af3747617fe2c6e415bb1fd7716e61c03c2e5daf6",
-    "investigacion-real/metodo-secuencias.md": "0d8a88e34a595e73d13d255062a9a495e37db62582fa28e837c0e97c5dee629b",
+    "investigacion-real/generar_informe_secuencias.py": "50e19c2ce6b9d29c69d06d0361c1efd97df63c9e452fb3377edb99d67e0ecbfa",
+    "investigacion-real/metodo-secuencias.md": "35c67cffb8407b43fff07d014dd7935bea0bfa1d2bb93043c098a1879c6bfd42",
     "investigacion-real/test_estudiar_secuencias.py": "278949f10f005692e9bd4c4d8955763523440fc771c05029542ae911f8ba961a",
-    "pruebas/secuencias.test.cjs": "12c7d0ee9b403c276a4c65b9109e30db463542430e99b7dd4dba813583c1b078"
+    "pruebas/secuencias.test.cjs": "12c7d0ee9b403c276a4c65b9109e30db463542430e99b7dd4dba813583c1b078",
+    "informe-secuencias.html": "acb5c1ca40cf7173901f07cecdc6a7495fb3fb855fdb3522e612fc683d7930c7",
+    "informe-secuencias.css": "b1c965308aa71b4cf60d8f2a022de15c3bb561fcde9dcc1843f91eebce84cb5a",
+    "pruebas/navegador/generar-informe-secuencias.cjs": "afcc8eba46e34aab4bdf8bc524b3297593f0e3ea4f8f395f07c783da02d8a6ac"
   },
   "notDeployed": false
 }
