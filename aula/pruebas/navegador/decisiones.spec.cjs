@@ -63,3 +63,13 @@ test("el coste de pérdida modifica el valor y se ofrece el informe", async ({ p
   await expect(page.locator("#estabilidad-equipos")).toContainText("LaLiga");
   await expect(page.getByRole("link", { name: "Descargar informe de investigación (PDF)" })).toHaveAttribute("href", "informe-secuencias.pdf");
 });
+
+test("los patrones y retornos cambian al seleccionar liga", async ({ page }) => {
+  await page.goto("/aula/decisiones.html");
+  await expect(page.locator("#ventanas-tabla tr")).toHaveCount(4);
+  await expect(page.locator("#patrones-tabla tr")).toHaveCount(3);
+  const antes = await page.locator("#recuperaciones-resumen").textContent();
+  await page.locator("#liga-estilos").selectOption("Germany");
+  await expect(page.locator("#recuperaciones-resumen")).not.toHaveText(antes);
+  await expect(page.locator("#ventanas-validacion")).toContainText("Brier");
+});

@@ -78,7 +78,10 @@ for (const file of ["decisiones.html", "decisiones.css", "decisiones.js", "decis
   "investigacion-real/sensibilidad_pases.py", "investigacion-real/publicar_sensibilidad.py",
   "investigacion-real/generar_informe_secuencias.py", "investigacion-real/metodo-secuencias.md",
   "investigacion-real/test_estudiar_secuencias.py", "pruebas/secuencias.test.cjs", "informe-secuencias.html", "informe-secuencias.css",
-  "pruebas/navegador/generar-informe-secuencias.cjs"]) manifest.files[file] ||= "";
+  "pruebas/navegador/generar-informe-secuencias.cjs",
+  "estilos-datos.js", "ventanas-datos.js", "investigacion-real/estudiar_estilos.py",
+  "investigacion-real/validar_ventanas.py", "investigacion-real/metodo-estilos.md",
+  "investigacion-real/test_estudiar_estilos.py", "pruebas/estilos.test.cjs"]) manifest.files[file] ||= "";
 
 for (const file of Object.keys(manifest.files)) {
   manifest.files[file] = crypto.createHash("sha256").update(staged(file)).digest("hex");

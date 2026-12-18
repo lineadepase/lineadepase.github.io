@@ -22,7 +22,7 @@ import diagnosticar_pases as diagnostico
 RAIZ = Path(__file__).resolve().parent
 
 
-def cargar(carpeta: Path, pais: str) -> tuple:
+def cargar(carpeta: Path, pais: str, ventana: float = 15) -> tuple:
     """Construye pares de pases consecutivos del mismo equipo y periodo."""
     comp, temporada, cantidad = comparacion.LIGAS[pais]
     with zipfile.ZipFile(carpeta / "matches.zip") as archivo:
@@ -60,7 +60,7 @@ def cargar(carpeta: Path, pais: str) -> tuple:
             t, _, equipo, tipo, acierto, coord = e
             if tipo == "Pass" and acierto is not None and coord is not None and anterior:
                 ta, equipo_a, ca = anterior
-                if equipo == equipo_a and 0 <= t - ta <= 15:
+                if equipo == equipo_a and 0 <= t - ta <= ventana:
                     x, y0, u, v = coord
                     xa, ya, ua, va = ca
                     X.append(decision.variables(x, y0, u, v) + [x-ua, y0-va, t-ta, ua-xa, va-ya])
