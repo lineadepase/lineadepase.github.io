@@ -7,31 +7,64 @@
     ],
     "fecha_partido": "2026-12-19",
     "fecha_publicacion": "2026-12-17",
-    "fecha_actualizacion": "2026-12-17",
-    "titulo": "Real Zaragoza – Hércules CF",
-    "etiqueta": "Primera Federación · J17 · 19 de diciembre",
-    "resumen": "El líder, con 37 puntos y 19 de 21 en casa, recibe a un Hércules séptimo con 24 que suma 10 de 21 fuera.",
+    "fecha_actualizacion": "2026-12-19",
+    "titulo": "Real Zaragoza 5–0 Hércules CF: doblete de Pau Sans y la mayor goleada del curso",
+    "etiqueta": "Primera Federación · J17 · Resultado final",
+    "resumen": "Un gol en propia puerta de Miki Bosch, dos de Pau Sans y los de Saidu y Diego González cierran 2026. El Real Zaragoza suma 40 puntos y 22 de 24 en casa; el Hércules solo tiró una vez entre los tres palos.",
     "pregunta_abierta": "¿Marcará el Hércules en un campo donde el líder solo ha recibido tres goles?",
     "fuera_de_plano": "El balance por sede reúne siete partidos del Real Zaragoza en casa y siete salidas del Hércules. Es una muestra corta y no permite anticipar cómo se desarrollará el partido.",
-    "imagen": "proyectos/real-zaragoza/graficos/previa/previa-real-zaragoza-hercules-j17.webp",
-    "ancho": 1920,
-    "alto": 1080,
-    "alt": "Imagen de la previa: Real Zaragoza contra Hércules CF, Jornada 17 de Primera Federación, Ibercaja Estadio, 19/12 a las 16:30. Según el modelo de Línea de pase: gana Real Zaragoza 58 %, empate 24 %, gana Hércules CF 18 %. El dato: El Zaragoza suma 19 de 21 puntos en casa y solo ha encajado 3 goles; el Hércules lleva 10 de 21 fuera.",
-    "pie": "Imagen de la previa de Línea de pase. Clasificación y resultados de liga tras la jornada 16.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j17\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j17\">El líder recibe a un Hércules que suma 10 de 21 puntos fuera</h2><p>El Real Zaragoza llega a la jornada 17 como líder, con 37 puntos tras el 0-2 en el campo del Real Madrid Castilla y seis de ventaja sobre el Cartagena. El Hércules es séptimo con 24 puntos: siete victorias, tres empates y seis derrotas, con 17 goles a favor y 19 en contra.</p><p>En el Ibercaja Estadio, el Real Zaragoza ha sumado 19 de 21 puntos, con 13 goles a favor y 3 en contra. El Hércules lleva 10 de 21 fuera de casa, con 8 goles marcados y 12 recibidos.</p><p>En las cinco últimas jornadas, el Real Zaragoza suma 13 de 15 puntos y el Hércules, 7: ganó 2-0 al UD Ibiza después de perder ante el Antequera y el Cartagena. Son dieciséis jornadas: los datos sitúan el partido, no adivinan el resultado.</p><p class=\"nota\">Datos de liga hasta la jornada 16. La eliminación en la Copa del Rey ante el FC Barcelona (0-3) se analiza por separado. El corte y la comparación completa aparecen al final.</p></section>",
+    "imagen": "proyectos/real-zaragoza/graficos/jornada-17/resultado-zaragoza-hercules.webp",
+    "ancho": 1672,
+    "alto": 941,
+    "alt": "Imagen del resultado: medallón con los escudos del Real Zaragoza y del Hércules CF a los lados de un balón, el marcador 5-0, el Ibercaja Estadio arriba, los goles de Miki Bosch en propia puerta (7') y de Pau Sans (31' y 52'), la posesión (64 % - 36 %), los tiros (23 - 6), Pau Sans como jugador del partido según los datos y la franja «19/12/2026 · Primera Federación · Jornada 17».",
+    "pie": "Imagen del resultado de Línea de pase.",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j17\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j17\">El Hércules no marcó y el líder cerró el año con un 5–0</h2><p>El Real Zaragoza goleó 5–0 al Hércules en el Ibercaja Estadio, bajo la lluvia y ante 11.677 espectadores según Sport Aragón. Miki Bosch marcó en propia puerta hacia el minuto 7, Pau Sans hizo el 2–0 y el 3–0, Saidu el cuarto y Diego González el quinto en el 89.</p><p>El Real Zaragoza suma 40 puntos en diecisiete jornadas y 22 de 24 en casa, donde solo ha encajado tres goles. Es su victoria más amplia de la temporada y lleva dieciséis jornadas seguidas sin perder.</p><p>Según FlashScore, el Zaragoza tuvo el 64 % de posesión y tiró 23 veces por 6 (6 a 1 a puerta); el xG fue de 3,28 a 0,57. Son cifras de un solo proveedor.</p><p class=\"nota\">Corte liguero: jornada 17, 19 de diciembre de 2026. La clasificación tras la jornada 17 se cerrará con los partidos del domingo 20.</p></section>",
     "rival": "Hércules CF",
     "hora": "16:30",
     "estadio": "Ibercaja Estadio",
     "competicion": "Primera Federación · Jornada 17",
     "fuente_partido": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/jornada/17",
     "estados_previa": {
-      "confirmado": "El partido se juega el sábado 19 de diciembre a las 16:30 en el Ibercaja Estadio.",
-      "pendiente": "Las convocatorias y los onces.",
-      "despues": "Se revisará si el Hércules marcó en el Ibercaja Estadio."
+      "confirmado": "El Real Zaragoza ganó 5–0 al Hércules en el Ibercaja Estadio.",
+      "pendiente": "La clasificación tras la jornada 17, a falta de los partidos del domingo 20.",
+      "despues": "El Hércules no marcó y solo tiró una vez entre los tres palos; el Real Zaragoza suma 22 de 24 puntos en casa."
     },
     "imagen_social": "assets/compartir/previa-real-zaragoza-hercules-j17-social.jpg",
     "ancho_social": 1200,
-    "alto_social": 675
+    "alto_social": 675,
+    "postpartido_url": "proyectos/real-zaragoza/jornada-17.html",
+    "resultado_confirmado": {
+      "marcador": "5–0",
+      "fecha_verificacion": "2026-12-19T19:55:00+01:00",
+      "fuentes": [
+        {
+          "nombre": "Sport Aragón: el Real Zaragoza arrolla al Hércules y se marcha a Navidad como líder (5-0)",
+          "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/real-zaragoza-hercules-primera-rfef/20261219183038164845.html"
+        },
+        {
+          "nombre": "Diario de Zaragoza: el Real Zaragoza golea 5-0 al Hércules y despide 2026 como líder",
+          "url": "https://diariodezaragoza.es/real-zaragoza-hercules-5-0-goleada-pau-sans-lider-primera-rfef/"
+        }
+      ],
+      "respuesta_pregunta": "No. El Hércules se fue sin marcar y con un solo tiro entre los tres palos; su ocasión más clara, un mano a mano hacia el 60, la paró Anartz Peña. En el Ibercaja Estadio el Zaragoza sigue con tres goles encajados en ocho partidos.",
+      "momentos_clave": [
+        {
+          "minuto": "7",
+          "marcador": "1–0",
+          "hecho": "Un centro de Sangalli acabó en la portería tras tocar en Miki Bosch."
+        },
+        {
+          "minuto": "52",
+          "marcador": "3–0",
+          "hecho": "Rubén Díez lanzó a Vadillo y su pase atrás lo empujó Pau Sans."
+        },
+        {
+          "minuto": "68",
+          "marcador": "4–0",
+          "hecho": "Saidu, recién entrado, marcó con pase de Tobajas."
+        }
+      ]
+    }
   },
   {
     "pagina": "proyectos/real-zaragoza/previa-copa-barcelona-20261215.html",

@@ -897,7 +897,7 @@ window.componer = async () => {{
   g1.setAttribute('y', base); g2.setAttribute('y', base);
   // Franja de datos: iconos y textos centrados, con separadores
   const items = [...document.querySelectorAll('#franja .item')];
-  let tam = T.franja.max; const maximo = 800;
+  let tam = T.franja.max; const maximo = 780;  // margen para que la última cifra no roce el aro
   const medir = () => items.reduce((s, g) => s + 34 + 12 + corto(g.querySelector('text')), 0) + (items.length - 1) * 42;
   items.forEach(g => g.querySelector('text').setAttribute('font-size', tam));
   while (medir() > maximo && tam > 12) {{ tam--; items.forEach(g => g.querySelector('text').setAttribute('font-size', tam)); }}

@@ -10,7 +10,7 @@ class CalidadWeb(unittest.TestCase):
         root=Path(__file__).resolve().parents[2]
         raw=(root/'index.html').read_text(encoding='utf-8')
         tags=[raw[m.start():raw.find('>',m.start())+1] for m in re.finditer(r'<img\b',raw)]
-        image=next(attrs(tag) for tag in tags if 'resultado-castilla-zaragoza.webp' in attrs(tag).get('src',''))
+        image=next(attrs(tag) for tag in tags if 'resultado-zaragoza-hercules.webp' in attrs(tag).get('src',''))
         self.assertEqual(image.get('loading'),'eager')
         self.assertEqual(image.get('fetchpriority'),'high')
         self.assertEqual(image.get('width'),'1672')

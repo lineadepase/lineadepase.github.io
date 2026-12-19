@@ -1,125 +1,152 @@
 {
- "partido_id": 16,
- "local": "Real Madrid Castilla",
- "visitante": "Real Zaragoza",
- "marcador": "0-2",
- "fecha": "2026-12-12",
+ "partido_id": 17,
+ "local": "Real Zaragoza",
+ "visitante": "Hércules CF",
+ "marcador": "5-0",
+ "fecha": "2026-12-19",
  "eventos": [
   {
    "tipo": "gol",
-   "minuto": "18",
+   "minuto": "7",
+   "jugador": "Miki Bosch",
+   "equipo": "Real Zaragoza",
+   "propio": true,
+   "marcador": "1-0",
+   "detalle": "en propia puerta"
+  },
+  {
+   "tipo": "gol",
+   "minuto": "31",
    "jugador": "Pau Sans",
    "equipo": "Real Zaragoza",
    "propio": true,
-   "marcador": "0-1",
-   "detalle": "pase de Rubén Díez"
+   "marcador": "2-0",
+   "detalle": ""
   },
   {
-   "tipo": "cambios",
-   "minuto": "56",
-   "jugador": "Marcos Cuenca, Yussif Saidu",
+   "tipo": "gol",
+   "minuto": "52",
+   "jugador": "Pau Sans",
    "equipo": "Real Zaragoza",
    "propio": true,
-   "detalle": "2 cambios a la vez"
+   "marcador": "3-0",
+   "detalle": "pase de Iker Vadillo"
   },
   {
    "tipo": "cambios",
-   "minuto": "68",
-   "jugador": "Raúl Pereira, J. Tobajas",
+   "minuto": "65",
+   "jugador": "Yussif Saidu, Marcos Cuenca",
    "equipo": "Real Zaragoza",
    "propio": true,
    "detalle": "2 cambios a la vez"
   },
   {
    "tipo": "gol",
-   "minuto": "81",
+   "minuto": "68",
    "jugador": "Yussif Saidu",
    "equipo": "Real Zaragoza",
    "propio": true,
-   "marcador": "0-2",
-   "detalle": "pase de Rubén Díez"
+   "marcador": "4-0",
+   "detalle": "pase de J. Tobajas"
+  },
+  {
+   "tipo": "cambios",
+   "minuto": "75",
+   "jugador": "Hugo Pinilla, Edu Espiau",
+   "equipo": "Real Zaragoza",
+   "propio": true,
+   "detalle": "2 cambios a la vez"
+  },
+  {
+   "tipo": "gol",
+   "minuto": "89",
+   "jugador": "Diego González",
+   "equipo": "Real Zaragoza",
+   "propio": true,
+   "marcador": "5-0",
+   "detalle": ""
   }
  ],
  "numeros": [
   {
    "metrica": "Posesión",
-   "zaragoza": "46 %",
-   "rival": "54 %"
+   "zaragoza": "64 %",
+   "rival": "36 %"
   },
   {
    "metrica": "Tiros",
-   "zaragoza": "15",
-   "rival": "10"
+   "zaragoza": "23",
+   "rival": "6"
   },
   {
    "metrica": "Tiros a puerta",
    "zaragoza": "6",
-   "rival": "5"
+   "rival": "1"
   }
  ],
  "siguiente": {
-  "local": "Real Zaragoza",
-  "visitante": "FC Barcelona",
-  "competicion": "Copa del Rey",
-  "jornada": null,
+  "local": "Algeciras CF",
+  "visitante": "Real Zaragoza",
+  "competicion": "Primera Federación",
+  "jornada": 18,
   "tv": "",
-  "inicio": "2026-12-15T21:00:00+01:00"
+  "inicio": "2027-01-03T17:00:00+01:00"
  },
  "portada": {
-  "partido": "2026-12-12-real-madrid-castilla-real-zaragoza",
+  "partido": "2026-12-19-real-zaragoza-hercules-cf",
   "publicable": true,
   "motivos": [],
   "version_plantilla": "1.1"
  },
  "textos": {
-  "partido_id": 16,
-  "estadio": "Estadio Alfredo Di Stéfano",
+  "partido_id": 17,
+  "estadio": "Ibercaja Estadio",
   "verificacion": {
    "estado": "finalizado",
    "fuentes": [
     {
-     "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/victoria-real-zaragoza-castilla/20261212230114164523.html",
-     "marcador": "0-2",
-     "consultado": "2026-12-12"
+     "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/real-zaragoza-hercules-primera-rfef/20261219183038164845.html",
+     "marcador": "5-0",
+     "consultado": "2026-12-19"
     },
     {
-     "url": "https://www.realmadrid.com/es-ES/noticias/futbol/cantera-masculina/cronicas/cronica-castilla-zaragoza-j16-liga-12-12-2026",
-     "marcador": "0-2",
-     "consultado": "2026-12-12"
+     "url": "https://diariodezaragoza.es/real-zaragoza-hercules-5-0-goleada-pau-sans-lider-primera-rfef/",
+     "marcador": "5-0",
+     "consultado": "2026-12-19"
     },
     {
-     "url": "https://okdiario.com/diariomadridista/cantera/zaragoza-conquista-valdebebas-supera-castilla-que-ya-lleva-mes-sin-ganar-21389959",
-     "marcador": "0-2",
-     "consultado": "2026-12-12"
+     "url": "https://www.aragonplay.es/aragondeporte/futbol/fiesta-ibercaja-estadio-despedir-2026-grande-5-0.html",
+     "marcador": "5-0",
+     "consultado": "2026-12-19"
     },
     {
-     "url": "https://www.flashscore.com/match/bTj18Mef/",
-     "marcador": "0-2",
-     "consultado": "2026-12-12"
+     "url": "https://www.flashscore.com/match/fHHRFPKH/",
+     "marcador": "5-0",
+     "consultado": "2026-12-19"
     }
    ]
   },
-  "titular": "Pau Sans y Saidu dan la victoria en Valdebebas",
-  "subtitulo": "Pau Sans marcó hacia el minuto 18 y Saidu cabeceó un córner de Rubén Díez hacia el 81, veinticinco minutos después de entrar. El Castilla se quedó sin marcar por cuarto partido seguido",
+  "titular": "Pau Sans firma la mayor goleada del curso",
+  "subtitulo": "Un gol en propia puerta de Miki Bosch abrió el marcador hacia el minuto 7, Pau Sans hizo el 2-0 y el 3-0, y Saidu y Diego González completaron el 5-0. El Hércules solo tiró una vez entre los tres palos",
   "destacados": [
    {
-    "cifra": "37",
-    "texto": "puntos en dieciséis jornadas: once victorias, cuatro empates y una derrota"
+    "cifra": "40",
+    "texto": "puntos en diecisiete jornadas: doce victorias, cuatro empates y una derrota"
    },
    {
-    "cifra": "18 de 27",
-    "texto": "puntos fuera de casa, con 18 goles a favor y 10 en contra"
+    "cifra": "22 de 24",
+    "texto": "puntos en el Ibercaja Estadio, con 18 goles a favor y 3 en contra"
    },
    {
-    "cifra": "10",
-    "texto": "porterías a cero en dieciséis partidos de liga"
+    "cifra": "5-0",
+    "texto": "la victoria más amplia de la temporada; hasta ahora el techo eran cuatro goles"
    },
    {
-    "cifra": "4",
-    "texto": "partidos seguidos sin marcar del Castilla: 0-2 con el Murcia, 0-0 con el Rayo, 0-0 con el Jaén y este"
+    "cifra": "3",
+    "texto": "remates al palo: dos seguidos de Ureña hacia el 67 y uno de Saidu antes del 5-0"
    }
   ],
-  "nota_estadisticas": "Estadísticas de FlashScore: posesión del Zaragoza 46 %, tiros 15-10 (6-5 a puerta) y xG 1,07-0,91. Clasificación del grupo pendiente de cerrar la jornada: Real Murcia–Real Jaén y Hércules–UD Ibiza se juegan el 13/12.",
-  "fuentes": "Datos: Sport Aragón, Diario Aragonés, OKDiario, Real Madrid, Aragón Digital y FlashScore"
+  "nota_estadisticas": "Estadísticas de FlashScore: posesión del Zaragoza 64 %, tiros 23-6 (6-1 a puerta) y xG 3,28-0,57. 11.677 espectadores según Sport Aragón, con lluvia y viento antes del inicio. Clasificación del grupo pendiente de cerrar la jornada el domingo 20/12.",
+  "fuentes": "Datos: Sport Aragón, Aragón Digital, Diario Aragonés, Diario de Zaragoza, Aragón Play y FlashScore"
  }
 }

@@ -1,47 +1,68 @@
 {
- "fecha": "2026-12-12",
+ "fecha": "2026-12-19",
  "competicion": "Primera Federación",
- "fase": "Jornada 16",
- "local": "Real Madrid Castilla",
- "visitante": "Real Zaragoza",
- "goles_local": 0,
- "goles_visitante": 2,
- "estadio": "Estadio Alfredo Di Stéfano",
+ "fase": "Jornada 17",
+ "local": "Real Zaragoza",
+ "visitante": "Hércules CF",
+ "goles_local": 5,
+ "goles_visitante": 0,
+ "estadio": "Ibercaja Estadio",
  "estado": "finalizado",
  "fuentes": [
   {
-   "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/victoria-real-zaragoza-castilla/20261212230114164523.html",
-   "marcador": "0-2",
-   "consultado": "2026-12-12"
+   "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/real-zaragoza-hercules-primera-rfef/20261219183038164845.html",
+   "marcador": "5-0",
+   "consultado": "2026-12-19"
   },
   {
-   "url": "https://www.realmadrid.com/es-ES/noticias/futbol/cantera-masculina/cronicas/cronica-castilla-zaragoza-j16-liga-12-12-2026",
-   "marcador": "0-2",
-   "consultado": "2026-12-12"
+   "url": "https://diariodezaragoza.es/real-zaragoza-hercules-5-0-goleada-pau-sans-lider-primera-rfef/",
+   "marcador": "5-0",
+   "consultado": "2026-12-19"
   },
   {
-   "url": "https://okdiario.com/diariomadridista/cantera/zaragoza-conquista-valdebebas-supera-castilla-que-ya-lleva-mes-sin-ganar-21389959",
-   "marcador": "0-2",
-   "consultado": "2026-12-12"
+   "url": "https://www.aragonplay.es/aragondeporte/futbol/fiesta-ibercaja-estadio-despedir-2026-grande-5-0.html",
+   "marcador": "5-0",
+   "consultado": "2026-12-19"
   },
   {
-   "url": "https://www.flashscore.com/match/bTj18Mef/",
-   "marcador": "0-2",
-   "consultado": "2026-12-12"
+   "url": "https://www.flashscore.com/match/fHHRFPKH/",
+   "marcador": "5-0",
+   "consultado": "2026-12-19"
   }
  ],
  "goles": [
   {
-   "equipo": "visitante",
+   "equipo": "local",
+   "jugador": "Miki Bosch",
+   "minuto": "7",
+   "penalti": false,
+   "propia": true
+  },
+  {
+   "equipo": "local",
    "jugador": "Pau Sans",
-   "minuto": "18",
+   "minuto": "31",
    "penalti": false,
    "propia": false
   },
   {
-   "equipo": "visitante",
+   "equipo": "local",
+   "jugador": "Pau Sans",
+   "minuto": "52",
+   "penalti": false,
+   "propia": false
+  },
+  {
+   "equipo": "local",
    "jugador": "Yussif Saidu",
-   "minuto": "81",
+   "minuto": "68",
+   "penalti": false,
+   "propia": false
+  },
+  {
+   "equipo": "local",
+   "jugador": "Diego González",
+   "minuto": "89",
    "penalti": false,
    "propia": false
   }

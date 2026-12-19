@@ -1,51 +1,51 @@
 {
-  "partido_id": 16,
-  "estadio": "Estadio Alfredo Di Stéfano",
+  "partido_id": 17,
+  "estadio": "Ibercaja Estadio",
   "verificacion": {
     "estado": "finalizado",
     "fuentes": [
       {
-        "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/victoria-real-zaragoza-castilla/20261212230114164523.html",
-        "marcador": "0-2",
-        "consultado": "2026-12-12"
+        "url": "https://www.sportaragon.com/futbol-aragon/real-zaragoza/real-zaragoza-hercules-primera-rfef/20261219183038164845.html",
+        "marcador": "5-0",
+        "consultado": "2026-12-19"
       },
       {
-        "url": "https://www.realmadrid.com/es-ES/noticias/futbol/cantera-masculina/cronicas/cronica-castilla-zaragoza-j16-liga-12-12-2026",
-        "marcador": "0-2",
-        "consultado": "2026-12-12"
+        "url": "https://diariodezaragoza.es/real-zaragoza-hercules-5-0-goleada-pau-sans-lider-primera-rfef/",
+        "marcador": "5-0",
+        "consultado": "2026-12-19"
       },
       {
-        "url": "https://okdiario.com/diariomadridista/cantera/zaragoza-conquista-valdebebas-supera-castilla-que-ya-lleva-mes-sin-ganar-21389959",
-        "marcador": "0-2",
-        "consultado": "2026-12-12"
+        "url": "https://www.aragonplay.es/aragondeporte/futbol/fiesta-ibercaja-estadio-despedir-2026-grande-5-0.html",
+        "marcador": "5-0",
+        "consultado": "2026-12-19"
       },
       {
-        "url": "https://www.flashscore.com/match/bTj18Mef/",
-        "marcador": "0-2",
-        "consultado": "2026-12-12"
+        "url": "https://www.flashscore.com/match/fHHRFPKH/",
+        "marcador": "5-0",
+        "consultado": "2026-12-19"
       }
     ]
   },
-  "titular": "Pau Sans y Saidu dan la victoria en Valdebebas",
-  "subtitulo": "Pau Sans marcó hacia el minuto 18 y Saidu cabeceó un córner de Rubén Díez hacia el 81, veinticinco minutos después de entrar. El Castilla se quedó sin marcar por cuarto partido seguido",
+  "titular": "Pau Sans firma la mayor goleada del curso",
+  "subtitulo": "Un gol en propia puerta de Miki Bosch abrió el marcador hacia el minuto 7, Pau Sans hizo el 2-0 y el 3-0, y Saidu y Diego González completaron el 5-0. El Hércules solo tiró una vez entre los tres palos",
   "destacados": [
     {
-      "cifra": "37",
-      "texto": "puntos en dieciséis jornadas: once victorias, cuatro empates y una derrota"
+      "cifra": "40",
+      "texto": "puntos en diecisiete jornadas: doce victorias, cuatro empates y una derrota"
     },
     {
-      "cifra": "18 de 27",
-      "texto": "puntos fuera de casa, con 18 goles a favor y 10 en contra"
+      "cifra": "22 de 24",
+      "texto": "puntos en el Ibercaja Estadio, con 18 goles a favor y 3 en contra"
     },
     {
-      "cifra": "10",
-      "texto": "porterías a cero en dieciséis partidos de liga"
+      "cifra": "5-0",
+      "texto": "la victoria más amplia de la temporada; hasta ahora el techo eran cuatro goles"
     },
     {
-      "cifra": "4",
-      "texto": "partidos seguidos sin marcar del Castilla: 0-2 con el Murcia, 0-0 con el Rayo, 0-0 con el Jaén y este"
+      "cifra": "3",
+      "texto": "remates al palo: dos seguidos de Ureña hacia el 67 y uno de Saidu antes del 5-0"
     }
   ],
-  "nota_estadisticas": "Estadísticas de FlashScore: posesión del Zaragoza 46 %, tiros 15-10 (6-5 a puerta) y xG 1,07-0,91. Clasificación del grupo pendiente de cerrar la jornada: Real Murcia–Real Jaén y Hércules–UD Ibiza se juegan el 13/12.",
-  "fuentes": "Datos: Sport Aragón, Diario Aragonés, OKDiario, Real Madrid, Aragón Digital y FlashScore"
+  "nota_estadisticas": "Estadísticas de FlashScore: posesión del Zaragoza 64 %, tiros 23-6 (6-1 a puerta) y xG 3,28-0,57. 11.677 espectadores según Sport Aragón, con lluvia y viento antes del inicio. Clasificación del grupo pendiente de cerrar la jornada el domingo 20/12.",
+  "fuentes": "Datos: Sport Aragón, Aragón Digital, Diario Aragonés, Diario de Zaragoza, Aragón Play y FlashScore"
 }

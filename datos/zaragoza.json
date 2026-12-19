@@ -1,6 +1,6 @@
 {
- "corte": "2026-12-12",
- "jornada": 16,
+ "corte": "2026-12-19",
+ "jornada": 17,
  "clasificacion_tras": 16,
  "partidos": [
   {
@@ -273,6 +273,23 @@
    "tiros_zaragoza": 15.0,
    "tiros_rival": 10.0,
    "posesion_pct": 46.0,
+   "completo": true
+  },
+  {
+   "partido_id": 17,
+   "jornada": 17,
+   "fecha": "2026-12-19",
+   "sede": "Casa",
+   "rival": "Hércules CF",
+   "goles_favor": 5,
+   "goles_contra": 0,
+   "resultado": "Victoria",
+   "puntos": 3,
+   "puntos_acumulados": 40,
+   "posicion_rival": 7,
+   "tiros_zaragoza": 23.0,
+   "tiros_rival": 6.0,
+   "posesion_pct": 64.0,
    "completo": true
   }
  ],
@@ -848,9 +865,82 @@
    "rol_goleador": "Suplente",
    "penalti": false,
    "propia_puerta": false
+  },
+  {
+   "partido_id": 17,
+   "rival": "Hércules CF",
+   "sede": "Casa",
+   "sentido": "Favor",
+   "minuto_texto": "7",
+   "tramo": "01–15",
+   "jugador": "Miki Bosch",
+   "asistencia": "",
+   "rol_goleador": "",
+   "penalti": false,
+   "propia_puerta": true
+  },
+  {
+   "partido_id": 17,
+   "rival": "Hércules CF",
+   "sede": "Casa",
+   "sentido": "Favor",
+   "minuto_texto": "31",
+   "tramo": "31–45+",
+   "jugador": "Pau Sans",
+   "asistencia": "",
+   "rol_goleador": "Titular",
+   "penalti": false,
+   "propia_puerta": false
+  },
+  {
+   "partido_id": 17,
+   "rival": "Hércules CF",
+   "sede": "Casa",
+   "sentido": "Favor",
+   "minuto_texto": "52",
+   "tramo": "46–60",
+   "jugador": "Pau Sans",
+   "asistencia": "Iker Vadillo",
+   "rol_goleador": "Titular",
+   "penalti": false,
+   "propia_puerta": false
+  },
+  {
+   "partido_id": 17,
+   "rival": "Hércules CF",
+   "sede": "Casa",
+   "sentido": "Favor",
+   "minuto_texto": "68",
+   "tramo": "61–75",
+   "jugador": "Yussif Saidu",
+   "asistencia": "J. Tobajas",
+   "rol_goleador": "Suplente",
+   "penalti": false,
+   "propia_puerta": false
+  },
+  {
+   "partido_id": 17,
+   "rival": "Hércules CF",
+   "sede": "Casa",
+   "sentido": "Favor",
+   "minuto_texto": "89",
+   "tramo": "76–90+",
+   "jugador": "Diego González",
+   "asistencia": "",
+   "rol_goleador": "Titular",
+   "penalti": false,
+   "propia_puerta": false
   }
  ],
  "jugadores": [
+  {
+   "jugador": "Diego González",
+   "partidos": 16,
+   "titularidades": 16,
+   "minutos": 1400.0,
+   "goles": 4,
+   "asistencias": 1
+  },
   {
    "jugador": "Westerveld",
    "partidos": 15,
@@ -860,26 +950,18 @@
    "asistencias": 0
   },
   {
-   "jugador": "Diego González",
-   "partidos": 15,
-   "titularidades": 15,
-   "minutos": 1310.0,
-   "goles": 3,
-   "asistencias": 1
-  },
-  {
    "jugador": "Marco Sangalli",
-   "partidos": 15,
-   "titularidades": 13,
-   "minutos": 1248.0,
+   "partidos": 16,
+   "titularidades": 14,
+   "minutos": 1338.0,
    "goles": 1,
    "asistencias": 0
   },
   {
    "jugador": "Rubo",
-   "partidos": 13,
-   "titularidades": 13,
-   "minutos": 1152.0,
+   "partidos": 14,
+   "titularidades": 14,
+   "minutos": 1242.0,
    "goles": 2,
    "asistencias": 0
   },
@@ -901,27 +983,35 @@
   },
   {
    "jugador": "Rubén Díez",
-   "partidos": 14,
-   "titularidades": 12,
-   "minutos": 972.0,
+   "partidos": 15,
+   "titularidades": 13,
+   "minutos": 1037.0,
    "goles": 0,
    "asistencias": 5
   },
   {
    "jugador": "P. Ademo",
-   "partidos": 13,
-   "titularidades": 12,
-   "minutos": 970.0,
+   "partidos": 14,
+   "titularidades": 13,
+   "minutos": 1026.0,
    "goles": 0,
    "asistencias": 0
   },
   {
    "jugador": "Óscar Ureña",
-   "partidos": 15,
-   "titularidades": 9,
-   "minutos": 758.0,
+   "partidos": 16,
+   "titularidades": 10,
+   "minutos": 848.0,
    "goles": 4,
    "asistencias": 1
+  },
+  {
+   "jugador": "Raúl Pereira",
+   "partidos": 12,
+   "titularidades": 7,
+   "minutos": 767.0,
+   "goles": 0,
+   "asistencias": 0
   },
   {
    "jugador": "Joaquín",
@@ -932,19 +1022,11 @@
    "asistencias": 0
   },
   {
-   "jugador": "Raúl Pereira",
-   "partidos": 11,
-   "titularidades": 6,
-   "minutos": 677.0,
-   "goles": 0,
-   "asistencias": 0
-  },
-  {
    "jugador": "Pau Sans",
-   "partidos": 15,
-   "titularidades": 5,
-   "minutos": 587.0,
-   "goles": 4,
+   "partidos": 16,
+   "titularidades": 6,
+   "minutos": 662.0,
+   "goles": 6,
    "asistencias": 1
   },
   {
@@ -957,18 +1039,26 @@
   },
   {
    "jugador": "Edu Espiau",
-   "partidos": 11,
+   "partidos": 12,
    "titularidades": 6,
-   "minutos": 518.0,
+   "minutos": 533.0,
    "goles": 4,
    "asistencias": 2
   },
   {
+   "jugador": "Iker Vadillo",
+   "partidos": 10,
+   "titularidades": 7,
+   "minutos": 506.0,
+   "goles": 1,
+   "asistencias": 1
+  },
+  {
    "jugador": "Yussif Saidu",
-   "partidos": 12,
+   "partidos": 13,
    "titularidades": 3,
-   "minutos": 457.0,
-   "goles": 2,
+   "minutos": 482.0,
+   "goles": 3,
    "asistencias": 0
   },
   {
@@ -977,14 +1067,6 @@
    "titularidades": 5,
    "minutos": 445.0,
    "goles": 0,
-   "asistencias": 0
-  },
-  {
-   "jugador": "Iker Vadillo",
-   "partidos": 9,
-   "titularidades": 6,
-   "minutos": 441.0,
-   "goles": 1,
    "asistencias": 0
   },
   {
@@ -997,9 +1079,9 @@
   },
   {
    "jugador": "Marcos Cuenca",
-   "partidos": 12,
+   "partidos": 13,
    "titularidades": 3,
-   "minutos": 359.0,
+   "minutos": 384.0,
    "goles": 1,
    "asistencias": 1
   },
@@ -1013,9 +1095,17 @@
   },
   {
    "jugador": "J. Tobajas",
-   "partidos": 7,
-   "titularidades": 0,
-   "minutos": 174.0,
+   "partidos": 8,
+   "titularidades": 1,
+   "minutos": 249.0,
+   "goles": 0,
+   "asistencias": 1
+  },
+  {
+   "jugador": "Anartz Peña",
+   "partidos": 2,
+   "titularidades": 2,
+   "minutos": 180.0,
    "goles": 0,
    "asistencias": 0
   },
@@ -1028,26 +1118,18 @@
    "asistencias": 0
   },
   {
-   "jugador": "Anartz Peña",
-   "partidos": 1,
-   "titularidades": 1,
-   "minutos": 90.0,
-   "goles": 0,
-   "asistencias": 0
-  },
-  {
    "jugador": "Diego Monzón",
-   "partidos": 1,
+   "partidos": 2,
    "titularidades": 0,
-   "minutos": 19.0,
+   "minutos": 53.0,
    "goles": 0,
    "asistencias": 0
   },
   {
    "jugador": "Hugo Pinilla",
-   "partidos": 1,
+   "partidos": 2,
    "titularidades": 0,
-   "minutos": 11.0,
+   "minutos": 26.0,
    "goles": 0,
    "asistencias": 1
   }
@@ -1276,12 +1358,12 @@
  ],
  "proximos": [
   {
-   "jornada": 17,
+   "jornada": 18,
    "competicion": "Primera Federación",
-   "fecha": "2026-12-19",
-   "sede": "Casa",
-   "rival": "Hércules CF",
-   "posicion_rival": 7
+   "fecha": "2027-01-03",
+   "sede": "Fuera",
+   "rival": "Algeciras CF",
+   "posicion_rival": 15
   }
  ],
  "fichas": [
@@ -2311,6 +2393,75 @@
      "tarjeta": "Amarilla"
     }
    ]
+  },
+  {
+   "partido_id": 17,
+   "competicion": "Primera Federación",
+   "jornada": 17,
+   "fecha": "2026-12-19",
+   "sede": "Casa",
+   "rival": "Hércules CF",
+   "goles_favor": 5,
+   "goles_contra": 0,
+   "gf_descanso": 2,
+   "gc_descanso": 0,
+   "goles": [
+    {
+     "sentido": "Favor",
+     "minuto": "7",
+     "jugador": "Miki Bosch",
+     "asistencia": null,
+     "penalti": false,
+     "propia_puerta": true
+    },
+    {
+     "sentido": "Favor",
+     "minuto": "31",
+     "jugador": "Pau Sans",
+     "asistencia": null,
+     "penalti": false,
+     "propia_puerta": false
+    },
+    {
+     "sentido": "Favor",
+     "minuto": "52",
+     "jugador": "Pau Sans",
+     "asistencia": "Iker Vadillo",
+     "penalti": false,
+     "propia_puerta": false
+    },
+    {
+     "sentido": "Favor",
+     "minuto": "68",
+     "jugador": "Yussif Saidu",
+     "asistencia": "J. Tobajas",
+     "penalti": false,
+     "propia_puerta": false
+    },
+    {
+     "sentido": "Favor",
+     "minuto": "89",
+     "jugador": "Diego González",
+     "asistencia": null,
+     "penalti": false,
+     "propia_puerta": false
+    }
+   ],
+   "tarjetas": [
+    {
+     "jugador": "P. Ademo",
+     "tarjeta": "Amarilla"
+    },
+    {
+     "jugador": "Diego Monzón",
+     "tarjeta": "Amarilla"
+    }
+   ],
+   "tiros_zaragoza": 23.0,
+   "tiros_rival": 6.0,
+   "a_puerta_zaragoza": 6.0,
+   "a_puerta_rival": 1.0,
+   "posesion_pct": 64.0
   }
  ],
  "copa": [

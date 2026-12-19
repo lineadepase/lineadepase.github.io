@@ -1,0 +1,15 @@
+{
+ "alt": "Imagen del resultado: Real Zaragoza 5-0 Hércules CF, Jornada 17 de Primera Federación, Ibercaja Estadio, 19/12/2026. Goles: Miki Bosch 7'; Pau Sans 31'; Pau Sans 52'; Yussif Saidu 68'; Diego González 89'. Jugador del partido según los datos: Pau Sans (2 goles, 75 minutos).",
+ "pie": "Real Zaragoza 5-0 Hércules CF · Jornada 17\n⚽ Miki Bosch 7' · ⚽ Pau Sans 31' · ⚽ Pau Sans 52' · ⚽ Yussif Saidu 68' · ⚽ Diego González 89'\n📊 Posesión 64-36 % · Tiros 23-6\n⭐ Jugador del partido (datos): Pau Sans — 2 goles, 75 minutos\nAnálisis completo en lineadepase.com",
+ "jugador_del_partido": {
+  "jugador": "Pau Sans",
+  "puntos": 6.42,
+  "justificacion": "2 goles, 75 minutos"
+ },
+ "cifras": {
+  "posesion_local": 64,
+  "posesion_visitante": 36,
+  "tiros_local": 23,
+  "tiros_visitante": 6
+ }
+}
