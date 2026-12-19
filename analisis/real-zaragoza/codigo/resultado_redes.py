@@ -136,6 +136,7 @@ def siguiente_partido(despues_de):
         if inicio.date() > pd.Timestamp(despues_de).date():
             return {"local": p["local"], "visitante": p["visitante"], "competicion": p["competicion"],
                     "jornada": p["jornada"], "inicio": inicio,
+                    "hora_confirmada": p.get("hora_confirmada", True),
                     "tv": ", ".join(t["canal"] + (" (en abierto)" if t.get("abierto") else "") for t in p.get("tv", []))}
     return None
 
@@ -271,8 +272,8 @@ def siguiente(d, t, cab, s):
     cuerpo = f"""<p class="etiqueta">{escape(cab)}</p>
 <div class="caja"><p class="etiqueta">Próximo partido · {escape(comp)}</p>
 <p class="equipos">{escape(s['local'])}<br><span>–</span><br>{escape(s['visitante'])}</p>
-<p class="cuando">{escape(fecha_larga(s['inicio']).capitalize())} · {hora} h</p>
-<p class="donde">{escape(donde) if donde else 'Hora peninsular'}</p></div>{pie(t['fuentes'])}"""
+<p class="cuando">{escape(fecha_larga(s['inicio']).capitalize())}{f" · {hora} h" if s.get("hora_confirmada", True) else ""}</p>
+<p class="donde">{escape(donde) if donde else ('Hora peninsular' if s.get("hora_confirmada", True) else 'Hora por confirmar')}</p></div>{pie(t['fuentes'])}"""
     return pagina(cuerpo, extra=extra)
 
 
