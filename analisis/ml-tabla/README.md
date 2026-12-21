@@ -4,7 +4,7 @@ Proyecto de machine learning para estimar la fortaleza competitiva del Grupo 2 d
 
 ## Resultado y alcance
 
-- Elo: 160 partidos disputados en el Grupo 2 hasta J16 de 2026/27. El rating se actualiza tras cada partido y tiene en cuenta el rating del rival y la localía.
+- Elo: 170 partidos disputados en el Grupo 2 hasta J17 de 2026/27. El rating se actualiza tras cada partido y tiene en cuenta el rating del rival y la localía.
 - Evaluación Elo: pronóstico previo a cada partido de J9–J15 (70 partidos), frente a una referencia basada en frecuencias anteriores de local/empate/visitante.
 - Influencia por jornada: recalcula las métricas agrupadas de J9–J15 retirando una jornada entera cada vez. Las probabilidades no se ajustan; las siete filas comparten seis jornadas y solo diagnostican si una semana domina el agregado.
 - Ventana temprana: evaluación adicional de J6–J15 (100 partidos) después de reservar cinco jornadas completas para inicializar los ratings; separa J6–J8 y J9–J15, y muestra métricas por jornada. Es un diagnóstico de arranque de temporada; las ventanas se solapan y siguen perteneciendo a una sola temporada.
@@ -31,7 +31,7 @@ Solo requiere Python 3.10 o posterior. El módulo Elo comprueba 20 equipos, diez
 
 `datos/historico_top5.csv` contiene posiciones en las jornadas 15, 19 y 28 y el puesto final. Se deriva de las tablas de clasificación y evolución de Wikipedia en español. Las fuentes y revisiones consultadas están enumeradas en [`documentacion/fuentes.md`](documentacion/fuentes.md). Este conjunto derivado se distribuye bajo CC BY-SA 4.0, con atribución a sus autores y enlace a las versiones citadas.
 
-El Elo lee los ficheros de resultados del Grupo 2 que ya mantiene el análisis del Real Zaragoza en este repositorio. Los resultados de J1–J16 enlazan a fichas individuales de Flashscore; el JSON conserva las 160 URL únicas, asociadas a sus partidos y jornadas. El contraste adicional con [AS, jornada 15](https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/) se registra aparte en `datos/entrada/contrastes_resultados.json`. El generador comprueba presencia y esquema HTTPS, pero no rastrea ni valida el contenido remoto. El modelo usa solo equipos, marcadores, fecha y sede. No utiliza datos de StatsBomb, cuotas ni imágenes de terceros.
+El Elo lee los ficheros de resultados del Grupo 2 que ya mantiene el análisis del Real Zaragoza en este repositorio. Los resultados de J1–J17 enlazan a fichas individuales de Flashscore; el JSON conserva las 170 URL únicas, asociadas a sus partidos y jornadas. El contraste adicional con [AS, jornada 15](https://as.com/futbol/mas_futbol/primera-rfef-grupo-2-resultados-partidos-y-clasificacion-de-la-jornada-15-f202612-n/) se registra aparte en `datos/entrada/contrastes_resultados.json`. El generador comprueba presencia y esquema HTTPS, pero no rastrea ni valida el contenido remoto. El modelo usa solo equipos, marcadores, fecha y sede. No utiliza datos de StatsBomb, cuotas ni imágenes de terceros.
 
 ## Método
 

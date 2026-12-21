@@ -759,7 +759,7 @@ class CandidateTests(unittest.TestCase):
         data=json.loads((module.R/'datos/zaragoza.json').read_text(encoding='utf-8'))
         group=json.loads((module.R/'datos/comparador-grupo2.json').read_text(encoding='utf-8'))
         note=linea2_datos.coverage_note(data,group)
-        self.assertIn('jornada 16',note)
+        self.assertIn('jornada 17',note)
         self.assertIn('8 fichas',note)
 
 if __name__ == '__main__':

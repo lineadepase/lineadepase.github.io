@@ -56,11 +56,11 @@ class EloTests(unittest.TestCase):
 
     def test_source_manifest_keeps_match_level_and_round_level_references(self):
         manifest = elo.resumen_procedencia(elo.cargar_partidos())
-        self.assertEqual(manifest["partidos"], 160)
-        self.assertEqual(manifest["partidos_con_url_https"], 160)
+        self.assertEqual(manifest["partidos"], 170)
+        self.assertEqual(manifest["partidos_con_url_https"], 170)
         self.assertEqual(manifest["partidos_sin_fuente"], 0)
-        self.assertEqual(manifest["urls_unicas"], 160)
-        self.assertEqual(manifest["referencias_por_dominio"], {"flashscore.com": 160})
+        self.assertEqual(manifest["urls_unicas"], 170)
+        self.assertEqual(manifest["referencias_por_dominio"], {"flashscore.com": 170})
         rounds = {row["jornada"]: row for row in manifest["por_jornada"]}
         self.assertEqual((rounds[1]["partidos"], rounds[1]["urls_unicas"]), (10, 10))
         first_reference = rounds[1]["referencias_por_partido"][0]
@@ -182,8 +182,8 @@ class EloTests(unittest.TestCase):
     def test_reproducible_outputs_and_public_page_use_stable_main_links(self):
         result = elo.ejecutar()
         self.assertEqual(result["sensibilidad"]["configuraciones"], 27)
-        self.assertEqual(result["procedencia"]["partidos_con_url_https"], 160)
-        self.assertEqual(result["procedencia"]["urls_unicas"], 160)
+        self.assertEqual(result["procedencia"]["partidos_con_url_https"], 170)
+        self.assertEqual(result["procedencia"]["urls_unicas"], 170)
         self.assertEqual(result["procedencia"]["por_jornada"][-1]["urls_unicas"], 10)
         self.assertEqual(result["procedencia"]["contrastes_documentados"][0]["dominio"], "as.com")
         self.assertEqual(result["influencia_jornada"]["resumen"]["exclusiones_elo_mejor_brier"], 7)
@@ -204,7 +204,7 @@ class EloTests(unittest.TestCase):
         self.assertIn("/proyectos/ml-tabla/calibracion-elo.svg", page)
         self.assertIn("/proyectos/ml-tabla/pronosticos-prospectivos.json", page)
         self.assertIn("id=\"elo-procedencia\"", page)
-        self.assertIn("160 de 160", page)
+        self.assertIn("170 de 170", page)
         self.assertIn("10 fichas individuales de Flashscore", page)
         self.assertIn("AS publicó un resumen", page)
         self.assertIn("En móvil, desliza la tabla en horizontal", page)

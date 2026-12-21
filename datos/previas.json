@@ -18,7 +18,7 @@
     "alto": 941,
     "alt": "Imagen del resultado: medallón con los escudos del Real Zaragoza y del Hércules CF a los lados de un balón, el marcador 5-0, el Ibercaja Estadio arriba, los goles de Miki Bosch en propia puerta (7') y de Pau Sans (31' y 52'), la posesión (64 % - 36 %), los tiros (23 - 6), Pau Sans como jugador del partido según los datos y la franja «19/12/2026 · Primera Federación · Jornada 17».",
     "pie": "Imagen del resultado de Línea de pase.",
-    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j17\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j17\">El Hércules no marcó y el líder cerró el año con un 5–0</h2><p>El Real Zaragoza goleó 5–0 al Hércules en el Ibercaja Estadio, bajo la lluvia y ante 11.677 espectadores según Sport Aragón. Miki Bosch marcó en propia puerta hacia el minuto 7, Pau Sans hizo el 2–0 y el 3–0, Saidu el cuarto y Diego González el quinto en el 89.</p><p>El Real Zaragoza suma 40 puntos en diecisiete jornadas y 22 de 24 en casa, donde solo ha encajado tres goles. Es su victoria más amplia de la temporada y lleva dieciséis jornadas seguidas sin perder.</p><p>Según FlashScore, el Zaragoza tuvo el 64 % de posesión y tiró 23 veces por 6 (6 a 1 a puerta); el xG fue de 3,28 a 0,57. Son cifras de un solo proveedor.</p><p class=\"nota\">Corte liguero: jornada 17, 19 de diciembre de 2026. La clasificación tras la jornada 17 se cerrará con los partidos del domingo 20.</p></section>",
+    "noticia_html": "<section class=\"seccion lectura\" aria-labelledby=\"noticia-previa-j17\"><p class=\"etiqueta\">El contexto del partido</p><h2 id=\"noticia-previa-j17\">El Hércules no marcó y el líder cerró el año con un 5–0</h2><p>El Real Zaragoza goleó 5–0 al Hércules en el Ibercaja Estadio, bajo la lluvia y ante 11.677 espectadores según Sport Aragón. Miki Bosch marcó en propia puerta hacia el minuto 7, Pau Sans hizo el 2–0 y el 3–0, Saidu el cuarto y Diego González el quinto en el 89.</p><p>El Real Zaragoza suma 40 puntos en diecisiete jornadas y 22 de 24 en casa, donde solo ha encajado tres goles. Es su victoria más amplia de la temporada y lleva dieciséis jornadas seguidas sin perder.</p><p>Según FlashScore, el Zaragoza tuvo el 64 % de posesión y tiró 23 veces por 6 (6 a 1 a puerta); el xG fue de 3,28 a 0,57. Son cifras de un solo proveedor.</p><p class=\"nota\">Corte liguero: jornada 17, 19 de diciembre de 2026. Tras completarse la jornada sigue primero, seis puntos por delante del Cartagena.</p></section>",
     "rival": "Hércules CF",
     "hora": "16:30",
     "estadio": "Ibercaja Estadio",
@@ -26,7 +26,7 @@
     "fuente_partido": "https://futbolme.com/resultados-directo/torneo/primera-federacion-grupo-2/3056/jornada/17",
     "estados_previa": {
       "confirmado": "El Real Zaragoza ganó 5–0 al Hércules en el Ibercaja Estadio.",
-      "pendiente": "La clasificación tras la jornada 17, a falta de los partidos del domingo 20.",
+      "pendiente": "Las métricas avanzadas del grupo tras la jornada 17: la página del grupo 2 las mantiene hasta la jornada 14.",
       "despues": "El Hércules no marcó y solo tiró una vez entre los tres palos; el Real Zaragoza suma 22 de 24 puntos en casa."
     },
     "imagen_social": "assets/compartir/previa-real-zaragoza-hercules-j17-social.jpg",
