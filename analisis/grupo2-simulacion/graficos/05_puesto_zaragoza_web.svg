@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="titulo-linea-de-pase descripcion-linea-de-pase"><title id="titulo-linea-de-pase">¿Dónde acabará el Real Zaragoza?</title><desc id="descripcion-linea-de-pase">Probabilidad de cada puesto final según 10.000 simulaciones del resto de la temporada. Ascenso directo: 68 % · Playoff: 30 % · Descenso: 0 % · Puntos finales: entre 69 y 88 en 8 de cada 10 simulaciones. Primera Federación 2026/27, grupo 2 · Tras la jornada 16 · Datos: marcadores publicados y xG de FlashScore Modelo de Poisson con ataque, defensa y ventaja local · 10.000 simulaciones</desc>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="titulo-linea-de-pase descripcion-linea-de-pase"><title id="titulo-linea-de-pase">¿Dónde acabará el Real Zaragoza?</title><desc id="descripcion-linea-de-pase">Probabilidad de cada puesto final según 10.000 simulaciones del resto de la temporada. Ascenso directo: 75 % · Playoff: 24 % · Descenso: 0 % · Puntos finales: entre 72 y 90 en 8 de cada 10 simulaciones. Primera Federación 2026/27, grupo 2 · Tras la jornada 17 · Datos: marcadores publicados y xG de FlashScore Modelo de Poisson con ataque, defensa y ventaja local · 10.000 simulaciones</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T07:12:39.001983</dc:date>
+    <dc:date>2026-12-21T07:12:28.644974</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ L 1152 50.4
 L 1152 0
 L 0 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #142e7c; stroke: #142e7c; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #142e7c; stroke: #142e7c; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 0 50.4
@@ -43,7 +43,7 @@ L 86.4 50.4
 L 86.4 0
 L 0 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 172.8 50.4
@@ -51,7 +51,7 @@ L 259.2 50.4
 L 259.2 0
 L 172.8 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 345.6 50.4
@@ -59,7 +59,7 @@ L 432 50.4
 L 432 0
 L 345.6 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 518.4 50.4
@@ -67,7 +67,7 @@ L 604.8 50.4
 L 604.8 0
 L 518.4 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 691.2 50.4
@@ -75,7 +75,7 @@ L 777.6 50.4
 L 777.6 0
 L 691.2 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 864 50.4
@@ -83,7 +83,7 @@ L 950.4 50.4
 L 950.4 0
 L 864 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 1036.8 50.4
@@ -91,7 +91,7 @@ L 1123.2 50.4
 L 1123.2 0
 L 1036.8 0
 z
-" clip-path="url(#p74229ca9c4)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
+" clip-path="url(#pe3ed3a5fa6)" style="fill: #1b3788; stroke: #1b3788; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Línea de pase -->
@@ -912,7 +912,7 @@ L 149.498182 511.98
 L 149.498182 187.51
 L 102.109091 187.51
 z
-" clip-path="url(#p52255b65cf)" style="fill: #e6eaf7; opacity: 0.5; stroke: #e6eaf7; stroke-linejoin: miter"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #e6eaf7; opacity: 0.5; stroke: #e6eaf7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 149.498182 511.98
@@ -920,7 +920,7 @@ L 339.054545 511.98
 L 339.054545 187.51
 L 149.498182 187.51
 z
-" clip-path="url(#p52255b65cf)" style="fill: #e6eaf7; opacity: 0.5; stroke: #e6eaf7; stroke-linejoin: miter"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #e6eaf7; opacity: 0.5; stroke: #e6eaf7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 812.945455 511.98
@@ -928,7 +928,7 @@ L 1049.890909 511.98
 L 1049.890909 187.51
 L 812.945455 187.51
 z
-" clip-path="url(#p52255b65cf)" style="fill: #e6eaf7; opacity: 0.5; stroke: #e6eaf7; stroke-linejoin: miter"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #e6eaf7; opacity: 0.5; stroke: #e6eaf7; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -1680,7 +1680,7 @@ z
      <g id="line2d_21">
       <path d="M 54.72 511.98
 L 1097.28 511.98
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pbd0de370f2)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_22"/>
      <g id="text_24">
@@ -1692,125 +1692,65 @@ L 1097.28 511.98
     </g>
     <g id="ytick_2">
      <g id="line2d_23">
-      <path d="M 54.72 473.745208
-L 1097.28 473.745208
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 54.72 442.759733
+L 1097.28 442.759733
+" clip-path="url(#pbd0de370f2)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_24"/>
      <g id="text_25">
-      <!-- 10 -->
-      <g style="fill: #4b607e" transform="translate(39.187031 478.574208) scale(0.11 -0.11)">
-       <use xlink:href="#Archivo-SemiBold-1d3"/>
-       <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(52.09375 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_25">
-      <path d="M 54.72 435.510417
-L 1097.28 435.510417
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_26"/>
-     <g id="text_26">
       <!-- 20 -->
-      <g style="fill: #4b607e" transform="translate(38.68 440.339417) scale(0.11 -0.11)">
+      <g style="fill: #4b607e" transform="translate(38.68 447.588733) scale(0.11 -0.11)">
        <use xlink:href="#Archivo-SemiBold-1d4"/>
        <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(56.703125 0)"/>
       </g>
      </g>
     </g>
+    <g id="ytick_3">
+     <g id="line2d_25">
+      <path d="M 54.72 373.539467
+L 1097.28 373.539467
+" clip-path="url(#pbd0de370f2)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26"/>
+     <g id="text_26">
+      <!-- 40 -->
+      <g style="fill: #4b607e" transform="translate(38.812344 378.368467) scale(0.11 -0.11)">
+       <use xlink:href="#Archivo-SemiBold-1d6"/>
+       <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(55.5 0)"/>
+      </g>
+     </g>
+    </g>
     <g id="ytick_4">
      <g id="line2d_27">
-      <path d="M 54.72 397.275625
-L 1097.28 397.275625
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 54.72 304.3192
+L 1097.28 304.3192
+" clip-path="url(#pbd0de370f2)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_28"/>
      <g id="text_27">
-      <!-- 30 -->
-      <g style="fill: #4b607e" transform="translate(38.614688 402.104625) scale(0.11 -0.11)">
-       <use xlink:href="#Archivo-SemiBold-1d5"/>
+      <!-- 60 -->
+      <g style="fill: #4b607e" transform="translate(38.614688 309.1482) scale(0.11 -0.11)">
+       <use xlink:href="#Archivo-SemiBold-1d8"/>
        <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(57.296875 0)"/>
       </g>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_29">
-      <path d="M 54.72 359.040834
-L 1097.28 359.040834
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 54.72 235.098933
+L 1097.28 235.098933
+" clip-path="url(#pbd0de370f2)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_30"/>
      <g id="text_28">
-      <!-- 40 -->
-      <g style="fill: #4b607e" transform="translate(38.812344 363.869834) scale(0.11 -0.11)">
-       <use xlink:href="#Archivo-SemiBold-1d6"/>
-       <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(55.5 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_31">
-      <path d="M 54.72 320.806042
-L 1097.28 320.806042
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_32"/>
-     <g id="text_29">
-      <!-- 50 -->
-      <g style="fill: #4b607e" transform="translate(38.637031 325.635042) scale(0.11 -0.11)">
-       <use xlink:href="#Archivo-SemiBold-1d7"/>
-       <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(57.09375 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_33">
-      <path d="M 54.72 282.571251
-L 1097.28 282.571251
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_34"/>
-     <g id="text_30">
-      <!-- 60 -->
-      <g style="fill: #4b607e" transform="translate(38.614688 287.400251) scale(0.11 -0.11)">
-       <use xlink:href="#Archivo-SemiBold-1d8"/>
-       <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(57.296875 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_35">
-      <path d="M 54.72 244.336459
-L 1097.28 244.336459
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_36"/>
-     <g id="text_31">
-      <!-- 70 -->
-      <g style="fill: #4b607e" transform="translate(38.834688 249.165459) scale(0.11 -0.11)">
-       <use xlink:href="#Archivo-SemiBold-1d9"/>
-       <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(55.296875 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_37">
-      <path d="M 54.72 206.101667
-L 1097.28 206.101667
-" clip-path="url(#p52255b65cf)" style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_38"/>
-     <g id="text_32">
       <!-- 80 -->
-      <g style="fill: #4b607e" transform="translate(38.602656 210.930667) scale(0.11 -0.11)">
+      <g style="fill: #4b607e" transform="translate(38.602656 239.927933) scale(0.11 -0.11)">
        <use xlink:href="#Archivo-SemiBold-1da"/>
        <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(57.40625 0)"/>
       </g>
      </g>
     </g>
-    <g id="text_33">
+    <g id="text_29">
      <!-- Probabilidad (%) -->
      <g style="fill: #4b607e" transform="translate(32.082656 394.500313) rotate(-90) scale(0.12 -0.12)">
       <defs>
@@ -2040,103 +1980,103 @@ L 143.574545 511.98
 L 143.574545 252.404
 L 108.032727 252.404
 z
-" clip-path="url(#p52255b65cf)" style="fill: #142e7c"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #142e7c"/>
    </g>
    <g id="patch_15">
     <path d="M 155.421818 511.98
 L 190.963636 511.98
-L 190.963636 438.148617
-L 155.421818 438.148617
+L 190.963636 452.450571
+L 155.421818 452.450571
 z
-" clip-path="url(#p52255b65cf)" style="fill: #5b7fd1"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #5b7fd1"/>
    </g>
    <g id="patch_16">
     <path d="M 202.810909 511.98
 L 238.352727 511.98
-L 238.352727 486.821507
-L 202.810909 486.821507
+L 238.352727 495.194085
+L 202.810909 495.194085
 z
-" clip-path="url(#p52255b65cf)" style="fill: #5b7fd1"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #5b7fd1"/>
    </g>
    <g id="patch_17">
     <path d="M 250.2 511.98
 L 285.741818 511.98
-L 285.741818 500.318389
-L 250.2 500.318389
+L 285.741818 506.546209
+L 250.2 506.546209
 z
-" clip-path="url(#p52255b65cf)" style="fill: #5b7fd1"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #5b7fd1"/>
    </g>
    <g id="patch_18">
     <path d="M 297.589091 511.98
 L 333.130909 511.98
-L 333.130909 506.703599
-L 297.589091 506.703599
+L 333.130909 509.41885
+L 297.589091 509.41885
 z
-" clip-path="url(#p52255b65cf)" style="fill: #5b7fd1"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #5b7fd1"/>
    </g>
    <g id="patch_19">
     <path d="M 344.978182 511.98
 L 380.52 511.98
-L 380.52 508.615338
-L 344.978182 508.615338
+L 380.52 510.664815
+L 344.978182 510.664815
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_20">
     <path d="M 392.367273 511.98
 L 427.909091 511.98
-L 427.909091 510.259434
-L 392.367273 510.259434
+L 427.909091 511.357018
+L 392.367273 511.357018
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_21">
     <path d="M 439.756364 511.98
 L 475.298182 511.98
-L 475.298182 511.138835
-L 439.756364 511.138835
+L 475.298182 511.91078
+L 439.756364 511.91078
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_22">
     <path d="M 487.145455 511.98
 L 522.687273 511.98
-L 522.687273 511.444713
-L 487.145455 511.444713
+L 522.687273 511.94539
+L 487.145455 511.94539
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_23">
     <path d="M 534.534545 511.98
 L 570.076364 511.98
-L 570.076364 511.865296
-L 534.534545 511.865296
+L 570.076364 511.87617
+L 534.534545 511.87617
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_24">
     <path d="M 581.923636 511.98
 L 617.465455 511.98
-L 617.465455 511.827061
-L 581.923636 511.827061
+L 617.465455 511.98
+L 581.923636 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_25">
     <path d="M 629.312727 511.98
 L 664.854545 511.98
-L 664.854545 511.865296
-L 629.312727 511.865296
+L 664.854545 511.94539
+L 629.312727 511.94539
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_26">
     <path d="M 676.701818 511.98
 L 712.243636 511.98
-L 712.243636 511.98
-L 676.701818 511.98
+L 712.243636 511.94539
+L 676.701818 511.94539
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_27">
     <path d="M 724.090909 511.98
@@ -2144,7 +2084,7 @@ L 759.632727 511.98
 L 759.632727 511.98
 L 724.090909 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_28">
     <path d="M 771.48 511.98
@@ -2152,7 +2092,7 @@ L 807.021818 511.98
 L 807.021818 511.98
 L 771.48 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #d6e0f0"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #d6e0f0"/>
    </g>
    <g id="patch_29">
     <path d="M 818.869091 511.98
@@ -2160,7 +2100,7 @@ L 854.410909 511.98
 L 854.410909 511.98
 L 818.869091 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #8a96ab"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #8a96ab"/>
    </g>
    <g id="patch_30">
     <path d="M 866.258182 511.98
@@ -2168,7 +2108,7 @@ L 901.8 511.98
 L 901.8 511.98
 L 866.258182 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #8a96ab"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #8a96ab"/>
    </g>
    <g id="patch_31">
     <path d="M 913.647273 511.98
@@ -2176,7 +2116,7 @@ L 949.189091 511.98
 L 949.189091 511.98
 L 913.647273 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #8a96ab"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #8a96ab"/>
    </g>
    <g id="patch_32">
     <path d="M 961.036364 511.98
@@ -2184,7 +2124,7 @@ L 996.578182 511.98
 L 996.578182 511.98
 L 961.036364 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #8a96ab"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #8a96ab"/>
    </g>
    <g id="patch_33">
     <path d="M 1008.425455 511.98
@@ -2192,7 +2132,7 @@ L 1043.967273 511.98
 L 1043.967273 511.98
 L 1008.425455 511.98
 z
-" clip-path="url(#p52255b65cf)" style="fill: #8a96ab"/>
+" clip-path="url(#pbd0de370f2)" style="fill: #8a96ab"/>
    </g>
    <g id="patch_34">
     <path d="M 54.72 511.98
@@ -2204,33 +2144,27 @@ L 54.72 187.51
 L 1097.28 511.98
 " style="fill: none; stroke: #d6e0f0; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_34">
-    <!-- 68 -->
-    <g style="fill: #0f1f3a" transform="translate(118.892386 250.874608) scale(0.12 -0.12)">
-     <use xlink:href="#Archivo-SemiBold-1d8"/>
-     <use xlink:href="#Archivo-SemiBold-1da" transform="translate(57.59375 0)"/>
-    </g>
-   </g>
-   <g id="text_35">
-    <!-- 19 -->
-    <g style="fill: #0f1f3a" transform="translate(166.287102 436.619226) scale(0.12 -0.12)">
-     <use xlink:href="#Archivo-SemiBold-1d3"/>
-     <use xlink:href="#Archivo-SemiBold-1db" transform="translate(57.59375 0)"/>
-    </g>
-   </g>
-   <g id="text_36">
-    <!-- 7 -->
-    <g style="fill: #0f1f3a" transform="translate(217.126193 485.292115) scale(0.12 -0.12)">
+   <g id="text_30">
+    <!-- 75 -->
+    <g style="fill: #0f1f3a" transform="translate(118.898011 251.019595) scale(0.12 -0.12)">
      <use xlink:href="#Archivo-SemiBold-1d9"/>
+     <use xlink:href="#Archivo-SemiBold-1d7" transform="translate(57.59375 0)"/>
     </g>
    </g>
-   <g id="text_37">
-    <!-- 3 -->
-    <g style="fill: #0f1f3a" transform="translate(264.515284 498.788997) scale(0.12 -0.12)">
-     <use xlink:href="#Archivo-SemiBold-1d5"/>
+   <g id="text_31">
+    <!-- 17 -->
+    <g style="fill: #0f1f3a" transform="translate(166.281477 451.066165) scale(0.12 -0.12)">
+     <use xlink:href="#Archivo-SemiBold-1d3"/>
+     <use xlink:href="#Archivo-SemiBold-1d9" transform="translate(57.59375 0)"/>
     </g>
    </g>
-   <g id="text_38">
+   <g id="text_32">
+    <!-- 5 -->
+    <g style="fill: #0f1f3a" transform="translate(217.131818 493.80968) scale(0.12 -0.12)">
+     <use xlink:href="#Archivo-SemiBold-1d7"/>
+    </g>
+   </g>
+   <g id="text_33">
     <!-- Ascenso -->
     <g style="fill: #4b607e" transform="translate(100.555824 205.68032) scale(0.12 -0.12)">
      <defs>
@@ -2276,7 +2210,7 @@ z
      <use xlink:href="#Archivo-SemiBold-151" transform="translate(359.5 0)"/>
     </g>
    </g>
-   <g id="text_39">
+   <g id="text_34">
     <!-- Playoff -->
     <g style="fill: #4b607e" transform="translate(224.398551 205.68032) scale(0.12 -0.12)">
      <defs>
@@ -2358,7 +2292,7 @@ z
      <use xlink:href="#Archivo-SemiBold-1c5" transform="translate(268.796875 0)"/>
     </g>
    </g>
-   <g id="text_40">
+   <g id="text_35">
     <!-- Descenso -->
     <g style="fill: #4b607e" transform="translate(902.575994 205.68032) scale(0.12 -0.12)">
      <defs>
@@ -2400,12 +2334,12 @@ z
     </g>
    </g>
   </g>
-  <g id="line2d_39">
+  <g id="line2d_31">
    <path d="M 43.2 594.72
 L 1108.8 594.72
 " style="fill: none; stroke: #d6e0f0; stroke-linecap: square"/>
   </g>
-  <g id="text_41">
+  <g id="text_36">
    <!-- ¿Dónde acabará el Real Zaragoza? -->
    <g style="fill: #0f1f3a" transform="translate(43.2 109.623) scale(0.4 -0.4)">
     <defs>
@@ -2946,7 +2880,7 @@ z
     <use xlink:href="#BigShouldersDisplay-Thin-331" transform="translate(1195.078125 0)"/>
    </g>
   </g>
-  <g id="text_42">
+  <g id="text_37">
    <!-- Probabilidad de cada puesto final según 10.000 simulaciones del resto de la temporada. -->
    <g style="fill: #4b607e" transform="translate(43.2 151.468797) scale(0.15 -0.15)">
     <defs>
@@ -3221,8 +3155,8 @@ z
     <use xlink:href="#Archivo-SemiBold-235" transform="translate(3826.6875 0)"/>
    </g>
   </g>
-  <g id="text_43">
-   <!-- Primera Federación 2026/27, grupo 2 · Tras la jornada 16 · Datos: marcadores publicados y xG de FlashScore -->
+  <g id="text_38">
+   <!-- Primera Federación 2026/27, grupo 2 · Tras la jornada 17 · Datos: marcadores publicados y xG de FlashScore -->
    <g style="fill: #4b607e" transform="translate(43.2 618.876844) scale(0.1 -0.1)">
     <defs>
      <path id="Archivo-SemiBold-3e" d="M 550 0
@@ -3430,57 +3364,57 @@ z
     <use xlink:href="#Archivo-SemiBold-e1" transform="translate(2298.46875 0)"/>
     <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2352.96875 0)"/>
     <use xlink:href="#Archivo-SemiBold-1d3" transform="translate(2373.875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d8" transform="translate(2425.96875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2483.265625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(2504.171875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2537.46875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-24" transform="translate(2558.375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(2631.78125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-183" transform="translate(2686.28125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(2715.984375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(2772.984375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-237" transform="translate(2823.984375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2853.578125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-147" transform="translate(2874.484375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(2960.484375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-174" transform="translate(3014.984375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(3047.1875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(3099.09375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-104" transform="translate(3153.59375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(3210.296875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-174" transform="translate(3267.296875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3299.5 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(3354.296875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3405.296875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-171" transform="translate(3426.203125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-189" transform="translate(3482.90625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-fd" transform="translate(3539.109375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-140" transform="translate(3595.8125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-129" transform="translate(3618.3125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(3640.8125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(3692.71875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-104" transform="translate(3747.21875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(3803.921875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(3860.921875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3911.921875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1aa" transform="translate(3932.828125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3983.234375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1a9" transform="translate(4004.140625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-3f" transform="translate(4055.4375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4135.03125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-104" transform="translate(4155.9375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4212.640625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4267.4375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-3e" transform="translate(4288.34375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-140" transform="translate(4349.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4372.046875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(4426.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-125" transform="translate(4477.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-98" transform="translate(4533.84375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(4601.140625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(4653.046875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-174" transform="translate(4710.046875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4742.25 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d9" transform="translate(2425.96875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2481.265625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(2502.171875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2535.46875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-24" transform="translate(2556.375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(2629.78125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-183" transform="translate(2684.28125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(2713.984375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(2770.984375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-237" transform="translate(2821.984375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2851.578125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-147" transform="translate(2872.484375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(2958.484375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-174" transform="translate(3012.984375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(3045.1875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(3097.09375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-104" transform="translate(3151.59375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(3208.296875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-174" transform="translate(3265.296875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3297.5 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(3352.296875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3403.296875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-171" transform="translate(3424.203125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-189" transform="translate(3480.90625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-fd" transform="translate(3537.109375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-140" transform="translate(3593.8125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-129" transform="translate(3616.3125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(3638.8125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(3690.71875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-104" transform="translate(3745.21875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(3801.921875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(3858.921875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3909.921875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1aa" transform="translate(3930.828125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3981.234375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1a9" transform="translate(4002.140625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-3f" transform="translate(4053.4375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4133.03125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-104" transform="translate(4153.9375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4210.640625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4265.4375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-3e" transform="translate(4286.34375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-140" transform="translate(4347.546875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4370.046875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(4424.546875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-125" transform="translate(4475.546875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-98" transform="translate(4531.84375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(4599.140625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(4651.046875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-174" transform="translate(4708.046875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4740.25 0)"/>
    </g>
    <!-- Modelo de Poisson con ataque, defensa y ventaja local · 10.000 simulaciones -->
    <g style="fill: #4b607e" transform="translate(43.2 635.720531) scale(0.1 -0.1)">
@@ -3679,8 +3613,8 @@ z
     <use xlink:href="#Archivo-SemiBold-17a" transform="translate(3347.671875 0)"/>
    </g>
   </g>
-  <g id="text_44">
-   <!-- Ascenso directo: 68 % · Playoff: 30 % · Descenso: 0 % · Puntos finales: entre 69 y 88 en 8 de cada 10 simulaciones. -->
+  <g id="text_39">
+   <!-- Ascenso directo: 75 % · Playoff: 24 % · Descenso: 0 % · Puntos finales: entre 72 y 90 en 8 de cada 10 simulaciones. -->
    <g style="fill: #4b607e" transform="translate(43.2 577.254984) scale(0.11 -0.11)">
     <use xlink:href="#Archivo-SemiBold-1"/>
     <use xlink:href="#Archivo-SemiBold-17a" transform="translate(68.203125 0)"/>
@@ -3699,110 +3633,110 @@ z
     <use xlink:href="#Archivo-SemiBold-151" transform="translate(658.921875 0)"/>
     <use xlink:href="#Archivo-SemiBold-237" transform="translate(715.921875 0)"/>
     <use xlink:href="#Archivo-SemiBold-26b" transform="translate(745.515625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d8" transform="translate(766.421875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1da" transform="translate(823.71875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(881.125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-2a9" transform="translate(902.03125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(997.03125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(1017.9375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1051.234375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-8f" transform="translate(1072.140625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-140" transform="translate(1138.640625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(1161.140625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1aa" transform="translate(1215.640625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(1265.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1c5" transform="translate(1322.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-237" transform="translate(1375.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1405.140625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d5" transform="translate(1426.046875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(1483.34375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1540.640625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-2a9" transform="translate(1561.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1656.546875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(1677.453125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1710.75 0)"/>
-    <use xlink:href="#Archivo-SemiBold-24" transform="translate(1731.65625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(1805.0625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(1859.859375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(1910.859375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(1962.765625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-148" transform="translate(2017.5625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(2073.859375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(2124.859375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-237" transform="translate(2181.859375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2211.453125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(2232.359375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2289.65625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-2a9" transform="translate(2310.5625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2405.5625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(2426.46875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2459.765625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-8f" transform="translate(2480.671875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-189" transform="translate(2547.171875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-148" transform="translate(2603.375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-183" transform="translate(2659.671875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(2689.375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(2746.375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2797.375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1c8" transform="translate(2818.28125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-148" transform="translate(2868.875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(2925.171875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-140" transform="translate(2979.671875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3002.171875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(3056.96875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-237" transform="translate(3107.96875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3137.5625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3158.46875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-148" transform="translate(3213.265625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-183" transform="translate(3269.5625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-174" transform="translate(3299.265625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3331.46875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3386.265625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d8" transform="translate(3407.171875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1db" transform="translate(3464.46875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3521.765625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1aa" transform="translate(3542.671875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3593.078125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1da" transform="translate(3613.984375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1da" transform="translate(3671.390625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3728.796875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3749.703125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-148" transform="translate(3804.5 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3860.796875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1da" transform="translate(3881.703125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3939.109375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-104" transform="translate(3960.015625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4016.71875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4071.515625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(4092.421875 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4144.328125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-104" transform="translate(4198.828125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4255.53125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4310.03125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d3" transform="translate(4330.9375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(4383.03125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4440.328125 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(4461.234375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-129" transform="translate(4512.234375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-147" transform="translate(4534.734375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-189" transform="translate(4620.734375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-140" transform="translate(4676.9375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4699.4375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(4753.9375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-129" transform="translate(4805.84375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-151" transform="translate(4828.34375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-148" transform="translate(4885.34375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4941.640625 0)"/>
-    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(4996.4375 0)"/>
-    <use xlink:href="#Archivo-SemiBold-235" transform="translate(5047.4375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d9" transform="translate(766.421875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d7" transform="translate(821.71875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(878.8125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-2a9" transform="translate(899.71875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(994.71875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(1015.625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1048.921875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-8f" transform="translate(1069.828125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-140" transform="translate(1136.328125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(1158.828125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1aa" transform="translate(1213.328125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(1263.234375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1c5" transform="translate(1320.234375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-237" transform="translate(1373.234375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1402.828125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d4" transform="translate(1423.734375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d6" transform="translate(1480.4375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1535.9375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-2a9" transform="translate(1556.84375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1651.84375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(1672.75 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(1706.046875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-24" transform="translate(1726.953125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(1800.359375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(1855.15625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(1906.15625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(1958.0625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-148" transform="translate(2012.859375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(2069.15625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(2120.15625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-237" transform="translate(2177.15625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2206.75 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(2227.65625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2284.953125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-2a9" transform="translate(2305.859375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2400.859375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-23e" transform="translate(2421.765625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2455.0625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-8f" transform="translate(2475.96875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-189" transform="translate(2542.46875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-148" transform="translate(2598.671875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-183" transform="translate(2654.96875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(2684.671875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(2741.671875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(2792.671875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1c8" transform="translate(2813.578125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-148" transform="translate(2864.171875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(2920.46875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-140" transform="translate(2974.96875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(2997.46875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(3052.265625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-237" transform="translate(3103.265625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3132.859375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3153.765625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-148" transform="translate(3208.5625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-183" transform="translate(3264.859375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-174" transform="translate(3294.5625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3326.765625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3381.5625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d9" transform="translate(3402.46875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d4" transform="translate(3457.765625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3514.46875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1aa" transform="translate(3535.375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3585.78125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1db" transform="translate(3606.6875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(3663.984375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3721.28125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(3742.1875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-148" transform="translate(3796.984375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3853.28125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1da" transform="translate(3874.1875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(3931.59375 0)"/>
+    <use xlink:href="#Archivo-SemiBold-104" transform="translate(3952.5 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4009.203125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4064 0)"/>
+    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(4084.90625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4136.8125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-104" transform="translate(4191.3125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4248.015625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4302.515625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d3" transform="translate(4323.421875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-1d2" transform="translate(4375.515625 0)"/>
+    <use xlink:href="#Archivo-SemiBold-26b" transform="translate(4432.8125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(4453.71875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-129" transform="translate(4504.71875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-147" transform="translate(4527.21875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-189" transform="translate(4613.21875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-140" transform="translate(4669.421875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-e1" transform="translate(4691.921875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-fe" transform="translate(4746.421875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-129" transform="translate(4798.328125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-151" transform="translate(4820.828125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-148" transform="translate(4877.828125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-109" transform="translate(4934.125 0)"/>
+    <use xlink:href="#Archivo-SemiBold-17a" transform="translate(4988.921875 0)"/>
+    <use xlink:href="#Archivo-SemiBold-235" transform="translate(5039.921875 0)"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p74229ca9c4">
+  <clipPath id="pe3ed3a5fa6">
    <rect x="0" y="0" width="1152" height="50.4"/>
   </clipPath>
-  <clipPath id="p52255b65cf">
+  <clipPath id="pbd0de370f2">
    <rect x="54.72" y="187.51" width="1042.56" height="324.47"/>
   </clipPath>
  </defs>

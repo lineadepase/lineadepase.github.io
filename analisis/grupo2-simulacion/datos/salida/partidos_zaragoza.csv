@@ -1,23 +1,22 @@
 local,visitante,goles_local_esperados,goles_visitante_esperados,victoria_local,empate,victoria_visitante
-Algeciras,Real Zaragoza,0.936,1.703,0.206,0.24,0.554
-Antequera,Real Zaragoza,1.194,1.425,0.316,0.261,0.424
-CD Teruel,Real Zaragoza,0.643,1.729,0.134,0.23,0.636
-CDA Águilas FC,Real Zaragoza,0.968,1.816,0.199,0.229,0.573
-Cartagena,Real Zaragoza,1.149,1.48,0.294,0.258,0.448
-Hércules,Real Zaragoza,1.082,1.378,0.295,0.269,0.436
-Rayo Majadahonda,Real Zaragoza,0.842,1.38,0.229,0.276,0.495
-Real Zaragoza,Alcorcón,1.354,1.114,0.423,0.27,0.308
-Real Zaragoza,Algeciras,2.136,0.747,0.694,0.188,0.118
-Real Zaragoza,Atlético Madrileño,2.276,1.165,0.623,0.193,0.184
-Real Zaragoza,CE Europa,2.131,0.81,0.678,0.192,0.13
-Real Zaragoza,Gimnàstic,1.805,0.702,0.638,0.223,0.14
-Real Zaragoza,Hércules,1.728,0.863,0.579,0.236,0.185
-Real Zaragoza,Juventud Torremolinos CF,2.097,0.704,0.697,0.19,0.113
-Real Zaragoza,Real Jaén,2.846,0.889,0.776,0.135,0.089
-Real Zaragoza,Real Madrid Castilla,1.54,0.828,0.542,0.257,0.202
-Real Zaragoza,Real Murcia,1.699,0.933,0.554,0.24,0.206
-Real Zaragoza,Sant Andreu,1.797,0.841,0.6,0.228,0.172
-Real Zaragoza,UD Ibiza,1.638,0.833,0.565,0.246,0.19
-SD Huesca,Real Zaragoza,0.944,1.607,0.222,0.25,0.529
-Sant Andreu,Real Zaragoza,1.055,1.433,0.278,0.265,0.457
-Villarreal B,Real Zaragoza,1.387,1.642,0.324,0.24,0.436
+Algeciras,Real Zaragoza,0.989,1.731,0.215,0.237,0.548
+Antequera,Real Zaragoza,1.149,1.498,0.291,0.257,0.453
+CD Teruel,Real Zaragoza,0.675,1.782,0.136,0.224,0.64
+CDA Águilas FC,Real Zaragoza,0.969,1.839,0.196,0.226,0.578
+Cartagena,Real Zaragoza,1.123,1.602,0.267,0.248,0.485
+Hércules,Real Zaragoza,1.054,1.522,0.263,0.257,0.481
+Rayo Majadahonda,Real Zaragoza,0.826,1.432,0.217,0.27,0.513
+Real Zaragoza,Alcorcón,1.396,1.106,0.436,0.266,0.298
+Real Zaragoza,Algeciras,2.16,0.793,0.688,0.188,0.124
+Real Zaragoza,Atlético Madrileño,2.485,1.124,0.671,0.175,0.154
+Real Zaragoza,CE Europa,2.191,0.789,0.694,0.185,0.121
+Real Zaragoza,Gimnàstic,1.841,0.687,0.65,0.217,0.133
+Real Zaragoza,Juventud Torremolinos CF,2.185,0.691,0.717,0.179,0.104
+Real Zaragoza,Real Jaén,2.929,0.884,0.788,0.129,0.083
+Real Zaragoza,Real Madrid Castilla,1.558,0.838,0.543,0.255,0.202
+Real Zaragoza,Real Murcia,1.854,0.929,0.591,0.224,0.185
+Real Zaragoza,Sant Andreu,1.801,0.846,0.6,0.228,0.173
+Real Zaragoza,UD Ibiza,1.71,0.865,0.574,0.238,0.188
+SD Huesca,Real Zaragoza,0.917,1.704,0.201,0.239,0.559
+Sant Andreu,Real Zaragoza,1.055,1.443,0.276,0.264,0.46
+Villarreal B,Real Zaragoza,1.332,1.736,0.295,0.235,0.47
