@@ -51,7 +51,7 @@ test('estudio Elo: sensibilidad, fuentes, compartir y lectura adaptable',async({
  await expect(page.locator('a[href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/ml-tabla"]')).toBeVisible();
  const provenance=page.locator('#elo-procedencia');
  await expect(provenance).toContainText('140 de 140');
- await expect(provenance).toContainText('160 de 160');
+ await expect(provenance).toContainText('170 de 170');
  await expect(provenance).toContainText('10 fichas individuales de Flashscore');
  await expect(provenance).toHaveAttribute('aria-label',/desplazamiento horizontal disponible/);
  const provenanceWidths=await provenance.evaluate(el=>({viewport:el.clientWidth,content:el.scrollWidth}));
@@ -104,7 +104,7 @@ test('títulos comunes, accesos de Real Zaragoza e imagen de resultado sincroniz
  await expect(page.locator('#zaragoza-forma')).toContainText('EVOLUCIÓN JORNADA A JORNADA');
  const resultImage=page.locator('.match-template-feature img');
  await expect(resultImage).toBeVisible();
- await expect(resultImage).toHaveAttribute('src',/resultado-castilla-zaragoza\.webp$/);
+ await expect(resultImage).toHaveAttribute('src',/resultado-zaragoza-hercules\.webp$/);
  await resultImage.scrollIntoViewIfNeeded();
  await expect.poll(()=>resultImage.evaluate(el=>el.complete&&el.naturalWidth>0),{timeout:10000}).toBeTruthy();
  expect(await resultImage.getAttribute('src')).toBe(homeImage);
@@ -209,7 +209,7 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
     await expect(page.locator('.home-perspective a')).toHaveText(['Explorar datos en DataLab →','Recorrer la historia en Museo →','Ponerte a prueba en Juegos →']);
     await page.locator('.home-updates').scrollIntoViewIfNeeded();
     await expect(page.locator('.home-update--featured')).toHaveCount(1);
-    await expect(page.locator('.home-update--featured h3')).toHaveText('J16: Real Madrid Castilla 0–2 Real Zaragoza');
+    await expect(page.locator('.home-update--featured h3')).toHaveText('J17: Real Zaragoza 5–0 Hércules CF');
     await expect(page.locator('.home-update--featured .home-update-copy>p').nth(1)).not.toBeEmpty();
     await expect(page.locator('.home-update--secondary')).toHaveCount(2);
     await expect.poll(()=>page.locator('.home-update-image img').evaluateAll(images=>images.length===3&&images.every(image=>image.complete&&image.naturalWidth>0))).toBe(true);
@@ -234,7 +234,7 @@ test('candidata conserva las rutas previas y prepara metadatos de las nuevas',as
 test('la página J15 conserva el resultado confirmado y archiva de forma clara la previa anterior',async({page})=>{
  const resultImage='/proyectos/real-zaragoza/graficos/jornada-15/resultado-zaragoza-aguilas.webp';
  await page.goto('/');
- await expect(page.locator('.home-update--featured img')).toHaveAttribute('src','/proyectos/real-zaragoza/graficos/jornada-16/resultado-castilla-zaragoza.webp');
+ await expect(page.locator('.home-update--featured img')).toHaveAttribute('src','/proyectos/real-zaragoza/graficos/jornada-17/resultado-zaragoza-hercules.webp');
  for(const route of ['/proyectos/real-zaragoza/jornada-15.html']){
   await page.goto(route);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',`https://lineadepase.com${resultImage}`);
@@ -242,7 +242,7 @@ test('la página J15 conserva el resultado confirmado y archiva de forma clara l
   await expect(page.getByRole('link',{name:'Abrir imagen para compartir'})).toHaveAttribute('href',resultImage);
  }
  await page.goto('/proyectos/real-zaragoza/ultimo-partido.html');
- await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content','https://lineadepase.com/proyectos/real-zaragoza/graficos/jornada-16/resultado-castilla-zaragoza.webp');
+ await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content','https://lineadepase.com/proyectos/real-zaragoza/graficos/jornada-17/resultado-zaragoza-hercules.webp');
  await page.goto('/proyectos/real-zaragoza/previa-jornada-15.html');
  await expect(page.getByRole('heading',{level:1,name:/Real Zaragoza 1–0 CDA Águilas FC/})).toBeVisible();
  await expect(page.locator('.resultado-confirmado')).toContainText('1–0');
