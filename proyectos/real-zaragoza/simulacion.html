@@ -76,11 +76,23 @@
     </dl>
   </section>
 
+  <section class="seccion lectura video-explicacion" id="video" aria-labelledby="t-video">
+    <p class="etiqueta">En vídeo · 12 min</p>
+    <h2 id="t-video">¿Puede subir el Zaragoza? Lo simulo 10.000 veces</h2>
+    <p>Qué es una simulación Monte Carlo, cómo se juega cada partido con un modelo de goles esperados, cómo se valida y qué no puede saber.</p>
+    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="¿Puede subir el Zaragoza? Lo simulo 10.000 veces" width="1920" height="1080" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p class="nota">También en YouTube: <a href="https://www.youtube.com/watch?v=VIDEO_ID" rel="noopener" target="_blank">ver el vídeo en el canal de Línea de pase</a>. Capítulos: 00:00 Presentación · 00:25 La pregunta · 01:10 Qué es una simulación Monte Carlo · 03:03 Cómo se simula un partido · 05:26 Pocas jornadas, mucha prudencia · 07:12 El reglamento · 07:42 Resultados · 10:43 Lo que no sabe el modelo · 11:18 Cierre. Imágenes recreadas con IA.</p>
+  </section>
+
   <section class="seccion lectura">
     <p class="etiqueta">Resultados</p>
     <h2>Favorito, pero lejos de estar decidido</h2>
     <p>El Zaragoza termina primero en el <strong>75 %</strong> de las simulaciones y entre el segundo y el quinto en el <strong>24 %</strong>. Es el equipo con más opciones del grupo, pero en el 1 % de las temporadas simuladas se queda fuera de los cinco primeros. El riesgo de descenso es del 0 %.</p>
     <p>En 8 de cada 10 simulaciones acaba con entre 72 y 90 puntos. Quedan 21 jornadas: la tabla de hoy cuenta, pero todavía queda casi toda la temporada.</p>
+    <h2>Qué significa un 75 %</h2>
+    <p>No significa que el Zaragoza vaya a ganar tres de sus próximos cuatro partidos. Significa que, de las 10.000 temporadas simuladas, termina primero en unas 7.500: en tres de cada cuatro futuros posibles que permite el modelo, y en una de cada cuatro no. Es la misma idea que tirar un dado 6.000 veces para ver que el seis sale cerca de 1.000 veces, con una diferencia: en la liga, ganar, empatar y perder no tienen la misma probabilidad.</p>
+    <p>Su rival más serio por el primer puesto no es el segundo de la tabla. El Alcorcón, tercero con 32 puntos, termina primero en el 17 % de las simulaciones: es el equipo del grupo que menos ocasiones concede. El Cartagena, segundo con 34, solo lo consigue en el 3 %, porque el modelo valora sus ocasiones de forma menos favorable que sus puntos.</p>
+    <p>El próximo partido, en Algeciras el 3 de enero, ilustra la incertidumbre de cada jornada: el modelo espera 1,73 goles del Zaragoza y 0,99 del Algeciras. Con esas medias, el Zaragoza gana en el 54,8 % de los casos, empata en el 23,7 % y pierde en el 21,5 %.</p>
   </section>
 
   <figure class="figura"><img src="graficos/simulacion/05_puesto_zaragoza_web.png" width="1600" height="900" alt="Probabilidad de cada puesto final del Real Zaragoza. El más probable es el 1.º, con un 75 %."><figcaption>Probabilidad de cada puesto final del Real Zaragoza.</figcaption></figure>
@@ -102,6 +114,11 @@
     <p>Cada equipo tiene una fuerza de ataque y otra de defensa, y el local juega con ventaja. Los goles de cada equipo en un partido siguen una distribución de Poisson cuya media depende de su ataque, de la defensa del rival y de quién juega en casa. Es el modelo clásico de Maher, el punto de partida de casi todos los modelos de resultados.</p>
     <p>Las fuerzas se estiman con las ocasiones (xG) de cada partido. Los goles dependen mucho del acierto de unos pocos remates; el xG mide la calidad de todas las ocasiones y cambia menos de un partido a otro. Cuánto pesa cada cosa no se decide a ojo: la misma validación cruzada compara desde «solo goles» hasta «solo xG» y se queda con la opción que mejor predice los goles reales de la jornada que se deja fuera. Con 17 jornadas, la elegida predice mejor que el modelo ajustado solo con goles (log-verosimilitud media por partido de −2,883 frente a −2,931). Los partidos que todavía no tienen xG se ajustan con su resultado. Desde el 30 de noviembre de 2026 el modelo usa el xG; la evolución de la gráfica se ha recalculado con el mismo método, pero las cifras publicadas antes con el modelo de goles no son comparables.</p>
     <p>Con 17 jornadas cada equipo ha jugado 17 partidos, y una racha corta puede engañar. Por eso las fuerzas se acercan a la media del grupo salvo que los resultados lo justifiquen. Cuánto se acercan se decide con validación cruzada: el modelo se ajusta dejando fuera una jornada cada vez y se elige la opción que mejor predice la jornada que falta. Con las jornadas jugadas, los datos ya permiten separar a los equipos con cierta confianza.</p>
+  </section>
+
+  <figure class="figura"><img loading="lazy" src="graficos/simulacion/06_validacion_cruzada.png" width="1920" height="1080" alt="Validación cruzada: el ajuste elegido, que acerca las fuerzas a la media con penalización 4, obtiene la mejor log-verosimilitud media por partido, por encima del mejor modelo ajustado solo con goles y de la referencia con todos los equipos iguales."><figcaption>Cada punto deja fuera una jornada, ajusta el modelo con las demás y mide la probabilidad que daba a los marcadores reales. Más arriba, mejor. La mejora frente a «todos los equipos iguales» es real, pero modesta: el fútbol tiene mucho azar.</figcaption></figure>
+
+  <section class="seccion lectura">
     <p>En cada simulación se sortean unas fuerzas dentro de su margen de incertidumbre, se juegan los 210 partidos pendientes y la tabla se ordena con el reglamento de la competición: puntos, puntos y diferencia de goles entre los empatados, diferencia general y goles a favor. Antes de simular, el programa comprueba que los resultados reproducen exactamente la clasificación publicada tras la jornada 17; si no, se detiene.</p>
     <h2>Lo que la simulación no sabe</h2>
     <ul>
