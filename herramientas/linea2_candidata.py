@@ -792,6 +792,8 @@ class PageMetadataParser(HTMLParser):
 def latest_updates_html(root):
     """Generate the release homepage feed from the editorial data source."""
     items = json.loads((root / 'datos/novedades.json').read_text(encoding='utf-8'))[:3]
+    # El último partido va destacado: la sección del Zaragoza muestra esa misma imagen.
+    items.sort(key=lambda item: not item['url'].startswith('proyectos/real-zaragoza/'))
     match_publications = json.loads((root / 'datos/previas.json').read_text(encoding='utf-8'))
     if not items:
         return ''
