@@ -391,7 +391,15 @@ function shareText() {
 }
 function excusa() {
   const p = jug(culpable);
-  return caso.excusa || (p.excusas && p.excusas.length ? p.excusas[caso.numero % p.excusas.length] : '');
+  return window.FootbokuFinales.excusa(caso, p);
+}
+function renderPendiente() {
+  const siguiente = window.FootbokuFinales.pendiente(publicados, caso, hoyISO(), resultadosValidos(stats.resueltos));
+  $('archive-next').hidden = !siguiente;
+  const a = $('archive-next-link');
+  if (!siguiente) { a.removeAttribute('href'); a.textContent = ''; return; }
+  const u = new URL(caseURL()); u.searchParams.set('caso', siguiente.numero);
+  a.href = u.href; a.textContent = `¿Otro caso? #${siguiente.numero} · ${siguiente.titulo}`;
 }
 function renderWin() {
   const p = jug(culpable);
@@ -404,7 +412,7 @@ function renderWin() {
   const vals = Object.values(stats.resueltos);
   $('s-played').textContent = vals.length; $('s-streak').textContent = racha(); $('s-clean').textContent = vals.filter(v => !v.pistas && !v.solucion).length;
   $('s-olfato').textContent = vals.filter(v => v.anticipada).length;
-  renderRepeticion(); renderVAR(); renderPrensa(); renderRetoFinal(); renderAdelanto(); renderTemporada();
+  renderRepeticion(); renderVAR(); renderPrensa(); renderRetoFinal(); renderAdelanto(); renderTemporada(); renderPendiente();
   const siguiente = todos.find(c => c.fecha > hoyISO());
   $('next').textContent = siguiente ? `Próximo caso: ${fechaCorta(siguiente.fecha)}, a las 00:00 de Madrid.` : 'No hay más casos programados en esta edición.';
   window.dispatchEvent(new CustomEvent('footboku:resultado',{detail:{numero:caso.numero}}));
