@@ -89,4 +89,4 @@ Rellena esta hoja antes de examinar los datos reservados. Si una pregunta todav�
 **Revisor/a:**
 **Fecha de revisión:**
 
-> StatsBomb no ha autorizado el uso de sus datos para este proyecto. No se deben incluir datos de ese proveedor hasta contar con autorización escrita aplicable al uso previsto.
+> El acuerdo público de StatsBomb Open Data permite compartir análisis no comerciales con atribución y logotipo. No se deben incluir eventos, fotogramas ni tablas por remate. Un uso comercial requiere autorización escrita aplicable.

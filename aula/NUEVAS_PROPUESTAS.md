@@ -70,7 +70,7 @@ La ficha está enlazada desde la portada, la transparencia y el plan de investig
 1. Realizar la prueba formativa con 3–5 aficionados usando el protocolo existente; registrar dudas sin datos identificativos y corregir las frases que se interpreten mal.
 2. Invitar revisores independientes para fútbol, estadística y derechos, y publicar solo el alcance, la evidencia y las decisiones que autoricen divulgar.
 3. Antes de un nuevo análisis, fijar un protocolo sin consultar los resultados: pregunta, definición del pase, muestra, separación por fecha o competición, referencia y criterio de evaluación.
-4. Buscar una temporada adicional cuyos derechos cubran de forma clara el análisis y la publicación. No usar StatsBomb hasta recibir una autorización escrita aplicable al uso previsto.
+4. Buscar una temporada adicional cuyos derechos cubran de forma clara el análisis y la publicación. El uso de StatsBomb Open Data se limita a análisis no comerciales con atribución y logotipo.
 ## Paquete 10.73.0: comparar cifras y explicar los términos
 
 La transparencia sustituye las fichas repetidas por una tabla de lectura rápida con el tamaño de cada muestra, Brier del modelo y su referencia, diferencia, intervalo cuando se calculó y el límite principal. El texto advierte que los cuatro conjuntos no forman una clasificación directa: cambian la fuente, la temporada y el diseño.
@@ -454,7 +454,7 @@ La parte estadística puede automatizarse después de fijar el protocolo y obten
 
 ### 4. Investigar fútbol real, solo con derechos y un protocolo
 
-Antes de analizar datos reales: definir la pregunta y la población; confirmar por escrito los derechos de análisis y publicación; fijar de antemano la separación temporal o por equipos, la referencia, las métricas, la incertidumbre y las condiciones para no usar el modelo. Mantener fuera datos de StatsBomb mientras no haya autorización escrita aplicable al uso previsto.
+Antes de analizar datos reales: definir la pregunta y la población; confirmar por escrito los derechos de análisis y publicación; fijar de antemano la separación temporal o por equipos, la referencia, las métricas, la incertidumbre y las condiciones para no usar el modelo. Limitar StatsBomb Open Data a análisis no comerciales con atribución y logotipo; pedir autorización escrita para cualquier otro uso.
 
 **Criterio de cierre:** protocolo fechado, datos autorizados, evaluación separada de los datos de entrenamiento, resultados reproducibles y revisión técnica independiente. Una asociación no demuestra causalidad ni utilidad práctica.
 

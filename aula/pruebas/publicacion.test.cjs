@@ -271,7 +271,8 @@ test("las conclusiones presentan el experimento como sintético y enlazan el PDF
   assert.match(page, /La regresión recuperó parte de la relación programada/);
   assert.match(page, /node aula\/pruebas\/generar-ficha-modelo\.cjs/);
   assert.match(page, /no debe usarse para fichar, seleccionar o evaluar futbolistas/);
-  assert.match(page, /no ha autorizado el uso de sus datos/i);
+  assert.match(page, /Esta demostración no contiene datos ni derivados de StatsBomb/i);
+  assert.match(page, /href="estudio-xg-360\.html"/);
   assert.match(socialCopy, /perfiles inventados|perfiles sintéticos/i);
   assert.match(page, /share-card-conclusiones\.png/);
   assert.match(page, /href="ficha-modelo\.json" download/);

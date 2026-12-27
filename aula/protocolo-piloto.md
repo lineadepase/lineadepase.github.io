@@ -60,7 +60,7 @@ Trata como confusión importante que alguien concluya que:
 - el error 3,80 es un porcentaje o una nota individual;
 - el modelo predice quién jugará mejor o a quién fichar;
 - una asociación demuestra que una variable causa más pases;
-- la autorización de StatsBomb ya se ha concedido.
+- la demostración sintética usa datos de StatsBomb, o StatsBomb respalda los análisis del Aula.
 
 Si aparece alguna de estas interpretaciones, registra qué frase o elemento la provocó, corrige la página y vuelve a comprobar esa tarea con otra persona. No conviertas una sesión en una conclusión general.
 
@@ -72,4 +72,4 @@ Describe el resultado como **prueba formativa de comprensión con cinco personas
 
 ## Estado
 
-Este guion y su hoja de registro están preparados, pero el piloto no se ha realizado. No se han inventado respuestas ni resultados. StatsBomb todavía no ha autorizado el uso de sus datos; cualquier investigación con partidos reales requiere una fuente autorizada y un protocolo propio.
+Este guion y su hoja de registro están preparados, pero el piloto no se ha realizado. No se han inventado respuestas ni resultados. El piloto trata la demostración sintética, que no usa datos de StatsBomb. Cualquier investigación con partidos reales requiere una fuente cuyas condiciones cubran el uso previsto y un protocolo propio.

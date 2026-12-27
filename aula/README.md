@@ -519,7 +519,7 @@ El aula se ofrece como beta educativa en `https://lineadepase.com/aula/`. No equ
 
 El formulario de evaluación se entrega como PDF imprimible y documento Word editable. No solicita nombre ni datos de perfil, y la página no envía las respuestas automáticamente. Si alguien lo remite desde su cuenta personal, la dirección remitente será visible; la hoja explica esta limitación y permite dejar en blanco el contacto opcional.
 
-No se han incorporado datos de StatsBomb ni derivados mientras no exista autorización escrita. Antes de presentar resultados deportivos hacen falta datos con derechos de uso claros, un protocolo de evaluación y revisión externa. La lista de revisión y las propuestas futuras están en `LISTA_PUBLICACION.md` y `NUEVAS_PROPUESTAS.md`.
+El estudio exploratorio de xG usa StatsBomb Open Data y publica solo resultados agregados, con atribución y logotipo, dentro del uso no comercial que permite su acuerdo público. Los demás análisis no utilizan esa fuente. Cualquier uso comercial requiere confirmar antes los permisos, y la revisión externa sigue pendiente. La lista de revisión y las propuestas futuras están en `LISTA_PUBLICACION.md` y `NUEVAS_PROPUESTAS.md`.
 
 Para actualizar el manifiesto tras cambiar archivos públicos, prepara primero esos archivos con `git add`, ejecuta `node aula/pruebas/actualizar-manifiesto.cjs` y añade el manifiesto generado. El test de integridad usa el contenido del índice de Git, que es el que quedará en el commit y en el despliegue.
 

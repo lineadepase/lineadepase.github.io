@@ -15,7 +15,7 @@ Esta ficha permite reproducir e interpretar el resultado que aparece en el labor
 - **Entradas:** precisión de pase, pases progresivos, conducciones y pases de creación, todas simuladas.
 - **Resultado estimado:** pases completados por 90, también generado artificialmente.
 - **Cómo se construyó el resultado:** `pases = max(18, redondear(18 + 0,52 × precisión + 0,66 × progresivos + 0,55 × conducciones + 1,6 × creación + ajuste de rol + ruido))`. El ajuste artificial es +3 para defensas y −4 para delanteros; el ruido es determinista. Por eso se sabe de antemano que los datos contienen una relación que el modelo puede aprender.
-- **Derechos:** no se incluyen datos de StatsBomb ni derivados. No se utilizará esa fuente sin autorización escrita.
+- **Derechos:** este modelo didáctico no incluye datos de StatsBomb ni derivados. El [estudio exploratorio de xG](estudio-xg-360.html) sí usa StatsBomb Open Data y es un análisis independiente.
 
 ## Método y examen
 
