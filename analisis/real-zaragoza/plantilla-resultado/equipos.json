@@ -550,7 +550,16 @@
         "Nuevo Mirador",
         "Estadio Municipal Nuevo Mirador"
       ],
-      "ilustracion": null,
+      "ilustracion": {
+        "archivo": "recursos/estadios/nuevo-mirador.png",
+        "sha256": "0a29237fa0f163b96b16dee8f5672abc142595e52e0f14f4db0a1287fd2d12d8",
+        "fuente": "Silueta proporcionada por Ángel (Línea de pase), 27/12/2026",
+        "licencia": "Uso propio de Línea de pase",
+        "consultado": "2026-12-27",
+        "verificado": true,
+        "tintar": true,
+        "nota": "Rótulo inferior recortado y fondo pasado a transparente; no se ha redibujado."
+      },
       "coordenadas": {
         "lat": 36.1408,
         "lon": -5.4562,
