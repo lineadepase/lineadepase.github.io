@@ -287,8 +287,11 @@ function render() {
   $('accusation-cancel').hidden = false;
   $('early').hidden = caso.mentiroso || state.won || !!state.acusacion || panelAbierto;
   $('early').disabled = false; $('early').textContent = 'Acusa y demuestra';
-  $('proof-cell').innerHTML = caso.contactoIdx.map(i => `<button type="button" data-cell="${i}" aria-pressed="${state.prueba === i}">${F.coord(i)}</button>`).join('');
-  $('proof-cell').querySelectorAll('button').forEach(b => b.onclick = () => { state.prueba = Number(b.dataset.cell); render(); });
+  if (!$('proof-cell').children.length) {
+    $('proof-cell').innerHTML = caso.contactoIdx.map(i => `<button type="button" data-cell="${i}" aria-pressed="false">${F.coord(i)}</button>`).join('');
+    $('proof-cell').querySelectorAll('button').forEach(b => b.onclick = () => { state.prueba = Number(b.dataset.cell); render(); });
+  }
+  $('proof-cell').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(state.prueba === Number(b.dataset.cell))));
   $('accuse-choices').querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-pressed',String(caso.jugadores[k].id === state.candidato)));
   $('proof-summary').textContent = state.candidato === null ? 'Elige al sospechoso y su casilla. No hay un mínimo de camisetas que rellenar.' : `${jug(state.candidato).nombre}${state.prueba === null ? ': falta elegir la casilla.' : ' en ' + F.coord(state.prueba) + '.'}`;
   $('proof-confirm').disabled = state.candidato === null || state.prueba === null;

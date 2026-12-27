@@ -48,6 +48,7 @@ jobs:
           export FOOTBOKU_PLAYWRIGHT="$(python -c 'import pathlib,playwright;print(pathlib.Path(playwright.__file__).parent/"driver"/"package")')"
           node footboku/herramientas/probar.js
           python footboku/herramientas/probar-regresiones.py work/footboku-comprobaciones
+          python footboku/herramientas/probar-confirmacion.py work/footboku-comprobaciones/confirmacion
           python footboku/herramientas/probar-calidad.py work/footboku-comprobaciones/calidad
           python footboku/herramientas/probar-auditoria.py work/footboku-comprobaciones/auditoria
           python footboku/herramientas/probar-offline.py work/footboku-comprobaciones/offline.json
