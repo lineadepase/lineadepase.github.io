@@ -90,7 +90,7 @@ def main():
 
 Quedan {38 - j} jornadas. Una probabilidad no es un pronóstico: resume lo que puede pasar con los resultados disponibles, no lo que va a pasar.
 
-Desliza para ver cada puesto posible y cómo se ha hecho la simulación.
+Desliza para ver cada puesto posible, cómo ha cambiado jornada a jornada y cómo se ha hecho la simulación.
 
 Método, código y todos los equipos: enlace en la bio.
 
