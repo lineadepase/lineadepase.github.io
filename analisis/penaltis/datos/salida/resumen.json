@@ -1,0 +1,16 @@
+{
+  "temporada": "2017/18",
+  "penaltis": 541,
+  "goles": 393,
+  "parados": 113,
+  "palo": 16,
+  "fuera": 19,
+  "pct_gol": 72.6,
+  "ic95_bajo": 68.6,
+  "ic95_alto": 76.3,
+  "abajo_menos_arriba": 10.6,
+  "ic95_diferencia": [
+    -1.3,
+    22.7
+  ]
+}

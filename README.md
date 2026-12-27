@@ -12,6 +12,7 @@ Web: https://lineadepase.com/
 | [Fútbol femenino: dónde empezar a ampliar la base](https://lineadepase.com/proyectos/futbol-femenino/) | ¿En qué comunidades tendría más sentido un programa de iniciación? | Tasas por población con datos del CSD y del INE, criterios de selección explícitos, mapa | [analisis/futbol-femenino](analisis/futbol-femenino/README.md) |
 | [¿Cuántos córners hacen falta para marcar un gol?](https://lineadepase.com/proyectos/corners/) | ¿Cuánto vale un córner y qué dice del partido? | Eventos de Wyscout, ventanas de tiempo, intervalos por remuestreo de partidos | [analisis/corners](analisis/corners/README.md) |
 | [¿Es el 2-0 el resultado más peligroso?](https://lineadepase.com/proyectos/dos-cero/) | ¿Con qué ventaja se escapan más partidos? | Eventos de Wyscout, resultado según la ventaja y el minuto, intervalos por remuestreo | [analisis/ventajas](analisis/ventajas/README.md) |
+| [¿Conviene tirar los penaltis arriba?](https://lineadepase.com/proyectos/penaltis/) | ¿A qué altura entran más penaltis? | Eventos de Wyscout, clasificación por zonas, intervalos por remuestreo | [analisis/penaltis](analisis/penaltis/README.md) |
 | [xG, sin líos](https://lineadepase.com/proyectos/xg/) | ¿Qué miden los goles esperados y cómo se interpretan? | Divulgación: vídeo subtitulado y explicación escrita | — |
 
 ## Cómo reproducir los análisis
@@ -37,6 +38,11 @@ python analisis/corners/codigo/web.py
 pip install -r analisis/ventajas/requirements.txt
 python analisis/ventajas/codigo/ventajas.py --descargar
 python analisis/ventajas/codigo/pagina.py
+
+# Los penaltis
+pip install -r analisis/penaltis/requirements.txt
+python analisis/penaltis/codigo/penaltis.py --descargar
+python analisis/penaltis/codigo/pagina.py
 ```
 
 ### CSV de Primera RFEF Grupo 2 (FutPythonTrader)

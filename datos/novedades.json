@@ -2,6 +2,13 @@
   {
     "fecha": "2026-12-27",
     "tipo": "Publicación",
+    "titulo": "¿Conviene tirar los penaltis arriba?",
+    "texto": "Análisis de 541 penaltis de las cinco grandes ligas en 2017/18. Arriba los porteros solo pararon uno de 66, pero por abajo se marcó más: el 76 % frente al 65 %.",
+    "url": "proyectos/penaltis/index.html"
+  },
+  {
+    "fecha": "2026-12-27",
+    "tipo": "Publicación",
     "titulo": "¿Es el 2-0 el resultado más peligroso?",
     "texto": "Análisis de 728 partidos con un 2-0 en las cinco grandes ligas de 2017/18. El equipo que iba ganando se llevó la victoria el 92 % de las veces; con 1-0, el 69 %.",
     "url": "proyectos/dos-cero/index.html"
