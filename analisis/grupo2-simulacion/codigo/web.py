@@ -33,7 +33,8 @@ def copiar_recursos():
     for nombre in ("05_puesto_zaragoza_web", "04_veinte_equipos_web", "03_evolucion_zaragoza_instagram"):
         shutil.copy(ESTUDIO / "graficos" / f"{nombre}.png", destino / f"{nombre}.png")
     shutil.copy(ESTUDIO / "graficos" / "05_puesto_zaragoza_facebook.png", destino / "compartir.png")
-    shutil.copy(ESTUDIO / "datos" / "salida" / "probabilidades.csv", destino / "probabilidades.csv")
+    for nombre in ("probabilidades.csv", "peso_partidos.csv"):
+        shutil.copy(ESTUDIO / "datos" / "salida" / nombre, destino / nombre)
 
 
 def tabla_html(tabla):
@@ -48,6 +49,37 @@ def tabla_html(tabla):
             '<th scope="col" class="num">#</th><th scope="col">Equipo</th><th scope="col" class="num">Puntos medios</th>'
             '<th scope="col" class="num">Ascenso directo</th><th scope="col" class="num">Playoff</th>'
             '<th scope="col" class="num">Descenso</th></tr></thead><tbody>' + "".join(filas) + "</tbody></table></div>")
+
+
+def seccion_escenarios(escenarios, primeros, partidos):
+    """Quién gana el grupo cuando no lo gana el Zaragoza y cuánto pesa cada partido pendiente."""
+    partes = []
+    simuladas = numero(escenarios["simulaciones"], 0)
+    if escenarios["temporadas_sin_ser_primero"] >= 1000:     # con menos, los porcentajes bailan demasiado
+        filas = "".join(f'<tr><th scope="row">{r.equipo}</th><td class="num">{pct(r.gana_el_grupo)}</td></tr>'
+                        for r in primeros.head(5).itertuples())
+        partes.append(f"""    <h2>Quién gana el grupo cuando no lo gana el Zaragoza</h2>
+    <p>De las temporadas simuladas en las que el Zaragoza no acaba primero, el {primeros.iloc[0].equipo} gana el grupo en el <strong>{pct(primeros.iloc[0].gana_el_grupo)}</strong> y el {primeros.iloc[1].equipo} en el {pct(primeros.iloc[1].gana_el_grupo)}. En esas mismas temporadas, el Zaragoza juega el playoff en el {pct(escenarios["playoff_si_no_es_primero"])} de los casos y suma unos {escenarios["mediana_puntos_si_no_es_primero"]:.0f} puntos; cuando termina primero, unos {escenarios["mediana_puntos_si_es_primero"]:.0f}.</p>
+    <div class="tabla-editorial" role="region" aria-label="Equipos que ganan el grupo cuando no lo gana el Zaragoza, tabla desplazable" tabindex="0"><table><caption>Primer clasificado cuando no lo es el Zaragoza</caption><thead><tr><th scope="col">Equipo</th><th scope="col" class="num">Gana el grupo</th></tr></thead><tbody>{filas}</tbody></table></div>""")
+    nombre = lambda r: f"{r.visitante} (casa)" if r.local == EQUIPO else f"{r.local} (fuera)"
+    completos = partidos.dropna()
+    if len(completos):
+        m = completos.iloc[0]
+        en_casa = m.local == EQUIPO
+        rival = m.visitante if en_casa else m.local
+        filas = "".join(f'<tr><th scope="row">{nombre(r)}</th><td class="num">{pct(r.primero_si_gana)}</td>'
+                        f'<td class="num">{pct(r.primero_si_empata)}</td><td class="num">{pct(r.primero_si_pierde)}</td></tr>'
+                        for r in completos.itertuples())
+        partes.append(f"""    <h2>Cuánto pesa cada partido</h2>
+    <p>El partido que más separa unas temporadas de otras es el que juega {"en casa" if en_casa else "fuera"} contra el {rival}: el Zaragoza acaba primero en el <strong>{pct(m.primero_si_gana)}</strong> de las temporadas en las que lo gana, en el {pct(m.primero_si_empata)} si empata y en el <strong>{pct(m.primero_si_pierde)}</strong> si lo pierde.</p>
+    <p>No toda esa distancia se debe a los tres puntos: las temporadas en las que gana un partido suelen ser también aquellas en las que el modelo supone un Zaragoza más fuerte. Entre partidos con cifras parecidas, el orden puede deberse al azar de la simulación.</p>
+    <div class="tabla-editorial" role="region" aria-label="Probabilidad de que el Zaragoza acabe primero según el resultado de cada partido, tabla desplazable" tabindex="0"><table><caption>Probabilidad de que el Zaragoza acabe primero según el resultado de cada partido pendiente</caption><thead><tr><th scope="col">Rival</th><th scope="col" class="num">Si gana</th><th scope="col" class="num">Si empata</th><th scope="col" class="num">Si pierde</th></tr></thead><tbody>{filas}</tbody></table></div>""")
+    if not partes:
+        return ""
+    return ('  <section class="seccion lectura" id="escenarios">\n    <p class="etiqueta">Escenarios</p>\n' + "\n".join(partes) +
+            f"""
+    <p class="nota">Calculado con {simuladas} temporadas simuladas, para que los porcentajes sean estables al separarlas por resultado. Por eso pueden variar unas décimas respecto a la simulación principal. <a href="graficos/simulacion/peso_partidos.csv" download>Descargar el peso de cada partido (CSV)</a>.</p>
+  </section>""")
 
 
 def actualizar_metadatos(destino, titulo, descripcion):
@@ -102,6 +134,8 @@ def main():
     evolucion = pd.read_csv(salida / "evolucion_zaragoza.csv")
     distribucion = pd.read_csv(salida / "distribucion_puestos.csv", index_col=0)
     validacion = json.loads((ESTUDIO / "documentacion" / "validacion.json").read_text(encoding="utf-8"))
+    escenarios = seccion_escenarios(validacion["escenarios"], pd.read_csv(salida / "primeros_sin_zaragoza.csv"),
+                                    pd.read_csv(salida / "peso_partidos.csv"))
     jornada = validacion["tras_jornada"]
     z = tabla[tabla.equipo == EQUIPO].iloc[0]
     inicio = evolucion.iloc[0]
@@ -166,6 +200,8 @@ def main():
 
   {tabla_html(tabla)}
 
+{escenarios}
+
   <section class="seccion lectura">
     <p class="etiqueta">Método</p>
     <h2>Un modelo de goles y 10.000 temporadas</h2>
@@ -186,7 +222,7 @@ def main():
   <section class="seccion lectura">
     <p class="etiqueta">Trabajo verificable</p>
     <h2>Datos, código y comprobaciones</h2>
-    <p>Siete pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
+    <p>Nueve pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado, los escenarios y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="{CODIGO_GITHUB}">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
     <p>Resultados: xG de FlashScore y marcadores de liga hasta la J{jornada}, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J{jornada}. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
     <p>Las fuerzas de los equipos se estiman con el xG de los partidos jugados y la tabla de partida usa los marcadores reales. El análisis comparativo de la página del grupo 2 tiene su propio corte.</p>

@@ -12,6 +12,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "codigo"))
 from datos import clasificacion_desde_resultados, matriz_goles, partidos_pendientes  # noqa: E402
+from escenarios import calcular_escenarios  # noqa: E402
 from modelo import ajustar, probabilidades_1x2  # noqa: E402
 from simulacion import ordenar, resumir, simular  # noqa: E402
 
@@ -87,3 +88,31 @@ def test_temporada_terminada_no_tiene_azar():
     tabla, distribucion = resumir(puestos, puntos, equipos)
     assert distribucion.loc["A", 1] == 1
     assert tabla.set_index("equipo").loc["A", "ascenso_directo"] == 1
+
+
+def _liga_a_medias():
+    """Cuatro equipos: A va por delante y quedan por jugar los partidos de la segunda vuelta."""
+    partidos = liga([(1, "A", "B", 2, 0), (1, "C", "D", 1, 1), (2, "A", "C", 1, 0), (2, "B", "D", 1, 2),
+                     (3, "A", "D", 1, 1), (3, "B", "C", 0, 1)])
+    equipos, pendientes = partidos_pendientes(partidos)
+    return ajustar(partidos, equipos, 4), matriz_goles(partidos, equipos), pendientes
+
+
+def test_guardar_los_goles_no_cambia_la_simulacion():
+    modelo, goles, pendientes = _liga_a_medias()
+    vistas = []
+    sin_guardar = simular(modelo, goles, pendientes, n=30)
+    guardando = simular(modelo, goles, pendientes, n=30, al_jugar=vistas.append)
+    assert len(vistas) == 30
+    assert np.array_equal(sin_guardar[0], guardando[0]) and np.array_equal(sin_guardar[1], guardando[1])
+
+
+def test_escenarios_cuadran_con_la_probabilidad_de_ser_primero():
+    modelo, goles, pendientes = _liga_a_medias()
+    resumen, primeros, partidos = calcular_escenarios(modelo, goles, pendientes, n=1_000, semillas=(1, 2), equipo="A")
+    assert resumen["simulaciones"] == 2_000
+    assert "A" not in set(primeros.equipo)
+    assert primeros.gana_el_grupo.sum() == pytest.approx(1)
+    assert len(partidos) == 3
+    # Ganar nunca puede dejar a A peor que perder, juegue en casa o fuera.
+    assert (partidos.primero_si_gana > partidos.primero_si_pierde).all()

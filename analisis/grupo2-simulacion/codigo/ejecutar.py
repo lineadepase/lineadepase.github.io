@@ -12,9 +12,11 @@ Pasos:
 3. Ajusta el modelo y simula 10.000 veces el resto de la temporada.
 4. Repite la simulación con los datos que había en cada jornada anterior
    (desde la 3) para ver cómo ha cambiado la previsión.
-5. Escribe tablas, gráficas, carrusel y el registro de validación.
+5. Calcula quién gana el grupo cuando no lo gana el Zaragoza y cuánto pesa cada
+   partido pendiente, con 40.000 temporadas (escenarios.py).
+6. Escribe tablas, gráficas, carrusel y el registro de validación.
 
-Se ejecuta en unos segundos; está pensado para repetirse después de cada jornada.
+Está pensado para repetirse después de cada jornada.
 """
 import argparse
 import json
@@ -27,6 +29,7 @@ import pandas as pd
 
 from datos import comprobar_contra_clasificacion, leer_resultados, matriz_goles, partidos_pendientes
 from comparar_xg import con_xg, objetivo, validacion as validacion_xg
+from escenarios import calcular_escenarios
 from modelo import ajustar, log_verosimilitud, probabilidades_1x2, tasas
 from simulacion import resumir, simular
 from visualizaciones import EQUIPO, crear_carrusel, crear_figuras
@@ -108,11 +111,17 @@ def main():
     evolucion.append(fila_evolucion(jornada, tabla))
     evolucion = pd.DataFrame(evolucion)
 
+    escenarios, primeros, peso_partidos = calcular_escenarios(
+        modelo, matriz_goles(partidos, equipos), pendientes, n=SIMULACIONES)
+
     tabla.round(4).to_csv(salida / "probabilidades.csv", index=False)
     distribucion.round(4).rename_axis("equipo").to_csv(salida / "distribucion_puestos.csv")
     fuerzas.round(3).to_csv(salida / "fuerzas_equipos.csv", index=False)
     propios.round(3).to_csv(salida / "partidos_zaragoza.csv", index=False)
     evolucion.round(4).to_csv(salida / "evolucion_zaragoza.csv", index=False)
+
+    primeros.round(4).to_csv(salida / "primeros_sin_zaragoza.csv", index=False)
+    peso_partidos.round(4).to_csv(salida / "peso_partidos.csv", index=False)
 
     fila = tabla[tabla.equipo == EQUIPO].iloc[0]
     validacion = {
@@ -135,6 +144,7 @@ def main():
         "suma_probabilidades_por_puesto": float(distribucion.sum(axis=0).round(6).min()),
         "error_muestreo_maximo_pp": float(100 * 0.5 / np.sqrt(SIMULACIONES) * 1.96),
         "zaragoza": {k: float(fila[k]) for k in ("ascenso_directo", "playoff", "descenso", "puntos_medios")},
+        "escenarios": escenarios,
         "python": platform.python_version(),
         "dependencias": {p: metadata.version(p) for p in ("pandas", "numpy", "scipy", "matplotlib")},
     }
