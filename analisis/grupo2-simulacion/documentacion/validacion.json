@@ -37,6 +37,14 @@
     "descenso": 0.0,
     "puntos_medios": 80.8746
   },
+  "escenarios": {
+    "simulaciones": 40000,
+    "primero": 0.744475,
+    "temporadas_sin_ser_primero": 10221,
+    "playoff_si_no_es_primero": 0.9739751492026221,
+    "mediana_puntos_si_es_primero": 83.0,
+    "mediana_puntos_si_no_es_primero": 73.0
+  },
   "python": "3.13.18",
   "dependencias": {
     "pandas": "3.0.5",

@@ -14,6 +14,7 @@ grupo2-simulacion/
 │   ├── datos.py            resultados, comprobación contra la clasificación publicada y partidos pendientes
 │   ├── modelo.py           modelo de Poisson con ataque, defensa y ventaja local, penalizado
 │   ├── simulacion.py       10.000 temporadas y desempates según el reglamento
+│   ├── escenarios.py       quién gana el grupo si no es el Zaragoza y cuánto pesa cada partido
 │   ├── visualizaciones.py  gráficas y carrusel con la paleta azul y blanca del Zaragoza
 │   ├── ejecutar.py         ejecuta todo en orden
 │   └── web.py              página en proyectos/real-zaragoza/simulacion.html
@@ -37,6 +38,8 @@ Solo usa resultados: quién jugó contra quién, en qué campo y con qué marcad
 4. **Desempates.** Reglamento de Primera Federación (art. 12): puntos; entre empatados, puntos (si son tres o más) y diferencia particular; diferencia general; goles a favor. El juego limpio y el desempate en campo neutral se sortean.
 5. **Zonas.** 1.º asciende; 2.º a 5.º, playoff; 16.º a 20.º, descenso (art. 9).
 
+6. **Escenarios.** Con 40.000 temporadas se separan las simulaciones según el resultado de cada partido pendiente del Zaragoza. La diferencia entre ganar y perder no es solo el efecto de los puntos: también refleja qué fuerza se ha sorteado para el equipo.
+
 ## Cómo ejecutarlo
 
 Desde la raíz del repositorio, después de actualizar los resultados de la jornada:
@@ -48,7 +51,9 @@ python analisis/grupo2-simulacion/codigo/web.py
 python -m pytest analisis/grupo2-simulacion/pruebas
 ```
 
-Tarda menos de un minuto.
+Tarda unos tres minutos; la mayor parte son las 40.000 temporadas de los escenarios.
+
+`web.py` cambia solo el contenido del estudio y conserva el resto de la página. El vídeo y el texto fijo se editan en `web.py`, no en el HTML. Para el párrafo del próximo partido, `proximos.csv` tiene que estar al día; si no, se omite. La gráfica de validación cruzada no se regenera: su pie indica la jornada cuando deja de ser la actual.
 
 ## Límites
 

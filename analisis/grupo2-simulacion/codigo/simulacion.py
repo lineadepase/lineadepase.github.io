@@ -54,10 +54,11 @@ def ordenar(puntos, diferencia, a_favor, goles, azar):
     return orden
 
 
-def simular(modelo, goles_jugados, pendientes, n=10_000, semilla=2027):
+def simular(modelo, goles_jugados, pendientes, n=10_000, semilla=2027, al_jugar=None):
     """
     Devuelve una matriz n × equipos con el puesto final (1 = primero) de cada
-    equipo en cada simulación, y los puntos finales.
+    equipo en cada simulación, y los puntos finales. Si se pasa «al_jugar», se
+    llama con la matriz de goles de cada temporada antes de ordenar la tabla.
     """
     rng = np.random.default_rng(semilla)
     equipos = modelo["equipos"]
@@ -73,6 +74,8 @@ def simular(modelo, goles_jugados, pendientes, n=10_000, semilla=2027):
         goles = goles_jugados.copy()
         goles[li, vi, 0] = rng.poisson(a)
         goles[li, vi, 1] = rng.poisson(b)
+        if al_jugar is not None:
+            al_jugar(goles)
         gl, gv = goles[..., 0], goles[..., 1]
         mascara = ~np.isnan(gl)
         victoria = np.where(mascara, gl > gv, False)
