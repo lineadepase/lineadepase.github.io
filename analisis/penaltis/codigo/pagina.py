@@ -7,6 +7,7 @@ from __future__ import annotations
 import csv
 import json
 import sys
+from html import escape
 from pathlib import Path
 
 ANALISIS = Path(__file__).resolve().parents[1]
@@ -46,8 +47,8 @@ def barra(f: dict) -> str:
 def cuerpo() -> tuple[str, str]:
     r = json.loads((SALIDA / "resumen.json").read_text(encoding="utf-8"))
     alturas, zonas, ligas = {f["altura"]: f for f in leer("alturas")}, leer("zonas"), leer("ligas")
+    foto = json.loads((ANALISIS / "recursos" / "foto.json").read_text(encoding="utf-8"))
     alto, medio, bajo = alturas["arriba"], alturas["media"], alturas["abajo"]
-    escuadra = next(f for f in zonas if (f["altura"], f["lado"]) == ("arriba", "lado"))
     esquina = next(f for f in zonas if (f["altura"], f["lado"]) == ("abajo", "lado"))
     zonas.sort(key=lambda f: -f["pct_gol"])
     ligas.sort(key=lambda f: -f["pct_gol"])
@@ -68,7 +69,7 @@ def cuerpo() -> tuple[str, str]:
       <div><dt>Herramientas</dt><dd>Python (pandas, NumPy) · <a href="{REPO}" rel="noopener" target="_blank">código y resultados</a></dd></div>
       <div><dt>Ligas</dt><dd>LaLiga, Premier League, Serie A, Bundesliga y Ligue 1, temporada 2017/18</dd></div>
     </dl>
-  </section><figure class="figura foto"><img src="porteria.png" alt="Ilustración de una portería vista de frente, con un balón que sale del punto de penalti hacia la escuadra derecha" loading="lazy"><figcaption>Arriba y a un lado: {n(escuadra["penaltis"])} penaltis, {n(escuadra["goles"])} goles y ninguna parada. Ilustración: Línea de pase.</figcaption></figure></div>
+  </section><figure class="figura foto"><img src="../../{foto["archivo"]}" alt="{escape(foto["descripcion"])}" loading="lazy"><figcaption>{foto["pie"]}. Imagen: {foto["autor"]} · <a href="{foto["licencia_url"]}">{foto["licencia"]}</a> · <a href="{foto["pagina"]}">Wikimedia Commons</a> ({foto["cambios"]}).</figcaption></figure></div>
 
   <nav class="accesos-seccion" aria-label="Explorar el análisis de los penaltis"><a href="#hallazgos">Conclusiones</a><a href="#altura">Según la altura</a><a href="#zonas">Zona a zona</a><a href="#ligas">Por liga</a><a href="#metodo">Método</a><a href="#fuentes">Fuentes y descargas</a></nav>
   <section class="seccion" id="hallazgos">

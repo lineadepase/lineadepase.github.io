@@ -9,6 +9,7 @@ penaltis/
 ├── codigo/penaltis.py    clasificación de los lanzamientos y cálculo
 ├── codigo/pagina.py      página en proyectos/penaltis/ con las cifras de datos/salida/
 ├── datos/salida/         resultados agregados por altura, zona y liga
+├── recursos/foto.json    autoría y licencia de la foto
 └── pruebas/              pruebas con penaltis inventados
 ```
 
