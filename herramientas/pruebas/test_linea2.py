@@ -558,12 +558,12 @@ class CandidateTests(unittest.TestCase):
         self.assertLess(feed.index('home-update--featured'), feed.index('home-update--secondary'))
         self.assertIn('/proyectos/real-zaragoza/jornada-17.html', feed)
         self.assertIn('/proyectos/corners/index.html', feed)
-        self.assertLess(feed.index('/jornada-17.html'), feed.index('/proyectos/corners/index.html'))
-        self.assertIn('/proyectos/real-zaragoza/previa-copa-barcelona-20261215.html', feed)
+        self.assertLess(feed.index('/jornada-17.html'), feed.index('/proyectos/dos-cero/index.html'))
+        self.assertIn('/proyectos/dos-cero/index.html', feed)
         self.assertIn('/proyectos/real-zaragoza/graficos/jornada-17/resultado-zaragoza-hercules.webp', feed)
         self.assertIn('alt="Imagen del resultado: medallón con los escudos del Real Zaragoza y del Hércules CF', feed)
         self.assertIn('19/12/2026', feed)
-        self.assertIn('15/12/2026', feed)
+        self.assertIn('27/12/2026', feed)
 
     def test_portada_reemplaza_el_campo_decorativo_por_accesos_reales_y_marca_actualidad(self):
         from linea2_candidata import prepare_home_orientation
