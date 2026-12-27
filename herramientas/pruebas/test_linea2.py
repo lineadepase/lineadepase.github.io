@@ -557,7 +557,7 @@ class CandidateTests(unittest.TestCase):
         self.assertIn('loading="eager" fetchpriority="high"', feed)
         self.assertLess(feed.index('home-update--featured'), feed.index('home-update--secondary'))
         self.assertIn('/proyectos/real-zaragoza/jornada-17.html', feed)
-        self.assertIn('/proyectos/real-zaragoza/jornada-16.html', feed)
+        self.assertIn('/proyectos/corners/index.html', feed)
         self.assertIn('/proyectos/real-zaragoza/previa-copa-barcelona-20261215.html', feed)
         self.assertIn('/proyectos/real-zaragoza/graficos/jornada-17/resultado-zaragoza-hercules.webp', feed)
         self.assertIn('alt="Imagen del resultado: medallón con los escudos del Real Zaragoza y del Hércules CF', feed)
