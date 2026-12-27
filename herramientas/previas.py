@@ -250,11 +250,11 @@ def con_imagen(html, entry):
     details = []
     if entry.get('fecha_partido'):
         try:
-            date = datetime.fromisoformat(entry['fecha_partido']).strftime('%A %d de %B de %Y')
-            months = {'October':'octubre','November':'noviembre','December':'diciembre'}
-            for en, es in months.items(): date = date.replace(en, es)
-            days = {'Monday':'lunes','Tuesday':'martes','Wednesday':'miércoles','Thursday':'jueves','Friday':'viernes','Saturday':'sábado','Sunday':'domingo'}
-            for en, es in days.items(): date = date.replace(en, es)
+            # Sin depender del idioma del sistema: todos los meses y días, y el día sin cero inicial.
+            dia = datetime.fromisoformat(entry['fecha_partido'])
+            months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
+            days = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo']
+            date = f'{days[dia.weekday()]} {dia.day} de {months[dia.month-1]} de {dia.year}'
         except ValueError:
             date = entry['fecha_partido']
         date = date[:1].upper()+date[1:]
