@@ -33,7 +33,7 @@ La versión anterior 10.76.0 se verificó en lineadepase.com. La entrega 10.77.0
 - [x] Explicar en la guía de fuentes las diferencias entre publicación de análisis, redistribución de datos y explotación comercial de resultados derivados.
 - [x] Enlazar el acuerdo de uso público y el README oficiales de StatsBomb.
 - [x] Aclarar que impedir descargas no resuelve por sí solo las condiciones de uso.
-- [x] Confirmar que los análisis publicados del Aula no usan StatsBomb y separar esa información de las conclusiones de otras fuentes.
+- [x] Confirmar que los análisis publicados del Aula no usaban StatsBomb en esa versión y separar esa información de las conclusiones de otras fuentes. El estudio de xG se incorporó después.
 - [x] Integrar la aclaración y comprobarla en producción.
 - [ ] Obtener respuesta escrita sobre cualquier uso previsto de StatsBomb, si se decide retomarlo.
 - [ ] Realizar el piloto con lectores y las revisiones externas; siguen pendientes.
@@ -132,7 +132,7 @@ La versión anterior 10.76.0 se verificó en lineadepase.com. La entrega 10.77.0
 - [x] Probar exportación, reinicio, vista móvil y accesibilidad en Chromium, Firefox y WebKit.
 - [ ] Invitar a especialistas independientes y evaluar las observaciones recibidas.
 - [ ] Aplicar los cambios acordados y registrar cada revisión real con fecha, alcance y responsable, si la persona acepta identificarse.
-- [ ] Mantener pendientes la revisión jurídica y la autorización de StatsBomb; el conjunto StatsBomb no se ha usado.
+- [ ] Mantener pendientes la revisión jurídica y la autorización de StatsBomb; en esa versión el conjunto StatsBomb no se había usado.
 
 ## Historial técnico anterior
 
@@ -218,7 +218,7 @@ El estudio independiente de LaLiga 2017/18 utiliza eventos abiertos con atribuci
 | Persona titular | Revisar el PDF de seis pasos en pantalla e impresión. | Confirmar que título, recuadros, tablas de roles, aviso beta y respuesta del ejercicio se leen bien en A4; revisar contraste y salto de página en impresora doméstica. | Pendiente |
 | Persona titular | Revisar y aprobar la guía de investigación, las seis láminas y los textos para redes. | Confirmar el alcance de la guía y que cada pieza conserva la advertencia sobre datos sintéticos. | Pendiente |
 | Persona titular | Invitar voluntariamente a cinco adultos que sigan fútbol y no trabajen habitualmente con análisis de datos; realizar el guion de `protocolo-piloto.md`. | Guardar notas sin datos identificativos; informar el número real y las limitaciones. No presentar cinco personas como muestra representativa. | No realizado |
-| Persona titular | Obtener permiso escrito para cada conjunto de datos reales que se quisiera usar. | Conservar el permiso y comprobar que cubre análisis, publicación, imágenes y redistribución, según corresponda. La guía no reemplaza esta revisión. | StatsBomb no ha respondido; no hay autorización |
+| Persona titular | Obtener permiso escrito para cada conjunto de datos reales que se quisiera usar. | Conservar el permiso y comprobar que cubre análisis, publicación, imágenes y redistribución, según corresponda. La guía no reemplaza esta revisión. | StatsBomb Open Data: el acuerdo público cubre el estudio de xG no comercial con atribución y logotipo; la solicitud adicional sigue sin respuesta |
 | Persona titular / alojamiento | Revisar integración, aviso de privacidad, cookies, encabezados, CSP, URL canónica y enlaces de contacto en el entorno de producción. | Aprobar el cambio y documentar las comprobaciones sobre la configuración real del dominio. | Pendiente |
 | Persona titular / máquina | Desplegar la versión acordada y comprobar las páginas, los PDF, la imagen social, descargas y enlaces desde una red externa. | Registrar URL, fecha, respuestas y vista previa en las plataformas. Tener preparado el procedimiento de reversión. | Pendiente; no desplegado |
 | Persona titular | Decidir si el módulo se anuncia y en qué canales. | Publicar solo tras revisión editorial y de permisos. | Pendiente |
@@ -228,9 +228,9 @@ El estudio independiente de LaLiga 2017/18 utiliza eventos abiertos con atribuci
 - La demostración principal usa datos inventados. El estudio adicional cubre solo eventos agregados de LaLiga 2017/18 y no permite evaluar futbolistas, recomendar fichajes ni atribuir efectos tácticos.
 - La prueba con lectores evalúa si se entiende la página, no la calidad predictiva del modelo.
 - El resultado del piloto solo podrá describirse con el número y las observaciones realmente obtenidos; una muestra pequeña por conveniencia no representa a los aficionados en general.
-- No usar datos de StatsBomb mientras no haya autorización escrita aplicable al uso previsto.
+- Usar StatsBomb Open Data solo en análisis no comerciales, con atribución, logotipo y resultados agregados. Cualquier uso comercial requiere autorización escrita.
 - Una auditoría jurídica, una revisión externa de accesibilidad y una validación con dispositivos/tecnologías de asistencia siguen requiriendo trabajo humano especializado.
 
 ## Criterio de publicación
 
-**El Aula se plantea como beta educativa. La disponibilidad de la ruta y la versión actual del dominio no se han comprobado en esta revisión. La versión 10.58.0 está pendiente de revisión e integración; no debe presentarse como recurso validado ni como versión final.** El informe de LaLiga 2017/18 y el piloto DFL de siete partidos son exploratorios; sus resultados se revisaron durante el desarrollo y no prueban rendimiento en otras temporadas ni utilidad de scouting. StatsBomb sigue sin autorización y no se ha utilizado. La ruta pública y su versión deben verificarse después del despliegue.
+**El Aula se plantea como beta educativa. La disponibilidad de la ruta y la versión actual del dominio no se han comprobado en esta revisión. La versión 10.58.0 está pendiente de revisión e integración; no debe presentarse como recurso validado ni como versión final.** El informe de LaLiga 2017/18 y el piloto DFL de siete partidos son exploratorios; sus resultados se revisaron durante el desarrollo y no prueban rendimiento en otras temporadas ni utilidad de scouting. Ninguno de los dos utiliza datos de StatsBomb; el estudio de xG sobre la Eurocopa 2024 sí, bajo su acuerdo público para uso no comercial. La ruta pública y su versión deben verificarse después del despliegue.
