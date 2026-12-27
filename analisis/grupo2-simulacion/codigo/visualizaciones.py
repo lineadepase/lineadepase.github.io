@@ -140,7 +140,7 @@ def crear_figuras(tabla, distribucion, evolucion, jornada, n, carpeta):
     guardar(fig, carpeta, "03_evolucion_zaragoza_instagram")
 
 
-def crear_portada(jornada, n, jugados, pendientes, destino):
+def crear_portada(jornada, n, jugados, pendientes, destino, ascenso=None):
     """Portada del carrusel: la ilustración original con una franja inferior que dice el corte."""
     import matplotlib.pyplot as plt
     from matplotlib.colors import to_rgba
@@ -165,9 +165,15 @@ def crear_portada(jornada, n, jugados, pendientes, destino):
     ax.add_patch(Rectangle((60, inicio + 26), 90, 6, color="#f2c94c", lw=0))
     ax.text(60, inicio + 48, f"TRAS LA JORNADA {jornada}", fontfamily=TITULAR, fontweight=800,
             fontsize=58, color=c["cal"], va="top")
+    if ascenso is not None:
+        # La cifra de la jornada, para que la portada cambie cada semana.
+        ax.text(1020, inicio + 22, "ASCENSO DIRECTO", fontweight=700, fontsize=20, color="#f2c94c",
+                ha="right", va="top")
+        ax.text(1020, inicio + 48, f"{ascenso * 100:.0f} %", fontfamily=TITULAR, fontweight=800,
+                fontsize=50, color=c["cal"], ha="right", va="top")
     simulaciones = f"{n:,}".replace(",", ".")
     ax.text(60, 1350 - 38, f"{simulaciones} temporadas simuladas  ·  {jugados} partidos jugados  ·  "
-                           f"{pendientes} por jugar", fontsize=19, color=c["cal"], va="bottom")
+                           f"{pendientes} por jugar", fontsize=17, color=c["cal"], va="bottom")
     fig._linea_pase_svg_title = f"Simulación del grupo 2 tras la jornada {jornada}"
     fig.savefig(destino, dpi=100)
     plt.close(fig)
@@ -182,7 +188,9 @@ def crear_carrusel(tabla, jornada, carpeta_graficos, carpeta, n=None, jugados=No
         for extension in ("png", "svg"):
             (carpeta / f"{antiguo}.{extension}").unlink(missing_ok=True)
     # La portada es una ilustración generada con IA (recursos/portada_ia_instagram.png).
-    crear_portada(jornada, n, jugados, pendientes, carpeta / "01_portada.png")
+    fila = tabla[tabla.equipo == EQUIPO]
+    ascenso = float(fila.ascenso_directo.iloc[0]) if len(fila) else None
+    crear_portada(jornada, n, jugados, pendientes, carpeta / "01_portada.png", ascenso=ascenso)
     for extension in ("png", "svg"):
         shutil.copy(Path(carpeta_graficos) / f"01_puesto_zaragoza_instagram.{extension}",
                     carpeta / f"02_puesto.{extension}")
