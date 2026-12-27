@@ -429,6 +429,43 @@
         "tintar": true,
         "nota": "Silueta negra sobre fondo claro pasada a transparente; no se ha redibujado."
       }
+    },
+    "ue-sant-andreu": {
+      "nombre": "UE Sant Andreu",
+      "alias": [
+        "Sant Andreu",
+        "U.E. Sant Andreu",
+        "Unió Esportiva Sant Andreu"
+      ],
+      "ciudad": "Barcelona",
+      "estadio": null,
+      "colores": {
+        "principal": "#e6041c",
+        "secundario": "#f2d31b",
+        "verificado": true,
+        "fuente": "Rojo y amarillo tomados del escudo proporcionado por Ángel (27/12/2026)"
+      },
+      "escudo": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 27/12/2026",
+        "consultado": "2026-12-27",
+        "verificado": true,
+        "archivo": "recursos/escudos/ue-sant-andreu.png",
+        "sha256": "3b622756b06faee142e702b04145bc470a9344efc1d42b203e27c4f4a78028ab",
+        "licencia": "Marca de su titular; uso identificativo del equipo",
+        "nota": "Fondo blanco exterior pasado a transparente; recortado al escudo."
+      },
+      "monumentos": [],
+      "skyline": {
+        "fuente": "Proporcionado por Ángel (Línea de pase), 13/12/2026",
+        "consultado": "2026-12-13",
+        "verificado": true,
+        "nombre": "Skyline de Barcelona",
+        "archivo": "recursos/skylines/barcelona.png",
+        "sha256": "24cc58ceabaf1f7d3924cc70505e85c49046ed11728ae2930040243a4a19cf7a",
+        "licencia": "Uso propio de Línea de pase",
+        "tintar": true,
+        "nota": "Silueta negra sobre fondo claro pasada a transparente; no se ha redibujado."
+      }
     }
   },
   "estadios": {
