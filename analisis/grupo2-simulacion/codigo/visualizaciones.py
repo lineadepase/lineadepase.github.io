@@ -175,10 +175,10 @@ def crear_portada(jornada, n, jugados, pendientes, destino):
 
 
 def crear_carrusel(tabla, jornada, carpeta_graficos, carpeta, n=None, jugados=None, pendientes=None):
-    """Carrusel de Instagram y Facebook: portada con el corte, gráfica del Zaragoza y explicación."""
+    """Carrusel de Instagram y Facebook: portada con el corte, gráfica del Zaragoza, evolución y explicación."""
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=True)
-    for antiguo in ("03_grupo", "04_evolucion", "05_limites"):
+    for antiguo in ("03_grupo", "03_explicacion", "05_limites"):
         for extension in ("png", "svg"):
             (carpeta / f"{antiguo}.{extension}").unlink(missing_ok=True)
     # La portada es una ilustración generada con IA (recursos/portada_ia_instagram.png).
@@ -186,6 +186,9 @@ def crear_carrusel(tabla, jornada, carpeta_graficos, carpeta, n=None, jugados=No
     for extension in ("png", "svg"):
         shutil.copy(Path(carpeta_graficos) / f"01_puesto_zaragoza_instagram.{extension}",
                     carpeta / f"02_puesto.{extension}")
+        # Evolución jornada a jornada: muestra que la cifra sube y baja con cada resultado.
+        shutil.copy(Path(carpeta_graficos) / f"03_evolucion_zaragoza_instagram.{extension}",
+                    carpeta / f"03_evolucion.{extension}")
     simulaciones = f"{n:,}".replace(",", ".")
     fig = cierre("Cómo se ha\nhecho",
                  [f"Un modelo de goles estima el ataque,\nla defensa y la ventaja local de cada\n"
@@ -196,4 +199,4 @@ def crear_carrusel(tabla, jornada, carpeta_graficos, carpeta, n=None, jugados=No
                   "de cada equipo todavía es incierta.",
                   "Probabilidad no es pronóstico:\nun 20 % pasa una de cada cinco veces."],
                  paleta=PALETA)
-    guardar(fig, carpeta, "03_explicacion")
+    guardar(fig, carpeta, "04_explicacion")
