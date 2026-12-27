@@ -54,10 +54,10 @@ with sync_playwright() as pw:
  # Unlock a genuine weekly inference by closing three cases from the same episode.
  for n,fecha in [(3,'2026-12-14'),(4,'2026-12-15'),(5,'2026-12-16')]:
   d=abrir(n,fecha);page.locator('#early').click();prueba(d,d['cul'],d['sol'][str(d['cul'])])
- page.locator('.season-fold').evaluate('(el)=>el.open=true');assert page.locator('.weekly-choices button').count()==4
+ page.locator('details.more > summary').click();assert page.locator('.weekly-choices button').count()==4
  respuesta=page.evaluate("window.FootbokuSemana.expediente('2026-12-14').respuesta");page.locator('.weekly-choices button').nth(respuesta%4).click();assert 'no permite' in page.locator('#weekly-feedback').text_content()
  page.locator('.weekly-choices button').nth(respuesta-1).click();assert 'Expediente cerrado' in page.locator('#weekly-feedback').text_content()
- page.reload();page.locator('.season-fold').evaluate('(el)=>el.open=true');assert 'Expediente cerrado' in page.locator('#weekly-feedback').text_content()
+ page.reload();page.locator('details.more > summary').click();assert 'Expediente cerrado' in page.locator('#weekly-feedback').text_content()
  info.append('Expediente semanal: notas desbloqueadas, deducción y premio persistente')
  keys=page.evaluate('Object.keys(localStorage)');assert all(k.startswith('footboku-v4-')for k in keys)
  assert not errors,errors

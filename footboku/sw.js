@@ -1,5 +1,5 @@
 /* Footboku · service worker: funciona sin conexión y siempre intenta traer los casos más recientes */
-const CACHE = 'footboku-v4-cache-0.4.1-finales';
+const CACHE = 'footboku-v4-cache-0.4.1-semanal';
 const ARCHIVOS = ['./', 'index.html', 'estilos.css', 'motor.js', 'juego.js','finales.js', 'plantilla.js', 'casos.js', 'temporada.js','historia.js','experiencia.js','semana.js','perfil.js','preferencias.js','herramientas/reloj-prueba.js', 'icono.svg','icono-192.png','icono-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('footboku-v4-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
