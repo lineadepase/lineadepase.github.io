@@ -51,6 +51,121 @@ def tabla_html(tabla):
             '<th scope="col" class="num">Descenso</th></tr></thead><tbody>' + "".join(filas) + "</tbody></table></div>")
 
 
+ORDINALES = ("primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno", "décimo")
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre")
+ENTRADA = RAIZ_WEB / "analisis" / "real-zaragoza" / "datos" / "entrada"
+
+VIDEO = """  <section class="seccion lectura video-explicacion" id="video" aria-labelledby="t-video">
+    <p class="etiqueta">En vídeo · 12 min</p>
+    <h2 id="t-video">¿Puede subir el Zaragoza? Lo simulo 10.000 veces</h2>
+    <p>Qué es una simulación Monte Carlo, cómo se juega cada partido con un modelo de goles esperados, cómo se valida y qué no puede saber.</p>
+    <iframe src="https://www.youtube-nocookie.com/embed/mjMBWaRkBc8?rel=0" title="¿Puede subir el Zaragoza? Lo simulo 10.000 veces" width="1920" height="1080" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p class="nota">También en YouTube: <a href="https://www.youtube.com/watch?v=mjMBWaRkBc8" rel="noopener" target="_blank">ver el vídeo en el canal de Línea de pase</a>. Capítulos: 00:00 Presentación · 00:25 La pregunta · 01:10 Qué es una simulación Monte Carlo · 03:03 Cómo se simula un partido · 05:26 Pocas jornadas, mucha prudencia · 07:12 El reglamento · 07:42 Resultados · 10:43 Lo que no sabe el modelo · 11:18 Cierre. Imágenes recreadas con IA.</p>
+  </section>"""
+
+# Esta gráfica se hizo para el vídeo y no la regenera ejecutar.py: si la página
+# avanza, el pie dice a qué jornada corresponde.
+JORNADA_GRAFICA_VALIDACION = 17
+
+
+def figura_validacion(jornada):
+    corte = "" if jornada == JORNADA_GRAFICA_VALIDACION else f" Datos hasta la jornada {JORNADA_GRAFICA_VALIDACION}."
+    return f"""  <figure class="figura"><img loading="lazy" src="graficos/simulacion/06_validacion_cruzada.png" width="1920" height="1080" alt="Validación cruzada: el ajuste elegido, que acerca las fuerzas a la media con penalización 4, obtiene la mejor log-verosimilitud media por partido, por encima del mejor modelo ajustado solo con goles y de la referencia con todos los equipos iguales."><figcaption>Cada punto deja fuera una jornada, ajusta el modelo con las demás y mide la probabilidad que daba a los marcadores reales. Más arriba, mejor. La mejora frente a «todos los equipos iguales» es real, pero modesta: el fútbol tiene mucho azar.{corte}</figcaption></figure>"""
+
+
+def el(equipo, de=False):
+    """Nombre con artículo: el Alcorcón, la SD Huesca; con «de», del Alcorcón, de la SD Huesca."""
+    if equipo.startswith(("SD ", "UD ")):
+        return f"de la {equipo}" if de else f"la {equipo}"
+    return f"del {equipo}" if de else f"el {equipo}"
+
+
+def _palabras(equipo):
+    return set(equipo.split()) - {"CF", "FC", "CD", "SD", "UD", "UE", "AD", "CE", "CDA"}
+
+
+def proximo_partido(proximos, partidos, jornada):
+    """Siguiente partido de liga con las probabilidades del modelo, o None si no está apuntado."""
+    liga = proximos[(proximos.competicion == "Primera Federación") & (proximos.jornada == jornada + 1)]
+    if len(liga) != 1:
+        return None
+    p = liga.iloc[0]
+    en_casa = p.sede == "Casa"
+    propios = partidos[(partidos.local if en_casa else partidos.visitante) == EQUIPO]
+    rivales = propios.visitante if en_casa else propios.local
+    # Las fuentes no escriben igual los nombres («Algeciras CF» y «Algeciras»).
+    encontrado = propios[[_palabras(r) == _palabras(p.rival) for r in rivales]]
+    if len(encontrado) != 1:
+        return None
+    r = encontrado.iloc[0]
+    fecha = pd.Timestamp(p.fecha)
+    datos = {"rival": r.visitante if en_casa else r.local, "en_casa": en_casa,
+             "fecha": f"{fecha.day} de {MESES[fecha.month - 1]}", "empate": r.empate}
+    if en_casa:
+        return datos | {"goles": r.goles_local_esperados, "goles_rival": r.goles_visitante_esperados,
+                        "gana": r.victoria_local, "pierde": r.victoria_visitante}
+    return datos | {"goles": r.goles_visitante_esperados, "goles_rival": r.goles_local_esperados,
+                    "gana": r.victoria_visitante, "pierde": r.victoria_local}
+
+
+def explicacion(tabla, clasificacion, fuerzas, proximo):
+    """Qué significa la probabilidad de ser primero, quién es el rival y cómo es el próximo partido."""
+    p = tabla.set_index("equipo").ascenso_directo
+    if not 0.005 <= p[EQUIPO] < 0.995:
+        return ""                                # casi seguro o casi imposible: no hay nada que explicar
+    veces = round(p[EQUIPO] * 100) * 100
+    partes = [f"""    <h2>Qué significa un {pct(p[EQUIPO])}</h2>
+    <p>No significa que el Zaragoza vaya a ganar el {pct(p[EQUIPO])} de los partidos que le quedan. Significa que, de las 10.000 temporadas simuladas, termina primero en unas {numero(veces, 0)}, y en las otras {numero(10_000 - veces, 0)}, no. Es la misma idea que tirar un dado 6.000 veces para ver que el seis sale cerca de 1.000 veces, con una diferencia: en la liga, ganar, empatar y perder no tienen la misma probabilidad.</p>"""]
+
+    rival = p.drop(EQUIPO).idxmax()
+    puestos = clasificacion.set_index("equipo")
+    perseguidor = puestos.drop(EQUIPO).posicion.idxmin()
+
+    def lugar(equipo):
+        posicion = int(puestos.posicion[equipo])
+        return ORDINALES[posicion - 1] if posicion <= len(ORDINALES) else f"{posicion}.º"
+
+    menos_ocasiones = fuerzas.set_index("equipo").goles_en_contra_esperados.idxmin() == rival
+    defensa = ": es el equipo del grupo que menos ocasiones concede" if menos_ocasiones else ""
+    if rival == perseguidor:
+        texto = (f"Su rival más serio por el primer puesto es {el(rival)}, {lugar(rival)} con {puestos.puntos[rival]} puntos, "
+                 f"que termina primero en el {pct(p[rival])} de las simulaciones{defensa}.")
+    else:
+        nombre = el(rival)
+        texto = (f"Su rival más serio por el primer puesto no es el {lugar(perseguidor)} de la tabla. "
+                 f"{nombre[0].upper()}{nombre[1:]}, {lugar(rival)} con {puestos.puntos[rival]} puntos, termina primero en el "
+                 f"{pct(p[rival])} de las simulaciones{defensa}. ")
+        nombre = el(perseguidor)
+        texto += (f"{nombre[0].upper()}{nombre[1:]}, {lugar(perseguidor)} con {puestos.puntos[perseguidor]}, solo lo consigue en el "
+                  f"{pct(p[perseguidor])}, porque el modelo valora sus ocasiones de forma menos favorable que sus puntos.")
+    partes.append(f"    <p>{texto}</p>")
+
+    if proximo:
+        campo = f"en casa contra {el(proximo['rival'])}" if proximo["en_casa"] else f"en el campo {el(proximo['rival'], de=True)}"
+        por_ciento = lambda v: f"{numero(v * 100, 1)} %"
+        partes.append(f"    <p>El próximo partido, {campo} el {proximo['fecha']}, ilustra la incertidumbre de cada jornada: el modelo espera "
+                      f"{numero(proximo['goles'], 2)} goles del Zaragoza y {numero(proximo['goles_rival'], 2)} {el(proximo['rival'], de=True)}. "
+                      f"Con esas medias, el Zaragoza gana en el {por_ciento(proximo['gana'])} de los casos, empata en el "
+                      f"{por_ciento(proximo['empate'])} y pierde en el {por_ciento(proximo['pierde'])}.</p>")
+    return "\n".join(partes) + "\n"
+
+
+def actualizar_contenido(html, titulo, descripcion, cuerpo):
+    """
+    Cambia el título, la descripción y el contenido del estudio, y conserva lo demás.
+    La cabecera, el menú, los enlaces relacionados y los botones de compartir los
+    añaden otras herramientas del sitio. Devuelve None si no reconoce la página.
+    """
+    inicio, fin = '  <section class="cab-proyecto">', "<!-- exploracion -->"
+    if html.count(inicio) != 1 or html.count(fin) != 1 or html.index(inicio) > html.index(fin):
+        return None
+    html = html[:html.index(inicio)] + cuerpo + "\n" + html[html.index(fin):]
+    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{titulo} · Línea de pase</title>", html, count=1)
+    return re.sub(r'<meta name="description" content="[^"]*">',
+                  lambda _: f'<meta name="description" content="{descripcion}">', html, count=1)
+
+
 def seccion_escenarios(escenarios, primeros, partidos):
     """Quién gana el grupo cuando no lo gana el Zaragoza y cuánto pesa cada partido pendiente."""
     partes = []
@@ -59,7 +174,7 @@ def seccion_escenarios(escenarios, primeros, partidos):
         filas = "".join(f'<tr><th scope="row">{r.equipo}</th><td class="num">{pct(r.gana_el_grupo)}</td></tr>'
                         for r in primeros.head(5).itertuples())
         partes.append(f"""    <h2>Quién gana el grupo cuando no lo gana el Zaragoza</h2>
-    <p>De las temporadas simuladas en las que el Zaragoza no acaba primero, el {primeros.iloc[0].equipo} gana el grupo en el <strong>{pct(primeros.iloc[0].gana_el_grupo)}</strong> y el {primeros.iloc[1].equipo} en el {pct(primeros.iloc[1].gana_el_grupo)}. En esas mismas temporadas, el Zaragoza juega el playoff en el {pct(escenarios["playoff_si_no_es_primero"])} de los casos y suma unos {escenarios["mediana_puntos_si_no_es_primero"]:.0f} puntos; cuando termina primero, unos {escenarios["mediana_puntos_si_es_primero"]:.0f}.</p>
+    <p>De las temporadas simuladas en las que el Zaragoza no acaba primero, {el(primeros.iloc[0].equipo)} gana el grupo en el <strong>{pct(primeros.iloc[0].gana_el_grupo)}</strong> y {el(primeros.iloc[1].equipo)} en el {pct(primeros.iloc[1].gana_el_grupo)}. En esas mismas temporadas, el Zaragoza juega el playoff en el {pct(escenarios["playoff_si_no_es_primero"])} de los casos y suma unos {escenarios["mediana_puntos_si_no_es_primero"]:.0f} puntos; cuando termina primero, unos {escenarios["mediana_puntos_si_es_primero"]:.0f}.</p>
     <div class="tabla-editorial" role="region" aria-label="Equipos que ganan el grupo cuando no lo gana el Zaragoza, tabla desplazable" tabindex="0"><table><caption>Primer clasificado cuando no lo es el Zaragoza</caption><thead><tr><th scope="col">Equipo</th><th scope="col" class="num">Gana el grupo</th></tr></thead><tbody>{filas}</tbody></table></div>""")
     nombre = lambda r: f"{r.visitante} (casa)" if r.local == EQUIPO else f"{r.local} (fuera)"
     completos = partidos.dropna()
@@ -71,7 +186,7 @@ def seccion_escenarios(escenarios, primeros, partidos):
                         f'<td class="num">{pct(r.primero_si_empata)}</td><td class="num">{pct(r.primero_si_pierde)}</td></tr>'
                         for r in completos.itertuples())
         partes.append(f"""    <h2>Cuánto pesa cada partido</h2>
-    <p>El partido que más separa unas temporadas de otras es el que juega {"en casa" if en_casa else "fuera"} contra el {rival}: el Zaragoza acaba primero en el <strong>{pct(m.primero_si_gana)}</strong> de las temporadas en las que lo gana, en el {pct(m.primero_si_empata)} si empata y en el <strong>{pct(m.primero_si_pierde)}</strong> si lo pierde.</p>
+    <p>El partido que más separa unas temporadas de otras es el que juega {"en casa" if en_casa else "fuera"} contra {el(rival)}: el Zaragoza acaba primero en el <strong>{pct(m.primero_si_gana)}</strong> de las temporadas en las que lo gana, en el {pct(m.primero_si_empata)} si empata y en el <strong>{pct(m.primero_si_pierde)}</strong> si lo pierde.</p>
     <p>No toda esa distancia se debe a los tres puntos: las temporadas en las que gana un partido suelen ser también aquellas en las que el modelo supone un Zaragoza más fuerte. Entre partidos con cifras parecidas, el orden puede deberse al azar de la simulación.</p>
     <div class="tabla-editorial" role="region" aria-label="Probabilidad de que el Zaragoza acabe primero según el resultado de cada partido, tabla desplazable" tabindex="0"><table><caption>Probabilidad de que el Zaragoza acabe primero según el resultado de cada partido pendiente</caption><thead><tr><th scope="col">Rival</th><th scope="col" class="num">Si gana</th><th scope="col" class="num">Si empata</th><th scope="col" class="num">Si pierde</th></tr></thead><tbody>{filas}</tbody></table></div>""")
     if not partes:
@@ -82,7 +197,7 @@ def seccion_escenarios(escenarios, primeros, partidos):
   </section>""")
 
 
-def actualizar_metadatos(destino, titulo, descripcion):
+def actualizar_metadatos(destino, titulo, descripcion, contexto):
     """Evita heredar el canonical y la tarjeta social de la página del grupo."""
     url = "https://lineadepase.com/proyectos/real-zaragoza/simulacion.html"
     imagen = url.replace("simulacion.html", "graficos/simulacion/compartir.png")
@@ -90,7 +205,7 @@ def actualizar_metadatos(destino, titulo, descripcion):
     html = re.sub(r'<link rel="canonical" href="[^"]*">',
                   f'<link rel="canonical" href="{url}">', html)
     valores = {
-        'property="og:title"': ("og:title", titulo),
+        'property="og:title"': ("og:title", f"{titulo} · Línea de pase"),
         'property="og:description"': ("og:description", descripcion),
         'property="og:url"': ("og:url", url),
         'property="og:image"': ("og:image", imagen),
@@ -109,7 +224,7 @@ def actualizar_metadatos(destino, titulo, descripcion):
     else:
         html = html.replace("</head>", f"{meta_imagen}\n</head>")
     html = re.sub(r'<meta name="grafico-contexto" content="[^"]*">',
-                  '<meta name="grafico-contexto" content="Resultados hasta la J10; métricas avanzadas del grupo hasta la J8.">', html)
+                  f'<meta name="grafico-contexto" content="{contexto}">', html)
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lineadepase.com/"},
@@ -167,6 +282,12 @@ def main():
                          "El Periódico de Ceuta, futbolme y la web del Real Zaragoza)")
     if jornada_xg < jornada:
         origen_resultados += " y futbolme, contrastado con futboltotal, para las jornadas posteriores"
+    clasificacion = pd.read_csv(ENTRADA / "clasificacion.csv")
+    clasificacion = clasificacion[clasificacion.tras_jornada == jornada]
+    partidos_zaragoza = pd.read_csv(salida / "partidos_zaragoza.csv")
+    significado = explicacion(tabla, clasificacion, pd.read_csv(salida / "fuerzas_equipos.csv"),
+                              proximo_partido(pd.read_csv(ENTRADA / "proximos.csv"), partidos_zaragoza, jornada))
+    contexto = f"Resultados hasta la J{jornada}; xG de FlashScore hasta la J{jornada_xg}."
     copiar_recursos()
 
     cuerpo = f"""  <section class="cab-proyecto">
@@ -180,12 +301,14 @@ def main():
     </dl>
   </section>
 
+{VIDEO}
+
   <section class="seccion lectura">
     <p class="etiqueta">Resultados</p>
     <h2>{titular}</h2>
     <p>El Zaragoza termina primero en el <strong>{pct(z.ascenso_directo)}</strong> de las simulaciones y entre el segundo y el quinto en el <strong>{pct(z.playoff)}</strong>. {frase} en el {pct(1 - z.ascenso_o_playoff)} de las temporadas simuladas se queda fuera de los cinco primeros. El riesgo de descenso es del {pct(z.descenso)}.</p>
     <p>En 8 de cada 10 simulaciones acaba con entre {z.puntos_p10:.0f} y {z.puntos_p90:.0f} puntos. Quedan {38 - jornada} jornadas: la tabla de hoy cuenta, pero todavía queda casi toda la temporada.</p>
-  </section>
+{significado}  </section>
 
   <figure class="figura"><img src="graficos/simulacion/05_puesto_zaragoza_web.png" width="1600" height="900" alt="Probabilidad de cada puesto final del Real Zaragoza. El más probable es el {puesto_probable}.º, con un {pct(p_puesto)}."><figcaption>Probabilidad de cada puesto final del Real Zaragoza.</figcaption></figure>
 
@@ -208,6 +331,11 @@ def main():
     <p>Cada equipo tiene una fuerza de ataque y otra de defensa, y el local juega con ventaja. Los goles de cada equipo en un partido siguen una distribución de Poisson cuya media depende de su ataque, de la defensa del rival y de quién juega en casa. Es el modelo clásico de Maher, el punto de partida de casi todos los modelos de resultados.</p>
     <p>Las fuerzas se estiman con {ajuste}. Los goles dependen mucho del acierto de unos pocos remates; el xG mide la calidad de todas las ocasiones y cambia menos de un partido a otro. Cuánto pesa cada cosa no se decide a ojo: la misma validación cruzada compara desde «solo goles» hasta «solo xG» y se queda con la opción que mejor predice los goles reales de la jornada que se deja fuera. Con {jornada} jornadas, la elegida predice mejor que el modelo ajustado solo con goles (log-verosimilitud media por partido de {ll_mejor} frente a {ll_goles}). Los partidos que todavía no tienen xG se ajustan con su resultado. Desde el 30 de noviembre de 2026 el modelo usa el xG; la evolución de la gráfica se ha recalculado con el mismo método, pero las cifras publicadas antes con el modelo de goles no son comparables.</p>
     <p>Con {jornada} jornadas cada equipo ha jugado {jornada} partidos, y una racha corta puede engañar. Por eso las fuerzas se acercan a la media del grupo salvo que los resultados lo justifiquen. Cuánto se acercan se decide con validación cruzada: el modelo se ajusta dejando fuera una jornada cada vez y se elige la opción que mejor predice la jornada que falta. {lectura_penalizacion}</p>
+  </section>
+
+{figura_validacion(jornada)}
+
+  <section class="seccion lectura">
     <p>En cada simulación se sortean unas fuerzas dentro de su margen de incertidumbre, se juegan los {validacion['partidos_pendientes']} partidos pendientes y la tabla se ordena con el reglamento de la competición: puntos, puntos y diferencia de goles entre los empatados, diferencia general y goles a favor. Antes de simular, el programa comprueba que los resultados reproducen exactamente la clasificación publicada tras la jornada {jornada}; si no, se detiene.</p>
     <h2>Lo que la simulación no sabe</h2>
     <ul>
@@ -222,20 +350,22 @@ def main():
   <section class="seccion lectura">
     <p class="etiqueta">Trabajo verificable</p>
     <h2>Datos, código y comprobaciones</h2>
-    <p>Nueve pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado, los escenarios y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
+    <p>Catorce pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado, los escenarios y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="{CODIGO_GITHUB}">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
     <p>Resultados: xG de FlashScore y marcadores de liga hasta la J{jornada}, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J{jornada}. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
     <p>Las fuerzas de los equipos se estiman con el xG de los partidos jugados y la tabla de partida usa los marcadores reales. El análisis comparativo de la página del grupo 2 tiene su propio corte.</p>
   </section>"""
-    destino = escribir_pagina_zaragoza(
-        "simulacion.html",
-        f"Simulación del grupo 2 (J{jornada})",
-        f"10.000 simulaciones del resto de la temporada del grupo 2 de Primera Federación: probabilidades de ascenso, playoff y descenso tras la jornada {jornada}.",
-        '<a href="grupo-2.html">Primera Federación · Grupo 2</a> / Simulación',
-        cuerpo,
-        "",
-    )
-    actualizar_metadatos(destino, f"Simulación del grupo 2 (J{jornada})", f"10.000 simulaciones del resto de la temporada del grupo 2 de Primera Federación: probabilidades de ascenso, playoff y descenso tras la jornada {jornada}.")
+    titulo = f"Simulación del grupo 2 (J{jornada})"
+    descripcion = f"10.000 simulaciones del resto de la temporada del grupo 2 de Primera Federación: probabilidades de ascenso, playoff y descenso tras la jornada {jornada}."
+    destino = RAIZ_WEB / "proyectos" / "real-zaragoza" / "simulacion.html"
+    actual = actualizar_contenido(destino.read_text(encoding="utf-8"), titulo, descripcion, cuerpo) if destino.exists() else None
+    if actual:
+        destino.write_text(actual, encoding="utf-8")
+    else:
+        destino = escribir_pagina_zaragoza("simulacion.html", titulo, descripcion,
+                                           '<a href="grupo-2.html">Primera Federación · Grupo 2</a> / Simulación', cuerpo, "")
+        print("Página creada desde cero: faltan los enlaces relacionados y los botones que añaden las herramientas del sitio.")
+    actualizar_metadatos(destino, titulo, descripcion, contexto)
     print(f"Página escrita en {destino.relative_to(RAIZ_WEB)}")
 
 

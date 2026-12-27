@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="../../assets/investigacion.css?v=20261021fotos">
 <link rel="stylesheet" href="../../assets/fotografia-editorial.css?v=20261021b">
 <meta name="imagen-editorial" content="proyectos/real-zaragoza/graficos/simulacion/compartir.png">
-<link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261207social4"><script src="/assets/linea2-compartir.js?v=20261207social4" defer></script><link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261211pie1"><script src="/assets/linea2-scrolltop.js?v=20261211pie1" defer></script><link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1"><meta name="grafico-contexto" content="Datos hasta 07/12/2026 · Estadísticas de FlashScore y fuentes del club; goles anotados a partir de resúmenes. Detalle y límites en el análisis.">
+<link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261207social4"><script src="/assets/linea2-compartir.js?v=20261207social4" defer></script><link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261211pie1"><script src="/assets/linea2-scrolltop.js?v=20261211pie1" defer></script><link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1"><meta name="grafico-contexto" content="Resultados hasta la J17; xG de FlashScore hasta la J17.">
 <!-- SEO: generado por herramientas/actualizar_seo.py -->
 <link rel="canonical" href="https://lineadepase.com/proyectos/real-zaragoza/simulacion.html">
 <meta property="og:type" content="website">
@@ -90,9 +90,9 @@
     <p>El Zaragoza termina primero en el <strong>75 %</strong> de las simulaciones y entre el segundo y el quinto en el <strong>24 %</strong>. Es el equipo con más opciones del grupo, pero en el 1 % de las temporadas simuladas se queda fuera de los cinco primeros. El riesgo de descenso es del 0 %.</p>
     <p>En 8 de cada 10 simulaciones acaba con entre 72 y 90 puntos. Quedan 21 jornadas: la tabla de hoy cuenta, pero todavía queda casi toda la temporada.</p>
     <h2>Qué significa un 75 %</h2>
-    <p>No significa que el Zaragoza vaya a ganar tres de sus próximos cuatro partidos. Significa que, de las 10.000 temporadas simuladas, termina primero en unas 7.500: en tres de cada cuatro futuros posibles que permite el modelo, y en una de cada cuatro no. Es la misma idea que tirar un dado 6.000 veces para ver que el seis sale cerca de 1.000 veces, con una diferencia: en la liga, ganar, empatar y perder no tienen la misma probabilidad.</p>
+    <p>No significa que el Zaragoza vaya a ganar el 75 % de los partidos que le quedan. Significa que, de las 10.000 temporadas simuladas, termina primero en unas 7.500, y en las otras 2.500, no. Es la misma idea que tirar un dado 6.000 veces para ver que el seis sale cerca de 1.000 veces, con una diferencia: en la liga, ganar, empatar y perder no tienen la misma probabilidad.</p>
     <p>Su rival más serio por el primer puesto no es el segundo de la tabla. El Alcorcón, tercero con 32 puntos, termina primero en el 17 % de las simulaciones: es el equipo del grupo que menos ocasiones concede. El Cartagena, segundo con 34, solo lo consigue en el 3 %, porque el modelo valora sus ocasiones de forma menos favorable que sus puntos.</p>
-    <p>El próximo partido, en Algeciras el 3 de enero, ilustra la incertidumbre de cada jornada: el modelo espera 1,73 goles del Zaragoza y 0,99 del Algeciras. Con esas medias, el Zaragoza gana en el 54,8 % de los casos, empata en el 23,7 % y pierde en el 21,5 %.</p>
+    <p>El próximo partido, en el campo del Algeciras el 3 de enero, ilustra la incertidumbre de cada jornada: el modelo espera 1,73 goles del Zaragoza y 0,99 del Algeciras. Con esas medias, el Zaragoza gana en el 54,8 % de los casos, empata en el 23,7 % y pierde en el 21,5 %.</p>
   </section>
 
   <figure class="figura"><img src="graficos/simulacion/05_puesto_zaragoza_web.png" width="1600" height="900" alt="Probabilidad de cada puesto final del Real Zaragoza. El más probable es el 1.º, con un 75 %."><figcaption>Probabilidad de cada puesto final del Real Zaragoza.</figcaption></figure>
@@ -145,7 +145,7 @@
   <section class="seccion lectura">
     <p class="etiqueta">Trabajo verificable</p>
     <h2>Datos, código y comprobaciones</h2>
-    <p>Nueve pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado, los escenarios y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
+    <p>Catorce pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado, los escenarios y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/grupo2-simulacion">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
     <p>Resultados: xG de FlashScore y marcadores de liga hasta la J17, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J17. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
     <p>Las fuerzas de los equipos se estiman con el xG de los partidos jugados y la tabla de partida usa los marcadores reales. El análisis comparativo de la página del grupo 2 tiene su propio corte.</p>

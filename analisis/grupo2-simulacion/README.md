@@ -53,6 +53,8 @@ python -m pytest analisis/grupo2-simulacion/pruebas
 
 Tarda unos tres minutos; la mayor parte son las 40.000 temporadas de los escenarios.
 
+`web.py` cambia solo el contenido del estudio y conserva el resto de la página. El vídeo y el texto fijo se editan en `web.py`, no en el HTML. Para el párrafo del próximo partido, `proximos.csv` tiene que estar al día; si no, se omite. La gráfica de validación cruzada no se regenera: su pie indica la jornada cuando deja de ser la actual.
+
 ## Límites
 
 - No sabe de lesiones, fichajes, sanciones ni cambios de entrenador.
