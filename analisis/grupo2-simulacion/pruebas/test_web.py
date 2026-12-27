@@ -31,6 +31,13 @@ def test_actualizar_conserva_lo_que_rodea_al_contenido():
     assert actualizar_contenido("<main></main>", "a", "b", "c") is None
 
 
+def test_los_botones_de_compartir_cambian_de_jornada():
+    pagina = PAGINA + '<div data-share-title="Grupo 2 (J17)"><a href="https://wa.me/?text=Grupo%202%20%28J17%29"></a></div>'
+    html = actualizar_contenido(pagina, "Grupo 2 (J18)", "nueva", '  <section class="cab-proyecto">nuevo</section>')
+    assert "J17" not in html
+    assert 'data-share-title="Grupo 2 (J18)"' in html and "%28J18%29" in html
+
+
 def test_explicacion_segun_quien_sea_el_rival():
     texto = explicacion(*tablas(rival_segundo=False), None)
     assert "un 80 %" in texto and "unas 8.000, y en las otras 2.000" in texto

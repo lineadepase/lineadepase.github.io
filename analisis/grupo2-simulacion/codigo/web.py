@@ -160,7 +160,12 @@ def actualizar_contenido(html, titulo, descripcion, cuerpo):
     inicio, fin = '  <section class="cab-proyecto">', "<!-- exploracion -->"
     if html.count(inicio) != 1 or html.count(fin) != 1 or html.index(inicio) > html.index(fin):
         return None
-    html = html[:html.index(inicio)] + cuerpo + "\n" + html[html.index(fin):]
+    resto = html[html.index(fin):]
+    marca = re.search(r"\(J\d+\)", titulo)
+    if marca:                                    # los botones de compartir llevan la jornada en el mensaje
+        resto = re.sub(r"\(J\d+\)", marca.group(0), resto)
+        resto = re.sub(r"%28J\d+%29", f"%28{marca.group(0)[1:-1]}%29", resto)
+    html = html[:html.index(inicio)] + cuerpo + "\n" + resto
     html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{titulo} · Línea de pase</title>", html, count=1)
     return re.sub(r'<meta name="description" content="[^"]*">',
                   lambda _: f'<meta name="description" content="{descripcion}">', html, count=1)
@@ -350,7 +355,7 @@ def main():
   <section class="seccion lectura">
     <p class="etiqueta">Trabajo verificable</p>
     <h2>Datos, código y comprobaciones</h2>
-    <p>Catorce pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado, los escenarios y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
+    <p>Quince pruebas automáticas verifican el cálculo de la clasificación, los desempates a dos y a tres, las probabilidades de cada resultado, los escenarios y que el modelo distingue a un equipo fuerte en una liga inventada.</p>
     <p><a class="boton" href="{CODIGO_GITHUB}">Ver el código</a> · <a href="graficos/simulacion/probabilidades.csv" download>Descargar las probabilidades (CSV)</a></p>
     <p>Resultados: xG de FlashScore y marcadores de liga hasta la J{jornada}, contrastados con los resultados publicados por Futbolme, AS y la RFEF. La clasificación calculada reproduce la tabla publicada tras la J{jornada}. Reglamento: <a href="https://rfef.es/sites/default/files/2026-06/2._CNL_Primera_Federacion_FINAL.pdf">normas de competición de Primera Federación 2026/27</a> (ascenso del primero, playoff del segundo al quinto y descenso del 16.º al 20.º).</p>
     <p>Las fuerzas de los equipos se estiman con el xG de los partidos jugados y la tabla de partida usa los marcadores reales. El análisis comparativo de la página del grupo 2 tiene su propio corte.</p>
