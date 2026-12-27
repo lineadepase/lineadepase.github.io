@@ -11,8 +11,19 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)));threading.Thread(target=server.serve_forever,daemon=True).start();URL=f'http://127.0.0.1:{server.server_port}/?caso=10&simular=2026-12-21';NS='footboku-v4-';report=[]
 def datos(p):return p.evaluate('''() => {let raw=window.FOOTBOKU_CASOS[9],F=window.Footboku,c=F.preparar(JSON.parse(JSON.stringify(raw)),window.FOOTBOKU_PLANTILLA),s=F.soluciones(c,null,1)[0];return {c,s,id:F.culpableDe(c,s)};}''')
 def acusar(p,d,correcta=True):
- p.locator('#early').click();p.locator('#accuse-choices button').nth(d['c']['ids'].index(d['id'])).click()
- i=d['s'][str(d['id'])]if correcta else next(i for i in d['c']['contactoIdx']if i!=d['s'][str(d['id'])]);p.locator(f'#proof-cell button[data-cell="{i}"]').click();p.locator('#proof-confirm').click();p.wait_for_selector('#accusation',state='hidden')
+ etapa='responsable'
+ try:
+  p.locator('#early').click();sospechoso=p.locator('#accuse-choices button').nth(d['c']['ids'].index(d['id']));sospechoso.click();expect(sospechoso).to_have_attribute('aria-pressed','true')
+  etapa='casilla';i=d['s'][str(d['id'])]if correcta else next(i for i in d['c']['contactoIdx']if i!=d['s'][str(d['id'])]);casilla=p.locator(f'#proof-cell button[data-cell="{i}"]');casilla.click();expect(casilla).to_have_attribute('aria-pressed','true')
+  etapa='confirmacion';expect(p.locator('#proof-confirm')).to_be_enabled();p.locator('#proof-confirm').click();expect(p.locator('#accusation')).to_be_hidden()
+ except Exception:
+  # Conserva el fallo original; la evidencia no repite ni fuerza la interacción.
+  try:
+   nombre=f'acusacion-{p.context.browser.browser_type.name}-{correcta}'
+   estado=p.evaluate('''()=>({resumen:document.getElementById('proof-summary')?.textContent,estado:document.getElementById('status')?.textContent,foco:document.activeElement?.id,confirmarDesactivado:document.getElementById('proof-confirm')?.disabled,otraPestana:document.getElementById('sync-note')?.hidden===false,casillas:[...document.querySelectorAll('#proof-cell button')].map(b=>({casilla:b.dataset.cell,elegida:b.getAttribute('aria-pressed')})),sospechosos:[...document.querySelectorAll('#accuse-choices button')].map(b=>({texto:b.textContent,elegido:b.getAttribute('aria-pressed')}))})''')
+   (OUT/f'{nombre}.json').write_text(json.dumps({'etapa':etapa,'estado':estado},ensure_ascii=False,indent=2),encoding='utf-8');p.screenshot(path=str(OUT/f'{nombre}.png'),full_page=False)
+  except Exception as e:print('No se pudo guardar la evidencia de acusación: '+str(e))
+  raise
 with sync_playwright()as pw:
  for motor in ['chromium','firefox','webkit']:
   browser=getattr(pw,motor).launch();errors=[];remote=[]
