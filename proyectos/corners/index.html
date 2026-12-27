@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Consentimiento de analítica -->
+<link rel="stylesheet" href="/assets/consentimiento.css?v=20261205contrast1">
+<script src="/assets/consentimiento.js?v=20261029keyboard2" defer></script>
+<!-- /Consentimiento de analítica --><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cuántos córners hacen falta para marcar un gol? · Línea de pase</title>
+<meta name="description" content="Análisis de 18.181 córners de las cinco grandes ligas en 2017/18: cuántos acaban en gol, qué cambia al sacar en corto y qué dice del resultado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&display=optional">
+<script src="../../assets/tema.js?v=20261105mapcls1"></script>
+<link rel="stylesheet" href="../../assets/estilo.css?v=20261104clsmobile2">
+<script src="../../assets/mejoras.js?v=20261208a11y1" defer></script>
+<link rel="stylesheet" href="../../assets/explorar.css?v=20261021e">
+<link rel="stylesheet" href="../../assets/experiencia.css?v=20261211movil1">
+<script src="../../assets/experiencia.js?v=20261104clsmobile1" defer></script>
+
+
+<link rel="stylesheet" href="../../assets/fotografia-editorial.css?v=20261029mobile1">
+<link rel="stylesheet" href="/assets/linea2-compartir.css?v=20261207social4"><script src="/assets/linea2-compartir.js?v=20261207social4" defer></script><link rel="stylesheet" href="/assets/linea2-scrolltop.css?v=20261211pie1"><script src="/assets/linea2-scrolltop.js?v=20261211pie1" defer></script><link rel="stylesheet" href="/assets/linea2-accesibilidad.css?v=20261208a11y1"><meta name="grafico-contexto" content="Fuente: Wyscout, datos publicados por Pappalardo y Massucco (CC BY 4.0), temporada 2017/18. Elaboración propia.">
+<!-- SEO: generado por herramientas/actualizar_seo.py -->
+<link rel="canonical" href="https://lineadepase.com/proyectos/corners/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Línea de pase">
+<meta property="og:title" content="¿Cuántos córners hacen falta para marcar un gol? · Línea de pase">
+<meta property="og:description" content="Análisis de 18.181 córners de las cinco grandes ligas en 2017/18: cuántos acaban en gol, qué cambia al sacar en corto y qué dice del resultado.">
+<meta property="og:url" content="https://lineadepase.com/proyectos/corners/">
+<meta property="og:image" content="https://lineadepase.com/assets/compartir/proyectos-corners-index.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Cuántos córners hacen falta para marcar un gol? · Línea de pase">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Cuántos córners hacen falta para marcar un gol? · Línea de pase">
+<meta name="twitter:description" content="Análisis de 18.181 córners de las cinco grandes ligas en 2017/18: cuántos acaban en gol, qué cambia al sacar en corto y qué dice del resultado.">
+<meta name="twitter:image" content="https://lineadepase.com/assets/compartir/proyectos-corners-index.png">
+<meta name="twitter:image:alt" content="¿Cuántos córners hacen falta para marcar un gol? · Línea de pase">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lineadepase.com/"}, {"@type": "ListItem", "position": 2, "name": "Proyectos", "item": "https://lineadepase.com/proyectos/"}, {"@type": "ListItem", "position": 3, "name": "¿Cuántos córners hacen falta para marcar un gol?", "item": "https://lineadepase.com/proyectos/corners/"}]}, {"@type": "Article", "@id": "https://lineadepase.com/proyectos/corners/#analisis", "headline": "¿Cuántos córners hacen falta para marcar un gol?", "description": "Análisis de 18.181 córners de las cinco grandes ligas en 2017/18: cuántos acaban en gol, qué cambia al sacar en corto y qué dice del resultado.", "image": ["https://lineadepase.com/assets/compartir/proyectos-corners-index.png"], "inLanguage": "es", "mainEntityOfPage": "https://lineadepase.com/proyectos/corners/", "author": {"@type": "Person", "name": "Ángel Marqueta Alonso", "url": "https://lineadepase.com/sobre-mi/"}}]}</script>
+<!-- /SEO -->
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/marca/linea-de-pase-icon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/marca/linea-de-pase-icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/marca/linea-de-pase-apple.png">
+<link rel="stylesheet" href="../../assets/investigacion.css?v=20261021fotos">
+<style>
+.barras{display:grid;gap:1.1rem;margin:1.2rem 0 .4rem}
+.barra-nombre{display:flex;flex-wrap:wrap;gap:0 .6rem;align-items:baseline;margin:0 0 .3rem}
+.barra-nombre span{color:var(--tinta-suave);font-size:.9rem}
+.barra-fila{display:flex;align-items:center;gap:.6rem}
+.barra-pista{flex:1;min-width:0}
+.barra-valor{height:1.9rem;border-radius:0 4px 4px 0;background:#8fa598}
+.barra-valor.principal{background:var(--senal)}
+.barra-fila b{min-width:4.2rem;font-size:1.15rem}
+.reparto{display:flex;gap:2px;height:2.6rem}
+.reparto span{display:flex;align-items:center;padding-left:.5rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.r-gana{background:#ff6a2b;color:#0f2418}.r-empata{background:#d3dcd5;color:#0f2418}.r-pierde{background:#1f6b3e;color:#fff}
+.leyenda-reparto{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;padding:0;margin:.8rem 0 0;font-weight:600}
+.leyenda-reparto i{display:inline-block;width:.9rem;height:.9rem;margin-right:.4rem;vertical-align:-.1rem}
+.figura h3{margin:0}
+</style>
+</head>
+<body id="top"><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="envoltorio">
+    <a class="marca" href="../../" aria-label="Línea de pase, inicio">
+      <img class="marca-simbolo" src="/assets/marca/linea-de-pase-simbolo.png" width="512" height="512" alt="" aria-hidden="true" style="width:44px;height:44px;object-fit:contain;flex:none">
+      Línea de pase
+    </a>
+    <nav class="nav site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/zaragoza/">Real Zaragoza</a><a href="/proyectos/" aria-current="page">Proyectos</a><details class="nav-group" name="site-navigation"><summary>Descubrir</summary><div class="nav-submenu"><a href="/museo/">Museo<span>Historia y archivo del fútbol</span></a><a href="/play/">Juegos<span>Retos y trivial interactivos</span></a><a href="/media/">Media<span>Vídeos, artículos y explicaciones</span></a></div></details><details class="nav-group" name="site-navigation"><summary>Recursos</summary><div class="nav-submenu"><a href="/datalab/">DataLab<span>Experimentos con datos</span></a><a href="/pro/">Pro<span>Método y proyectos de análisis</span></a><a href="/studio/">Studio<span>Crear láminas y publicaciones</span></a><a href="/aula/">Aula de datos<span>Machine learning para aficionados</span></a></div></details><a href="/sobre-mi/">Sobre mí</a></nav>
+  </div>
+</header>
+
+<main class="envoltorio" id="contenido" tabindex="-1"><p class="migas"><a href="../">Proyectos</a> / Investigación</p>
+  <div class="apertura-con-foto"><section class="cab-proyecto">
+    <p class="etiqueta">Investigación · Balón parado</p>
+    <h1>¿Cuántos córners hacen falta para marcar un gol?</h1>
+    <p class="entradilla">Unos treinta. En las cinco grandes ligas de 2017/18, un equipo necesitaba alrededor de seis partidos para juntar los córners que valen un gol.</p>
+    <dl class="ficha-tecnica">
+      <div><dt>Pregunta</dt><dd>¿Cuánto vale un córner y qué dice del partido sacar más que el rival?</dd></div>
+      <div><dt>Datos</dt><dd>18.181 córners en 1.826 partidos · Wyscout, publicados por Pappalardo y Massucco</dd></div>
+      <div><dt>Herramientas</dt><dd>Python (pandas, NumPy) · <a href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/corners" rel="noopener" target="_blank">código y resultados</a></dd></div>
+      <div><dt>Ligas</dt><dd>LaLiga, Premier League, Serie A, Bundesliga y Ligue 1, temporada 2017/18</dd></div>
+    </dl>
+  </section><figure class="figura foto"><img src="../../assets/fotos/corner-toulouse-lille-2018.jpg" alt="Jugadores del Toulouse y del Lille esperan el saque de un córner en el Stadium de Toulouse, 6 de mayo de 2018" loading="lazy" width="1500" height="1000" srcset="../../assets/adaptadas/corner-toulouse-lille-2018-442b9c774d-480.webp 480w, ../../assets/adaptadas/corner-toulouse-lille-2018-442b9c774d-800.webp 800w, ../../assets/adaptadas/corner-toulouse-lille-2018-442b9c774d-1200.webp 1200w, ../../assets/adaptadas/corner-toulouse-lille-2018-442b9c774d-1500.webp 1500w" sizes="(max-width: 640px) calc(100vw - 48px), 800px"><figcaption>Córner para el Toulouse ante el Lille, 6 de mayo de 2018. Foto: Gaillac · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Corner_toulousain,_Toulouse,_6_mai_2018_(TFC_-_LOSC).jpg">Wikimedia Commons</a> (recortada y reducida).</figcaption></figure></div>
+
+  <nav class="accesos-seccion" aria-label="Explorar el análisis de los córners"><a href="#hallazgos">Conclusiones</a><a href="#destino">Al área o en corto</a><a href="#resultado">Córners y resultado</a><a href="#metodo">Método</a><a href="#fuentes">Fuentes y descargas</a></nav>
+  <section class="seccion" id="hallazgos">
+    <p class="etiqueta">Lo que dicen los datos</p>
+    <h2>Mucho ruido y un gol de vez en cuando</h2>
+    <ul class="hallazgos">
+      <li><span class="cifra">1 de 30</span><span>córners acaba en gol del equipo que saca en los 20 segundos siguientes: 612 goles en 18.181 saques, un 3,4 %.</span></li>
+      <li><span class="cifra">12,4 %</span><span>de los goles de esa temporada llegó así. Cada córner vale poco, pero se sacan unos diez por partido entre los dos equipos.</span></li>
+      <li><span class="cifra">40,6 %</span><span>de las veces ganó el equipo que había sacado más córners. Perdió el 34,6 % y empató el 24,8 %.</span></li>
+    </ul>
+    <p class="lectura">El córner tampoco sale gratis: en 49 ocasiones el gol lo marcó el rival antes de medio minuto.</p>
+  </section>
+
+  <section class="seccion" id="destino">
+    <p class="etiqueta">La primera decisión</p>
+    <h2>Al área o en corto</h2>
+    <p class="lectura">El 72 % de los córners fue directo al área y el 13 % se jugó en corto, a menos de 25 metros de la esquina. Los primeros acabaron en gol casi el doble de veces.</p>
+    <figure class="figura"><h3>Córners que acaban en gol en 20 segundos</h3><div class="barras"><div><p class="barra-nombre"><strong>Al área</strong><span>13.069 córners · 503 goles · 1 de cada 26</span></p><div class="barra-fila"><div class="barra-pista"><div class="barra-valor principal" style="width:98.0%"></div></div><b>3,9 %</b></div></div><div><p class="barra-nombre"><strong>En corto</strong><span>2.371 córners · 50 goles · 1 de cada 47</span></p><div class="barra-fila"><div class="barra-pista"><div class="barra-valor" style="width:53.7%"></div></div><b>2,1 %</b></div></div></div>
+      <figcaption>Intervalos del 95 %: al área, de 3,5 a 4,2 %; en corto, de 1,6 a 2,7 %. Quedan fuera 2.741 córners a otras zonas o sin un destino claro en los datos. Elaboración propia con datos de Wyscout.</figcaption></figure>
+    <div class="lectura"><p>El saque en corto necesita más tiempo, así que la comparación se repitió con un minuto entero. La distancia se mantiene: 4,6 % al área y 2,8 % en corto.</p>
+    <p>Eso no significa que haya que colgar todos los balones. Los equipos no eligen al azar: el saque en corto puede servir para guardar la pelota con ventaja o para salir de un área bien defendida, y ninguna de esas razones aparece en los datos.</p></div>
+  </section>
+
+  <section class="seccion" id="resultado">
+    <p class="etiqueta">El dato del marcador</p>
+    <h2>Sacar más córners no asegura ganar</h2>
+    <p class="lectura">Tampoco cuando la diferencia es grande. Con ocho córners más que el rival, o incluso más, el equipo ganó 39 de cada 100 partidos.</p>
+    <figure class="figura"><h3>Resultado del equipo que saca más córners</h3><ul class="leyenda-reparto"><li><i class="r-gana"></i>Gana</li><li><i class="r-empata"></i>Empata</li><li><i class="r-pierde"></i>Pierde</li></ul><div class="barras"><div><p class="barra-nombre"><strong>1 o 2 más</strong><span>661 partidos</span></p><div class="reparto"><span class="r-gana" style="width:38.3%">38 %</span><span class="r-empata" style="width:25.4%">25 %</span><span class="r-pierde" style="width:36.3%">36 %</span></div></div><div><p class="barra-nombre"><strong>3 o 4 más</strong><span>468 partidos</span></p><div class="reparto"><span class="r-gana" style="width:42.7%">43 %</span><span class="r-empata" style="width:22.2%">22 %</span><span class="r-pierde" style="width:35.0%">35 %</span></div></div><div><p class="barra-nombre"><strong>De 5 a 7 más</strong><span>377 partidos</span></p><div class="reparto"><span class="r-gana" style="width:42.7%">43 %</span><span class="r-empata" style="width:24.7%">25 %</span><span class="r-pierde" style="width:32.6%">33 %</span></div></div><div><p class="barra-nombre"><strong>8 o más</strong><span>163 partidos</span></p><div class="reparto"><span class="r-gana" style="width:38.7%">39 %</span><span class="r-empata" style="width:30.1%">30 %</span><span class="r-pierde" style="width:31.3%">31 %</span></div></div></div>
+      <figcaption>Según la diferencia de córners con el rival. No se cuentan los 157 partidos en los que ambos sacaron los mismos. Los porcentajes pueden no sumar 100 por el redondeo. Elaboración propia con datos de Wyscout.</figcaption></figure>
+    <div class="lectura"><p>Una parte de la explicación está en el propio marcador. El equipo que va perdiendo saca 5,3 córners por cada 90 minutos; el que va ganando, 4,1. Con empate son 4,8. Muchos córners pueden ser señal de dominio, pero también de prisa por remontar.</p></div>
+  </section>
+
+  <section class="seccion" id="ligas">
+    <p class="etiqueta">Por competición y equipo</p>
+    <h2>Pocas diferencias entre ligas</h2>
+    <p class="lectura">Entre la primera y la última hay menos de un gol por cada cien córners.</p>
+    <div class="tabla-editorial" role="region" aria-label="Goles de córner por liga, 2017/18, tabla desplazable" tabindex="0"><table><caption>Goles de córner por liga, 2017/18</caption><thead><tr><th scope="col">Liga</th><th scope="col" class="num">Un gol cada</th><th scope="col" class="num">Acaban en gol</th><th scope="col" class="num">Goles</th><th scope="col" class="num">Córners</th></tr></thead><tbody><tr><th scope="row">Bundesliga</th><td class="num">25 córners</td><td class="num">3,9 %</td><td class="num">114</td><td class="num">2.891</td></tr><tr><th scope="row">Premier League</th><td class="num">28 córners</td><td class="num">3,6 %</td><td class="num">140</td><td class="num">3.910</td></tr><tr><th scope="row">Serie A</th><td class="num">31 córners</td><td class="num">3,2 %</td><td class="num">126</td><td class="num">3.916</td></tr><tr><th scope="row">LaLiga</th><td class="num">32 córners</td><td class="num">3,1 %</td><td class="num">117</td><td class="num">3.726</td></tr><tr><th scope="row">Ligue 1</th><td class="num">33 córners</td><td class="num">3,1 %</td><td class="num">115</td><td class="num">3.738</td></tr></tbody></table></div>
+    <p class="lectura">Por equipos, el Real Madrid fue el que más marcó: 17 goles en 279 córners. Son números pequeños para sacar conclusiones, porque 54 de los 98 equipos marcaron seis o menos en toda la temporada. La tabla completa está en las descargas.</p>
+  </section>
+
+  <section class="seccion lectura" id="metodo">
+    <p class="etiqueta">Cómo se ha hecho</p>
+    <h2>Qué cuenta como gol de córner</h2>
+    <p>Un gol cuenta si lo marca el equipo que saca, incluidos los que el rival se mete en propia puerta, y llega en los 20 segundos posteriores al saque, dentro de la misma parte. Si hubo varios córners seguidos, el gol se asigna solo al último.</p>
+    <p>La cifra depende poco del límite elegido: con 15 segundos es un 3,2 % y con 30, un 3,6 %. Los intervalos se calculan remuestreando partidos completos.</p>
+    <p>Como comprobación, los goles localizados en los eventos se compararon con los marcadores oficiales: 4.946 de 4.947.</p>
+    <p class="aviso">Límites: es una sola temporada y de hace años, por lo que no describe necesariamente el balón parado actual. Los datos no recogen la calidad de los rematadores, las marcas ni la intención de cada saque, y los minutos ganando o perdiendo son aproximados.</p>
+    <div class="enlaces"><a class="boton" href="../../pizarron-de-una-jugada/">Un gol de córner, paso a paso</a></div>
+  </section>
+  <section class="seccion lectura" id="fuentes" aria-labelledby="t-fuentes">
+    <p class="etiqueta">Datos abiertos</p><h2 id="t-fuentes">Fuentes y materiales</h2>
+    <ul class="fuentes"><li>Pappalardo, L. y Massucco, E. (2019). <a href="https://doi.org/10.6084/m9.figshare.c.4415000.v5">Soccer match event dataset</a>. Figshare. Datos recogidos por Wyscout, licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li><li>Pappalardo, L. et al. (2019). <a href="https://doi.org/10.1038/s41597-019-0247-7">A public data set of spatio-temporal match events in soccer competitions</a>. <em>Scientific Data</em>, 6, 236.</li></ul>
+    <p>El repositorio contiene el código y los resultados agregados. Los eventos originales se descargan desde Figshare.</p>
+    <div class="enlaces"><a class="boton lleno" href="../../analisis/corners/datos/salida/equipos.csv" download>Datos por equipo (CSV)</a><a class="boton" href="../../analisis/corners/datos/salida/destino.csv" download>Al área y en corto (CSV)</a><a class="boton" href="../../analisis/corners/datos/salida/resultado.csv" download>Córners y resultado (CSV)</a><a class="boton" href="https://github.com/lineadepase/lineadepase.github.io/tree/main/analisis/corners" target="_blank" rel="noopener">Código y metodología</a></div>
+  </section>
+<!-- exploracion --><aside class="envoltorio lecturas" aria-labelledby="lecturas-relacionadas"><h2 id="lecturas-relacionadas">Sigue explorando</h2><div class="enlaces"><a class="boton" href="../../archivo/">Más análisis en el archivo</a><a class="boton" href="../../conceptos/">Entender los conceptos</a></div></aside><!-- /exploracion --><nav class="acciones-articulo" aria-label="Compartir o imprimir este análisis"><div class="ldp-share" data-ldp-share data-share-title="¿Cuántos córners hacen falta para marcar un gol?" data-share-url="https://lineadepase.com/proyectos/corners/" role="group" aria-label="Compartir este contenido"><a class="ldp-share-link ldp-share-whatsapp" href="https://wa.me/?text=%C2%BFCu%C3%A1ntos%20c%C3%B3rners%20hacen%20falta%20para%20marcar%20un%20gol%3F%20%C2%B7%20L%C3%ADnea%20de%20pase%20https%3A%2F%2Flineadepase.com%2Fproyectos%2Fcorners%2F" data-share-network="whatsapp" data-label="WhatsApp" aria-label="Compartir en WhatsApp" title="Compartir en WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.4 21l4.3-1.1A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.5.7.7-2.4-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1-.5.7-.7.8-.2.2-.4.1a6.4 6.4 0 0 1-1.7-1 6.8 6.8 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.4c0-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3a2.5 2.5 0 0 0-.8 1.8 4.3 4.3 0 0 0 .9 2.3 10 10 0 0 0 3.8 3.3c.5.2.9.4 1.2.5.5.1.9.1 1.2.1.4-.1 1.2-.5 1.4-1s.2-1 .2-1.1-.2-.2-.4-.3Z"/></svg></a><a class="ldp-share-link ldp-share-telegram" href="https://t.me/share/url?url=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fcorners%2F&amp;text=%C2%BFCu%C3%A1ntos%20c%C3%B3rners%20hacen%20falta%20para%20marcar%20un%20gol%3F%20%C2%B7%20L%C3%ADnea%20de%20pase" data-share-network="telegram" data-label="Telegram" aria-label="Compartir en Telegram" title="Compartir en Telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.4 3.2 19 20.5c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.8c.4-.4-.1-.6-.6-.2L5.7 14 0.5 12.4c-1.1-.4-1.1-1.1.2-1.6L21 2.9c.9-.3 1.7.2 1.4.3Z"/></svg></a><a class="ldp-share-link ldp-share-x" href="https://x.com/intent/tweet?text=%C2%BFCu%C3%A1ntos%20c%C3%B3rners%20hacen%20falta%20para%20marcar%20un%20gol%3F%20%C2%B7%20L%C3%ADnea%20de%20pase&amp;url=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fcorners%2F" data-share-network="x" data-label="X" aria-label="Compartir en X" title="Compartir en X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8.1 9.3 9.5 12.3h-7.4l-5.8-7.6-6.7 7.6H.4l8.6-9.9L0 1.2h7.6l5.2 7 6.1-7Zm-1.3 19.4h2L6.5 3.3H4.4l13.2 17.3Z"/></svg></a><a class="ldp-share-link ldp-share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fcorners%2F" data-share-network="linkedin" data-label="LinkedIn" aria-label="Compartir en LinkedIn" title="Compartir en LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.5v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.7 0 4.4 2.4 4.4 5.5v6.3ZM5.2 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7 20.5H3.4V9H7v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.8v20.4c0 1 .8 1.8 1.8 1.8h20.4c1 0 1.8-.8 1.8-1.8V1.8c0-1-.8-1.8-1.8-1.8Z"/></svg></a><a class="ldp-share-link ldp-share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flineadepase.com%2Fproyectos%2Fcorners%2F" data-share-network="facebook" data-label="Facebook" aria-label="Compartir en Facebook" title="Compartir en Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12H17l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg></a><a class="ldp-share-link ldp-share-instagram" href="https://www.instagram.com/" data-share-network="instagram" data-label="Instagram" aria-label="Compartir en Instagram" title="Compartir en Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7Z"/><path fill-rule="evenodd" d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/><circle cx="17.5" cy="6.7" r="1.25"/></svg></a><button class="ldp-share-link ldp-share-native" type="button" data-share-native data-label="Compartir desde el dispositivo" aria-label="Compartir desde el dispositivo" title="Compartir desde el dispositivo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 16a3 3 0 0 0-2.6 1.5l-6.8-4a3 3 0 0 0 0-3l6.8-4A3 3 0 1 0 14.5 5l-6.8 4a3 3 0 1 0 0 6l6.8 4A3 3 0 1 0 18 16Z"/></svg></button><button class="ldp-share-link ldp-share-copy" type="button" data-share-copy data-label="Copiar enlace" aria-label="Copiar enlace" title="Copiar enlace" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11V1Zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H9V7h10v14Z"/></svg></button><span class="ldp-share-status" data-share-status role="status" aria-live="polite"></span></div><a class="boton" href="../../assets/compartir/proyectos-corners-index.png" target="_blank" rel="noopener">Abrir imagen para compartir</a><button class="boton" type="button" data-imprimir-pagina>Imprimir / Guardar en PDF</button><span class="estado-acciones-articulo" role="status" aria-live="polite"></span></nav></main>
+
+<footer class="pie">
+  <div class="envoltorio">
+    <p>Fuente: Wyscout, datos publicados por Pappalardo y Massucco (2019), CC BY 4.0.</p>
+    <p><a href="../../sobre-mi/#contacto">Contacto</a> · <a href="https://www.linkedin.com/in/angel-marqueta-alonso-a8831164" rel="noopener" target="_blank">LinkedIn</a> · <a href="https://www.youtube.com/@lineadepasefutbol" rel="noopener" target="_blank">YouTube</a> · <a href="https://www.instagram.com/lineadepasefutbol/" rel="noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61594945036383" rel="noopener" target="_blank">Facebook</a> · <a data-novedades-pie href="../../novedades/">Novedades</a> · © 2026 Ángel Marqueta Alonso</p>
+  </div>
+<a class="ldp-back-to-top-fallback" href="#top">↑ Volver arriba</a><!-- Preferencias de cookies -->
+<div class="cookies-enlaces"><a href="/privacidad/">Privacidad y cookies</a> · <a href="/condiciones-de-uso/">Condiciones de uso</a> · <a href="/aviso-legal/">Aviso legal</a> <button type="button" data-preferencias-cookies hidden>Preferencias de cookies</button></div>
+<!-- /Preferencias de cookies -->
+<p class="site-contact-email"><span>Correo de contacto:</span> <a href="mailto:contacto@lineadepase.com">contacto@lineadepase.com</a></p></footer>
+<script src="/assets/linea2-navigation.js?v=20261209chartdesc1" defer></script><a class="ldp-back-to-top" data-back-to-top href="#top" aria-label="Volver arriba" title="Volver arriba" hidden><span class="arrow" aria-hidden="true">↑</span><span>Arriba</span></a></body>
+</html>
