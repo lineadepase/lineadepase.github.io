@@ -30,7 +30,7 @@ with sync_playwright()as pw:
   file=OUT/f'legada-{motor}.json';file.write_text(json.dumps(legada),encoding='utf-8');otro=b.new_context();q=otro.new_page();q.on('pageerror',lambda e:errores.append(str(e)));abrir(q);q.locator('.data-panel').evaluate('(el)=>el.open=true');q.locator('#backup-file').set_input_files(file);q.wait_for_selector('#backup-preview',state='visible');q.locator('#backup-confirm').click();q.wait_for_selector('#win',state='visible');otro.close()
   p.evaluate("localStorage.setItem('footboku-v4-semanas','null')")
   for n,f in [(3,'2026-12-14'),(4,'2026-12-15'),(5,'2026-12-16')]:cerrar(p,abrir(p,n,f))
-  p.locator('.season-fold').evaluate('(el)=>el.open=true');assert p.locator('.weekly-choices button').count()==4
+  p.locator('details.more > summary').click();assert p.locator('.weekly-choices button').count()==4
   respuesta=p.evaluate("window.FootbokuSemana.expediente('2026-12-14').respuesta");p.locator('.weekly-choices button').nth(respuesta-1).click();assert 'Expediente cerrado' in p.locator('#weekly-feedback').text_content();assert not errores,errores
   catalogo=p.evaluate('window.FOOTBOKU_CASOS');[c.pop('revision',None)for c in catalogo]
   parcial=b.new_context();r=parcial.new_page();r.on('pageerror',lambda e:errores.append(str(e)));r.add_init_script("localStorage.setItem('footboku-v4-caso-10','preservar')");r.route('**/casos.js',lambda route:route.fulfill(content_type='application/javascript',body='window.FOOTBOKU_CASOS = '+json.dumps(catalogo)+';'));r.goto(base+'?caso=10&simular=2026-12-21');r.get_by_role('button',name='Recargar el juego',exact=True).wait_for();assert r.evaluate("localStorage.getItem('footboku-v4-caso-10')")=='preservar';assert not errores,errores;parcial.close()

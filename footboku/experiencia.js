@@ -53,8 +53,7 @@
      host.after(panel);
      // Keep the control outside the repeatedly painted SVG container.
      panel.dataset.replay='true';
-     $('case-reward').innerHTML=`<p class="reward">📁 <b>Ficha #${caso.numero} incorporada al archivo.</b> ${Math.min(cerrados().length,necesarios)}/${necesarios} expedientes para el misterio semanal.</p><button class="secondary" id="open-weekly" type="button">Abrir expediente semanal</button>`;
-     $('open-weekly').onclick=()=>{document.querySelector('.season-fold').open=true;$('weekly-case').scrollIntoView({block:'start'});};
+     $('case-reward').innerHTML=`<p class="reward">📁 <b>Ficha #${caso.numero} incorporada al archivo.</b> ${Math.min(cerrados().length,necesarios)}/${necesarios} expedientes para el misterio semanal.</p>`;
    }
    const actualizar=()=>{weekly();dossiers();replay();};
    // Cada redibujado del resultado crea un SVG nuevo: enlaza sus controles de nuevo.
