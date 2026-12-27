@@ -1,0 +1,28 @@
+{
+  "temporada": "2017/18",
+  "partidos": 1826,
+  "partidos_fuera": 1,
+  "siguiente_gol_tras_2_0": {
+    "propio": 317,
+    "nadie": 214,
+    "rival": 197
+  },
+  "tras_2_1_del_rival": {
+    "equipos": 197,
+    "gana": 143,
+    "empata": 39,
+    "pierde": 15,
+    "pct_gana": 72.6,
+    "pct_empata": 19.8,
+    "pct_pierde": 7.6
+  },
+  "descanso_2_0": {
+    "equipos": 215,
+    "gana": 198,
+    "empata": 16,
+    "pierde": 1,
+    "pct_gana": 92.1,
+    "pct_empata": 7.4,
+    "pct_pierde": 0.5
+  }
+}

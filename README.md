@@ -11,6 +11,7 @@ Web: https://lineadepase.com/
 | [Real Zaragoza 2026/27, jornada a jornada](https://lineadepase.com/proyectos/real-zaragoza/) | ¿Cómo evoluciona el equipo y qué explica sus resultados? | Recogida y contraste de fuentes, tablas reproducibles, comprobaciones en R, panel web, comparador del grupo y datos para Tableau | [analisis/real-zaragoza](analisis/real-zaragoza/README.md) |
 | [Fútbol femenino: dónde empezar a ampliar la base](https://lineadepase.com/proyectos/futbol-femenino/) | ¿En qué comunidades tendría más sentido un programa de iniciación? | Tasas por población con datos del CSD y del INE, criterios de selección explícitos, mapa | [analisis/futbol-femenino](analisis/futbol-femenino/README.md) |
 | [¿Cuántos córners hacen falta para marcar un gol?](https://lineadepase.com/proyectos/corners/) | ¿Cuánto vale un córner y qué dice del partido? | Eventos de Wyscout, ventanas de tiempo, intervalos por remuestreo de partidos | [analisis/corners](analisis/corners/README.md) |
+| [¿Es el 2-0 el resultado más peligroso?](https://lineadepase.com/proyectos/dos-cero/) | ¿Con qué ventaja se escapan más partidos? | Eventos de Wyscout, resultado según la ventaja y el minuto, intervalos por remuestreo | [analisis/ventajas](analisis/ventajas/README.md) |
 | [xG, sin líos](https://lineadepase.com/proyectos/xg/) | ¿Qué miden los goles esperados y cómo se interpretan? | Divulgación: vídeo subtitulado y explicación escrita | — |
 
 ## Cómo reproducir los análisis
@@ -31,6 +32,11 @@ python analisis/futbol-femenino/codigo/analisis.py
 pip install -r analisis/corners/requirements.txt
 python analisis/corners/codigo/analisis.py --descargar
 python analisis/corners/codigo/web.py
+
+# El 2-0 y otras ventajas
+pip install -r analisis/ventajas/requirements.txt
+python analisis/ventajas/codigo/ventajas.py --descargar
+python analisis/ventajas/codigo/pagina.py
 ```
 
 ### CSV de Primera RFEF Grupo 2 (FutPythonTrader)

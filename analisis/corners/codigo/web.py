@@ -166,28 +166,28 @@ def cuerpo() -> tuple[str, str]:
     return html.replace(" %", "\u00a0%"), descripcion
 
 
-def escribir() -> None:
-    contenido, descripcion = cuerpo()
+def escribir(contenido: str, descripcion: str, titulo: str = TITULO, destino: Path = DESTINO, fecha: str = FECHA) -> None:
+    """Monta la página con la cabecera y el pie del sitio. También la usa analisis/ventajas."""
     base = PLANTILLA.read_text(encoding="utf-8")
     viejo = re.search(r'data-share-title="([^"]+)"', base)[1]
     vieja_desc = re.search(r'<meta name="description" content="([^"]+)"', base)[1]
     antes, resto = base.split('<main class="envoltorio"', 1)
     cola = "<!-- exploracion -->" + resto.split("<!-- exploracion -->", 1)[1]
     cabeza, menu = antes.split("</head>", 1)
-    for a, b in ((vieja_desc, descripcion), (viejo, TITULO), (quote(viejo), quote(TITULO)), ("futbol-femenino", "corners")):
+    for a, b in ((vieja_desc, descripcion), (viejo, titulo), (quote(viejo), quote(titulo)), ("futbol-femenino", destino.parent.name)):
         cabeza, cola = cabeza.replace(a, b), cola.replace(a, b)
     cabeza = re.sub(r'<meta name="grafico-contexto" content="[^"]*">',
                     '<meta name="grafico-contexto" content="Fuente: Wyscout, datos publicados por Pappalardo y Massucco (CC BY 4.0), temporada 2017/18. Elaboración propia.">', cabeza)
     cabeza = re.sub(r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="article">', cabeza)
-    cabeza = re.sub(r'("datePublished": ")[^"]*', r"\g<1>" + FECHA, cabeza)
-    cabeza = re.sub(r'("dateModified": ")[^"]*', r"\g<1>" + FECHA, cabeza)
+    cabeza = re.sub(r'("datePublished": ")[^"]*', r"\g<1>" + fecha, cabeza)
+    cabeza = re.sub(r'("dateModified": ")[^"]*', r"\g<1>" + fecha, cabeza)
     cabeza += '<link rel="stylesheet" href="../../assets/investigacion.css?v=20261021fotos">\n' + ESTILO
     cola = re.sub(r"<p>Fuentes: .*?</p>", "<p>Fuente: Wyscout, datos publicados por Pappalardo y Massucco (2019), CC BY 4.0.</p>", cola, count=1)
-    DESTINO.parent.mkdir(exist_ok=True)
-    pagina = imagenes(cabeza + "</head>" + menu + contenido + cola, DESTINO)
-    DESTINO.write_text(pagina, encoding="utf-8")
+    destino.parent.mkdir(exist_ok=True)
+    pagina = imagenes(cabeza + "</head>" + menu + contenido + cola, destino)
+    destino.write_text(pagina, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    escribir()
+    escribir(*cuerpo())
     print(DESTINO.relative_to(RAIZ))
