@@ -1,4 +1,4 @@
-/* Edición corregida: firma geométrica e identidad exacta separadas. */
+/* Catálogo importado y verificado. */
 window.FOOTBOKU_CASOS = [
   {
     "numero": 1,
@@ -5756,5 +5756,1910 @@ window.FOOTBOKU_CASOS = [
       "firma": "cbc646f85c96ac5182dda31797e7083da39a6d3df0312a7419d7a6a085ba4683",
       "revision": "c8bc8c4fba9d74be074477b3126d6b5fff37050fa9a0ac3346a0d6f91d5c4e26"
     }
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
+      "id": 3,
+      "casilla": "C6"
+    },
+    "fijos": [
+      {
+        "id": 3,
+        "casilla": "C6"
+      },
+      {
+        "id": 2,
+        "casilla": "A2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D5"
+      }
+    ],
+    "contacto": [
+      "D5",
+      "E5"
+    ],
+    "jugadores": [
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en C6.",
+        "declaracion": []
+      },
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": []
+      },
+      {
+        "id": 7,
+        "texto": "estaba una fila por delante de Arnáiz.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 7,
+            "ref": 11,
+            "d": -1
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "texto": "estaba más a la izquierda que Lozano; además, no estaba pegado a Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 11,
+            "ref": 9
+          },
+          {
+            "t": "noPegado",
+            "j": 11,
+            "ref": "R7"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 5,
+            "ref": "R9"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "texto": "no estaba en la banda derecha.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 9,
+            "z": "bandaDer"
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-582",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 582,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "fab182defc3509fe3da47698fb0fd28e0d1e1d22c9afa432b297950f8d409563"
+    },
+    "firma": "fab182defc3509fe3da47698fb0fd28e0d1e1d22c9afa432b297950f8d409563",
+    "titulo": "La grada de madera y los testigos tranquilos",
+    "relato": "El cámara eligió la grada de madera porque desde allí se veía todo el campo. Todos quisieron declarar a la vez. El delegado repartió turnos y paciencia. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 47,
+    "fecha": "2027-01-27",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del último toque en D5 o E5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del último toque en D5 o E5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 18,
+      "marcador": "0-1"
+    },
+    "revision": "f7d8fc86f31b3652863dea6fff82be5a818085b49e694d6987035a58f56326aa"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
+      "id": 11,
+      "casilla": "A2"
+    },
+    "fijos": [
+      {
+        "id": 11,
+        "casilla": "A2"
+      },
+      {
+        "id": 15,
+        "casilla": "D1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D5"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "E6"
+      }
+    ],
+    "contacto": [
+      "E5",
+      "E6"
+    ],
+    "jugadores": [
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": []
+      },
+      {
+        "id": 15,
+        "texto": "La imagen confirma mi posición en D1.",
+        "declaracion": []
+      },
+      {
+        "id": 5,
+        "texto": "estaba una fila por detrás de Mayoral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": 6,
+            "d": 1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "texto": "estaba en el campo rival.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 4,
+            "z": "campoRival"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "texto": "estaba dos columnas a la izquierda de Ibarra.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": 15,
+            "d": -2
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "texto": "estaba dos columnas a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 7,
+            "ref": "R7",
+            "d": 2
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-778",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 778,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "dbf3a79bbe0156903a24e1c0d57bcf2b91455ba05f541d8b017b9e95420ea14b"
+    },
+    "firma": "dbf3a79bbe0156903a24e1c0d57bcf2b91455ba05f541d8b017b9e95420ea14b",
+    "titulo": "La silla del presidente y la reunión de urgencia",
+    "relato": "El presidente cedió su silla al cámara y pidió salir desenfocado. La directiva convocó una reunión urgente y pidió que alguien trajera sillas. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 48,
+    "fecha": "2027-01-28",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del rematador en E5 o E6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del rematador en E5 o E6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Deportivo Aldera",
+      "minuto": 31,
+      "marcador": "1-1"
+    },
+    "revision": "e70b610deb155bac51f68cfca23e90ac3f9de9b4fc5428dbd66505edab6ca802"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 4,
+      "casilla": "E2"
+    },
+    "fijos": [
+      {
+        "id": 4,
+        "casilla": "E2"
+      },
+      {
+        "id": 3,
+        "casilla": "B5"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "B6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C3"
+      }
+    ],
+    "contacto": [
+      "C3",
+      "D3"
+    ],
+    "jugadores": [
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en E2.",
+        "declaracion": []
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en B5.",
+        "declaracion": []
+      },
+      {
+        "id": 8,
+        "texto": "estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 8,
+            "ref": "R7"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "texto": "estaba dos filas por detrás de Salcedo.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": 8,
+            "d": 2
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "texto": "estaba dos columnas a la izquierda de Cuesta.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 5,
+            "ref": 4,
+            "d": -2
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "texto": "estaba más a la derecha que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 2,
+            "ref": "R9"
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-213",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 213,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "f9ef39e0435ba5a6f40cbe50c13c379606f6e96f8b42db5eec14bdf48f53d1a3"
+    },
+    "firma": "f9ef39e0435ba5a6f40cbe50c13c379606f6e96f8b42db5eec14bdf48f53d1a3",
+    "titulo": "El bocadillo reservado y el debate del descanso",
+    "relato": "El delegado reservó un bocadillo para quien terminara antes el informe. En el descanso, Toral habló de responsabilidad colectiva. Requena preguntó si incluía correr. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 49,
+    "fecha": "2027-01-29",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona de la pérdida en C3 o D3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona de la pérdida en C3 o D3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "CD Vallejo",
+      "minuto": 44,
+      "marcador": "1-2"
+    },
+    "revision": "bf2926d753ab115384b871c7648095af33b758f0d9ae44db0cab89ed56b324e7"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
+      "id": 3,
+      "casilla": "D6"
+    },
+    "fijos": [
+      {
+        "id": 3,
+        "casilla": "D6"
+      },
+      {
+        "id": 11,
+        "casilla": "B4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "F3"
+      }
+    ],
+    "contacto": [
+      "F3",
+      "F2"
+    ],
+    "jugadores": [
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en D6.",
+        "declaracion": []
+      },
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en B4.",
+        "declaracion": []
+      },
+      {
+        "id": 2,
+        "texto": "estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 2,
+            "ref": "R7"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "texto": "estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 15,
+            "ref": "R7"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "texto": "estaba una fila por delante de Ibarra.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": 15,
+            "d": -1
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "texto": "no estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 6,
+            "z": "campoPropio"
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-987",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 987,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "dd413dc7894a5faafbf03b358c6d395faa5d5f8f43fdd466f4269d70afd1d4ea"
+    },
+    "firma": "dd413dc7894a5faafbf03b358c6d395faa5d5f8f43fdd466f4269d70afd1d4ea",
+    "titulo": "La caja de botas y el informe urgente",
+    "relato": "El delegado puso la cámara sobre una caja de botas para grabar el partido. El presidente quería un informe breve. El vestuario entregó seis explicaciones largas. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 50,
+    "fecha": "2027-01-30",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del centro en F3 o F2. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del centro en F3 o F2. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Sporting del Silo",
+      "minuto": 57,
+      "marcador": "0-1"
+    },
+    "revision": "2f47b7931073fc377ed3b52dde47ec2fe32af071aead1d0abffa1ff096a90a7c"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "fuera",
+    "fijo": {
+      "id": 7,
+      "casilla": "C5"
+    },
+    "fijos": [
+      {
+        "id": 7,
+        "casilla": "C5"
+      },
+      {
+        "id": 9,
+        "casilla": "E3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "A4"
+      }
+    ],
+    "contacto": [
+      "B4",
+      "A4"
+    ],
+    "jugadores": [
+      {
+        "id": 7,
+        "texto": "La imagen confirma mi posición en C5.",
+        "declaracion": []
+      },
+      {
+        "id": 9,
+        "texto": "La imagen confirma mi posición en E3.",
+        "declaracion": []
+      },
+      {
+        "id": 10,
+        "texto": "estaba más a la izquierda que Cuesta; además, estaba tres filas por delante de Vidal.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 10,
+            "ref": 4
+          },
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": 7,
+            "d": -3
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "texto": "estaba en nuestro campo.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 3,
+            "z": "campoPropio"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "texto": "estaba más a la izquierda que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 5,
+            "ref": "R7"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "texto": "estaba una columna a la derecha de Vidal.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 4,
+            "ref": 7,
+            "d": 1
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-37",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 37,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "662869010e2bdfdaee69b6c2dbb123a6ada4091dfa748db4bcad5b795372297b"
+    },
+    "firma": "662869010e2bdfdaee69b6c2dbb123a6ada4091dfa748db4bcad5b795372297b",
+    "titulo": "La visita del utillero y el café frío",
+    "relato": "El utillero había ordenado el almacén por primera vez desde la pretemporada. El café se enfrió mientras el míster repetía que no iba a señalar a nadie. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 51,
+    "fecha": "2027-01-31",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona de la línea en B4 o A4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona de la línea en B4 o A4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 70,
+      "marcador": "1-1"
+    },
+    "revision": "fad744f1f9eeedcce16753049e9237f76252b73f61f172b25d8b670c6b73fdd9"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
+      "id": 2,
+      "casilla": "E1"
+    },
+    "fijos": [
+      {
+        "id": 2,
+        "casilla": "E1"
+      },
+      {
+        "id": 6,
+        "casilla": "C3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "D5"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "B4"
+      }
+    ],
+    "contacto": [
+      "B4",
+      "B5"
+    ],
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en E1.",
+        "declaracion": []
+      },
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en C3.",
+        "declaracion": []
+      },
+      {
+        "id": 4,
+        "texto": "estaba dos filas por delante de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 4,
+            "ref": "R9",
+            "d": -2
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "texto": "no estaba pegado a Toral.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 1,
+            "ref": 5
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos columnas a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 9,
+            "ref": "R7",
+            "d": 2
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "texto": "estaba una fila por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 5,
+            "ref": "R7",
+            "d": -1
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-279",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 279,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "539e941d9b4d9f8d03f51196766b9530f7dcf34b1ed1b3abce1cbf23515feb2b"
+    },
+    "firma": "539e941d9b4d9f8d03f51196766b9530f7dcf34b1ed1b3abce1cbf23515feb2b",
+    "titulo": "El rotulador rojo y la charla pendiente",
+    "relato": "Cuesta pidió que el rotulador rojo se utilizara solo después de oír a los interesados. La charla iba a durar dos minutos. El índice ocupó los tres primeros. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 52,
+    "fecha": "2027-02-01",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona de la salida en B4 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona de la salida en B4 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Deportivo Aldera",
+      "minuto": 83,
+      "marcador": "1-2"
+    },
+    "revision": "419e71ab4384cb304d5eaf962274854f1f08a15fab2a061fcbea4d5aa26dce03"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
+      "id": 5,
+      "casilla": "A2"
+    },
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "A2"
+      },
+      {
+        "id": 11,
+        "casilla": "C1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C5"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "C5"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": []
+      },
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en C1.",
+        "declaracion": []
+      },
+      {
+        "id": 15,
+        "texto": "estaba dos columnas a la derecha de Arnáiz.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 15,
+            "ref": 11,
+            "d": 2
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 8,
+            "ref": "R9"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "texto": "estaba tres filas por detrás de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 6,
+            "ref": "R7",
+            "d": 3
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "texto": "estaba más a la derecha que Salcedo.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 1,
+            "ref": 8
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-215",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 215,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "054a08cae48f3c64a436a87b1018f1ef5d51cd6d968a9d2b8b662d5f6beb0ecc"
+    },
+    "firma": "054a08cae48f3c64a436a87b1018f1ef5d51cd6d968a9d2b8b662d5f6beb0ecc",
+    "titulo": "La libreta nueva y la flecha borrada",
+    "relato": "El míster estrenaba una libreta. En la primera página escribió «orden». Alguien borró una flecha de la pizarra. Nadie recuerda qué arreglaba aquella flecha. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 53,
+    "fecha": "2027-02-02",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del último toque en D6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del último toque en D6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "CD Vallejo",
+      "minuto": 20,
+      "marcador": "0-1"
+    },
+    "revision": "6393eb854c1262c0177eb4aef91e4c30ac7950b69751fa22c64ab49e29cdc182"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
+      "id": 2,
+      "casilla": "E3"
+    },
+    "fijos": [
+      {
+        "id": 2,
+        "casilla": "E3"
+      },
+      {
+        "id": 4,
+        "casilla": "A2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "B3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C5"
+      }
+    ],
+    "contacto": [
+      "C6",
+      "C5"
+    ],
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en E3.",
+        "declaracion": []
+      },
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en A2.",
+        "declaracion": []
+      },
+      {
+        "id": 8,
+        "texto": "estaba una columna a la derecha de Ibarra.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 8,
+            "ref": 15,
+            "d": 1
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "texto": "no estaba pegado a Cuesta.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 15,
+            "ref": 4
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "texto": "estaba tres columnas a la derecha de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 10,
+            "ref": "R9",
+            "d": 3
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos filas por detrás de Brito; además, estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": 2,
+            "d": 2
+          },
+          {
+            "t": "der",
+            "j": 9,
+            "ref": "R7"
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-805",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 805,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "dff052c5340a48207c870676c471186d76e649a5440302a3d0e2e41f6060a6ce"
+    },
+    "firma": "dff052c5340a48207c870676c471186d76e649a5440302a3d0e2e41f6060a6ce",
+    "titulo": "La cinta del archivo y el lunes del míster",
+    "relato": "La grabación apareció en una carpeta llamada «no borrar esta de verdad». El míster aseguró que lo importante era aprender. El capitán preguntó si podía ser sentado. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 54,
+    "fecha": "2027-02-03",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del rematador en C6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del rematador en C6 o C5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Sporting del Silo",
+      "minuto": 33,
+      "marcador": "1-1"
+    },
+    "revision": "2399ef0ac6c1d04658bbe2c46bd204200101b338f18aa3154ba8f421ccbff1a9"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 15,
+      "casilla": "F1"
+    },
+    "fijos": [
+      {
+        "id": 15,
+        "casilla": "F1"
+      },
+      {
+        "id": 10,
+        "casilla": "B5"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C1"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C3"
+      }
+    ],
+    "contacto": [
+      "C3",
+      "D4"
+    ],
+    "jugadores": [
+      {
+        "id": 15,
+        "texto": "La imagen confirma mi posición en F1.",
+        "declaracion": []
+      },
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en B5.",
+        "declaracion": []
+      },
+      {
+        "id": 3,
+        "texto": "estaba una fila por delante de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 3,
+            "ref": "R9",
+            "d": -1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "texto": "estaba una fila por detrás de Requena.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 2,
+            "ref": 10,
+            "d": 1
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "texto": "estaba más a la izquierda que Brito.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 8,
+            "ref": 2
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "texto": "estaba dos columnas a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 11,
+            "ref": "R7",
+            "d": -2
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-731",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 731,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "80a78f37e51da639160564873c7ab10f7fc0a236dfa79b34350150ce10e8c820"
+    },
+    "firma": "80a78f37e51da639160564873c7ab10f7fc0a236dfa79b34350150ce10e8c820",
+    "titulo": "El cristal del bar y los testigos tranquilos",
+    "relato": "El dueño del bar limpió la ventana para que se pudiera grabar desde dentro. Todos quisieron declarar a la vez. El delegado repartió turnos y paciencia. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 55,
+    "fecha": "2027-02-04",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona de la pérdida en C3 o D4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona de la pérdida en C3 o D4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 46,
+      "marcador": "1-2"
+    },
+    "revision": "0d3fbbd1f64ec57a3551bbe08e0acb9ef2fb99f48a82dc1e4873f26f5f939920"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
+      "id": 5,
+      "casilla": "F6"
+    },
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "F6"
+      },
+      {
+        "id": 8,
+        "casilla": "E2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "A6"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "A4"
+      }
+    ],
+    "contacto": [
+      "A4",
+      "A3"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en F6.",
+        "declaracion": []
+      },
+      {
+        "id": 8,
+        "texto": "La imagen confirma mi posición en E2.",
+        "declaracion": []
+      },
+      {
+        "id": 2,
+        "texto": "estaba pegado a Arnáiz.",
+        "declaracion": [
+          {
+            "t": "pegado",
+            "j": 2,
+            "ref": 11
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "texto": "estaba tres columnas a la izquierda de Toral.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 7,
+            "ref": 5,
+            "d": -3
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "texto": "estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 11,
+            "ref": "R7"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "texto": "no estaba pegado a Salcedo.",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 4,
+            "ref": 8
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-243",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 243,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "0f36ca3ca94762b13bc722c660cf68015b7d059bfb2c2a8374e563bac707c104"
+    },
+    "firma": "0f36ca3ca94762b13bc722c660cf68015b7d059bfb2c2a8374e563bac707c104",
+    "titulo": "El silbato de repuesto y el vídeo del grupo",
+    "relato": "El segundo entrenador encontró un silbato de repuesto y decidió probarlo. El vídeo llegó al grupo del vestuario con el mensaje «por favor, sin comentarios». Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 56,
+    "fecha": "2027-02-05",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del centro en A4 o A3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del centro en A4 o A3. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Deportivo Aldera",
+      "minuto": 59,
+      "marcador": "0-1"
+    },
+    "revision": "2025de11ec56dfdc54866fbe4fceaac103f65f9bd4adcd7aeb85e7e8d781529e"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "fuera",
+    "fijo": {
+      "id": 4,
+      "casilla": "A3"
+    },
+    "fijos": [
+      {
+        "id": 4,
+        "casilla": "A3"
+      },
+      {
+        "id": 3,
+        "casilla": "E1"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E5"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D5"
+      }
+    ],
+    "contacto": [
+      "D5",
+      "D6"
+    ],
+    "jugadores": [
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en A3.",
+        "declaracion": []
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en E1.",
+        "declaracion": []
+      },
+      {
+        "id": 15,
+        "texto": "estaba una fila por detrás de Toral.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 15,
+            "ref": 5,
+            "d": 1
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "texto": "estaba tres filas por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": "R7",
+            "d": -3
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "texto": "estaba tres columnas a la izquierda de Quintana.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 8,
+            "ref": 3,
+            "d": -3
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "texto": "estaba dos columnas a la izquierda de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 5,
+            "ref": "R7",
+            "d": -2
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-745",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 745,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "eda08805df477fb032ed14e19e2e3518dbf9e93bce43488ed34d97c95d3fc545"
+    },
+    "firma": "eda08805df477fb032ed14e19e2e3518dbf9e93bce43488ed34d97c95d3fc545",
+    "titulo": "La servilleta táctica y la reunión de urgencia",
+    "relato": "El míster llevaba toda la mañana buscando una servilleta con sus mejores ideas. La directiva convocó una reunión urgente y pidió que alguien trajera sillas. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 57,
+    "fecha": "2027-02-06",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona de la línea en D5 o D6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona de la línea en D5 o D6. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "CD Vallejo",
+      "minuto": 72,
+      "marcador": "1-1"
+    },
+    "revision": "7e2f93a2d2c3dfb85938f15585a51f07287dbca2b95fabf1386cc9e408c477a4"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "salida",
+    "fijo": {
+      "id": 10,
+      "casilla": "D1"
+    },
+    "fijos": [
+      {
+        "id": 10,
+        "casilla": "D1"
+      },
+      {
+        "id": 3,
+        "casilla": "F4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "A3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C4"
+      }
+    ],
+    "contacto": [
+      "C4",
+      "B5"
+    ],
+    "jugadores": [
+      {
+        "id": 10,
+        "texto": "La imagen confirma mi posición en D1.",
+        "declaracion": []
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en F4.",
+        "declaracion": []
+      },
+      {
+        "id": 9,
+        "texto": "estaba dos filas por detrás de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": "R9",
+            "d": 2
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "texto": "estaba más a la derecha que Lozano.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 5,
+            "ref": 9
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "texto": "estaba una columna a la derecha de Requena.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 4,
+            "ref": 10,
+            "d": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "texto": "estaba una fila por delante de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 2,
+            "ref": "R7",
+            "d": -1
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-309",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 309,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "c741cadd17a7d46cd6e3beabd80ec8f3f59751db238a8d69177a6ed396ff2d73"
+    },
+    "firma": "c741cadd17a7d46cd6e3beabd80ec8f3f59751db238a8d69177a6ed396ff2d73",
+    "titulo": "El paraguas del cámara y las gafas del delegado",
+    "relato": "El delegado sujetaba un paraguas encima de la cámara y otro encima de sus apuntes. El delegado se limpió las gafas dos veces. La segunda fue por esperanza. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 58,
+    "fecha": "2027-02-07",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona de la salida en C4 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona de la salida en C4 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Sporting del Silo",
+      "minuto": 85,
+      "marcador": "1-2"
+    },
+    "revision": "f1cd79e8ccd89867d002a5398ddac4bd89f0528d0700255c4c71270c7bd1cc0a"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "propia",
+    "fijo": {
+      "id": 3,
+      "casilla": "E4"
+    },
+    "fijos": [
+      {
+        "id": 3,
+        "casilla": "E4"
+      },
+      {
+        "id": 6,
+        "casilla": "D3"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "C2"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C5"
+      }
+    ],
+    "contacto": [
+      "C5",
+      "B5"
+    ],
+    "jugadores": [
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en E4.",
+        "declaracion": []
+      },
+      {
+        "id": 6,
+        "texto": "La imagen confirma mi posición en D3.",
+        "declaracion": []
+      },
+      {
+        "id": 8,
+        "texto": "estaba dos filas por delante de Mayoral; además, estaba más a la derecha que Lozano.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 8,
+            "ref": 6,
+            "d": -2
+          },
+          {
+            "t": "der",
+            "j": 8,
+            "ref": 9
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "texto": "estaba más a la izquierda que Salcedo.",
+        "declaracion": [
+          {
+            "t": "izq",
+            "j": 2,
+            "ref": 8
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "texto": "no estaba en la banda izquierda; además, estaba más a la izquierda que Quintana.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 1,
+            "z": "bandaIzq"
+          },
+          {
+            "t": "izq",
+            "j": 1,
+            "ref": 3
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "texto": "estaba una fila por detrás de Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 9,
+            "ref": "R9",
+            "d": 1
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-53",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 53,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "ef8d92430268e9ee3086f9b5f21eaaa0fdd7dda5b8b2b39c9aa00b909d8a557a"
+    },
+    "firma": "ef8d92430268e9ee3086f9b5f21eaaa0fdd7dda5b8b2b39c9aa00b909d8a557a",
+    "titulo": "La grada de madera y el informe urgente",
+    "relato": "El cámara eligió la grada de madera porque desde allí se veía todo el campo. El presidente quería un informe breve. El vestuario entregó seis explicaciones largas. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 59,
+    "fecha": "2027-02-08",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del último toque en C5 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del último toque en C5 o B5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Unión Brumera",
+      "minuto": 22,
+      "marcador": "0-1"
+    },
+    "revision": "d2c1089a45dad59d0214fff71604a85b1f0b90dc71ccffba47d1ff5067ba279c"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "marca",
+    "fijo": {
+      "id": 4,
+      "casilla": "C2"
+    },
+    "fijos": [
+      {
+        "id": 4,
+        "casilla": "C2"
+      },
+      {
+        "id": 3,
+        "casilla": "A6"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "F1"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "D6"
+      }
+    ],
+    "contacto": [
+      "D6",
+      "D5"
+    ],
+    "jugadores": [
+      {
+        "id": 4,
+        "texto": "La imagen confirma mi posición en C2.",
+        "declaracion": []
+      },
+      {
+        "id": 3,
+        "texto": "La imagen confirma mi posición en A6.",
+        "declaracion": []
+      },
+      {
+        "id": 7,
+        "texto": "estaba más a la derecha que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 7,
+            "ref": "R9"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "texto": "estaba más a la derecha que Ochoa.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 11,
+            "ref": 1
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "texto": "estaba más a la derecha que Salcedo.",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 1,
+            "ref": 8
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "texto": "estaba una fila por delante de Vidal.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 8,
+            "ref": 7,
+            "d": -1
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-1082",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 1082,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "d5cb89d7d62fce9f7ad0378bb68e965e0c4813a3e20d6c1047af6cc9c582a963"
+    },
+    "firma": "d5cb89d7d62fce9f7ad0378bb68e965e0c4813a3e20d6c1047af6cc9c582a963",
+    "titulo": "La silla del presidente y la charla pendiente",
+    "relato": "El presidente cedió su silla al cámara y pidió salir desenfocado. La charla iba a durar dos minutos. El índice ocupó los tres primeros. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 60,
+    "fecha": "2027-02-09",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del rematador en D6 o D5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del rematador en D6 o D5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Deportivo Aldera",
+      "minuto": 35,
+      "marcador": "1-1"
+    },
+    "revision": "8128c487d5cb22414e78f7e47bf178a540b952b358b21883505aeb370b12331f"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "perdida",
+    "fijo": {
+      "id": 2,
+      "casilla": "C5"
+    },
+    "fijos": [
+      {
+        "id": 2,
+        "casilla": "C5"
+      },
+      {
+        "id": 5,
+        "casilla": "B4"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "E3"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "C4"
+      }
+    ],
+    "contacto": [
+      "D3",
+      "C4"
+    ],
+    "jugadores": [
+      {
+        "id": 2,
+        "texto": "La imagen confirma mi posición en C5.",
+        "declaracion": []
+      },
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en B4.",
+        "declaracion": []
+      },
+      {
+        "id": 6,
+        "texto": "estaba una columna a la derecha de Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 6,
+            "ref": "R7",
+            "d": 1
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "texto": "no estaba en la banda izquierda.",
+        "declaracion": [
+          {
+            "t": "noZona",
+            "j": 9,
+            "z": "bandaIzq"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "texto": "estaba dos filas por delante de Montal (rival); además, estaba más a la derecha que Montal (rival).",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 10,
+            "ref": "R9",
+            "d": -2
+          },
+          {
+            "t": "der",
+            "j": 10,
+            "ref": "R9"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "texto": "estaba en el campo rival.",
+        "declaracion": [
+          {
+            "t": "zona",
+            "j": 7,
+            "z": "campoRival"
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-48",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 48,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "0b23fca02701a1c4aad5ad9496daecdab8d1102fe098f3473a5ffc3849b63b18"
+    },
+    "firma": "0b23fca02701a1c4aad5ad9496daecdab8d1102fe098f3473a5ffc3849b63b18",
+    "titulo": "El bocadillo reservado y el acta sin firma",
+    "relato": "El delegado reservó un bocadillo para quien terminara antes el informe. El delegado preparó el acta. Cuesta pidió que la palabra «culpa» quedara entre comillas. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 61,
+    "fecha": "2027-02-10",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona de la pérdida en D3 o C4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona de la pérdida en D3 o C4. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "CD Vallejo",
+      "minuto": 48,
+      "marcador": "1-2"
+    },
+    "revision": "ff060735c28bc5f18960eea6f3163a7f5b0b1ceb6c634e7ec2f4a86dd5e7ac40"
+  },
+  {
+    "reglasVersion": 2,
+    "tamano": 6,
+    "tipo": "centro",
+    "fijo": {
+      "id": 5,
+      "casilla": "F1"
+    },
+    "fijos": [
+      {
+        "id": 5,
+        "casilla": "F1"
+      },
+      {
+        "id": 11,
+        "casilla": "E2"
+      }
+    ],
+    "rivales": [
+      {
+        "id": "R7",
+        "dorsal": 7,
+        "nombre": "Serrano (rival)",
+        "casilla": "B4"
+      },
+      {
+        "id": "R9",
+        "dorsal": 9,
+        "nombre": "Montal (rival)",
+        "casilla": "A4"
+      }
+    ],
+    "contacto": [
+      "A4",
+      "A5"
+    ],
+    "jugadores": [
+      {
+        "id": 5,
+        "texto": "La imagen confirma mi posición en F1.",
+        "declaracion": []
+      },
+      {
+        "id": 11,
+        "texto": "La imagen confirma mi posición en E2.",
+        "declaracion": []
+      },
+      {
+        "id": 3,
+        "texto": "estaba más a la derecha que Serrano (rival).",
+        "declaracion": [
+          {
+            "t": "der",
+            "j": 3,
+            "ref": "R7"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "texto": "estaba dos columnas a la izquierda de Cuesta.",
+        "declaracion": [
+          {
+            "t": "columnas",
+            "j": 15,
+            "ref": 4,
+            "d": -2
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "texto": "estaba dos filas por delante de Ibarra.",
+        "declaracion": [
+          {
+            "t": "filas",
+            "j": 4,
+            "ref": 15,
+            "d": -2
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "texto": "no estaba pegado a Montal (rival).",
+        "declaracion": [
+          {
+            "t": "noPegado",
+            "j": 10,
+            "ref": "R9"
+          }
+        ]
+      }
+    ],
+    "familiaLogica": "busqueda-1028229357-2401",
+    "generacion": {
+      "semilla": 1028229357,
+      "intento": 2401,
+      "revisionEditorial": "automatica-pendiente-de-prueba-humana",
+      "rivalesUtiles": true,
+      "firma": "cb6c48ae8d1ee0c12d7815e6560d1620f636f637d37218cd7b00ad240968bb84"
+    },
+    "firma": "cb6c48ae8d1ee0c12d7815e6560d1620f636f637d37218cd7b00ad240968bb84",
+    "titulo": "La caja de botas y el lunes del míster",
+    "relato": "El delegado puso la cámara sobre una caja de botas para grabar el partido. El míster aseguró que lo importante era aprender. El capitán preguntó si podía ser sentado. Ahora tienes las fotos y las declaraciones. Tu trabajo es reconstruir la jugada antes de que el míster vuelva a dibujar la misma flecha.",
+    "numero": 62,
+    "fecha": "2027-02-11",
+    "mentiroso": false,
+    "entradilla": "El vídeo sitúa zona del centro en A4 o A5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "hechos": "El vídeo sitúa zona del centro en A4 o A5. Solo uno de los nuestros ocupaba esa zona. Las fotos y las declaraciones permiten reconstruirlo.",
+    "partido": {
+      "rival": "Sporting del Silo",
+      "minuto": 61,
+      "marcador": "0-1"
+    },
+    "revision": "a6e967c65e4e4a6e33073126267db9a7998e08a0d17fb5317cdfbb003504defc"
   }
 ];
